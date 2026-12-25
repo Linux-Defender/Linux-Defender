@@ -1,3 +1,49 @@
+## 2026-12-24 Adaptive automatic VirusTotal hash sweeps and skipped-reason UI
+
+The opt-in VirusTotal hash follow-up was previously hard-coded to a narrow file
+list. `crates/linux-defender-core/src/scanner.rs` now exposes
+`select_auto_hash_candidates` / `AutoHashSelection` and a bounded sorted walker
+that applies the active profile's targets and exclusions plus `Recursive`,
+`MaxRecursion` (default 15, range 1..100), `MaxFiles`, `MaxFileSize`,
+`MaxScanSize`, hidden and symlink controls, skips duplicate/symlink-cycle/
+empty/too-large/unreadable/not-regular/changed entries, caps at 100 files,
+100 MiB per file and 512 MiB total, counts each skip reason, and supports the
+Flatpak host fallback. Every non-self-test, non-cancelled scan schedules the
+check at completion (UI, CLI, scheduled and device paths) through the shared
+`scan_id` registry; headless CLI and scheduled-scan processes wait for the
+scheduled pass to finish before exiting; cancelling a run stops further
+lookups.
+
+`crates/linux-defender-core/src/virustotal.rs` keeps the default-off
+`virustotal_auto_hash_check` setting, checks for a key and keyring availability,
+opens pinned files without following unexpected symlinks, verifies device/inode
+identity, computes SHA-256 and calls only `check_file_hash` (GET lookups, no
+upload/body), deduplicates active/overlapping `scan_id`s, honors rate limits and
+emits `virustotal-auto-start`/`virustotal-auto-complete`. Seven unit tests cover
+profile/exclusion/filter selection, caps/dedupe/total size, profile name and
+`MaxFiles`, hidden/symlink defaults, a full fake-transport scan proving no
+upload, headless wait completion and the setting-off no-op.
+
+`desktop/src/virusTotalAuto.ts` parses malformed-safe summaries and describes
+pending/completed/detected/error/cancelled/disabled/no-key/key-unavailable/
+eligible states and skip reasons; `desktop/src/Scan.tsx` shows the toggle card
+and latest summary and sends the compatibility call with adaptive profile
+arguments; `desktop/src/Results.tsx` renders the automatic panel with counts,
+skipped-reason breakdown, per-file verdicts/details, copy/open/export and setup
+guidance; `resultStore.ts` persists the trimmed summary and `appIndex.ts` labels
+it. `desktop/tests/virusTotalAuto.test.ts` adds 3 tests, `resultStore.test.ts`
+covers persistence/caps, and `desktop/a11y/flows.mjs` adds the adaptive flow.
+`scripts/tests/test_adaptive_checks.py` strengthens mutation guards and
+`scripts/cross-layer-contracts.json` pins the new tokens; live site/MDX docs,
+UI inventory, settings copy, catalogs (2,104 messages; Japanese draft
+1,397/2,104), translation review and README counts are synced. Boundary
+unchanged: no live VirusTotal/urlscan submission, real malware sample,
+privileged/Polkit action, package install, service change, desktop/tray click
+or store upload was run. Proof: full Rust workspace tests, 202 Bun tests/41
+files/612 expects, 67 Playwright flows, 56 desktop axe runs, website
+check/build/axe, translations/POT checks, and full static/deep audit on the
+final tree.
+
 ## 2026-12-24 ClamUI #674 follow-up comment reviewed and tracker refreshed
 
 The local `check-upstream-freshness.py` reported one drift while the repository

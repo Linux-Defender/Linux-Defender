@@ -766,9 +766,10 @@ function VirusTotalPage({ settings, saveSetting }: { settings: Settings; saveSet
           <option value="prompt">{_("Show notification only")}</option>
         </select>
       </Field>
-      <Field label={_("Automatic hash check")} detail={_("After a scan, check file hashes with VirusTotal. Files are not uploaded. Requires a configured key; limited to 20 files per scan.")}>
+      <Field label={_("Automatic hash check")} detail={_("After a completed scan, check every eligible file hash with VirusTotal, including Quick Scan, custom targets, and custom profiles. Hash-only: files are never uploaded. Requires a configured key.")}>
         <input type="checkbox" checked={valueBoolean(settings, "virustotal_auto_hash_check", false)} onChange={(event) => void saveSetting("virustotal_auto_hash_check", event.target.checked)} />
       </Field>
+      <p className="muted">{_("Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.")}</p>
     </Section>
     <Section title={_("Request Limits")} description={_("The defaults match the free tier. Raise them if your API key allows more requests; 0 turns a limit off and leaves throttling to VirusTotal.")}>
       <Field label={_("Requests per Minute")}>

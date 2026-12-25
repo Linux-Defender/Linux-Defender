@@ -666,6 +666,9 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
             return 2;
         }
     };
+    if let Some(scan_id) = result.get("id").and_then(Value::as_str) {
+        crate::virustotal::wait_for_auto_hash(ctx, scan_id);
+    }
     let duration = started.elapsed().as_secs_f64();
     let threats = collect_threats(&result);
     let infected_count = result["infected_count"]

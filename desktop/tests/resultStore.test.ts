@@ -64,4 +64,27 @@ describe("result store", () => {
     createResultStore(() => storage).remember("virustotal", { stdout: "ok" });
     expect(createResultStore(() => storage).recall("virustotal", isResult)).toEqual({ stdout: "ok" });
   });
+
+  test("keeps the latest automatic VirusTotal summary across lazy page mounts", () => {
+    const storage = fakeStorage(64 * 1024);
+    const store = createResultStore(() => storage);
+    store.remember("virustotal-auto", { enabled: true, checked: 2, results: [{ status: "clean", file_path: "/home/user/a" }] });
+    expect(createResultStore(() => storage).recall("virustotal-auto", (value): value is { checked: number } => (
+      typeof value === "object" && value !== null && typeof (value as { checked?: unknown }).checked === "number"
+    ))).toMatchObject({ checked: 2 });
+  });
+
+  test("caps automatic VirusTotal file arrays and nested detection arrays", () => {
+    const trimmed = trimmedForStorage({
+      enabled: true,
+      results: Array.from({ length: 1_000 }, (_, index) => ({
+        status: "clean",
+        file_path: `/home/user/file-${index}`,
+        detection_details: Array.from({ length: 300 }, (_, engine) => ({ engine_name: `Engine ${engine}`, category: "malicious" })),
+      })),
+    }) as { results: Array<{ detection_details: unknown[] }>; results_truncated?: boolean };
+    expect(trimmed.results.length).toBeLessThan(500);
+    expect(trimmed.results_truncated).toBe(true);
+    expect(trimmed.results[0].detection_details.length).toBeLessThan(500);
+  });
 });

@@ -41,7 +41,7 @@ The Rust native SNI/DBusMenu tray offers Show, Quick Scan, Full Scan, Update Dat
 
 Two bounded, opt-in checks complement ordinary scanning:
 
-- **Automatic VirusTotal hash check** (Preferences → VirusTotal → Behavior): after a local scan, at most 20 file hashes are looked up at VirusTotal. File contents are never uploaded; a configured key is required, and files over 100 MB are skipped.
+- **Automatic VirusTotal hash check** (Scan page toggle or Preferences → VirusTotal → Behavior): after a local scan, every eligible scanned file hash is looked up at VirusTotal across Quick Scan, custom targets, custom profiles, scheduled and CLI scans. The selection follows the active profile's recursion, hidden-file, symlink, size, exclusion and file-count rules; empty, duplicate, oversized, too-deep, skipped-symlink, hidden-by-profile and inaccessible files are counted as skipped with reasons, and one pass is capped at 100 files, 100 MiB per file and 512 MiB total. File contents are never uploaded; a configured key is required. Headless CLI and scheduled-scan processes wait for an enabled pass before exiting so its lookups are not dropped. Scan and Results show the summary, per-file verdicts and skipped-reason breakdown; a missing key or unavailable keyring is reported as skipped with setup guidance instead of looking clean.
 - **Limited local malware scan** (System security audit): adds a non-recursive local ClamAV pass over top-level files in `/etc`, `/home` and `/tmp` to the audit. It is off by default and visible as a checkbox on the Audit page.
 
 Both default to off and never submit data without your explicit opt-in.

@@ -14,18 +14,18 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 2047 translated messages. | 153 |
-| es | 2047 translated messages. | 154 |
-| et | 2047 translated messages. | 56 |
-| fr | 2047 translated messages. | 154 |
-| hu | 2047 translated messages. | 154 |
-| it | 2047 translated messages. | 154 |
-| ja (draft, not shipped) | 1397 translated messages, 650 untranslated messages. | n/a |
-| nb | 2047 translated messages. | 154 |
-| pt_BR | 2047 translated messages. | 154 |
-| vi | 2047 translated messages. | 161 |
-| zh_CN | 2047 translated messages. | 154 |
-| sv | 2047 translated messages. | 61 |
+| de | 2104 translated messages. | 172 |
+| es | 2104 translated messages. | 173 |
+| et | 2104 translated messages. | 75 |
+| fr | 2104 translated messages. | 173 |
+| hu | 2104 translated messages. | 173 |
+| it | 2104 translated messages. | 173 |
+| ja (draft, not shipped) | 1397 translated messages, 707 untranslated messages. | n/a |
+| nb | 2104 translated messages. | 173 |
+| pt_BR | 2104 translated messages. | 173 |
+| vi | 2104 translated messages. | 180 |
+| zh_CN | 2104 translated messages. | 173 |
+| sv | 2104 translated messages. | 80 |
 
 ## de
 
@@ -37,6 +37,7 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
+- `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -48,28 +49,27 @@ expected state, not a gap in a shipped language.
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Automate recurring scans without losing control of detections.`
+- `Automatic hash check could not run`
+- `Automatic hash check is already running for this scan`
+- `Automatic hash check was cancelled`
+- `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Beyond the per-scan file limit`
+- `Beyond the per-scan total size limit`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
+- `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
+- `Could not save the automatic hash check preference: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- `Every keyboard shortcut, focus rule, and modal behavior.`
-- `Every website guide, reference, and contributing page opens in your browser.`
-- `Failed to create {path}: {error}`
-- … 113 more
+- … 132 more
 
 ## es
 
@@ -81,6 +81,7 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
+- `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -92,42 +93,50 @@ expected state, not a gap in a shipped language.
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Automate recurring scans without losing control of detections.`
+- `Automatic hash check could not run`
+- `Automatic hash check is already running for this scan`
+- `Automatic hash check was cancelled`
+- `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Beyond the per-scan file limit`
+- `Beyond the per-scan total size limit`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
+- `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
+- `Could not save the automatic hash check preference: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- `Every keyboard shortcut, focus rule, and modal behavior.`
-- `Every website guide, reference, and contributing page opens in your browser.`
-- `Failed to create {path}: {error}`
-- … 114 more
+- … 133 more
 
 ## et
 
 - `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
+- `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Applies to this scan and is saved for the next one.`
 - `Automate recurring scans without losing control of detections.`
+- `Automatic hash check could not run`
+- `Automatic hash check is already running for this scan`
+- `Automatic hash check was cancelled`
+- `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Beyond the per-scan file limit`
+- `Beyond the per-scan total size limit`
 - `Build and validate the core, desktop app, packages, tests, and website.`
+- `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Contributor Covenant 2.1 and its enforcement process.`
+- `Could not save the automatic hash check preference: {error}`
 - `Could not save the shut-down preference: {error}`
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
@@ -135,29 +144,20 @@ expected state, not a gap in a shipped language.
 - `Find your way with the Guide index`
 - `Inspect listening sockets and connections, filter them, or group them by program.`
 - `Inspect scan and update records, daemon output, and exports.`
+- `Large result set: displaying files in batches.`
+- `Larger than the automatic hash size limit`
 - `Learn more about hardening checks`
 - `Move between tabs in a tab strip`
+- `Nested deeper than the profile recursion limit`
+- `No eligible scanned files were found for automatic hash checks.`
 - `No matches. Try a different word or clear the search.`
+- `No scanned files needed an automatic hash check.`
 - `One starting point for every Linux desktop and package format.`
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
 - `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
 - `Practical answers for scanning, detections, performance, and external drives.`
 - `Published from the canonical release change history.`
-- `Read protection posture, totals, and readiness checks without over-trusting them.`
-- `Read protection status, trends, and scan metrics by timeframe.`
-- `Release status and verification rules for signed packages.`
-- `Release status, per-format choices, and source-build guidance.`
-- `Reuse targets and exclusions safely.`
-- `Review host checks and optional deep scans`
-- `Review host-security signals, setup actions, service controls, and deep scans.`
-- `Review isolated files, rescan them, restore them, or delete them safely.`
-- `Review security posture, run deep scans, install missing tools, and manage service controls.`
-- `Review, restore, or permanently delete detected files.`
-- `Reviews firewall managers, kernel rules, listening ports, and firewall interfaces beyond the active-manager row in Essentials.`
-- `Reviews the Freshclam automatic-update service and scheduled-scan readiness outside Essentials.`
-- `Runs the three checks in sequence with administrator authorization.`
-- `Search views, sections, preferences, and guides`
-- … 16 more
+- … 35 more
 
 ## fr
 
@@ -169,6 +169,7 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
+- `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -180,28 +181,27 @@ expected state, not a gap in a shipped language.
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Automate recurring scans without losing control of detections.`
+- `Automatic hash check could not run`
+- `Automatic hash check is already running for this scan`
+- `Automatic hash check was cancelled`
+- `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Beyond the per-scan file limit`
+- `Beyond the per-scan total size limit`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
+- `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
+- `Could not save the automatic hash check preference: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- `Every keyboard shortcut, focus rule, and modal behavior.`
-- `Every website guide, reference, and contributing page opens in your browser.`
-- `Failed to create {path}: {error}`
-- … 114 more
+- … 133 more
 
 ## hu
 
@@ -213,6 +213,7 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
+- `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -224,28 +225,27 @@ expected state, not a gap in a shipped language.
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Automate recurring scans without losing control of detections.`
+- `Automatic hash check could not run`
+- `Automatic hash check is already running for this scan`
+- `Automatic hash check was cancelled`
+- `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Beyond the per-scan file limit`
+- `Beyond the per-scan total size limit`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
+- `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
+- `Could not save the automatic hash check preference: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- `Every keyboard shortcut, focus rule, and modal behavior.`
-- `Every website guide, reference, and contributing page opens in your browser.`
-- `Failed to create {path}: {error}`
-- … 114 more
+- … 133 more
 
 ## it
 
@@ -257,6 +257,7 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
+- `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -268,28 +269,27 @@ expected state, not a gap in a shipped language.
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Automate recurring scans without losing control of detections.`
+- `Automatic hash check could not run`
+- `Automatic hash check is already running for this scan`
+- `Automatic hash check was cancelled`
+- `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Beyond the per-scan file limit`
+- `Beyond the per-scan total size limit`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
+- `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
+- `Could not save the automatic hash check preference: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- `Every keyboard shortcut, focus rule, and modal behavior.`
-- `Every website guide, reference, and contributing page opens in your browser.`
-- `Failed to create {path}: {error}`
-- … 114 more
+- … 133 more
 
 ## nb
 
@@ -301,6 +301,7 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
+- `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -312,28 +313,27 @@ expected state, not a gap in a shipped language.
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Automate recurring scans without losing control of detections.`
+- `Automatic hash check could not run`
+- `Automatic hash check is already running for this scan`
+- `Automatic hash check was cancelled`
+- `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Beyond the per-scan file limit`
+- `Beyond the per-scan total size limit`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
+- `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
+- `Could not save the automatic hash check preference: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- `Every keyboard shortcut, focus rule, and modal behavior.`
-- `Every website guide, reference, and contributing page opens in your browser.`
-- `Failed to create {path}: {error}`
-- … 114 more
+- … 133 more
 
 ## pt_BR
 
@@ -345,6 +345,7 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
+- `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -356,28 +357,27 @@ expected state, not a gap in a shipped language.
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Automate recurring scans without losing control of detections.`
+- `Automatic hash check could not run`
+- `Automatic hash check is already running for this scan`
+- `Automatic hash check was cancelled`
+- `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Beyond the per-scan file limit`
+- `Beyond the per-scan total size limit`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
+- `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
+- `Could not save the automatic hash check preference: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- `Every keyboard shortcut, focus rule, and modal behavior.`
-- `Every website guide, reference, and contributing page opens in your browser.`
-- `Failed to create {path}: {error}`
-- … 114 more
+- … 133 more
 
 ## vi
 
@@ -389,6 +389,7 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
+- `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -402,10 +403,17 @@ expected state, not a gap in a shipped language.
 - `Authorization failed. Please try again and enter your password.`
 - `Authorization failed. You are not authorized to update the database.`
 - `Automate recurring scans without losing control of detections.`
+- `Automatic hash check could not run`
+- `Automatic hash check is already running for this scan`
+- `Automatic hash check was cancelled`
+- `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Beyond the per-scan file limit`
+- `Beyond the per-scan total size limit`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
+- `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
@@ -413,15 +421,7 @@ expected state, not a gap in a shipped language.
 - `Connection error. Please check your network connection.`
 - `Connection timed out. Please check your network connection.`
 - `Contributor Covenant 2.1 and its enforcement process.`
-- `Could not copy example rules: {error}`
-- `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `DNS resolution failed. Please check your network settings.`
-- `Database is locked. Another freshclam instance may be running.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- … 121 more
+- … 140 more
 
 ## zh_CN
 
@@ -433,6 +433,7 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
+- `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -444,43 +445,51 @@ expected state, not a gap in a shipped language.
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Automate recurring scans without losing control of detections.`
+- `Automatic hash check could not run`
+- `Automatic hash check is already running for this scan`
+- `Automatic hash check was cancelled`
+- `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Beyond the per-scan file limit`
+- `Beyond the per-scan total size limit`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
+- `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
+- `Could not save the automatic hash check preference: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- `Every keyboard shortcut, focus rule, and modal behavior.`
-- `Every website guide, reference, and contributing page opens in your browser.`
-- `Failed to create {path}: {error}`
-- … 114 more
+- … 133 more
 
 ## sv
 
 - `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
+- `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Automate recurring scans without losing control of detections.`
+- `Automatic hash check could not run`
+- `Automatic hash check is already running for this scan`
+- `Automatic hash check was cancelled`
+- `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Beyond the per-scan file limit`
+- `Beyond the per-scan total size limit`
 - `Build and validate the core, desktop app, packages, tests, and website.`
+- `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Contributor Covenant 2.1 and its enforcement process.`
+- `Could not save the automatic hash check preference: {error}`
 - `Could not save the shut-down preference: {error}`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
@@ -489,31 +498,22 @@ expected state, not a gap in a shipped language.
 - `Find your way with the Guide index`
 - `Inspect listening sockets and connections, filter them, or group them by program.`
 - `Inspect scan and update records, daemon output, and exports.`
+- `Large result set: displaying files in batches.`
+- `Larger than the automatic hash size limit`
 - `Learn more about hardening checks`
 - `Move between tabs in a tab strip`
+- `Nested deeper than the profile recursion limit`
+- `No eligible scanned files were found for automatic hash checks.`
 - `No matches. Try a different word or clear the search.`
+- `No scanned files needed an automatic hash check.`
 - `One starting point for every Linux desktop and package format.`
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
 - `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
-- `Practical answers for scanning, detections, performance, and external drives.`
-- `Published from the canonical release change history.`
-- `Read protection posture, totals, and readiness checks without over-trusting them.`
-- `Read protection status, trends, and scan metrics by timeframe.`
-- `Release status and verification rules for signed packages.`
-- `Release status, per-format choices, and source-build guidance.`
-- `Reuse targets and exclusions safely.`
-- `Review host checks and optional deep scans`
-- `Review host-security signals, setup actions, service controls, and deep scans.`
-- `Review isolated files, rescan them, restore them, or delete them safely.`
-- `Review security posture, run deep scans, install missing tools, and manage service controls.`
-- `Review, restore, or permanently delete detected files.`
-- `Reviews firewall managers, kernel rules, listening ports, and firewall interfaces beyond the active-manager row in Essentials.`
-- `Reviews the Freshclam automatic-update service and scheduled-scan readiness outside Essentials.`
-- … 21 more
+- … 40 more
 
 ## Draft catalogs
 
-- `ja` — 1397 translated messages, 650 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1397 translated messages, 707 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

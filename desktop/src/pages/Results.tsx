@@ -11,6 +11,16 @@ import { formatScanOutput } from "../scanOutput";
 import { scanLogChunks } from "../scanLog";
 import { ScanLogViewport } from "../ScanLogViewport";
 import { errorMessage } from "../errorMessage";
+import {
+  autoHashSkipReasonLabel,
+  autoHashStatusCounts,
+  autoHashStatusKind,
+  autoHashStatusLabel,
+  autoHashSummaryText,
+  parseVTAutoSummary,
+  type VTAutoFileResult,
+  type VTAutoSummary,
+} from "../virusTotalAuto";
 
 type Threat = { file_path: string; threat_name: string; category?: string; severity?: string; engine?: string };
 type ExcludedRule = { rule: string; kind: string; count: number };
@@ -102,6 +112,14 @@ function completedVT(value: unknown): VTResult | null {
 }
 function storedResult<T>(kind: ResultKind, guard: (value: unknown) => value is T): T | null {
   return resultStore.recall(kind, guard);
+}
+
+function storedAutoHash(): VTAutoSummary | null {
+  const stored = resultStore.recall(
+    "virustotal-auto",
+    (value): value is VTAutoSummary => parseVTAutoSummary(value) !== null,
+  );
+  return stored ? parseVTAutoSummary(stored) : null;
 }
 
 function statusIconFor(status: string): "check-circle" | "warning" | "audit" | "minus-circle" {
@@ -299,6 +317,99 @@ function VirusTotalPanel({ result }: { result: VTResult }) {
   </section>;
 }
 
+function AutoHashResultRow({ result, onError }: { result: VTAutoFileResult; onError: (message: string) => void }) {
+  const details = result.detection_details ?? [];
+  return <article className="group-row result-threat-row auto-vt-row">
+    <div className="row-copy">
+      <div className="row">
+        <span className={`status-badge ${virusTotalStatusKind(result.status)}`}>{virusTotalStatusLabel(result.status)}</span>
+        <span className="metadata-item">{_("Detections")}: {result.detections ?? 0}/{result.total_engines ?? 0}</span>
+        {result.scan_date && <span className="metadata-item">{_("Last scanned")}: {result.scan_date}</span>}
+      </div>
+      <code className="path-value">{result.file_path}</code>
+      {result.error_message && <p className="notice error">{result.error_message}</p>}
+      {details.length > 0 && <details>
+        <summary>{ngettext("{count} engine detail", "{count} engine details", details.length, { count: details.length })}</summary>
+        <div className="grouped-list">
+          {details.map((detail, index) => <div className="group-row" key={`${detail.engine_name}-${index}`}>
+            <strong>{detail.engine_name}</strong>
+            <span className="row-description">{detail.result || _("No result")}</span>
+            <span className={`status-badge ${detail.category === "malicious" ? "error" : detail.category === "suspicious" ? "warning" : ""}`}>{virusTotalCategoryLabel(detail.category)}</span>
+          </div>)}
+        </div>
+      </details>}
+    </div>
+    <div className="actions">
+      <button className="button" onClick={() => void copyText(result.file_path).catch((reason: unknown) => onError(errorMessage(reason)))}><Icon name="copy" />{_("Copy Path")}</button>
+      {result.sha256 && <button className="button" onClick={() => void copyText(result.sha256!).catch((reason: unknown) => onError(errorMessage(reason)))}><Icon name="copy" />{_("Copy Hash")}</button>}
+      {result.permalink && <button className="button primary" onClick={() => void openExternal(result.permalink!).catch((reason: unknown) => onError(errorMessage(reason)))}>{_("View on VirusTotal")}</button>}
+    </div>
+  </article>;
+}
+
+function AutoVirusTotalPanel({ summary }: { summary: VTAutoSummary }) {
+  const [shown, setShown] = useState(PAGE_SIZE);
+  const [error, setError] = useState<string | null>(null);
+  const counts = autoHashStatusCounts(summary.results);
+  const skippedEntries = Object.entries(summary.skipped_reasons)
+    .filter(([, count]) => count > 0)
+    .sort((left, right) => right[1] - left[1]);
+  const visible = summary.results.slice(0, shown);
+  const exportData = JSON.stringify(summary, null, 2);
+  const copyOrExport = async () => {
+    try {
+      if (byteSize(exportData) > LARGE_COPY_BYTES) await saveText(exportData, "linux_defender_virustotal_auto_results.json", [{ name: _("JSON Files"), extensions: ["json"] }]);
+      else await copyText(exportData);
+    } catch (reason) {
+      setError(errorMessage(reason));
+    }
+  };
+  const needsSetup = summary.reason === "no_key" || summary.reason === "key_unavailable" || summary.reason === "error";
+  return <section className="results-summary grouped-list auto-vt-panel" aria-labelledby="virustotal-auto-title">
+    <div className="group-row">
+      <div className="row-copy">
+        <div className="row">
+          <h2 id="virustotal-auto-title" className="row-title">{_("Automatic VirusTotal hash check")}</h2>
+          <span className={`status-badge ${autoHashStatusKind(summary)}`}>{autoHashStatusLabel(summary)}</span>
+          {summary.truncated && <span className="status-badge warning">{_("Limit reached")}</span>}
+        </div>
+        <p className="row-description">{autoHashSummaryText(summary)}</p>
+        <dl className="scan-summary-metrics">
+          <div><dt>{_("Eligible files")}</dt><dd>{summary.eligible_files.toLocaleString()}</dd></div>
+          <div><dt>{_("Checked")}</dt><dd>{summary.checked.toLocaleString()}</dd></div>
+          <div><dt>{_("Skipped")}</dt><dd>{summary.skipped_files.toLocaleString()}</dd></div>
+          {counts.detected > 0 && <div><dt>{_("Detections")}</dt><dd className="danger">{counts.detected.toLocaleString()}</dd></div>}
+          {counts.error + counts.rateLimited + counts.tooLarge > 0 && <div><dt>{_("Errors")}</dt><dd>{counts.error + counts.rateLimited + counts.tooLarge}</dd></div>}
+        </dl>
+      </div>
+      <div className="actions">
+        <button className="button" onClick={() => void copyOrExport()}><Icon name="copy" />{byteSize(exportData) > LARGE_COPY_BYTES ? _("Export JSON") : _("Copy JSON")}</button>
+        {needsSetup && <button className="button primary" onClick={() => navigate("preferences", { section: "virustotal" })}>{_("VirusTotal preferences")}</button>}
+      </div>
+    </div>
+    {summary.error && <p className="notice error">{summary.error}</p>}
+    {summary.truncated && <p className="notice warning" role="status">{_("The scan hit an automatic hash limit; remaining eligible files were skipped. Review the profile limits or exclusions if you need broader coverage.")}</p>}
+    {summary.cancelled && <p className="notice warning" role="status">{_("The automatic hash check was cancelled before every eligible file was checked.")}</p>}
+    {skippedEntries.length > 0 && <details className="auto-vt-skips">
+      <summary>{ngettext("Skipped by reason ({count})", "Skipped by reason ({count})", summary.skipped_files, { count: summary.skipped_files })}</summary>
+      <div className="grouped-list">
+        {skippedEntries.map(([reason, count]) => <div className="group-row" key={reason}>
+          <span className="row-description">{autoHashSkipReasonLabel(reason)}</span>
+          <span className="status-badge">{count.toLocaleString()}</span>
+        </div>)}
+      </div>
+    </details>}
+    {visible.length > 0 && <section aria-labelledby="virustotal-auto-files-title">
+      <h3 id="virustotal-auto-files-title" className="section-heading">{_("Checked files")}</h3>
+      {summary.results.length > PAGE_SIZE && <p className="notice warning">{_("Large result set: displaying files in batches.")}</p>}
+      {visible.map((entry, index) => <AutoHashResultRow key={`${entry.file_path}-${index}`} result={entry} onError={setError} />)}
+      {shown < summary.results.length && <button className="button" onClick={() => setShown((current) => current + PAGE_SIZE)}>{_("Show {count} more", { count: Math.min(PAGE_SIZE, summary.results.length - shown) })}</button>}
+    </section>}
+    {summary.results.length === 0 && !summary.pending && !needsSetup && <p className="notice info">{_("No eligible scanned files were found for automatic hash checks.")}</p>}
+    {error && <p className="notice error" role="alert">{error}</p>}
+  </section>;
+}
+
 function FullscreenOutput({ title, chunks, onCopyOrExport, onClose }: { title: string; chunks: readonly string[]; onCopyOrExport: () => Promise<void>; onClose: () => void }) {
   const [error, setError] = useState<string | null>(null);
   const copyOrExport = () => {
@@ -311,12 +422,23 @@ function FullscreenOutput({ title, chunks, onCopyOrExport, onClose }: { title: s
 export default function Results() {
   const [scan, setScan] = useState<ScanResult | null>(() => storedResult("scan", isScanResult));
   const [virusTotal, setVirusTotal] = useState<VTResult | null>(() => storedResult("virustotal", isVTResult));
+  const [autoHash, setAutoHash] = useState<VTAutoSummary | null>(() => storedAutoHash());
   const vtEventId = useRef<string | null>(null);
 
   useEffect(() => {
     const onScan = (event: Event) => {
       const detail = (event as CustomEvent<unknown>).detail;
-      if (isScanResult(detail)) setScan(detail);
+      if (isScanResult(detail)) {
+        setScan(detail);
+        setAutoHash((current) => current && current.scan_id && detail.id && current.scan_id !== detail.id ? null : current);
+      }
+    };
+    const onVTAuto = (event: Event) => {
+      const detail = (event as CustomEvent<unknown>).detail;
+      const summary = parseVTAutoSummary(detail);
+      if (summary && summary.enabled && summary.reason !== "disabled" && summary.reason !== "already_scheduled") {
+        setAutoHash(summary);
+      }
     };
     const onVT = (event: Event) => {
       const detail = (event as CustomEvent<unknown>).detail;
@@ -332,20 +454,36 @@ export default function Results() {
       const detail = (event as CustomEvent<unknown>).detail;
       const record = asRecord(detail);
       const args = record ? asRecord(record.args) : null;
-      if (args && isScanResult(args.result)) setScan(args.result);
+      if (args && isScanResult(args.result)) {
+        setScan(args.result);
+        setAutoHash((current) => current && current.scan_id && args.result && isScanResult(args.result) && args.result.id && current.scan_id !== args.result.id ? null : current);
+      }
       if (args && isVTResult(args.virusTotal)) setVirusTotal(args.virusTotal);
     };
     window.addEventListener("linux-defender-scan-result", onScan);
     window.addEventListener("linux-defender-vt-result", onVT);
+    window.addEventListener("linux-defender-vt-auto-result", onVTAuto);
     window.addEventListener("linux-defender-navigate", onNavigate);
     return () => {
       window.removeEventListener("linux-defender-scan-result", onScan);
       window.removeEventListener("linux-defender-vt-result", onVT);
+      window.removeEventListener("linux-defender-vt-auto-result", onVTAuto);
       window.removeEventListener("linux-defender-navigate", onNavigate);
     };
   }, []);
   useEffect(() => {
     const unlisten = onEvent((event) => {
+      if (event.event === "virustotal-auto-start" || event.event === "virustotal-auto-complete") {
+        const summary = parseVTAutoSummary(event.data);
+        if (!summary || !summary.enabled || summary.reason === "disabled" || summary.reason === "already_scheduled") return;
+        if (event.event === "virustotal-auto-start") {
+          setAutoHash({ ...summary, pending: true });
+        } else {
+          setAutoHash(summary);
+          resultStore.remember("virustotal-auto", summary);
+        }
+        return;
+      }
       if (event.event !== "virustotal-complete") return;
       const native = asRecord(event.data);
       const nativeId = native?.id;
@@ -361,10 +499,11 @@ export default function Results() {
     };
   }, []);
 
-  const hasResults = useMemo(() => scan !== null || virusTotal !== null, [scan, virusTotal]);
+  const visibleAutoHash = autoHash && (!autoHash.scan_id || !scan?.id || autoHash.scan_id === scan.id) ? autoHash : null;
+  const hasResults = useMemo(() => scan !== null || virusTotal !== null || visibleAutoHash !== null, [scan, virusTotal, visibleAutoHash]);
   return <section className="page results-page" aria-label={_("Results")}>
     <header className="page-header"><div><h1>{_("Results")}</h1><p>{_("Review scan findings and take action on detected threats.")}</p></div><div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/scanning/" /><button className="button" onClick={() => navigate("scan")}>{_("Back to Scan")}</button></div></header>
     <SectionIndex page="results" />
-    {!hasResults ? <div className="empty-state"><h2>{_("No results yet")}</h2><p>{_("Start a scan to see its results here.")}</p></div> : <>{scan && <ScanResultPanel key={scan.id ?? `${scan.path}-${scan.status}-${scan.scanned_files}-${scan.infected_count ?? 0}-${scan.threat_details?.length ?? 0}`} result={scan} />}{virusTotal && <VirusTotalPanel key={virusTotal.sha256 || `${virusTotal.file_path}-${virusTotal.status}-${virusTotal.scan_date ?? ""}`} result={virusTotal} />}</>}
+    {!hasResults ? <div className="empty-state"><h2>{_("No results yet")}</h2><p>{_("Start a scan to see its results here.")}</p></div> : <>{scan && <ScanResultPanel key={scan.id ?? `${scan.path}-${scan.status}-${scan.scanned_files}-${scan.infected_count ?? 0}-${scan.threat_details?.length ?? 0}`} result={scan} />}{visibleAutoHash && <AutoVirusTotalPanel key={`${visibleAutoHash.scan_id ?? "auto"}-${visibleAutoHash.pending ? "pending" : "done"}-${visibleAutoHash.checked}-${visibleAutoHash.results.length}`} summary={visibleAutoHash} />}{virusTotal && <VirusTotalPanel key={virusTotal.sha256 || `${virusTotal.file_path}-${virusTotal.status}-${virusTotal.scan_date ?? ""}`} result={virusTotal} />}</>}
   </section>;
 }

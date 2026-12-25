@@ -9,13 +9,13 @@ use reqwest::header::HeaderValue;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fs::{self, File, OpenOptions};
 use std::io::{Read, Seek, SeekFrom};
 use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicU8, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Condvar, Mutex};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use url::Url;
@@ -360,13 +360,22 @@ struct PinnedFile {
     identity: FileIdentity,
     path: PathBuf,
     filename: String,
+    follow_symlink: bool,
 }
 
 impl PinnedFile {
     fn open(path: &Path) -> Result<Self, &'static str> {
+        Self::open_with_follow(path, false)
+    }
+
+    fn open_with_follow(path: &Path, follow_symlink: bool) -> Result<Self, &'static str> {
+        // Only the automatic check follows a symlink, and only when the active
+        // scan profile explicitly opted in. Manual scans stay nofollow.
+        let flags =
+            libc::O_CLOEXEC | libc::O_NONBLOCK | if follow_symlink { 0 } else { libc::O_NOFOLLOW };
         let file = OpenOptions::new()
             .read(true)
-            .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC | libc::O_NONBLOCK)
+            .custom_flags(flags)
             .open(path)
             .map_err(|error| {
                 if error.kind() == std::io::ErrorKind::NotFound {
@@ -386,13 +395,21 @@ impl PinnedFile {
             identity,
             path: path.to_owned(),
             filename,
+            follow_symlink,
         })
     }
 
     fn path_unchanged(&self) -> bool {
+        let flags = libc::O_CLOEXEC
+            | libc::O_NONBLOCK
+            | if self.follow_symlink {
+                0
+            } else {
+                libc::O_NOFOLLOW
+            };
         OpenOptions::new()
             .read(true)
-            .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC | libc::O_NONBLOCK)
+            .custom_flags(flags)
             .open(&self.path)
             .ok()
             .and_then(|file| FileIdentity::from_file(&file).ok())
@@ -2314,81 +2331,516 @@ fn finish_scan(
 }
 
 /// Maximum files checked by the opt-in automatic hash lookup after a scan.
-const VT_AUTO_HASH_MAX_FILES: usize = 20;
-/// Maximum file size hashed by the automatic lookup (avoids expensive hashes).
+/// The scan profile can lower this further through MaxFiles. The cap keeps the
+/// free-tier daily quota usable for manual lookups while covering large scans.
+const VT_AUTO_HASH_MAX_FILES: usize = 100;
+/// Maximum single file hashed by the automatic lookup (avoids expensive hashes).
 const VT_AUTO_HASH_MAX_BYTES: u64 = 100 * 1024 * 1024;
+/// Maximum total bytes hashed by one automatic pass.
+const VT_AUTO_HASH_MAX_TOTAL_BYTES: u64 = 512 * 1024 * 1024;
+const AUTO_HASH_ACTIVE_TTL: Duration = Duration::from_secs(24 * 60 * 60);
+const AUTO_HASH_COMPLETED_TTL: Duration = Duration::from_secs(10 * 60);
+const AUTO_HASH_COMPLETED_LIMIT: usize = 64;
 
-/// Opt-in post-scan hash lookup. It never uploads a file: it computes SHA-256
-/// locally and asks VirusTotal only for an existing report. Both the opt-in
-/// setting and a configured key are required; everything else is skipped.
-fn auto_hash_check(ctx: &Context, args: &Value) -> AppResult<Value> {
+/// Tracks automatic passes by scan id so the scanner-scheduled worker and the
+/// frontend compatibility call never hash the same scan twice.
+struct AutoHashRegistry {
+    inner: Mutex<AutoHashRegistryInner>,
+    finished: Condvar,
+}
+
+impl Default for AutoHashRegistry {
+    fn default() -> Self {
+        Self {
+            inner: Mutex::new(AutoHashRegistryInner::default()),
+            finished: Condvar::new(),
+        }
+    }
+}
+
+#[derive(Default)]
+struct AutoHashRegistryInner {
+    active: HashMap<String, Instant>,
+    completed: Vec<(String, Value, Instant)>,
+}
+
+impl AutoHashRegistryInner {
+    fn expire(&mut self) {
+        let now = Instant::now();
+        self.active
+            .retain(|_, at| now.duration_since(*at) < AUTO_HASH_ACTIVE_TTL);
+        self.completed
+            .retain(|(_, _, at)| now.duration_since(*at) < AUTO_HASH_COMPLETED_TTL);
+    }
+
+    fn cached(&self, id: &str) -> Option<Value> {
+        self.completed
+            .iter()
+            .find(|(ended, _, _)| ended == id)
+            .map(|(_, response, _)| response.clone())
+    }
+
+    fn finish(&mut self, id: &str, response: Value) {
+        self.active.remove(id);
+        self.expire();
+        if let Some(index) = self.completed.iter().position(|(ended, _, _)| ended == id) {
+            self.completed.remove(index);
+        }
+        if self.completed.len() >= AUTO_HASH_COMPLETED_LIMIT {
+            self.completed.remove(0);
+        }
+        self.completed
+            .push((id.to_owned(), response, Instant::now()));
+    }
+}
+
+fn auto_hash_registry(ctx: &Context) -> AppResult<Arc<AutoHashRegistry>> {
+    ctx.shared_state(AutoHashRegistry::default)
+}
+
+fn record_auto_hash_result(registry: &AutoHashRegistry, id: &str, response: Value) {
+    if let Ok(mut inner) = registry.inner.lock() {
+        inner.finish(id, response);
+    }
+    registry.finished.notify_all();
+}
+
+/// Waits for a scheduled automatic hash pass to finish. Headless CLI and
+/// scheduled-scan processes exit immediately after a scan, so without this wait
+/// their detached worker would be killed before completing its lookups. GUI
+/// callers never call this and keep the worker asynchronous.
+pub(crate) fn wait_for_auto_hash(ctx: &Context, scan_id: &str) {
+    let Ok(registry) = auto_hash_registry(ctx) else {
+        return;
+    };
+    let Ok(mut inner) = registry.inner.lock() else {
+        return;
+    };
+    let deadline = Instant::now() + Duration::from_secs(30 * 60);
+    while inner.active.contains_key(scan_id) {
+        if Instant::now() >= deadline {
+            break;
+        }
+        let Ok((guard, _)) = registry
+            .finished
+            .wait_timeout(inner, Duration::from_millis(250))
+        else {
+            return;
+        };
+        inner = guard;
+    }
+}
+
+fn auto_hash_scan_id(args: &Value) -> AppResult<Option<String>> {
+    match args.get("scan_id") {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(id))
+            if !id.is_empty()
+                && id.len() <= 128
+                && id
+                    .bytes()
+                    .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_' || byte == b'-') =>
+        {
+            Ok(Some(id.clone()))
+        }
+        Some(_) => Err("Invalid scan_id argument".into()),
+    }
+}
+
+struct AutoHashResponse<'a> {
+    enabled: bool,
+    skipped: bool,
+    reason: Option<&'a str>,
+    scan_id: Option<&'a str>,
+    checked: usize,
+    eligible_files: usize,
+    skipped_reasons: &'a BTreeMap<&'static str, u64>,
+    truncated: bool,
+    cancelled: bool,
+    results: Vec<Value>,
+}
+
+fn auto_hash_response(outcome: AutoHashResponse<'_>) -> Value {
+    let AutoHashResponse {
+        enabled,
+        skipped,
+        reason,
+        scan_id,
+        checked,
+        eligible_files,
+        skipped_reasons,
+        truncated,
+        cancelled,
+        results,
+    } = outcome;
+    let skipped_files: u64 = skipped_reasons.values().copied().sum();
+    let mut response = json!({
+        "enabled": enabled,
+        "skipped": skipped,
+        "checked": checked,
+        "eligible_files": eligible_files,
+        "skipped_files": skipped_files,
+        "skipped_reasons": skipped_reasons,
+        "truncated": truncated,
+        "cancelled": cancelled,
+        "results": results,
+    });
+    if let Some(reason) = reason {
+        response["reason"] = json!(reason);
+    }
+    if let Some(scan_id) = scan_id {
+        response["scan_id"] = json!(scan_id);
+    }
+    response
+}
+
+fn auto_hash_skip_response(enabled: bool, reason: &'static str, scan_id: Option<&str>) -> Value {
+    let skipped_reasons = BTreeMap::new();
+    auto_hash_response(AutoHashResponse {
+        enabled,
+        skipped: true,
+        reason: Some(reason),
+        scan_id,
+        checked: 0,
+        eligible_files: 0,
+        skipped_reasons: &skipped_reasons,
+        truncated: false,
+        cancelled: false,
+        results: Vec::new(),
+    })
+}
+
+fn auto_hash_already_scheduled(scan_id: &str) -> Value {
+    auto_hash_skip_response(true, "already_scheduled", Some(scan_id))
+}
+
+fn auto_hash_error_response(scan_id: Option<&str>, error: &str) -> Value {
+    let mut response = auto_hash_skip_response(true, "error", scan_id);
+    response["error"] = json!(error);
+    response
+}
+
+fn record_auto_skip(reasons: &mut BTreeMap<&'static str, u64>, reason: &'static str) {
+    let entry = reasons.entry(reason).or_default();
+    *entry = entry.saturating_add(1);
+}
+
+fn auto_hash_open_reason(message: &str) -> &'static str {
+    match message {
+        "File not found" => "missing",
+        "Path is not a regular file" => "not_regular",
+        _ => "unreadable",
+    }
+}
+
+/// Runs the opt-in adaptive hash lookup. It computes SHA-256 locally and calls
+/// only the read-only hash endpoint: file contents are never uploaded.
+fn auto_hash_check_inner(
+    ctx: &Context,
+    args: &Value,
+    cancelled: &AtomicBool,
+    scan_id: Option<&str>,
+    client_override: Option<VirusTotalClient>,
+) -> AppResult<Value> {
     let enabled = ctx
         .settings()?
         .get("virustotal_auto_hash_check")
         .and_then(Value::as_bool)
         .unwrap_or(false);
     if !enabled {
-        return Ok(json!({"enabled": false, "skipped": true, "reason": "disabled", "results": []}));
+        return Ok(auto_hash_skip_response(false, "disabled", scan_id));
     }
-    let key = match CredentialStore::new(ctx).get(Account::VirusTotalApiKey)? {
-        Some(key) => key,
+    let client = match client_override {
+        Some(client) => client,
         None => {
-            return Ok(json!({"enabled": true, "skipped": true, "reason": "no_key", "results": []}))
+            let key = match CredentialStore::new(ctx).get(Account::VirusTotalApiKey) {
+                Ok(Some(key)) => key,
+                Ok(None) => return Ok(auto_hash_skip_response(true, "no_key", scan_id)),
+                Err(error) => {
+                    let mut response = auto_hash_skip_response(true, "key_unavailable", scan_id);
+                    response["error"] = json!(error);
+                    return Ok(response);
+                }
+            };
+            VirusTotalClient::new_for_context(ctx, &key)?
         }
     };
     let paths: Vec<String> =
         serde_json::from_value(args.get("paths").cloned().unwrap_or_else(|| json!([])))
             .map_err(|_| "Automatic hash check paths are invalid")?;
+    let paths: Vec<String> = paths.into_iter().filter(|path| !path.is_empty()).collect();
     if paths.is_empty() {
-        return Ok(json!({"enabled": true, "skipped": true, "reason": "no_paths", "results": []}));
+        return Ok(auto_hash_skip_response(true, "no_paths", scan_id));
     }
-    let client = VirusTotalClient::new_for_context(ctx, &key)?;
-    let cancelled = std::sync::atomic::AtomicBool::new(false);
+    let recursive = args
+        .get("recursive")
+        .and_then(Value::as_bool)
+        .unwrap_or(true);
+    let profile_id = args
+        .get("profile_id")
+        .and_then(Value::as_str)
+        .filter(|value| !value.is_empty());
+    let profile_name = args
+        .get("profile_name")
+        .and_then(Value::as_str)
+        .filter(|value| !value.is_empty());
+    let exclusions = args.get("exclusions");
+    let selection = crate::scanner::select_auto_hash_candidates(
+        ctx,
+        &paths,
+        recursive,
+        crate::scanner::AutoHashProfile {
+            id: profile_id,
+            name: profile_name,
+            exclusions,
+        },
+        crate::scanner::AutoHashLimits {
+            max_files: VT_AUTO_HASH_MAX_FILES,
+            max_file_bytes: VT_AUTO_HASH_MAX_BYTES,
+            max_total_bytes: VT_AUTO_HASH_MAX_TOTAL_BYTES,
+        },
+        cancelled,
+    )?;
+    let eligible_files = selection.candidates.len();
+    let mut skipped_reasons = selection.skipped_reasons.clone();
+    let mut is_cancelled = selection.cancelled || cancelled.load(Ordering::Acquire);
+    if is_cancelled {
+        let mut response = auto_hash_response(AutoHashResponse {
+            enabled: true,
+            skipped: true,
+            reason: Some("cancelled"),
+            scan_id,
+            checked: 0,
+            eligible_files,
+            skipped_reasons: &skipped_reasons,
+            truncated: selection.truncated,
+            cancelled: true,
+            results: Vec::new(),
+        });
+        response["skipped"] = json!(true);
+        return Ok(response);
+    }
+    if eligible_files > 0 {
+        let start = auto_hash_response(AutoHashResponse {
+            enabled: true,
+            skipped: false,
+            reason: None,
+            scan_id,
+            checked: 0,
+            eligible_files,
+            skipped_reasons: &skipped_reasons,
+            truncated: selection.truncated,
+            cancelled: false,
+            results: Vec::new(),
+        });
+        ctx.emit("virustotal-auto-start", start);
+    }
+
     let mut results = Vec::new();
-    let mut seen = std::collections::HashSet::new();
     let mut checked = 0usize;
-    let mut skipped_files = 0usize;
-    for raw in paths {
-        if checked >= VT_AUTO_HASH_MAX_FILES {
+    for candidate in &selection.candidates {
+        if is_cancelled {
             break;
         }
-        let path = std::path::Path::new(&raw);
-        let pinned = match PinnedFile::open(path) {
+        let wire_path = path_to_wire(&candidate.path);
+        let pinned = match PinnedFile::open_with_follow(&candidate.path, candidate.follow_symlink) {
             Ok(pinned) => pinned,
-            Err(_) => {
-                skipped_files += 1;
+            Err(message) => {
+                record_auto_skip(&mut skipped_reasons, auto_hash_open_reason(message));
                 continue;
             }
         };
-        if pinned.identity.size > VT_AUTO_HASH_MAX_BYTES || !seen.insert(raw.clone()) {
-            skipped_files += 1;
+        if (candidate.device != 0 || candidate.inode != 0)
+            && (pinned.identity.device != candidate.device
+                || pinned.identity.inode != candidate.inode)
+        {
+            record_auto_skip(&mut skipped_reasons, "changed");
             continue;
         }
-        let sha256 = match pinned.calculate_sha256(&cancelled, None) {
+        if pinned.identity.size == 0 {
+            record_auto_skip(&mut skipped_reasons, "empty");
+            continue;
+        }
+        if pinned.identity.size > selection.max_file_bytes {
+            record_auto_skip(&mut skipped_reasons, "too_large");
+            continue;
+        }
+        let sha256 = match pinned.calculate_sha256(cancelled, None) {
             Ok(hash) if pinned.unchanged() => hash,
-            _ => {
-                skipped_files += 1;
+            Ok(_) => {
+                record_auto_skip(&mut skipped_reasons, "changed");
+                continue;
+            }
+            Err(message) if message == "Scan cancelled" => {
+                is_cancelled = true;
+                break;
+            }
+            Err(_) => {
+                record_auto_skip(&mut skipped_reasons, "unreadable");
                 continue;
             }
         };
         checked += 1;
-        let mut result = client.check_file_hash(&sha256, &cancelled);
-        result.file_path = raw;
+        let mut result = client.check_file_hash(&sha256, cancelled);
+        result.file_path = wire_path;
         localize_result(ctx, &mut result);
         save_log(ctx, &result);
         if let Ok(value) = serde_json::to_value(&result) {
             results.push(value);
         }
+        if is_cancelled || cancelled.load(Ordering::Acquire) {
+            is_cancelled = true;
+            break;
+        }
     }
-    let response = json!({
-        "enabled": true,
-        "skipped": false,
-        "checked": checked,
-        "skipped_files": skipped_files,
-        "results": results,
+    is_cancelled = is_cancelled || cancelled.load(Ordering::Acquire);
+    let no_results = checked == 0 && is_cancelled;
+    let mut response = auto_hash_response(AutoHashResponse {
+        enabled: true,
+        skipped: no_results,
+        reason: no_results.then_some("cancelled"),
+        scan_id,
+        checked,
+        eligible_files,
+        skipped_reasons: &skipped_reasons,
+        truncated: selection.truncated,
+        cancelled: is_cancelled,
+        results,
     });
-    ctx.emit("virustotal-auto-complete", response.clone());
+    if is_cancelled && checked > 0 {
+        response["skipped"] = json!(false);
+    }
     Ok(response)
+}
+
+/// Opt-in post-scan hash lookup. It never uploads a file: it computes SHA-256
+/// locally and asks VirusTotal only for an existing report. Both the opt-in
+/// setting and a configured key are required; everything else is skipped.
+fn auto_hash_check(ctx: &Context, args: &Value) -> AppResult<Value> {
+    let scan_id = auto_hash_scan_id(args)?;
+    let registry = if scan_id.is_some() {
+        Some(auto_hash_registry(ctx)?)
+    } else {
+        None
+    };
+    if let (Some(id), Some(registry)) = (&scan_id, &registry) {
+        let mut inner = registry
+            .inner
+            .lock()
+            .map_err(|_| "Automatic hash check registry lock is poisoned".to_owned())?;
+        inner.expire();
+        if inner.active.contains_key(id) {
+            return Ok(auto_hash_already_scheduled(id));
+        }
+        if let Some(response) = inner.cached(id) {
+            return Ok(response);
+        }
+        inner.active.insert(id.clone(), Instant::now());
+    }
+    let cancelled = AtomicBool::new(false);
+    let result = auto_hash_check_inner(ctx, args, &cancelled, scan_id.as_deref(), None);
+    if let (Some(id), Some(registry)) = (&scan_id, &registry) {
+        match &result {
+            Ok(response) => record_auto_hash_result(registry, id, response.clone()),
+            Err(_) => {
+                if let Ok(mut inner) = registry.inner.lock() {
+                    inner.active.remove(id);
+                }
+                registry.finished.notify_all();
+            }
+        }
+    }
+    match result {
+        Ok(response) => {
+            ctx.emit("virustotal-auto-complete", response.clone());
+            Ok(response)
+        }
+        Err(error) => Err(error),
+    }
+}
+
+/// Schedules the same adaptive hash pass for any completed scan path (UI, CLI,
+/// scheduled, device). It registers the scan id synchronously before the worker
+/// starts so a duplicate frontend compatibility call is harmless.
+pub(crate) fn schedule_auto_hash_after_scan(
+    ctx: &Context,
+    scan_id: &str,
+    paths: Vec<String>,
+    recursive: bool,
+    profile_id: Option<String>,
+    profile_name: Option<String>,
+    exclusions: Option<Value>,
+) {
+    let enabled = ctx
+        .settings()
+        .ok()
+        .and_then(|settings| settings.get("virustotal_auto_hash_check").cloned())
+        .and_then(|value| value.as_bool())
+        .unwrap_or(false);
+    if !enabled || scan_id.is_empty() {
+        return;
+    }
+    let Ok(registry) = auto_hash_registry(ctx) else {
+        return;
+    };
+    {
+        let Ok(mut inner) = registry.inner.lock() else {
+            return;
+        };
+        inner.expire();
+        if inner.active.contains_key(scan_id) || inner.cached(scan_id).is_some() {
+            return;
+        }
+        inner.active.insert(scan_id.to_owned(), Instant::now());
+    }
+    let mut args = json!({
+        "scan_id": scan_id,
+        "paths": paths,
+        "recursive": recursive,
+    });
+    if let Some(profile_id) = profile_id {
+        args["profile_id"] = json!(profile_id);
+    }
+    if let Some(profile_name) = profile_name {
+        args["profile_name"] = json!(profile_name);
+    }
+    if let Some(exclusions) = exclusions {
+        args["exclusions"] = exclusions;
+    }
+    let worker_ctx = ctx.clone();
+    let worker_id = scan_id.to_owned();
+    let spawn = thread::Builder::new()
+        .name("vt-auto-hash".into())
+        .spawn(move || {
+            let job = worker_ctx.job(&format!("vt-auto-{worker_id}")).ok();
+            let cancelled = job
+                .as_ref()
+                .map(|job| Arc::clone(&job.cancelled))
+                .unwrap_or_else(|| Arc::new(AtomicBool::new(false)));
+            let result =
+                auto_hash_check_inner(&worker_ctx, &args, &cancelled, Some(&worker_id), None);
+            drop(job);
+            let response = match result {
+                Ok(response) => response,
+                Err(error) => auto_hash_error_response(Some(&worker_id), &error),
+            };
+            if let Ok(registry) = auto_hash_registry(&worker_ctx) {
+                record_auto_hash_result(&registry, &worker_id, response.clone());
+            }
+            worker_ctx.emit("virustotal-auto-complete", response);
+        });
+    if let Err(error) = spawn {
+        if let Ok(mut inner) = registry.inner.lock() {
+            inner.active.remove(scan_id);
+        }
+        registry.finished.notify_all();
+        let _ = crate::logs::write_debug(
+            ctx,
+            "WARNING",
+            "virustotal",
+            &format!("automatic hash check could not start: {error}"),
+        );
+    }
 }
 
 /// Dispatches only the VirusTotal UI operation contract. It intentionally
@@ -3124,5 +3576,402 @@ mod proxy_tests {
 
         let result = request_failure_result("/tmp/a", "", RequestFailure::ProxyUnsupported);
         assert_eq!(result.error_message.as_deref(), Some(PROXY_UNSUPPORTED));
+    }
+}
+
+#[cfg(test)]
+mod auto_hash_tests {
+    use super::*;
+    use crate::common::{Context, Paths};
+    use crate::scanner::{select_auto_hash_candidates, AutoHashLimits, AutoHashProfile};
+    use serde_json::json;
+    use std::collections::HashMap as StdHashMap;
+    use std::sync::Mutex;
+    use tempfile::TempDir;
+
+    #[derive(Default)]
+    struct HashTransport {
+        requests: Mutex<Vec<HttpRequest>>,
+    }
+
+    impl HttpTransport for HashTransport {
+        fn execute(&self, request: HttpRequest) -> Result<HttpResponse, TransportError> {
+            self.requests.lock().unwrap().push(request);
+            let report = json!({
+                "data": {
+                    "attributes": {
+                        "last_analysis_stats": {
+                            "malicious": 0,
+                            "suspicious": 0,
+                            "undetected": 1
+                        },
+                        "last_analysis_results": {},
+                        "last_analysis_date": 0
+                    }
+                }
+            });
+            Ok(HttpResponse {
+                status: 200,
+                body: report.to_string().into_bytes(),
+            })
+        }
+    }
+
+    fn context(events: Arc<Mutex<Vec<String>>>) -> (TempDir, Context) {
+        let temp = tempfile::Builder::new()
+            .prefix("linux-defender-auto-test-")
+            .tempdir()
+            .expect("tempdir");
+        let ctx = Context::with_paths(Paths {
+            home: temp.path().join("home"),
+            config_dir: temp.path().join("config"),
+            data_dir: temp.path().join("data"),
+        })
+        .expect("context")
+        .with_emitter(move |event| {
+            events.lock().expect("events").push(event.event);
+        });
+        std::fs::create_dir_all(ctx.paths.data_dir.join("logs")).expect("logs dir");
+        ctx.update_settings(json!({"virustotal_auto_hash_check": true}))
+            .expect("enable adaptive checks");
+        (temp, ctx)
+    }
+
+    fn limits(max_files: usize, max_file_bytes: u64, max_total_bytes: u64) -> AutoHashLimits {
+        AutoHashLimits {
+            max_files,
+            max_file_bytes,
+            max_total_bytes,
+        }
+    }
+
+    #[test]
+    fn automatic_hash_selection_follows_profile_limits_exclusions_and_adaptive_filters() {
+        let (temp, ctx) = context(Arc::new(Mutex::new(Vec::new())));
+        let root = temp.path().join("root");
+        std::fs::create_dir_all(root.join("sub/deep")).expect("tree");
+        std::fs::write(root.join("a.txt"), b"aaaa").expect("a");
+        std::fs::write(root.join("z-hard.txt"), b"dddd").expect("hardlink placeholder");
+        std::fs::remove_file(root.join("z-hard.txt")).expect("placeholder");
+        std::fs::hard_link(root.join("a.txt"), root.join("z-hard.txt")).expect("hardlink");
+        std::fs::write(root.join("empty.txt"), b"").expect("empty");
+        std::fs::write(root.join("excluded.tmp"), b"tmp").expect("excluded");
+        std::fs::write(root.join(".hidden.txt"), b"hidden").expect("hidden");
+        std::fs::write(root.join("sub/b.txt"), b"bb").expect("b");
+        std::fs::write(root.join("sub/deep/c.txt"), b"cc").expect("c");
+        let big = std::fs::File::create(root.join("big.bin")).expect("big");
+        big.set_len(2 * 1024 * 1024).expect("sparse big");
+        let outside = temp.path().join("outside.txt");
+        std::fs::write(&outside, b"linked").expect("outside");
+        std::os::unix::fs::symlink(&outside, root.join("link.txt")).expect("symlink");
+        let profile = crate::dispatch(
+            &ctx,
+            "profiles.create",
+            json!({
+                "name": "Adaptive profile",
+                "exclusions": {"patterns": ["*.tmp"]},
+                "options": {
+                    "MaxRecursion": 2,
+                    "MaxFileSize": "1M",
+                    "ScanHidden": false,
+                    "FollowFileSymlinks": true
+                }
+            }),
+        )
+        .expect("profile");
+        let selection = select_auto_hash_candidates(
+            &ctx,
+            &[root.to_string_lossy().into_owned()],
+            true,
+            AutoHashProfile {
+                id: profile.get("id").and_then(Value::as_str),
+                ..AutoHashProfile::default()
+            },
+            limits(100, VT_AUTO_HASH_MAX_BYTES, VT_AUTO_HASH_MAX_TOTAL_BYTES),
+            &AtomicBool::new(false),
+        )
+        .expect("selection");
+        let paths: Vec<_> = selection
+            .candidates
+            .iter()
+            .map(|candidate| {
+                candidate
+                    .path
+                    .file_name()
+                    .unwrap()
+                    .to_string_lossy()
+                    .into_owned()
+            })
+            .collect();
+        assert_eq!(paths, ["a.txt", "link.txt", "b.txt"]);
+        assert!(selection
+            .candidates
+            .iter()
+            .any(|candidate| candidate.path.ends_with("link.txt") && candidate.follow_symlink));
+        assert_eq!(selection.skipped_reasons.get("hidden"), Some(&1));
+        assert_eq!(selection.skipped_reasons.get("too_large"), Some(&1));
+        assert_eq!(selection.skipped_reasons.get("empty"), Some(&1));
+        assert_eq!(selection.skipped_reasons.get("excluded"), Some(&1));
+        assert_eq!(selection.skipped_reasons.get("duplicate"), Some(&1));
+        assert_eq!(selection.skipped_reasons.get("too_deep"), Some(&1));
+        assert!(!selection.skipped_reasons.contains_key("symlink"));
+        assert!(!selection.truncated);
+    }
+
+    #[test]
+    fn automatic_hash_selection_is_bounded_and_deduplicates_targets() {
+        let (temp, ctx) = context(Arc::new(Mutex::new(Vec::new())));
+        let root = temp.path().join("many");
+        std::fs::create_dir_all(root.join("nested")).expect("tree");
+        for name in ["a.txt", "b.txt", "c.txt"] {
+            std::fs::write(root.join(name), name.as_bytes()).expect("file");
+        }
+        std::fs::write(root.join("nested/deep.txt"), b"deep").expect("nested");
+        let bounded = select_auto_hash_candidates(
+            &ctx,
+            &[root.to_string_lossy().into_owned()],
+            true,
+            AutoHashProfile::default(),
+            limits(2, 1024, 1024 * 1024),
+            &AtomicBool::new(false),
+        )
+        .expect("bounded selection");
+        assert_eq!(bounded.candidates.len(), 2);
+        assert!(bounded.truncated);
+        assert_eq!(bounded.skipped_reasons.get("file_limit"), Some(&1));
+
+        let top_level = select_auto_hash_candidates(
+            &ctx,
+            &[root.to_string_lossy().into_owned()],
+            false,
+            AutoHashProfile::default(),
+            limits(10, 1024, 1024 * 1024),
+            &AtomicBool::new(false),
+        )
+        .expect("non-recursive selection");
+        assert_eq!(
+            top_level
+                .candidates
+                .iter()
+                .map(|candidate| candidate
+                    .path
+                    .file_name()
+                    .unwrap()
+                    .to_string_lossy()
+                    .into_owned())
+                .collect::<Vec<_>>(),
+            ["a.txt", "b.txt", "c.txt"]
+        );
+
+        let raw = root.join("a.txt").to_string_lossy().into_owned();
+        let duplicate = select_auto_hash_candidates(
+            &ctx,
+            &[raw.clone(), raw],
+            true,
+            AutoHashProfile::default(),
+            limits(10, 1024, 1024 * 1024),
+            &AtomicBool::new(false),
+        )
+        .expect("duplicate target selection");
+        assert_eq!(duplicate.candidates.len(), 1);
+        assert_eq!(duplicate.skipped_reasons.get("duplicate"), Some(&1));
+
+        let total_bounded = select_auto_hash_candidates(
+            &ctx,
+            &[root.to_string_lossy().into_owned()],
+            false,
+            AutoHashProfile::default(),
+            limits(10, 1024, 6),
+            &AtomicBool::new(false),
+        )
+        .expect("total size selection");
+        assert_eq!(total_bounded.candidates.len(), 1);
+        assert!(total_bounded.truncated);
+        assert_eq!(
+            total_bounded.skipped_reasons.get("total_size_limit"),
+            Some(&1)
+        );
+    }
+
+    #[test]
+    fn automatic_hash_selection_honors_profile_max_files_and_loads_custom_profile_by_name() {
+        let (temp, ctx) = context(Arc::new(Mutex::new(Vec::new())));
+        let root = temp.path().join("root");
+        std::fs::create_dir_all(&root).expect("root");
+        std::fs::write(root.join("a.txt"), b"a").expect("a");
+        std::fs::write(root.join("b.txt"), b"b").expect("b");
+        crate::dispatch(
+            &ctx,
+            "profiles.create",
+            json!({"name": "Only one", "options": {"MaxFiles": 1}}),
+        )
+        .expect("profile");
+        let selection = select_auto_hash_candidates(
+            &ctx,
+            &[root.to_string_lossy().into_owned()],
+            true,
+            AutoHashProfile {
+                name: Some("Only one"),
+                ..AutoHashProfile::default()
+            },
+            limits(100, 1024, 1024 * 1024),
+            &AtomicBool::new(false),
+        )
+        .expect("profile by name");
+        assert_eq!(selection.candidates.len(), 1);
+        assert!(selection.truncated);
+        assert_eq!(selection.skipped_reasons.get("file_limit"), Some(&1));
+    }
+
+    #[test]
+    fn automatic_hash_selection_skips_symlinks_and_includes_hidden_by_default() {
+        let (temp, ctx) = context(Arc::new(Mutex::new(Vec::new())));
+        let root = temp.path().join("root");
+        std::fs::create_dir_all(&root).expect("root");
+        std::fs::write(root.join(".hidden.txt"), b"hidden").expect("hidden");
+        std::fs::write(root.join("a.txt"), b"a").expect("a");
+        std::os::unix::fs::symlink(root.join("a.txt"), root.join("link.txt")).expect("link");
+        let selection = select_auto_hash_candidates(
+            &ctx,
+            &[root.to_string_lossy().into_owned()],
+            true,
+            AutoHashProfile::default(),
+            limits(10, 1024, 1024 * 1024),
+            &AtomicBool::new(false),
+        )
+        .expect("selection");
+        assert_eq!(
+            selection
+                .candidates
+                .iter()
+                .map(|candidate| candidate
+                    .path
+                    .file_name()
+                    .unwrap()
+                    .to_string_lossy()
+                    .into_owned())
+                .collect::<Vec<_>>(),
+            [".hidden.txt", "a.txt"]
+        );
+        assert_eq!(selection.skipped_reasons.get("symlink"), Some(&1));
+    }
+
+    #[test]
+    fn automatic_hash_check_runs_through_scan_profiles_without_uploading() {
+        let events = Arc::new(Mutex::new(Vec::new()));
+        let (temp, ctx) = context(Arc::clone(&events));
+        let root = temp.path().join("root");
+        std::fs::create_dir_all(root.join("sub/deep")).expect("tree");
+        std::fs::write(root.join("a.txt"), b"alpha").expect("a");
+        std::fs::write(root.join("sub/b.txt"), b"beta").expect("b");
+        std::fs::write(root.join("sub/deep/c.txt"), b"gamma").expect("c");
+        std::fs::write(root.join("excluded.tmp"), b"excluded").expect("excluded");
+        let outside = temp.path().join("outside.txt");
+        std::fs::write(&outside, b"linked").expect("outside");
+        std::os::unix::fs::symlink(&outside, root.join("link.txt")).expect("symlink");
+        let profile = crate::dispatch(
+            &ctx,
+            "profiles.create",
+            json!({
+                "name": "Auto runner profile",
+                "exclusions": {"patterns": ["*.tmp"]},
+                "options": {"MaxRecursion": 2, "FollowFileSymlinks": true}
+            }),
+        )
+        .expect("profile");
+        let transport = Arc::new(HashTransport::default());
+        let client =
+            VirusTotalClient::with_transport("key", "http://fake/api/v3", transport.clone())
+                .expect("client")
+                .with_rate_limits(
+                    VtRateLimits {
+                        per_minute: 0,
+                        per_day: 0,
+                    },
+                    None,
+                );
+        let response = auto_hash_check_inner(
+            &ctx,
+            &json!({
+                "scan_id": "scan-auto-1",
+                "paths": [root.to_string_lossy()],
+                "profile_id": profile.get("id").cloned().unwrap()
+            }),
+            &AtomicBool::new(false),
+            Some("scan-auto-1"),
+            Some(client),
+        )
+        .expect("auto hash");
+        assert_eq!(response["enabled"], true);
+        assert_eq!(response["skipped"], false);
+        assert_eq!(response["checked"], 3);
+        assert_eq!(response["eligible_files"], 3);
+        assert_eq!(response["results"].as_array().unwrap().len(), 3);
+        assert!(response["results"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|result| result["status"] == "clean"));
+        assert_eq!(response["skipped_reasons"]["excluded"], 1);
+        assert_eq!(response["skipped_reasons"]["too_deep"], 1);
+        assert_eq!(response["scan_id"], "scan-auto-1");
+        let requests = transport.requests.lock().unwrap().clone();
+        assert_eq!(requests.len(), 3);
+        for request in requests {
+            assert!(matches!(request.method, HttpMethod::Get));
+            assert!(request.url.contains("/files/"));
+            assert!(matches!(request.body, HttpBody::Empty));
+            assert!(!request.url.contains("upload"));
+        }
+        let events = events.lock().unwrap().clone();
+        assert!(events.iter().any(|event| event == "virustotal-auto-start"));
+    }
+
+    #[test]
+    fn waiting_for_an_automatic_pass_wakes_when_it_is_recorded() {
+        let (_temp, ctx) = context(Arc::new(Mutex::new(Vec::new())));
+        let registry = auto_hash_registry(&ctx).expect("registry");
+        registry
+            .inner
+            .lock()
+            .expect("registry lock")
+            .active
+            .insert("scan-wait".into(), Instant::now());
+        let worker_ctx = ctx.clone();
+        let worker = thread::spawn(move || {
+            thread::sleep(Duration::from_millis(20));
+            let registry = auto_hash_registry(&worker_ctx).expect("worker registry");
+            record_auto_hash_result(
+                &registry,
+                "scan-wait",
+                json!({"enabled": true, "reason": "no_key"}),
+            );
+        });
+        wait_for_auto_hash(&ctx, "scan-wait");
+        worker.join().expect("worker thread");
+        let inner = registry.inner.lock().expect("registry lock");
+        assert!(!inner.active.contains_key("scan-wait"));
+        assert_eq!(
+            inner.cached("scan-wait").expect("cached")["reason"],
+            "no_key"
+        );
+    }
+
+    #[test]
+    fn automatic_hash_check_refuses_when_the_setting_is_off() {
+        let temp = tempfile::tempdir().expect("tempdir");
+        let ctx = Context::with_paths(Paths {
+            home: temp.path().join("home"),
+            config_dir: temp.path().join("config"),
+            data_dir: temp.path().join("data"),
+        })
+        .expect("context");
+        let response =
+            dispatch(&ctx, "auto_hash_check", json!({"paths": []})).expect("disabled response");
+        assert_eq!(response["enabled"], false);
+        assert_eq!(response["skipped"], true);
+        assert_eq!(response["reason"], "disabled");
+        assert_eq!(response["results"], json!([]));
+        let _: StdHashMap<String, String> = StdHashMap::new();
     }
 }

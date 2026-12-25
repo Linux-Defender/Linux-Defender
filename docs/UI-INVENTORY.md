@@ -145,9 +145,12 @@ accessibility work while adopting safe upstream ideas additively.
   and the metric cards summarize it below. The initial All Time selection matches Overview's
   lifetime counters; narrower periods filter the Statistics cards and chart only.
 - **Adaptive checks**: the opt-in hash-only VirusTotal follow-up (`virustotal_auto_hash_check`,
-  limited to 20 files and 100 MB, never uploads contents) and the opt-in bounded local audit scan
-  (`audit_limited_scan`, non-recursive over `/etc`, `/home`, `/tmp`) must stay default-off,
-  visible in Preferences/Audit, and documented in the site reference.
+  available on the Scan page and in Preferences → VirusTotal → Behavior) reuses the active
+  profile's recursion, hidden-file, symlink, size, exclusion and file-count rules, runs after UI,
+  CLI, scheduled and device scans, skips ineligible files with counted reasons, and caps a pass at
+  100 files / 100 MiB per file / 512 MiB total without ever uploading contents. The opt-in bounded
+  local audit scan (`audit_limited_scan`, non-recursive over `/etc`, `/home`, `/tmp`) stays
+  default-off, visible in Preferences/Audit, and documented in the site reference.
 - **Audit** (`pages/Audit.tsx`): seven hardening categories, deep scans (Lynis,
   chkrootkit, rkhunter), issue/warning/pass summary, Protected/Action status,
   Essentials and Acknowledged groups, hide-missing-optional toggle, Open Ports

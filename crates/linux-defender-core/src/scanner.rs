@@ -253,6 +253,66 @@ struct ScanOptions {
     exclude_hidden: bool,
 }
 
+/// Default directory depth for automatic hash candidate discovery. It matches
+/// the bounded host traversal used by Flatpak scans.
+const DEFAULT_AUTO_HASH_MAX_DEPTH: usize = 15;
+
+#[derive(Clone, Debug)]
+pub(crate) struct AutoHashCandidate {
+    pub path: PathBuf,
+    pub follow_symlink: bool,
+    pub device: u64,
+    pub inode: u64,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct AutoHashLimits {
+    pub max_files: usize,
+    pub max_file_bytes: u64,
+    pub max_total_bytes: u64,
+}
+
+#[derive(Debug, Default)]
+pub(crate) struct AutoHashSelection {
+    pub candidates: Vec<AutoHashCandidate>,
+    pub skipped_reasons: BTreeMap<&'static str, u64>,
+    pub truncated: bool,
+    pub cancelled: bool,
+    pub max_file_bytes: u64,
+}
+
+impl AutoHashSelection {
+    fn skip(&mut self, reason: &'static str, count: u64) {
+        if count > 0 {
+            let entry = self.skipped_reasons.entry(reason).or_default();
+            *entry = entry.saturating_add(count);
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
+struct EffectiveAutoHashPlan {
+    recursive: bool,
+    max_depth: usize,
+    max_files: usize,
+    max_file_bytes: u64,
+    max_total_bytes: u64,
+    exclude_hidden: bool,
+    follow_file_symlinks: bool,
+    follow_directory_symlinks: bool,
+}
+
+struct AutoHashWalker<'a> {
+    exclusions: &'a Exclusions,
+    plan: EffectiveAutoHashPlan,
+    selection: AutoHashSelection,
+    seen_files: HashSet<(u64, u64)>,
+    seen_paths: HashSet<PathBuf>,
+    seen_dirs: HashSet<(u64, u64)>,
+    total_bytes: u64,
+    stop: bool,
+}
+
 struct ScanExecution<'a> {
     recursive: bool,
     backend: &'a str,
@@ -795,6 +855,20 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
     }
     let value = serde_json::to_value(&aggregate).map_err(|error| error.to_string())?;
     if !request.self_test {
+        // Register the opt-in VirusTotal follow-up before announcing completion
+        // so a frontend duplicate call can see it and every scan path (UI, CLI,
+        // scheduled, device) shares the same adaptive file selection.
+        if !job.cancelled.load(Ordering::Acquire) {
+            crate::virustotal::schedule_auto_hash_after_scan(
+                ctx,
+                &id,
+                request.paths.clone(),
+                options.recursive.unwrap_or(request.recursive),
+                request.profile_id.clone(),
+                request.profile_name.clone(),
+                request.exclusions.clone(),
+            );
+        }
         // Only after the verdict is safely recorded, so a power-off can never lose it.
         crate::shutdown::after_scan(ctx, &aggregate, request.shutdown_after);
         ctx.emit("scan-complete", json!({"id": id, "result": value}));
@@ -2397,6 +2471,20 @@ fn clamscan_database_directory(ctx: &Context) -> Option<String> {
 }
 
 fn merged_scan_plan(ctx: &Context, request: &ScanRequest) -> AppResult<(Exclusions, ScanOptions)> {
+    merged_plan_from_parts(
+        ctx,
+        request.profile_id.as_deref(),
+        request.profile_name.as_deref(),
+        request.exclusions.as_ref(),
+    )
+}
+
+fn merged_plan_from_parts(
+    ctx: &Context,
+    profile_id: Option<&str>,
+    profile_name: Option<&str>,
+    request_exclusions: Option<&Value>,
+) -> AppResult<(Exclusions, ScanOptions)> {
     let mut exclusions = Exclusions::default();
     append_exclusions(
         &mut exclusions,
@@ -2404,11 +2492,11 @@ fn merged_scan_plan(ctx: &Context, request: &ScanRequest) -> AppResult<(Exclusio
             .get("exclusion_patterns")
             .unwrap_or(&Value::Null),
     );
-    if let Some(extra) = &request.exclusions {
+    if let Some(extra) = request_exclusions {
         append_exclusions(&mut exclusions, extra);
     }
     let mut options = ScanOptions::default();
-    if request.profile_id.is_some() || request.profile_name.is_some() {
+    if profile_id.is_some() || profile_name.is_some() {
         let profiles = crate::dispatch(ctx, "profiles.list", json!({}))?;
         let records = profiles
             .as_array()
@@ -2416,13 +2504,8 @@ fn merged_scan_plan(ctx: &Context, request: &ScanRequest) -> AppResult<(Exclusio
             .or_else(|| profiles.get("profiles").and_then(Value::as_array).cloned())
             .unwrap_or_default();
         if let Some(profile) = records.into_iter().find(|profile| {
-            request
-                .profile_id
-                .as_deref()
-                .is_some_and(|id| profile.get("id").and_then(Value::as_str) == Some(id))
-                || request
-                    .profile_name
-                    .as_deref()
+            profile_id.is_some_and(|id| profile.get("id").and_then(Value::as_str) == Some(id))
+                || profile_name
                     .is_some_and(|name| profile.get("name").and_then(Value::as_str) == Some(name))
         }) {
             append_exclusions(
@@ -2614,6 +2697,561 @@ fn append_exclusions(into: &mut Exclusions, value: &Value) {
             into.pattern_labels.push(pattern.to_owned());
         }
     }
+}
+
+#[derive(Clone, Copy, Debug, Default)]
+pub(crate) struct AutoHashProfile<'a> {
+    pub id: Option<&'a str>,
+    pub name: Option<&'a str>,
+    pub exclusions: Option<&'a Value>,
+}
+
+pub(crate) fn select_auto_hash_candidates(
+    ctx: &Context,
+    paths: &[String],
+    recursive: bool,
+    profile: AutoHashProfile<'_>,
+    limits: AutoHashLimits,
+    cancelled: &AtomicBool,
+) -> AppResult<AutoHashSelection> {
+    let (exclusions, options) =
+        merged_plan_from_parts(ctx, profile.id, profile.name, profile.exclusions)?;
+    let recursive = options.recursive.unwrap_or(recursive);
+    let max_depth = options
+        .limits
+        .get("MaxRecursion")
+        .and_then(|value| value.parse::<usize>().ok())
+        .map(|value| value.clamp(1, 100))
+        .unwrap_or(DEFAULT_AUTO_HASH_MAX_DEPTH);
+    let mut max_files = limits.max_files.max(1);
+    if let Some(profile_max) = options
+        .limits
+        .get("MaxFiles")
+        .and_then(|value| value.parse::<u64>().ok())
+        .filter(|value| *value > 0)
+    {
+        max_files = max_files
+            .min(profile_max.min(usize::MAX as u64) as usize)
+            .max(1);
+    }
+    let mut max_file_bytes = limits.max_file_bytes;
+    if let Some(profile_size) = options
+        .limits
+        .get("MaxFileSize")
+        .and_then(|value| parse_clamav_size(value))
+        .filter(|value| *value > 0)
+    {
+        max_file_bytes = max_file_bytes.min(profile_size);
+    }
+    let mut max_total_bytes = limits.max_total_bytes;
+    if let Some(profile_size) = options
+        .limits
+        .get("MaxScanSize")
+        .and_then(|value| parse_clamav_size(value))
+        .filter(|value| *value > 0)
+    {
+        max_total_bytes = max_total_bytes.min(profile_size);
+    }
+    let plan = EffectiveAutoHashPlan {
+        recursive,
+        max_depth,
+        max_files,
+        max_file_bytes,
+        max_total_bytes,
+        exclude_hidden: options.exclude_hidden,
+        follow_file_symlinks: options.follow_file_symlinks.unwrap_or(false),
+        follow_directory_symlinks: options.follow_directory_symlinks.unwrap_or(false),
+    };
+    let mut walker = AutoHashWalker {
+        exclusions: &exclusions,
+        plan,
+        selection: AutoHashSelection {
+            max_file_bytes,
+            ..AutoHashSelection::default()
+        },
+        seen_files: HashSet::new(),
+        seen_paths: HashSet::new(),
+        seen_dirs: HashSet::new(),
+        total_bytes: 0,
+        stop: false,
+    };
+    for raw in paths {
+        if cancelled.load(Ordering::Acquire) {
+            walker.selection.cancelled = true;
+            break;
+        }
+        if walker.stop {
+            break;
+        }
+        walker.walk_path(Path::new(raw), 0, true, cancelled)?;
+    }
+    Ok(walker.selection)
+}
+
+impl AutoHashWalker<'_> {
+    fn skip(&mut self, reason: &'static str, count: u64) {
+        self.selection.skip(reason, count);
+    }
+
+    fn walk_path(
+        &mut self,
+        path: &Path,
+        depth: usize,
+        root: bool,
+        cancelled: &AtomicBool,
+    ) -> AppResult<()> {
+        if self.stop || cancelled.load(Ordering::Acquire) {
+            if cancelled.load(Ordering::Acquire) {
+                self.selection.cancelled = true;
+            }
+            return Ok(());
+        }
+        let metadata = match fs::symlink_metadata(path) {
+            Ok(metadata) => metadata,
+            Err(error) => {
+                if root && crate::common::is_flatpak() {
+                    return self.walk_flatpak_root(path, cancelled);
+                }
+                let reason = if error.kind() == std::io::ErrorKind::NotFound {
+                    "missing"
+                } else {
+                    "unreadable"
+                };
+                self.skip(reason, 1);
+                return Ok(());
+            }
+        };
+        if metadata.file_type().is_symlink() {
+            let target = match fs::metadata(path) {
+                Ok(target) => target,
+                Err(_) => {
+                    self.skip("symlink", 1);
+                    return Ok(());
+                }
+            };
+            if target.is_file() {
+                if self.plan.follow_file_symlinks {
+                    if self.plan.exclude_hidden && path_is_hidden(path) {
+                        self.skip("hidden", 1);
+                        return Ok(());
+                    }
+                    let name = path
+                        .file_name()
+                        .and_then(|name| name.to_str())
+                        .unwrap_or_default();
+                    if self.excluded_file(path, name) {
+                        self.skip("excluded", 1);
+                        return Ok(());
+                    }
+                    if depth > self.plan.max_depth {
+                        self.skip("too_deep", 1);
+                    } else {
+                        self.add_candidate(path, &target, true);
+                    }
+                } else {
+                    self.skip("symlink", 1);
+                }
+            } else if target.is_dir() {
+                if self.plan.follow_directory_symlinks {
+                    self.walk_directory(path, &target, depth, root, true, cancelled)?;
+                } else {
+                    self.skip("symlink", 1);
+                }
+            } else {
+                self.skip("symlink", 1);
+            }
+            return Ok(());
+        }
+        if metadata.is_file() {
+            if self.plan.exclude_hidden && path_is_hidden(path) {
+                self.skip("hidden", 1);
+                return Ok(());
+            }
+            let name = path
+                .file_name()
+                .and_then(|name| name.to_str())
+                .unwrap_or_default();
+            if self.excluded_file(path, name) {
+                self.skip("excluded", 1);
+                return Ok(());
+            }
+            if depth > self.plan.max_depth {
+                self.skip("too_deep", 1);
+                return Ok(());
+            }
+            self.add_candidate(path, &metadata, false);
+            return Ok(());
+        }
+        if metadata.is_dir() {
+            self.walk_directory(path, &metadata, depth, root, false, cancelled)?;
+            return Ok(());
+        }
+        self.skip("not_regular", 1);
+        Ok(())
+    }
+
+    fn excluded_file(&self, path: &Path, name: &str) -> bool {
+        matching_exclusion(
+            path,
+            name,
+            &self.exclusions.directories,
+            &self.exclusions.directory_labels,
+        )
+        .is_some()
+            || matching_exclusion(
+                path,
+                name,
+                &self.exclusions.patterns,
+                &self.exclusions.pattern_labels,
+            )
+            .is_some()
+    }
+
+    fn excluded_directory(&self, path: &Path, name: &str) -> bool {
+        matching_exclusion(
+            path,
+            name,
+            &self.exclusions.directories,
+            &self.exclusions.directory_labels,
+        )
+        .is_some()
+    }
+
+    fn walk_directory(
+        &mut self,
+        path: &Path,
+        metadata: &fs::Metadata,
+        depth: usize,
+        root: bool,
+        via_symlink: bool,
+        cancelled: &AtomicBool,
+    ) -> AppResult<()> {
+        if self.stop || cancelled.load(Ordering::Acquire) {
+            if cancelled.load(Ordering::Acquire) {
+                self.selection.cancelled = true;
+            }
+            return Ok(());
+        }
+        if self.plan.exclude_hidden && path_is_hidden(path) {
+            self.skip("hidden", 1);
+            return Ok(());
+        }
+        let name = path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or_default();
+        if self.excluded_directory(path, name) {
+            self.skip("excluded", 1);
+            return Ok(());
+        }
+        if !root && depth > self.plan.max_depth {
+            self.skip("too_deep", 1);
+            return Ok(());
+        }
+        let identity = (metadata.dev(), metadata.ino());
+        if !self.seen_dirs.insert(identity) {
+            if via_symlink {
+                self.skip("symlink_cycle", 1);
+            } else {
+                self.skip("duplicate", 1);
+            }
+            return Ok(());
+        }
+        let entries = match fs::read_dir(path) {
+            Ok(entries) => entries,
+            Err(_) => {
+                self.skip("unreadable", 1);
+                return Ok(());
+            }
+        };
+        let mut entries: Vec<_> = entries.filter_map(Result::ok).collect();
+        entries.sort_by_key(|entry| entry.file_name());
+        for entry in entries {
+            if self.stop || cancelled.load(Ordering::Acquire) {
+                if cancelled.load(Ordering::Acquire) {
+                    self.selection.cancelled = true;
+                }
+                break;
+            }
+            let entry_path = entry.path();
+            let entry_name = entry.file_name().to_string_lossy().into_owned();
+            if self.plan.exclude_hidden && entry_name.starts_with('.') {
+                self.skip("hidden", 1);
+                continue;
+            }
+            let metadata = match fs::symlink_metadata(&entry_path) {
+                Ok(metadata) => metadata,
+                Err(error) => {
+                    let reason = if error.kind() == std::io::ErrorKind::NotFound {
+                        "missing"
+                    } else {
+                        "unreadable"
+                    };
+                    self.skip(reason, 1);
+                    continue;
+                }
+            };
+            let child_depth = depth + 1;
+            if metadata.file_type().is_symlink() {
+                let target = match fs::metadata(&entry_path) {
+                    Ok(target) => target,
+                    Err(_) => {
+                        self.skip("symlink", 1);
+                        continue;
+                    }
+                };
+                if target.is_file() {
+                    if !self.plan.follow_file_symlinks {
+                        self.skip("symlink", 1);
+                        continue;
+                    }
+                    if self.excluded_file(&entry_path, &entry_name) {
+                        self.skip("excluded", 1);
+                        continue;
+                    }
+                    if child_depth > self.plan.max_depth {
+                        self.skip("too_deep", 1);
+                        continue;
+                    }
+                    self.add_candidate(&entry_path, &target, true);
+                } else if target.is_dir() {
+                    if !self.plan.follow_directory_symlinks {
+                        self.skip("symlink", 1);
+                        continue;
+                    }
+                    if !self.plan.recursive {
+                        continue;
+                    }
+                    if child_depth > self.plan.max_depth {
+                        self.skip("too_deep", 1);
+                        continue;
+                    }
+                    self.walk_directory(&entry_path, &target, child_depth, false, true, cancelled)?;
+                } else {
+                    self.skip("symlink", 1);
+                }
+                continue;
+            }
+            if metadata.is_dir() {
+                if self.excluded_directory(&entry_path, &entry_name) {
+                    self.skip("excluded", 1);
+                    continue;
+                }
+                if !self.plan.recursive {
+                    continue;
+                }
+                if child_depth > self.plan.max_depth {
+                    self.skip("too_deep", 1);
+                    continue;
+                }
+                self.walk_directory(&entry_path, &metadata, child_depth, false, false, cancelled)?;
+            } else if metadata.is_file() {
+                if self.excluded_file(&entry_path, &entry_name) {
+                    self.skip("excluded", 1);
+                    continue;
+                }
+                if child_depth > self.plan.max_depth {
+                    self.skip("too_deep", 1);
+                    continue;
+                }
+                self.add_candidate(&entry_path, &metadata, false);
+            } else {
+                self.skip("not_regular", 1);
+            }
+        }
+        Ok(())
+    }
+
+    fn add_candidate(&mut self, path: &Path, metadata: &fs::Metadata, follow_symlink: bool) {
+        if self.stop || self.selection.cancelled {
+            return;
+        }
+        if !self.seen_paths.insert(path.to_path_buf()) {
+            self.skip("duplicate", 1);
+            return;
+        }
+        let identity = (metadata.dev(), metadata.ino());
+        if !self.seen_files.insert(identity) {
+            self.skip("duplicate", 1);
+            return;
+        }
+        let size = metadata.len();
+        if size == 0 {
+            self.skip("empty", 1);
+            return;
+        }
+        if size > self.plan.max_file_bytes {
+            self.skip("too_large", 1);
+            return;
+        }
+        if self.selection.candidates.len() >= self.plan.max_files {
+            self.selection.truncated = true;
+            self.skip("file_limit", 1);
+            self.stop = true;
+            return;
+        }
+        if self.total_bytes.saturating_add(size) > self.plan.max_total_bytes {
+            self.selection.truncated = true;
+            self.skip("total_size_limit", 1);
+            self.stop = true;
+            return;
+        }
+        self.total_bytes = self.total_bytes.saturating_add(size);
+        self.selection.candidates.push(AutoHashCandidate {
+            path: path.to_path_buf(),
+            follow_symlink,
+            device: metadata.dev(),
+            inode: metadata.ino(),
+        });
+    }
+
+    fn walk_flatpak_root(&mut self, path: &Path, cancelled: &AtomicBool) -> AppResult<()> {
+        let kind = match host_count::probe(path, cancelled) {
+            Ok(kind) => kind,
+            Err(_) => {
+                self.skip("unreadable", 1);
+                return Ok(());
+            }
+        };
+        match kind {
+            host_count::EntryKind::Missing => {
+                self.skip("missing", 1);
+                return Ok(());
+            }
+            host_count::EntryKind::Other => {
+                self.skip("not_regular", 1);
+                return Ok(());
+            }
+            host_count::EntryKind::File => {
+                self.add_local_host_file(path, 0)?;
+                return Ok(());
+            }
+            host_count::EntryKind::Directory => {}
+        }
+        if self.plan.exclude_hidden && path_is_hidden(path) {
+            self.skip("hidden", 1);
+            return Ok(());
+        }
+        let name = path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or_default();
+        if self.excluded_directory(path, name) {
+            self.skip("excluded", 1);
+            return Ok(());
+        }
+        let collected =
+            match host_count::collect(path, self.plan.recursive, self.exclusions, cancelled) {
+                Ok(collected) => collected,
+                Err(_) => {
+                    self.skip("unreadable", 1);
+                    return Ok(());
+                }
+            };
+        let mut files = collected.file_paths;
+        files.extend(collected.stream_paths);
+        files.sort();
+        for file in files {
+            if self.stop || cancelled.load(Ordering::Acquire) {
+                if cancelled.load(Ordering::Acquire) {
+                    self.selection.cancelled = true;
+                }
+                break;
+            }
+            let relative = file.strip_prefix(path).unwrap_or(&file);
+            let depth = relative.components().count();
+            if self.plan.exclude_hidden
+                && relative
+                    .components()
+                    .any(|component| component.as_os_str().to_string_lossy().starts_with('.'))
+            {
+                self.skip("hidden", 1);
+                continue;
+            }
+            if depth > self.plan.max_depth {
+                self.skip("too_deep", 1);
+                continue;
+            }
+            self.add_local_host_file(&file, depth)?;
+        }
+        Ok(())
+    }
+
+    fn add_local_host_file(&mut self, path: &Path, depth: usize) -> AppResult<()> {
+        let metadata = match fs::symlink_metadata(path) {
+            Ok(metadata) => metadata,
+            Err(error) => {
+                let reason = if error.kind() == std::io::ErrorKind::NotFound {
+                    "missing"
+                } else {
+                    "unreadable"
+                };
+                self.skip(reason, 1);
+                return Ok(());
+            }
+        };
+        if metadata.file_type().is_symlink() {
+            let target = match fs::metadata(path) {
+                Ok(target) => target,
+                Err(_) => {
+                    self.skip("symlink", 1);
+                    return Ok(());
+                }
+            };
+            if target.is_file() && self.plan.follow_file_symlinks {
+                if depth > self.plan.max_depth {
+                    self.skip("too_deep", 1);
+                } else {
+                    self.add_candidate(path, &target, true);
+                }
+            } else {
+                self.skip("symlink", 1);
+            }
+            return Ok(());
+        }
+        if !metadata.is_file() {
+            self.skip("not_regular", 1);
+            return Ok(());
+        }
+        let name = path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or_default();
+        if self.excluded_file(path, name) {
+            self.skip("excluded", 1);
+            return Ok(());
+        }
+        if depth > self.plan.max_depth {
+            self.skip("too_deep", 1);
+            return Ok(());
+        }
+        self.add_candidate(path, &metadata, false);
+        Ok(())
+    }
+}
+
+fn path_is_hidden(path: &Path) -> bool {
+    path.components().any(|component| match component {
+        std::path::Component::Normal(name) => name.to_string_lossy().starts_with('.'),
+        _ => false,
+    })
+}
+
+fn parse_clamav_size(value: &str) -> Option<u64> {
+    if !valid_clamav_size(value) {
+        return None;
+    }
+    let upper = value.trim().to_ascii_uppercase();
+    let (digits, multiplier) = match upper.as_bytes().last().copied() {
+        Some(b'K') => (&upper[..upper.len() - 1], 1024u64),
+        Some(b'M') => (&upper[..upper.len() - 1], 1024u64 * 1024),
+        Some(b'G') => (&upper[..upper.len() - 1], 1024u64 * 1024 * 1024),
+        _ => (upper.as_str(), 1u64),
+    };
+    digits
+        .parse::<u64>()
+        .ok()
+        .and_then(|number| number.checked_mul(multiplier))
 }
 
 fn count_targets(

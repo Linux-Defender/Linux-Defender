@@ -15,6 +15,13 @@ import { SHUTDOWN_AFTER_SCAN_SETTING } from "../settingsKeys";
 import { scanLogChunks } from "../scanLog";
 import { ScanLogViewport } from "../ScanLogViewport";
 import { virusTotalActionState, type VirusTotalTargetCheck } from "../virusTotalTarget";
+import {
+  autoHashStatusKind,
+  autoHashStatusLabel,
+  autoHashSummaryText,
+  parseVTAutoSummary,
+  type VTAutoSummary,
+} from "../virusTotalAuto";
 import { isValidProviderKey, providerKeyError, providerKeyHint, providerKeyPlaceholder } from "../providerKeys";
 import { profileDescription, profileLabel } from "../profilePresentation";
 import Urlscan from "./Urlscan";
@@ -23,7 +30,7 @@ import { errorMessage } from "../errorMessage";
 
 type Profile = { id: string; name: string; targets: string[]; exclusions: { paths?: string[]; patterns?: string[] }; is_default: boolean; description: string; options: Record<string, unknown> };
 type ExcludedRule = { rule: string; kind: string; count: number };
-type ScanResult = { status: string; path?: string; stdout?: string; stderr?: string; exit_code?: number; scanned_files?: number; scanned_dirs?: number; infected_count?: number; infected_files?: string[]; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; excluded_count?: number; excluded_rules?: ExcludedRule[]; skipped_symlink_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; self_test?: boolean; per_target_results?: ScanResult[] };
+type ScanResult = { id?: string; status: string; path?: string; stdout?: string; stderr?: string; exit_code?: number; scanned_files?: number; scanned_dirs?: number; infected_count?: number; infected_files?: string[]; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; excluded_count?: number; excluded_rules?: ExcludedRule[]; skipped_symlink_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; self_test?: boolean; per_target_results?: ScanResult[] };
 type StatusNotice = { kind: "success" | "warning" | "error" | "info"; message: string; detail?: string };
 type EventRecord = Record<string, unknown>;
 type ProgressEvent = ScanProgress & { id: string };
@@ -72,6 +79,14 @@ function progressEvent(value: unknown): ProgressEvent | null {
 function scanResultEvent(value: unknown): ScanResult | null {
   const record = eventRecord(value);
   return record && typeof record.status === "string" ? record as ScanResult : null;
+}
+
+function loadStoredAutoHashSummary(): VTAutoSummary | null {
+  const stored = resultStore.recall(
+    "virustotal-auto",
+    (value): value is VTAutoSummary => parseVTAutoSummary(value) !== null,
+  );
+  return stored ? parseVTAutoSummary(stored) : null;
 }
 
 
@@ -471,6 +486,9 @@ export default function Scan({ active = true }: { active?: boolean }) {
   const [shutdownAfterScan, setShutdownAfterScan] = useState(false);
   // What "After the Scan" decided for the scan that just finished.
   const [shutdownOutcome, setShutdownOutcome] = useState<"powered_off" | "stayed_awake" | null>(null);
+  const [autoHashEnabled, setAutoHashEnabled] = useState(false);
+  const [vtAuto, setVtAuto] = useState<VTAutoSummary | null>(() => loadStoredAutoHashSummary());
+  const latestScanIdRef = useRef<string | null>(null);
   const scanning = activeId !== null;
 
   useEffect(() => {
@@ -501,8 +519,21 @@ export default function Scan({ active = true }: { active?: boolean }) {
   }, []);
   const replacePaths = useCallback((incoming: string[]) => setPaths(uniquePaths(incoming)), []);
   const addPaths = useCallback((incoming: string[]) => setPaths((current) => uniquePaths([...current, ...incoming])), []);
+  const acceptAutoHashPayload = useCallback((raw: unknown, pending = false) => {
+    const summary = parseVTAutoSummary(raw);
+    if (!summary) return;
+    if (!summary.enabled || summary.reason === "disabled" || summary.reason === "already_scheduled") return;
+    if (latestScanIdRef.current && summary.scan_id && summary.scan_id !== latestScanIdRef.current) return;
+    const next = pending ? { ...summary, pending: true } : summary;
+    setVtAuto(next);
+    if (pending) return;
+    resultStore.remember("virustotal-auto", next);
+    window.dispatchEvent(new CustomEvent("linux-defender-vt-auto-result", { detail: next }));
+  }, []);
   const finish = useCallback((scanResult: ScanResult) => {
     const completedId = activeIdRef.current;
+    const scanId = scanResult.id ?? completedId ?? null;
+    latestScanIdRef.current = scanId;
     setResult(scanResult);
     setNotice(resultNotice(scanResult));
     setActiveId(null);
@@ -517,11 +548,26 @@ export default function Scan({ active = true }: { active?: boolean }) {
     // cards so a harmless test file never looks like a real detection (#543).
     if (!scanResult.self_test) {
       resultStore.remember("scan", scanResult);
-      // Opt-in, hash-only VirusTotal follow-up. The core refuses unless the user
-      // enabled it and configured a key, and caps the file count and size. Never
-      // let a third-party check break the local scan result.
+      // Opt-in, hash-only VirusTotal follow-up. The core schedules the same
+      // adaptive file selection for every scan path; this compatibility call
+      // carries the scan id so the registry suppresses a duplicate hash pass.
+      // Never let a third-party check break the local scan result.
       if (paths.length > 0) {
-        void request("virustotal.auto_hash_check", { paths }).catch(() => undefined);
+        if (scanId) {
+          const activeProfile = profiles.find((profile) => profile.id === profileId) ?? null;
+          void request("virustotal.auto_hash_check", {
+            paths,
+            scan_id: scanId,
+            recursive: true,
+            profile_id: activeProfile?.id,
+            profile_name: activeProfile?.name,
+            exclusions: activeProfile?.exclusions,
+          })
+            .then((response) => acceptAutoHashPayload(response))
+            .catch(() => undefined);
+        } else {
+          void request("virustotal.auto_hash_check", { paths }).catch(() => undefined);
+        }
       }
     } else {
       // The Results page is lazily mounted and reads the last result on mount.
@@ -531,14 +577,16 @@ export default function Scan({ active = true }: { active?: boolean }) {
     }
     if (completedId) window.dispatchEvent(new CustomEvent("linux-defender-scan-state", { detail: { id: completedId, active: false } }));
     if (!scanResult.self_test) window.dispatchEvent(new CustomEvent("linux-defender-scan-result", { detail: scanResult }));
-  }, [paths]);
+  }, [acceptAutoHashPayload, paths, profileId, profiles]);
 
   const [showLiveProgress, setShowLiveProgress] = useState(true);
   useEffect(() => {
     let active = true;
     void request<Record<string, unknown>>("settings.get")
       .then((settings) => {
-        if (active && typeof settings[SHUTDOWN_AFTER_SCAN_SETTING] === "boolean") setShutdownAfterScan(settings[SHUTDOWN_AFTER_SCAN_SETTING] as boolean);
+        if (!active) return;
+        if (typeof settings[SHUTDOWN_AFTER_SCAN_SETTING] === "boolean") setShutdownAfterScan(settings[SHUTDOWN_AFTER_SCAN_SETTING] as boolean);
+        if (typeof settings.virustotal_auto_hash_check === "boolean") setAutoHashEnabled(settings.virustotal_auto_hash_check);
       })
       .catch(() => undefined);
     return () => { active = false; };
@@ -554,6 +602,18 @@ export default function Scan({ active = true }: { active?: boolean }) {
         if (typeof stored === "boolean" && stored !== next) setShutdownAfterScan(stored);
       })
       .catch((reason: unknown) => notify(_("Could not save the shut-down preference: {error}", { error: errorMessage(reason) }), "error"));
+  }, []);
+  const chooseAutoHash = useCallback((next: boolean) => {
+    setAutoHashEnabled(next);
+    void request<Record<string, unknown>>("settings.update", { virustotal_auto_hash_check: next })
+      .then((saved) => {
+        const stored = saved !== null && typeof saved === "object" ? saved.virustotal_auto_hash_check : undefined;
+        if (typeof stored === "boolean" && stored !== next) setAutoHashEnabled(stored);
+      })
+      .catch((reason: unknown) => {
+        setAutoHashEnabled((current) => current === next ? !next : current);
+        notify(_("Could not save the automatic hash check preference: {error}", { error: errorMessage(reason) }), "error");
+      });
   }, []);
   const selectedProfile = useMemo(() => profiles.find((profile) => profile.id === profileId) ?? null, [profileId, profiles]);
   const refreshLiveProgress = useCallback(async (id: string) => {
@@ -584,6 +644,8 @@ export default function Scan({ active = true }: { active?: boolean }) {
       return;
     }
     const id = `scan-${crypto.randomUUID()}`;
+    latestScanIdRef.current = id;
+    setVtAuto(null);
     activeIdRef.current = id;
     setActiveId(id);
     window.dispatchEvent(new CustomEvent("linux-defender-scan-state", { detail: { id, active: true } }));
@@ -752,6 +814,10 @@ export default function Scan({ active = true }: { active?: boolean }) {
         const data = eventRecord(event.data);
         const completed = scanResultEvent(data?.result);
         if (data?.id === activeIdRef.current && completed) finish(completed);
+      } else if (event.event === "virustotal-auto-start") {
+        acceptAutoHashPayload(event.data, true);
+      } else if (event.event === "virustotal-auto-complete") {
+        acceptAutoHashPayload(event.data);
       } else if (event.event === "open-targets") {
         openTargets(event.data);
       } else if (event.event === "dropped-targets") {
@@ -769,7 +835,7 @@ export default function Scan({ active = true }: { active?: boolean }) {
       window.removeEventListener("linux-defender-page-selected", pageSelected);
       void unlisten.then((dispose) => dispose()).catch(() => undefined);
     };
-  }, [addPaths, applyProfile, finish, replacePaths]);
+  }, [acceptAutoHashPayload, addPaths, applyProfile, finish, replacePaths]);
 
   useEffect(() => {
     const reloadProfiles = () => {
@@ -845,6 +911,8 @@ export default function Scan({ active = true }: { active?: boolean }) {
       return;
     }
     const id = `eicar-${crypto.randomUUID()}`;
+    latestScanIdRef.current = id;
+    setVtAuto(null);
     activeIdRef.current = id;
     setActiveId(id);
     window.dispatchEvent(new CustomEvent("linux-defender-scan-state", { detail: { id, active: true } }));
@@ -890,6 +958,8 @@ export default function Scan({ active = true }: { active?: boolean }) {
 
   const detailChunks = useMemo<readonly string[]>(() => result ? scanLogChunks(result) : [], [result]);
   const resultStatus = result?.status === "infected" ? "warning" : result?.status === "error" ? "error" : result?.status === "clean" ? "success" : "";
+  const autoSummary = vtAuto && (!vtAuto.scan_id || !latestScanIdRef.current || vtAuto.scan_id === latestScanIdRef.current) ? vtAuto : null;
+  const autoNeedsSetup = autoSummary !== null && (autoSummary.reason === "no_key" || autoSummary.reason === "key_unavailable" || autoSummary.reason === "error");
 
   // A finished scan (including Quick Scan from the header) brings the Latest
   // scan card into view and gives it keyboard focus, once per result. The
@@ -988,7 +1058,17 @@ export default function Scan({ active = true }: { active?: boolean }) {
       {virusTotalHint && <p id="virustotal-hint" className="scan-actions-hint">{virusTotalHint}</p>}
     </div>
 
-    {result && <><section ref={latestScanRef} tabIndex={-1} className="scan-result-summary grouped-list" aria-labelledby="latest-scan-title"><div className="group-row"><div className="row-copy"><div className="row"><strong id="latest-scan-title">{_("Latest scan")}</strong><span className={`status-badge ${resultStatus}`}>{scanStatusLabel(result.status)}</span>{result.self_test && <span className="status-badge">{_("EICAR self-test")}</span>}</div><p className="row-description inline-metadata"><span className="metadata-item">{ngettext("{count} file scanned", "{count} files scanned", result.scanned_files ?? 0, { count: result.scanned_files ?? 0 })}</span><span className="metadata-item">{ngettext("{count} threat", "{count} threats", result.infected_count ?? result.threat_details?.length ?? 0, { count: result.infected_count ?? result.threat_details?.length ?? 0 })}</span></p></div><div className="actions"><button className="button" onClick={() => navigate("results", { result })}>{_("View Results")}</button></div></div></section>{detailChunks.length > 0 && <details className="scan-details" onToggle={(event) => setDetailsOpen(event.currentTarget.open)}><summary>{_("Details")}</summary>{detailsOpen && <><div className="actions"><button className="button" onClick={() => void copyDetails(result)}><Icon name="copy" />{_("Copy")}</button><button className="button" onClick={() => setFullscreenDetails(true)}><Icon name="expand" />{_("Fullscreen")}</button></div><ScanLogViewport chunks={detailChunks} label={_("Scan details")} /></>}</details>}</>}
+    <section className="preference-section scan-auto-hash-card" aria-labelledby="scan-auto-hash-title">
+      <label className="setting-row scan-after-toggle">
+        <span className="row-copy">
+          <strong id="scan-auto-hash-title">{_("Automatic VirusTotal hash check")}</strong>
+          <small>{_("After a completed scan, check every eligible file hash with VirusTotal using the active profile's limits and exclusions. Hash-only: files are never uploaded. Skipped files are counted in the result.")}</small>
+        </span>
+        <span className="switch-control"><input type="checkbox" checked={autoHashEnabled} disabled={scanning} onChange={(event) => chooseAutoHash(event.target.checked)} /></span>
+      </label>
+    </section>
+
+    {result && <><section ref={latestScanRef} tabIndex={-1} className="scan-result-summary grouped-list" aria-labelledby="latest-scan-title"><div className="group-row"><div className="row-copy"><div className="row"><strong id="latest-scan-title">{_("Latest scan")}</strong><span className={`status-badge ${resultStatus}`}>{scanStatusLabel(result.status)}</span>{result.self_test && <span className="status-badge">{_("EICAR self-test")}</span>}</div><p className="row-description inline-metadata"><span className="metadata-item">{ngettext("{count} file scanned", "{count} files scanned", result.scanned_files ?? 0, { count: result.scanned_files ?? 0 })}</span><span className="metadata-item">{ngettext("{count} threat", "{count} threats", result.infected_count ?? result.threat_details?.length ?? 0, { count: result.infected_count ?? result.threat_details?.length ?? 0 })}</span></p>{autoSummary && <p className="row-description auto-vt-summary" role="status"><span className={`status-badge ${autoHashStatusKind(autoSummary)}`}>{autoHashStatusLabel(autoSummary)}</span><span>{autoHashSummaryText(autoSummary)}</span></p>}</div><div className="actions">{autoNeedsSetup && <button className="button" onClick={() => navigate("preferences", { section: "virustotal" })}>{_("VirusTotal preferences")}</button>}<button className="button" onClick={() => navigate("results", { result })}>{_("View Results")}</button></div></div></section>{detailChunks.length > 0 && <details className="scan-details" onToggle={(event) => setDetailsOpen(event.currentTarget.open)}><summary>{_("Details")}</summary>{detailsOpen && <><div className="actions"><button className="button" onClick={() => void copyDetails(result)}><Icon name="copy" />{_("Copy")}</button><button className="button" onClick={() => setFullscreenDetails(true)}><Icon name="expand" />{_("Fullscreen")}</button></div><ScanLogViewport chunks={detailChunks} label={_("Scan details")} /></>}</details>}</>}
 
     <div className="scan-after-grid">
       <section className="preference-section scan-after-card" aria-labelledby="scan-after-title">

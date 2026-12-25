@@ -5,13 +5,14 @@
  *
  * Adapted from upstream ClamUI (MIT) `desktop/src/resultStore.ts`, with
  * Linux Defender storage keys. */
-export type ResultKind = "scan" | "virustotal";
+export type ResultKind = "scan" | "virustotal" | "virustotal-auto";
 
 type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 const STORAGE_KEYS: Record<ResultKind, string> = {
   scan: "linux-defender-last-scan-result",
   virustotal: "linux-defender-last-vt-result",
+  "virustotal-auto": "linux-defender-last-vt-auto-result",
 };
 
 export const STORED_OUTPUT_LIMIT = 256 * 1024;
@@ -35,20 +36,22 @@ export function trimmedForStorage(value: unknown, limit: number = STORED_OUTPUT_
     const output = trimmed[field];
     if (typeof output === "string") trimmed[field] = tail(output, limit);
   }
-  for (const field of ["threat_details", "skipped_files", "excluded_rules", "nonfatal_warnings", "infected_files", "targets"]) {
+  for (const field of ["threat_details", "skipped_files", "excluded_rules", "nonfatal_warnings", "infected_files", "targets", "detection_details", "results"]) {
     const entries = trimmed[field];
     if (Array.isArray(entries) && entries.length > STORED_ARRAY_LIMIT) {
       trimmed[field] = capArray(entries);
       trimmed[`${field}_truncated`] = true;
     }
   }
-  if (Array.isArray(trimmed.per_target_results)) {
-    const entries = trimmed.per_target_results.map((entry) => trimmedForStorage(entry, limit));
-    if (entries.length > STORED_ARRAY_LIMIT) {
-      trimmed.per_target_results = capArray(entries);
-      trimmed.per_target_results_truncated = true;
-    } else {
-      trimmed.per_target_results = entries;
+  for (const field of ["per_target_results", "results"]) {
+    if (Array.isArray(trimmed[field])) {
+      const entries = (trimmed[field] as unknown[]).map((entry) => trimmedForStorage(entry, limit));
+      if (entries.length > STORED_ARRAY_LIMIT) {
+        trimmed[field] = capArray(entries);
+        trimmed[`${field}_truncated`] = true;
+      } else {
+        trimmed[field] = entries;
+      }
     }
   }
   return trimmed;

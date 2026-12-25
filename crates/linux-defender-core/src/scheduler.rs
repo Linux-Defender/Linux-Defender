@@ -1463,6 +1463,9 @@ fn run_scheduled_inner(args: &[String], ctx: Context) -> AppResult<i32> {
         "scan",
         json!({"paths": valid.clone(), "recursive":true, "scheduled":true}),
     )?;
+    if let Some(scan_id) = result.get("id").and_then(Value::as_str) {
+        crate::virustotal::wait_for_auto_hash(&ctx, scan_id);
+    }
     if ctx.interrupted() {
         return Ok(130);
     }

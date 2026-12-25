@@ -118,6 +118,60 @@ describe("scan", () => {
     await app.close();
   });
 
+  test("automatic VirusTotal hash check is easy to find and shows adaptive results and skips", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "settings.get": () => ({ virustotal_auto_hash_check: true }),
+        "virustotal.auto_hash_check": (args) => ({
+          enabled: true,
+          skipped: false,
+          scan_id: args.scan_id,
+          checked: 1,
+          eligible_files: 2,
+          skipped_files: 1,
+          skipped_reasons: { too_large: 1 },
+          truncated: false,
+          cancelled: false,
+          results: [{
+            status: "detected",
+            file_path: "/home/user/Downloads/tool.bin",
+            sha256: "abc123",
+            detections: 2,
+            total_engines: 70,
+            permalink: "https://www.virustotal.com/gui/file/abc123",
+          }],
+        }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    const toggle = app.page.getByRole("checkbox", { name: /Automatic VirusTotal hash check/ });
+    await toggle.waitFor();
+    assert.equal(await toggle.isChecked(), true);
+    const toggleCard = await app.page.locator(".scan-auto-hash-card").innerText();
+    assert.match(toggleCard, /Hash-only: files are never uploaded/);
+    assert.match(toggleCard, /active profile's limits and exclusions/);
+    await app.page.getByRole("button", { name: "Add Folders" }).click();
+    await app.page.getByRole("button", { name: "Start Scan" }).click();
+    await app.page.locator("#latest-scan-title").waitFor();
+    await app.page.getByText("Detections found", { exact: true }).waitFor();
+    assert.match(await app.page.locator(".scan-result-summary").innerText(), /VirusTotal reported detections for 1 file hash/);
+    const autoCalls = await app.calls("virustotal.auto_hash_check");
+    assert.equal(autoCalls.length, 1);
+    assert.equal(typeof autoCalls[0].scan_id, "string");
+    await app.page.getByRole("button", { name: "View Results" }).click();
+    await app.page.getByRole("heading", { name: "Automatic VirusTotal hash check" }).waitFor();
+    const panel = app.page.locator(".auto-vt-panel");
+    const text = await panel.innerText();
+    assert.match(text, /Eligible files\s*2/);
+    assert.match(text, /Checked\s*1/);
+    assert.match(text, /Skipped\s*1/);
+    await panel.getByText("Skipped by reason (1)", { exact: true }).click();
+    await panel.getByText("Larger than the automatic hash size limit", { exact: true }).waitFor();
+    assert.match(text, /\/home\/user\/Downloads\/tool\.bin/);
+    assert.equal(await panel.getByRole("button", { name: "View on VirusTotal" }).count(), 1);
+    await app.close();
+  });
+
   test("Results confirms when every detected threat has been handled", async () => {
     const app = await openApp(() => {
       window.__mockOverrides = { "quarantine.quarantine": () => ({ status: "success" }) };

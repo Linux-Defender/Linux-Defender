@@ -3972,3 +3972,28 @@ pre.notice {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+
+/* Scan page: opt-in adaptive VirusTotal hash check indicator and toggle. */
+.scan-auto-hash-card {
+  padding: 4px 8px;
+}
+.scan-auto-hash-card .setting-row {
+  min-height: 0;
+  padding: 8px;
+}
+.auto-vt-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+}
+
+
+/* Automatic VirusTotal results: per-file rows reuse the existing result row
+   rhythm; keep long hashes/paths wrapping cleanly at narrow widths. */
+.auto-vt-panel .auto-vt-row { align-items: flex-start; }
+.auto-vt-panel .auto-vt-row .actions { flex-wrap: wrap; justify-content: flex-end; }
+.auto-vt-panel .auto-vt-skips { padding: 8px 12px; border-top: 1px solid var(--border); }
+.auto-vt-panel .auto-vt-skips .grouped-list { margin: 8px 0 0; }

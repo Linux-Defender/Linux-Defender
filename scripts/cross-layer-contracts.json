@@ -648,18 +648,25 @@
         "core": [
           "virustotal_auto_hash_check",
           "audit_limited_scan",
-          "auto_hash_check"
+          "auto_hash_check",
+          "select_auto_hash_candidates",
+          "schedule_auto_hash_after_scan",
+          "VT_AUTO_HASH_MAX_TOTAL_BYTES"
         ],
         "frontend": [
           "Automatic hash check",
+          "Automatic VirusTotal hash check",
+          "Skipped by reason",
           "Include limited local malware scan"
         ],
         "site": [
           "Automatic VirusTotal hash check",
+          "100 files, 100 MiB per file and 512 MiB total",
           "Limited local malware scan"
         ],
         "docs": [
-          "Adaptive checks"
+          "Adaptive checks",
+          "512 MiB total"
         ]
       }
     },

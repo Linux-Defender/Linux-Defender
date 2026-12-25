@@ -179,7 +179,7 @@ application runtime dependencies.
 - `scripts/install-dev-integrations.sh` — user-level installer/remover for all eight file-manager actions when running the app from a source checkout (`--manager`, `--remove`); no root or `pkexec`.
 - `scripts/tests/test_dev_integrations.py` — regression tests for the source-checkout installer (all eight assets, local binary path, no privilege escalation).
 - `scripts/tests/test_dev_shutdown.py` — regression tests for the graceful Tauri dev wrapper: package wiring, SIGTERM/SIGINT/SIGHUP forwarding as SIGINT, zero exit on intentional stop, nonzero exit on real failure, pass-through for non-dev commands, and vendored-glib warning suppression markers.
-- `scripts/tests/test_adaptive_checks.py` — regression tests for the opt-in hash-only VirusTotal and bounded audit checks.
+- `scripts/tests/test_adaptive_checks.py` — regression tests for the opt-in adaptive hash-only VirusTotal selection/registry/UI flow and bounded audit checks, including default-off settings, upload-free GET lookups, profile/exclusion/size/recursion/hidden/symlink guards and synced site docs.
 - `scripts/tests/test_fleet3_fixes.py` — regression tests for the fleet wave 3 host-read, daemon-log, scheduler and path guards.
 
 ## Validation helpers

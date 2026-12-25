@@ -19,6 +19,7 @@ const PAGE_SECTION_DEFS: Record<IndexedPage, readonly LabeledSection[]> = {
     { id: "scan-summary-heading", label: () => _("Scan overview") },
     { id: "scan-profile-title", label: () => _("Scan Profile") },
     { id: "scan-targets-title", label: () => _("Scan Targets") },
+    { id: "scan-auto-hash-title", label: () => _("Automatic VirusTotal hash check") },
     { id: "latest-scan-title", label: () => _("Latest scan") },
     { id: "scan-after-title", label: () => _("Shut Down When Done") },
     { id: "system-check-title", label: () => _("Full System Check") },
@@ -64,6 +65,7 @@ const PAGE_SECTION_DEFS: Record<IndexedPage, readonly LabeledSection[]> = {
   results: [
     { id: "scan-results-title", label: () => _("Scan Results") },
     { id: "detected-threats-title", label: () => _("Detected Threats") },
+    { id: "virustotal-auto-title", label: () => _("Automatic VirusTotal hash check") },
     { id: "virustotal-results-title", label: () => _("VirusTotal Results") },
     { id: "detection-details-title", label: () => _("Detection Details") },
   ],

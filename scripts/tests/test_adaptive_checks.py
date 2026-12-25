@@ -62,32 +62,63 @@ class AdaptiveChecksTest(unittest.TestCase):
 
     def test_core_hash_lookup_never_uploads(self) -> None:
         vt = (ROOT / "crates/linux-defender-core/src/virustotal.rs").read_text(encoding="utf-8")
+        scanner = (ROOT / "crates/linux-defender-core/src/scanner.rs").read_text(encoding="utf-8")
         self.assertIn('"auto_hash_check" => auto_hash_check(ctx, &args)', vt)
         self.assertIn("VT_AUTO_HASH_MAX_FILES", vt)
         self.assertIn("VT_AUTO_HASH_MAX_BYTES", vt)
-        start = vt.index("fn auto_hash_check(")
+        self.assertIn("VT_AUTO_HASH_MAX_TOTAL_BYTES", vt)
+        self.assertIn("pub(crate) fn schedule_auto_hash_after_scan", vt)
+        self.assertIn("pub(crate) fn wait_for_auto_hash", vt)
+        self.assertIn("wait_for_auto_hash", (ROOT / "crates/linux-defender-core/src/cli.rs").read_text(encoding="utf-8"))
+        self.assertIn("wait_for_auto_hash", (ROOT / "crates/linux-defender-core/src/scheduler.rs").read_text(encoding="utf-8"))
+        self.assertIn("schedule_auto_hash_after_scan(", scanner)
+        self.assertIn("select_auto_hash_candidates", scanner)
+        start = vt.index("fn auto_hash_check_inner(")
         end = vt.index("/// Dispatches only the VirusTotal UI operation contract")
         body = vt[start:end]
         self.assertIn("check_file_hash", body)
         self.assertNotIn("upload_file", body)
+        # The adaptive selector deduplicates, bounds traversal and counts skip reasons.
+        selection = scanner[scanner.index("pub(crate) fn select_auto_hash_candidates("):]
+        for token in ("symlink_cycle", "too_deep", "too_large", "total_size_limit", "file_limit", "duplicate"):
+            self.assertIn(token, selection)
 
     def test_frontend_wires_both_opt_ins(self) -> None:
         scan = (ROOT / "desktop/src/pages/Scan.tsx").read_text(encoding="utf-8")
+        results = (ROOT / "desktop/src/pages/Results.tsx").read_text(encoding="utf-8")
         audit = (ROOT / "desktop/src/pages/Audit.tsx").read_text(encoding="utf-8")
         prefs = (ROOT / "desktop/src/pages/SettingsPreferences.tsx").read_text(encoding="utf-8")
+        helpers = (ROOT / "desktop/src/virusTotalAuto.ts").read_text(encoding="utf-8")
         self.assertIn('request("virustotal.auto_hash_check", { paths })', scan)
+        self.assertIn("request(\"virustotal.auto_hash_check\", {", scan)
+        self.assertIn("scan_id: scanId", scan)
+        self.assertIn('request<Record<string, unknown>>("settings.update", { virustotal_auto_hash_check: next })', scan)
+        self.assertIn("profile_id: activeProfile?.id", scan)
+        self.assertIn("exclusions: activeProfile?.exclusions", scan)
+        self.assertIn("Automatic VirusTotal hash check", scan)
+        self.assertIn("virustotal-auto-start", scan)
+        self.assertIn("virustotal-auto-complete", scan)
+        self.assertIn("linux-defender-vt-auto-result", scan)
+        self.assertIn("Automatic VirusTotal hash check", results)
+        self.assertIn("Skipped by reason", results)
+        self.assertIn("autoHashSkipReasonLabel", helpers)
+        self.assertIn("autoHashSummaryText", helpers)
         self.assertIn('audit_limited_scan', audit)
         self.assertIn('request("settings.update", { audit_limited_scan: enabled })', audit)
         self.assertIn('saveSetting("virustotal_auto_hash_check", event.target.checked)', prefs)
+        self.assertIn("including Quick Scan, custom targets, and custom profiles", prefs)
+        self.assertIn("100 files, 100 MiB per file, and 512 MiB total", prefs)
 
     def test_documented_and_contracted(self) -> None:
         site = (ROOT / "website/src/content/docs/docs/reference/desktop-integrations.md").read_text(encoding="utf-8")
         docs = (ROOT / "docs/UI-INVENTORY.md").read_text(encoding="utf-8")
         contracts = (ROOT / "scripts/cross-layer-contracts.json").read_text(encoding="utf-8")
         self.assertIn("Automatic VirusTotal hash check", site)
+        self.assertIn("100 files, 100 MiB per file and 512 MiB total", site)
         self.assertIn("Limited local malware scan", site)
         self.assertIn("adaptive-checks", contracts)
         self.assertIn("Adaptive checks", docs)
+        self.assertIn("512 MiB total", docs)
 
 
 if __name__ == "__main__":

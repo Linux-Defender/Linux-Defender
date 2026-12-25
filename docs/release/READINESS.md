@@ -6,6 +6,36 @@ Date: 2026-12-24. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-24, for the next model)
 
+### Update 2026-12-24 (Adaptive automatic VirusTotal hash sweeps and skipped-reason UI)
+
+- `crates/linux-defender-core/src/scanner.rs` adds
+  `select_auto_hash_candidates`/`AutoHashSelection` and a sorted bounded walker
+  honoring profile targets/exclusions, `Recursive`, `MaxRecursion` (default 15),
+  `MaxFiles`, `MaxFileSize`, `MaxScanSize`, hidden/symlink controls, dedupe,
+  identity/change checks and caps (100 files, 100 MiB per file, 512 MiB total),
+  with Flatpak host fallback and per-reason skip counts. Every non-self-test,
+  non-cancelled scan path (UI, CLI, scheduled, device) schedules the check at
+  completion through the shared `scan_id` registry; headless CLI and
+  scheduled-scan processes wait for an enabled pass before exiting.
+- `crates/linux-defender-core/src/virustotal.rs` keeps the opt-in
+  `virustotal_auto_hash_check=false` default, requires a key, checks keyring
+  state, verifies pinned identity, computes SHA-256 and runs only
+  `check_file_hash` GET lookups (no upload/body), deduping registry entries,
+  emitting start/complete events and exposing a bounded condvar wait for
+  headless callers. `desktop/src/Scan.tsx` exposes the toggle card
+  and latest summary; `desktop/src/Results.tsx` and new
+  `desktop/src/virusTotalAuto.ts` parse/render eligible/checked/skipped counts,
+  skipped reasons, per-file verdicts/details, copy/open/export and setup
+  guidance; `resultStore.ts` persists a trimmed summary and `appIndex.ts`
+  labels it. Preferences copy explains adaptive limits and coverage.
+- Proof: 7 new Rust auto-hash tests, 3 Bun summary tests (202 Bun tests/41
+  files/612 expects), the adaptive Playwright flow (67 total), 56 desktop axe
+  runs, website check/build/axe, translations/POT/review checks (2,104
+  messages; Japanese draft 1,397/2,104), UI inventory, site/MDX docs,
+  cross-layer/support-parity contracts and full static/deep audit on the final
+  tree. `v0.8.1` remains latest; no tag. Boundary unchanged: no live external
+  submission, real malware sample, privileged/Polkit action, package install,
+  service change, desktop/tray click or store upload.
 ### Update 2026-12-24 (ClamUI #674 follow-up comment and tracker refresh)
 
 - `check-upstream-freshness.py` found only `clamui-issues` tracker drift at the
