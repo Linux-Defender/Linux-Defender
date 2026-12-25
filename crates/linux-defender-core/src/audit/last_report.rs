@@ -2,7 +2,10 @@
 //! after a restart instead of losing the scans the user ran by hand. The quick
 //! checks run again each time the page opens and are not stored.
 
-use super::{acknowledgements, AuditReport, AuditSection, AuditStatus};
+use super::{
+    acknowledgements, overall_status, AuditCategory, AuditCheck, AuditReport, AuditSection,
+    AuditStatus,
+};
 use crate::common::{atomic_write, Context};
 use crate::AppResult;
 use std::fs;
@@ -36,6 +39,26 @@ fn read(ctx: &Context) -> AppResult<Option<AuditReport>> {
     }
 }
 
+fn check_group(id: &str) -> &str {
+    id.split_once("_finding_").map_or(id, |(tool, _)| tool)
+}
+
+/// `chkrootkit` and `rkhunter` share the Rootkit Detection category. Keep the
+/// other tool's rows, but replace the incoming tool's previous findings.
+fn merge_rootkit_checks(existing: &[AuditCheck], incoming: &[AuditCheck]) -> Vec<AuditCheck> {
+    let groups: std::collections::HashSet<&str> = incoming
+        .iter()
+        .map(|check| check_group(&check.id))
+        .collect();
+    let mut checks: Vec<AuditCheck> = existing
+        .iter()
+        .filter(|check| !groups.contains(check_group(&check.id)))
+        .cloned()
+        .collect();
+    checks.extend(incoming.iter().cloned());
+    checks
+}
+
 /// Stores `sections` in the last report, replacing sections of the same
 /// category and keeping the others, such as an earlier deep scan.
 fn merge(ctx: &Context, sections: &[AuditSection]) -> AppResult<()> {
@@ -48,6 +71,19 @@ fn merge(ctx: &Context, sections: &[AuditSection]) -> AppResult<()> {
         timestamp: 0.0,
     });
     for section in sections {
+        if section.category == AuditCategory::DeepScanRootkit {
+            if let Some(stored) = report
+                .sections
+                .iter_mut()
+                .find(|stored| stored.category == section.category)
+            {
+                stored.title = section.title.clone();
+                stored.icon_name = section.icon_name.clone();
+                stored.checks = merge_rootkit_checks(&stored.checks, &section.checks);
+                stored.overall_status = overall_status(&stored.checks);
+                continue;
+            }
+        }
         report
             .sections
             .retain(|stored| stored.category != section.category);
@@ -215,6 +251,66 @@ mod tests {
             fs::metadata(path).unwrap().permissions().mode() & 0o777,
             0o600
         );
+    }
+
+    #[test]
+    fn rootkit_tools_keep_their_own_checks_and_replace_only_their_old_findings() {
+        let temp = TempDir::new().unwrap();
+        let ctx = context(&temp);
+        let mut chkrootkit = section(
+            &ctx,
+            AuditCategory::DeepScanRootkit,
+            "chkrootkit",
+            "No rootkits detected",
+        );
+        chkrootkit.checks[0].status = AuditStatus::Pass;
+        let mut rkhunter = section(
+            &ctx,
+            AuditCategory::DeepScanRootkit,
+            "rkhunter",
+            "1 rkhunter warning to review",
+        );
+        let mut old_finding = rkhunter.checks[0].clone();
+        old_finding.id = "rkhunter_finding_6f6c64".into();
+        old_finding.detail = "Warning: old".into();
+        rkhunter.push(old_finding);
+        store(&ctx, std::slice::from_ref(&chkrootkit));
+        store(&ctx, std::slice::from_ref(&rkhunter));
+
+        let stored = load(&ctx).unwrap();
+        let section = stored
+            .sections
+            .iter()
+            .find(|section| section.category == AuditCategory::DeepScanRootkit)
+            .unwrap();
+        let ids: Vec<&str> = section
+            .checks
+            .iter()
+            .map(|check| check.id.as_str())
+            .collect();
+        assert_eq!(ids, ["chkrootkit", "rkhunter", "rkhunter_finding_6f6c64"]);
+        assert_eq!(section.overall_status, AuditStatus::Warning);
+
+        let mut fresh = rkhunter.clone();
+        fresh.checks.truncate(1);
+        let mut new_finding = fresh.checks[0].clone();
+        new_finding.id = "rkhunter_finding_6e6577".into();
+        new_finding.detail = "Warning: new".into();
+        fresh.push(new_finding);
+        store(&ctx, &[fresh]);
+
+        let stored = load(&ctx).unwrap();
+        let section = stored
+            .sections
+            .iter()
+            .find(|section| section.category == AuditCategory::DeepScanRootkit)
+            .unwrap();
+        let ids: Vec<&str> = section
+            .checks
+            .iter()
+            .map(|check| check.id.as_str())
+            .collect();
+        assert_eq!(ids, ["chkrootkit", "rkhunter", "rkhunter_finding_6e6577"]);
     }
 
     #[test]

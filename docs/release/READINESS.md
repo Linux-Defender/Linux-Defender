@@ -6,6 +6,35 @@ Date: 2026-12-25. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-25, for the next model)
 
+### Update 2026-12-25 (Audit rkhunter warning classification and deep-scan persistence)
+
+- The user's manual deep-scan snapshot showed `Rootkit Detection` as a failure with
+  “11 potential rootkits detected” while the visible lines were routine rkhunter
+  warnings (prerequisite marker, `--propupd` reminder, and distro shell wrappers
+  for `/usr/bin/egrep`, `/usr/bin/fgrep`, and `/usr/bin/ldd`). `crates/linux-defender-core/src/audit.rs`
+  now filters those informational lines, accepts `rkhunter`'s warnings-only exit
+  code as a completed scan, reports ordinary `rkhunter` warnings as reviewable
+  **Warning** rows with a package-verification recommendation, and keeps **Fail**
+  and “potential rootkits detected” for warnings that actually name a rootkit or
+  infection. `rkhunter_findings` remains bounded and sanitized.
+- The saved deep-scan report previously replaced the whole shared
+  `deep_scan_rootkit` category, so a later `rkhunter` run erased the stored
+  `chkrootkit` result; the same stale-Finding issue existed in the frontend merge.
+  `crates/linux-defender-core/src/audit/last_report.rs` and `desktop/src/pages/Audit.tsx`
+  now merge by rootkit tool id, preserving the other tool and replacing only the
+  incoming tool's previous rows.
+- Guarded by new Rust tests for warning classification, noise-only pass, real
+  rootkit failure and saved-report merging; the updated fleet2 guard; and a new
+  Playwright flow (74 total) that re-runs `rkhunter` and verifies old findings are
+  removed while `chkrootkit` remains. Synced the security-audit guide + MDX mirror,
+  UI inventory, changelog, fork status and ledger records; catalogs are 2,133
+  messages (Japanese draft 1,399/2,133). Proof: Rust workspace tests, clippy
+  `-D warnings` and fmt check, 64 audit-module tests, 214 Bun tests, 74
+  Playwright flows, 51-page website check/build, translation/POT/static gates
+  and the full pre-push audit. `v0.8.1` remains latest; no tag. Boundary
+  unchanged: no live privileged/Polkit action, package install, service change,
+  desktop/tray click, external submission, store upload or malware sample.
+
 ### Update 2026-12-25 (Unified Automatic hash check across Scan and Preferences)
 
 - `desktop/src/settingsKeys.ts` now names `VIRUSTOTAL_AUTO_HASH_CHECK_SETTING` and

@@ -1877,16 +1877,32 @@ fn lynis_score() -> Option<i32> {
         .find_map(|line| line.strip_prefix("hardening_index=")?.trim().parse().ok())
 }
 
-/// Parse rkhunter's warnings-only output. Bounded to the first 20 findings so a
-/// hostile transcript cannot flood the UI with rows.
+/// rkhunter `--rwo` also emits progress markers and its database reminder.
+/// They are not findings about the host and must not inflate a rootkit count.
+fn rkhunter_informational(line: &str) -> bool {
+    let lower = line.to_ascii_lowercase();
+    lower.contains("checking for prerequisites")
+        || lower.contains("it is the users responsibility")
+        || lower.contains("'--propupd' option")
+}
+
+fn rkhunter_warning_line(line: &str) -> bool {
+    let trimmed = line.trim();
+    (trimmed.starts_with("Warning:") || trimmed.contains("Warning:"))
+        && !trimmed.contains("warnings found")
+}
+
+fn rkhunter_rootkit_detection(line: &str) -> bool {
+    let lower = line.to_ascii_lowercase();
+    lower.contains("rootkit") || lower.contains("infected")
+}
+
+/// Parse rkhunter's warnings-only output, dropping informational status lines.
+/// Bounded to the first 20 findings so a hostile transcript cannot flood the UI.
 fn rkhunter_findings(stdout: &str) -> Vec<String> {
     stdout
         .lines()
-        .filter(|line| {
-            let trimmed = line.trim();
-            (trimmed.starts_with("Warning:") || trimmed.contains("Warning:"))
-                && !trimmed.contains("warnings found")
-        })
+        .filter(|line| rkhunter_warning_line(line) && !rkhunter_informational(line))
         .take(20)
         .map(sanitize_line)
         .collect()
@@ -1899,9 +1915,23 @@ fn deep_rootkit(
     url: &str,
     tool: &str,
 ) -> AuditSection {
-    if output.code != Some(0)
-        && !(tool == "rkhunter" && !rkhunter_findings(&output.stdout).is_empty())
-    {
+    let findings = if tool == "rkhunter" {
+        rkhunter_findings(&output.stdout)
+    } else {
+        output
+            .stdout
+            .lines()
+            .filter(|line| line.contains("INFECTED"))
+            .take(20)
+            .map(sanitize_line)
+            .collect::<Vec<_>>()
+    };
+    // rkhunter exits 1 when it reports warnings, including informational lines
+    // that are filtered out above. A real command failure stays Unknown.
+    let rkhunter_completed = tool == "rkhunter"
+        && output.code == Some(1)
+        && (!findings.is_empty() || output.stdout.lines().any(rkhunter_warning_line));
+    if output.code != Some(0) && !rkhunter_completed {
         let detail = if output.stderr.is_empty() {
             text(
                 ctx,
@@ -1945,16 +1975,6 @@ fn deep_rootkit(
         section.push(row);
         return section;
     }
-    let findings = if tool == "rkhunter" {
-        rkhunter_findings(&output.stdout)
-    } else {
-        output
-            .stdout
-            .lines()
-            .filter(|line| line.contains("INFECTED"))
-            .map(sanitize_line)
-            .collect::<Vec<_>>()
-    };
     if findings.is_empty() {
         let mut row = check(
             ctx,
@@ -1967,29 +1987,70 @@ fn deep_rootkit(
         section.push(row);
         return section;
     }
-    let count = findings.len() as u64;
-    let mut row = check(
-        ctx,
-        tool,
-        tr!("Rootkit Scan"),
-        AuditStatus::Fail,
+    let rkhunter = tool == "rkhunter";
+    let rootkit_count = if rkhunter {
+        findings
+            .iter()
+            .filter(|finding| rkhunter_rootkit_detection(finding))
+            .count()
+    } else {
+        findings.len()
+    };
+    let warning_only = rkhunter && rootkit_count == 0;
+    let count = if warning_only {
+        findings.len() as u64
+    } else {
+        rootkit_count as u64
+    };
+    let detail = if warning_only {
+        trnf(
+            ctx,
+            "{count} rkhunter warning to review",
+            "{count} rkhunter warnings to review",
+            count,
+            &[("{count}", count.to_string())],
+        )
+    } else {
         trnf(
             ctx,
             "{count} potential rootkit detected",
             "{count} potential rootkits detected",
             count,
             &[("{count}", count.to_string())],
-        ),
+        )
+    };
+    let mut row = check(
+        ctx,
+        tool,
+        tr!("Rootkit Scan"),
+        if warning_only {
+            AuditStatus::Warning
+        } else {
+            AuditStatus::Fail
+        },
+        detail,
     );
-    row.recommendation = Some(tr(ctx, tr!("Investigate the detected threats immediately")));
+    row.recommendation = Some(if warning_only {
+        tr(
+            ctx,
+            tr!("Review the rkhunter warnings and verify the listed files with your package manager"),
+        )
+    } else {
+        tr(ctx, tr!("Investigate the detected threats immediately"))
+    });
     row.info_url = Some(url.to_owned());
     section.push(row);
-    for finding in findings.into_iter().take(5) {
+    for finding in findings.into_iter().take(20) {
+        let status = if rkhunter && !rkhunter_rootkit_detection(&finding) {
+            AuditStatus::Warning
+        } else {
+            AuditStatus::Fail
+        };
         let mut row = check(
             ctx,
             &format!("{tool}_finding_{}", hex::encode(finding.as_bytes())),
             tr!("Finding"),
-            AuditStatus::Fail,
+            status,
             finding,
         );
         row.info_url = Some(url.to_owned());
@@ -2279,15 +2340,91 @@ mod rootkit_tests {
     use crate::common::Paths;
     use tempfile::TempDir;
 
-    #[test]
-    fn chkrootkit_netstat_failure_is_actionable_in_one_rootkit_section() {
-        let temp = TempDir::new().unwrap();
-        let ctx = Context::with_paths(Paths {
+    fn context(temp: &TempDir) -> Context {
+        Context::with_paths(Paths {
             home: temp.path().join("home"),
             config_dir: temp.path().join("config"),
             data_dir: temp.path().join("data"),
         })
-        .expect("test context");
+        .expect("test context")
+    }
+
+    #[test]
+    fn rkhunter_benign_warnings_are_reviewable_not_rootkit_failures() {
+        let temp = TempDir::new().unwrap();
+        let ctx = context(&temp);
+        let section = AuditSection::new(
+            &ctx,
+            AuditCategory::DeepScanRootkit,
+            "Rootkit Detection",
+            "system-run-symbolic",
+        );
+        let result = deep_rootkit(
+            &ctx,
+            section,
+            CommandOutput {
+                code: Some(1),
+                stdout: [
+                    "Warning: Checking for prerequisites               [ Warning ]",
+                    "Warning: WARNING! It is the users responsibility to ensure that when the '--propupd' option",
+                    "Warning: The command '/usr/bin/egrep' has been replaced by a script",
+                    "Warning: Account 'guest' has shell access",
+                ]
+                .join("\n"),
+                stderr: String::new(),
+            },
+            URL_RKHUNTER,
+            "rkhunter",
+        );
+        assert_eq!(result.overall_status, AuditStatus::Warning);
+        assert_eq!(result.checks[0].status, AuditStatus::Warning);
+        assert_eq!(result.checks.len(), 3);
+        assert!(result.checks[1..]
+            .iter()
+            .all(|check| check.status == AuditStatus::Warning));
+    }
+
+    #[test]
+    fn rkhunter_noise_only_output_passes_and_real_rootkit_text_fails() {
+        let temp = TempDir::new().unwrap();
+        let ctx = context(&temp);
+        let run = |stdout: &str| {
+            deep_rootkit(
+                &ctx,
+                AuditSection::new(
+                    &ctx,
+                    AuditCategory::DeepScanRootkit,
+                    "Rootkit Detection",
+                    "system-run-symbolic",
+                ),
+                CommandOutput {
+                    code: Some(1),
+                    stdout: stdout.to_owned(),
+                    stderr: String::new(),
+                },
+                URL_RKHUNTER,
+                "rkhunter",
+            )
+        };
+        let clean = run(
+            "Warning: Checking for prerequisites               [ Warning ]\nWarning: WARNING! It is the users responsibility to ensure that when the '--propupd' option\n",
+        );
+        assert_eq!(clean.overall_status, AuditStatus::Pass);
+        assert_eq!(clean.checks.len(), 1);
+
+        let infected = run(
+            "Warning: Possible rootkit 'Adore' detected\nWarning: The command '/usr/bin/foo' has been replaced by a script\n",
+        );
+        assert_eq!(infected.overall_status, AuditStatus::Fail);
+        assert_eq!(infected.checks[0].status, AuditStatus::Fail);
+        assert_eq!(infected.checks[1].status, AuditStatus::Fail);
+        assert_eq!(infected.checks[2].status, AuditStatus::Warning);
+    }
+
+    #[test]
+    fn chkrootkit_netstat_failure_is_actionable_in_one_rootkit_section() {
+        let temp = TempDir::new().unwrap();
+        let ctx = context(&temp);
         let section = AuditSection::new(
             &ctx,
             AuditCategory::DeepScanRootkit,

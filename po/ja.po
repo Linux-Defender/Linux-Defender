@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-25 05:40-0500\n"
+"POT-Creation-Date: 2026-12-25 14:40-0500\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: WhiteRaven777 <WhiteRaven777@users.noreply.github.com>\n"
 "Language-Team: Japanese\n"
@@ -499,9 +499,9 @@ msgstr ""
 #: crates/linux-defender-core/src/audit.rs:1715
 #: crates/linux-defender-core/src/audit.rs:1736
 #: crates/linux-defender-core/src/audit.rs:1767
-#: crates/linux-defender-core/src/audit.rs:1934
-#: crates/linux-defender-core/src/audit.rs:1962
-#: crates/linux-defender-core/src/audit.rs:1974
+#: crates/linux-defender-core/src/audit.rs:1963
+#: crates/linux-defender-core/src/audit.rs:1981
+#: crates/linux-defender-core/src/audit.rs:2024
 msgid "Rootkit Scan"
 msgstr ""
 
@@ -549,33 +549,44 @@ msgstr "詳しい推奨事項は「sudo lynis audit system」で確認してく�
 msgid "Audit completed (exit code {code})"
 msgstr "監査完了（終了コード {code}）"
 
-#: crates/linux-defender-core/src/audit.rs:1906
-#: crates/linux-defender-core/src/audit.rs:1920
+#: crates/linux-defender-core/src/audit.rs:1935
+#: crates/linux-defender-core/src/audit.rs:1949
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr "ルートキットスキャンを完了できませんでした（終了コード {code}）"
 
-#: crates/linux-defender-core/src/audit.rs:1937
+#: crates/linux-defender-core/src/audit.rs:1966
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1964
+#: crates/linux-defender-core/src/audit.rs:1983
 msgid "No rootkits detected"
 msgstr "ルートキットは検出されませんでした"
 
-#: crates/linux-defender-core/src/audit.rs:1976
+#: crates/linux-defender-core/src/audit.rs:2005
+msgid "{count} rkhunter warning to review"
+msgid_plural "{count} rkhunter warnings to review"
+msgstr[0] ""
+
+#: crates/linux-defender-core/src/audit.rs:2013
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] "ルートキットの疑いがある項目を {count} 件検出しました"
 
-#: crates/linux-defender-core/src/audit.rs:1984
+#: crates/linux-defender-core/src/audit.rs:2033
+msgid ""
+"Review the rkhunter warnings and verify the listed files with your package "
+"manager"
+msgstr ""
+
+#: crates/linux-defender-core/src/audit.rs:2038
 msgid "Investigate the detected threats immediately"
 msgstr "検出された脅威を直ちに調査してください"
 
-#: crates/linux-defender-core/src/audit.rs:1991
+#: crates/linux-defender-core/src/audit.rs:2051
 msgid "Finding"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:2147
+#: crates/linux-defender-core/src/audit.rs:2207
 #: crates/linux-defender-core/src/audit/firewall.rs:166
 #: crates/linux-defender-core/src/audit/firewall.rs:926
 msgid "Firewall"
@@ -3418,7 +3429,7 @@ msgid "Not now"
 msgstr "今はしない"
 
 #: desktop/src/App.tsx:1395 desktop/src/HelperTrustErrorDialog.tsx:48
-#: desktop/src/pages/Audit.tsx:916 desktop/src/pages/Components.tsx:412
+#: desktop/src/pages/Audit.tsx:929 desktop/src/pages/Components.tsx:412
 msgid "Installing…"
 msgstr "インストール中…"
 
@@ -3487,7 +3498,7 @@ msgstr "設定内容"
 msgid "Could not open documentation: {error}"
 msgstr "ドキュメントを開けませんでした: {error}"
 
-#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:935
+#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:948
 #: desktop/src/pages/Network.tsx:578
 msgid "Open in browser"
 msgstr "ブラウザーで開く"
@@ -3870,19 +3881,19 @@ msgstr "スキャン状況"
 msgid "Audit status"
 msgstr ""
 
-#: desktop/src/appIndex.ts:56 desktop/src/pages/Audit.tsx:666
+#: desktop/src/appIndex.ts:56 desktop/src/pages/Audit.tsx:679
 msgid "Deep scans"
 msgstr "詳細スキャン"
 
-#: desktop/src/appIndex.ts:57 desktop/src/pages/Audit.tsx:719
+#: desktop/src/appIndex.ts:57 desktop/src/pages/Audit.tsx:732
 msgid "Essentials"
 msgstr "基本項目"
 
-#: desktop/src/appIndex.ts:58 desktop/src/pages/Audit.tsx:736
+#: desktop/src/appIndex.ts:58 desktop/src/pages/Audit.tsx:749
 msgid "Hardening checks"
 msgstr ""
 
-#: desktop/src/appIndex.ts:59 desktop/src/pages/Audit.tsx:749
+#: desktop/src/appIndex.ts:59 desktop/src/pages/Audit.tsx:762
 msgid "Acknowledged"
 msgstr "確認済み"
 
@@ -4342,7 +4353,7 @@ msgid ""
 "Optional administrator-authorized Lynis, chkrootkit, and rkhunter scans."
 msgstr "管理者認証による Lynis、chkrootkit、rkhunter のオプションスキャン。"
 
-#: desktop/src/pages/Audit.tsx:110 desktop/src/pages/Audit.tsx:715
+#: desktop/src/pages/Audit.tsx:110 desktop/src/pages/Audit.tsx:728
 msgid "Checking"
 msgstr "確認中"
 
@@ -4364,101 +4375,101 @@ msgid "Skipped"
 msgstr "スキップ済み"
 
 #. Translators: Preserve the {files} and {threats} placeholders.
-#: desktop/src/pages/Audit.tsx:317
+#: desktop/src/pages/Audit.tsx:330
 msgid "Limited local scan: {files} files checked, {threats} threats found"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:326
+#: desktop/src/pages/Audit.tsx:339
 msgid "{count} security issue needs attention"
 msgid_plural "{count} security issues need attention"
 msgstr[0] "注意が必要なセキュリティ上の問題が {count} 件あります"
 
-#: desktop/src/pages/Audit.tsx:327
+#: desktop/src/pages/Audit.tsx:340
 msgid "{count} audit check needs review"
 msgid_plural "{count} audit checks need review"
 msgstr[0] "確認が必要な監査項目が {count} 件あります"
 
-#: desktop/src/pages/Audit.tsx:328
+#: desktop/src/pages/Audit.tsx:341
 msgid "Security audit completed"
 msgstr "セキュリティ監査が完了しました"
 
-#: desktop/src/pages/Audit.tsx:360 desktop/src/pages/Overview.tsx:165
+#: desktop/src/pages/Audit.tsx:373 desktop/src/pages/Overview.tsx:165
 msgid "Could not save the limited scan preference: {error}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:380
+#: desktop/src/pages/Audit.tsx:393
 msgid "Could not receive progressive audit results: {error}"
 msgstr "監査の途中結果を受信できませんでした: {error}"
 
-#: desktop/src/pages/Audit.tsx:440
+#: desktop/src/pages/Audit.tsx:453
 msgid "The audit supplied an unsupported GUI launch action."
 msgstr "監査結果に未対応の GUI 起動操作が含まれています。"
 
-#: desktop/src/pages/Audit.tsx:445
+#: desktop/src/pages/Audit.tsx:458
 msgid "The selected application did not start"
 msgstr "選択したアプリを起動できませんでした"
 
-#: desktop/src/pages/Audit.tsx:458
+#: desktop/src/pages/Audit.tsx:471
 msgid "Portmaster authorization granted; refreshing audit."
 msgstr "Portmaster がアクセスを許可しました。監査結果を更新します。"
 
-#: desktop/src/pages/Audit.tsx:461
+#: desktop/src/pages/Audit.tsx:474
 msgid "Portmaster authorization was cancelled."
 msgstr "Portmaster の認証がキャンセルされました。"
 
-#: desktop/src/pages/Audit.tsx:463
+#: desktop/src/pages/Audit.tsx:476
 msgid "Portmaster authorization was not granted."
 msgstr "Portmaster へのアクセスが許可されませんでした。"
 
-#: desktop/src/pages/Audit.tsx:530 desktop/src/pages/Audit.tsx:564
+#: desktop/src/pages/Audit.tsx:543 desktop/src/pages/Audit.tsx:577
 #: desktop/src/pages/Components.tsx:264 desktop/src/pages/Components.tsx:296
 msgid "Administrator authorization was cancelled."
 msgstr "管理者認証がキャンセルされました。"
 
-#: desktop/src/pages/Audit.tsx:534 desktop/src/pages/Components.tsx:300
+#: desktop/src/pages/Audit.tsx:547 desktop/src/pages/Components.tsx:300
 msgid "The service request did not complete."
 msgstr "サービス要求が完了しませんでした。"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:539 desktop/src/pages/Components.tsx:305
+#: desktop/src/pages/Audit.tsx:552 desktop/src/pages/Components.tsx:305
 msgid "Started {name}"
 msgstr "{name} を開始しました"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:544 desktop/src/pages/Components.tsx:310
+#: desktop/src/pages/Audit.tsx:557 desktop/src/pages/Components.tsx:310
 msgid "Stopped {name}"
 msgstr "{name} を停止しました"
 
-#: desktop/src/pages/Audit.tsx:568 desktop/src/pages/Components.tsx:268
+#: desktop/src/pages/Audit.tsx:581 desktop/src/pages/Components.tsx:268
 msgid "The package install did not complete."
 msgstr "パッケージのインストールが完了しませんでした。"
 
-#: desktop/src/pages/Audit.tsx:574 desktop/src/pages/Components.tsx:274
+#: desktop/src/pages/Audit.tsx:587 desktop/src/pages/Components.tsx:274
 msgid "Installed {name}. Reboot to finish."
 msgstr "インストール済み: {name}。完了するには再起動してください。"
 
-#: desktop/src/pages/Audit.tsx:575 desktop/src/pages/Components.tsx:275
+#: desktop/src/pages/Audit.tsx:588 desktop/src/pages/Components.tsx:275
 msgid "Installed {name}"
 msgstr "{name} をインストールしました"
 
-#: desktop/src/pages/Audit.tsx:614
+#: desktop/src/pages/Audit.tsx:627
 msgid "Running all security scans…"
 msgstr ""
 
 #. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
-#: desktop/src/pages/Audit.tsx:616 desktop/src/pages/Audit.tsx:683
+#: desktop/src/pages/Audit.tsx:629 desktop/src/pages/Audit.tsx:696
 msgid "Running {tool}…"
 msgstr "{tool} を実行中…"
 
-#: desktop/src/pages/Audit.tsx:621
+#: desktop/src/pages/Audit.tsx:634
 msgid "Run all security scans"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:627
+#: desktop/src/pages/Audit.tsx:640
 msgid "System security audit"
 msgstr "システムのセキュリティ監査"
 
-#: desktop/src/pages/Audit.tsx:628
+#: desktop/src/pages/Audit.tsx:641
 msgid ""
 "Review your security posture, install missing tools, and start or stop "
 "protections. Actions run only when you choose them and ask for administrator "
@@ -4467,62 +4478,62 @@ msgstr ""
 "セキュリティ状態を確認し、不足しているツールをインストールし、保護機能を開始"
 "または停止します。操作は選択した場合にのみ実行され、管理者認証を要求します。"
 
-#: desktop/src/pages/Audit.tsx:635
+#: desktop/src/pages/Audit.tsx:648
 msgid "Auditing…"
 msgstr "監査中…"
 
-#: desktop/src/pages/Audit.tsx:635
+#: desktop/src/pages/Audit.tsx:648
 msgid "Refresh audit"
 msgstr "監査結果を更新"
 
-#: desktop/src/pages/Audit.tsx:641
+#: desktop/src/pages/Audit.tsx:654
 msgid "Hide missing optional items"
 msgstr "未導入の任意項目を隠す"
 
-#: desktop/src/pages/Audit.tsx:642 desktop/src/pages/Overview.tsx:315
+#: desktop/src/pages/Audit.tsx:655 desktop/src/pages/Overview.tsx:315
 #: desktop/src/pages/SettingsPreferences.tsx:543
 msgid "Include limited local malware scan"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:651 desktop/src/protection.ts:240
+#: desktop/src/pages/Audit.tsx:664 desktop/src/protection.ts:240
 msgid "Protected"
 msgstr "保護中"
 
-#: desktop/src/pages/Audit.tsx:651
+#: desktop/src/pages/Audit.tsx:664
 msgid "Checking your system…"
 msgstr "システムを確認中…"
 
-#: desktop/src/pages/Audit.tsx:651
+#: desktop/src/pages/Audit.tsx:664
 msgid "Action recommended"
 msgstr "対処を推奨"
 
-#: desktop/src/pages/Audit.tsx:652
+#: desktop/src/pages/Audit.tsx:665
 msgid "Essential security checks are passing."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:652
+#: desktop/src/pages/Audit.tsx:665
 msgid "Running the essential security checks."
 msgstr "基本的なセキュリティチェックを実行しています。"
 
-#: desktop/src/pages/Audit.tsx:652
+#: desktop/src/pages/Audit.tsx:665
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
 msgstr "注意が必要な項目があります。以下の「基本項目」を確認してください。"
 
-#: desktop/src/pages/Audit.tsx:656
+#: desktop/src/pages/Audit.tsx:669
 msgid "Issues"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:657
+#: desktop/src/pages/Audit.tsx:670
 msgid "Warnings"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:658
+#: desktop/src/pages/Audit.tsx:671
 msgid "Passed"
 msgstr ""
 
 #. Translators: Keep Lynis, chkrootkit, rkhunter, and the Run all security scans action label consistent with their translations.
-#: desktop/src/pages/Audit.tsx:667
+#: desktop/src/pages/Audit.tsx:680
 msgid ""
 "Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter "
 "individually, or use the Run all security scans action in the page header. "
@@ -4531,33 +4542,33 @@ msgid ""
 msgstr ""
 
 #. Translators: "Deep scans" must match the section heading used elsewhere in this page.
-#: desktop/src/pages/Audit.tsx:673
+#: desktop/src/pages/Audit.tsx:686
 msgid "Learn more about Deep scans"
 msgstr "ディープスキャンについて詳しく知る"
 
 #. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
-#: desktop/src/pages/Audit.tsx:688
+#: desktop/src/pages/Audit.tsx:701
 msgid "Run {tool}"
 msgstr "{tool} を実行"
 
-#: desktop/src/pages/Audit.tsx:699
+#: desktop/src/pages/Audit.tsx:712
 msgid "Latest deep scan results"
 msgstr ""
 
 #. Translators: Keep ClamAV unchanged; it is the scanner product name.
-#: desktop/src/pages/Audit.tsx:720
+#: desktop/src/pages/Audit.tsx:733
 msgid ""
 "These checks decide the Protected status above: ClamAV installation, virus "
 "database, ClamAV daemon, and the active firewall manager. Acknowledged "
 "warnings are no longer counted."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:726
+#: desktop/src/pages/Audit.tsx:739
 msgid "Learn more about Essentials"
 msgstr ""
 
 #. Translators: Keep ClamAV and SSH unchanged; they are product and protocol names.
-#: desktop/src/pages/Audit.tsx:737
+#: desktop/src/pages/Audit.tsx:750
 msgid ""
 "Recommended checks beyond Essentials: firewall details, access control, "
 "automatic updates, ClamAV updates and schedules, intrusion detection, SSH "
@@ -4566,133 +4577,133 @@ msgid ""
 "its description and Learn more link visible and opens to show its checks."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:743
+#: desktop/src/pages/Audit.tsx:756
 msgid "Learn more about hardening checks"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:750
+#: desktop/src/pages/Audit.tsx:763
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
 msgstr "確認済みの項目です。上の保護状態の判定から除外されます。"
 
-#: desktop/src/pages/Audit.tsx:755
+#: desktop/src/pages/Audit.tsx:768
 msgid "Revoking…"
 msgstr "取り消し中…"
 
-#: desktop/src/pages/Audit.tsx:755
+#: desktop/src/pages/Audit.tsx:768
 msgid "Revoke"
 msgstr "取り消す"
 
-#: desktop/src/pages/Audit.tsx:817
+#: desktop/src/pages/Audit.tsx:830
 msgid "{count} check"
 msgid_plural "{count} checks"
 msgstr[0] ""
 
 #. Translators: Keep {section} as the section heading it names in the accessible label.
-#: desktop/src/pages/Audit.tsx:820
+#: desktop/src/pages/Audit.tsx:833
 #: desktop/src/pages/SettingsPreferences.tsx:162
 #: desktop/src/pages/SettingsPreferences.tsx:250
 msgid "Learn more about {section}"
 msgstr "{section} について詳しく知る"
 
-#: desktop/src/pages/Audit.tsx:828
+#: desktop/src/pages/Audit.tsx:841
 msgid "No audit details were returned."
 msgstr "監査の詳細が返されませんでした。"
 
-#: desktop/src/pages/Audit.tsx:850
+#: desktop/src/pages/Audit.tsx:863
 msgid "All interfaces"
 msgstr "すべてのインターフェース"
 
-#: desktop/src/pages/Audit.tsx:851
+#: desktop/src/pages/Audit.tsx:864
 msgid "IPv6"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:851
+#: desktop/src/pages/Audit.tsx:864
 msgid "IPv4"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:852 desktop/src/pages/Database.tsx:91
+#: desktop/src/pages/Audit.tsx:865 desktop/src/pages/Database.tsx:91
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
 #: desktop/src/pages/Overview.tsx:59 desktop/src/pages/Scan.tsx:1031
 msgid "Unavailable"
 msgstr "利用不可"
 
-#: desktop/src/pages/Audit.tsx:856
+#: desktop/src/pages/Audit.tsx:869
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
 msgstr[0] ""
 
-#: desktop/src/pages/Audit.tsx:856
+#: desktop/src/pages/Audit.tsx:869
 msgid "Snapshot limit reached"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:858
+#: desktop/src/pages/Audit.tsx:871
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:860
+#: desktop/src/pages/Audit.tsx:873
 msgid "Protocol"
 msgstr "プロトコル"
 
-#: desktop/src/pages/Audit.tsx:860 desktop/src/pages/Network.tsx:341
+#: desktop/src/pages/Audit.tsx:873 desktop/src/pages/Network.tsx:341
 msgid "Local address"
 msgstr "ローカルアドレス"
 
-#: desktop/src/pages/Audit.tsx:860
+#: desktop/src/pages/Audit.tsx:873
 msgid "Port"
 msgstr "ポート"
 
-#: desktop/src/pages/Audit.tsx:860
+#: desktop/src/pages/Audit.tsx:873
 msgid "Binding"
 msgstr "待ち受け先"
 
-#: desktop/src/pages/Audit.tsx:860 desktop/src/pages/Network.tsx:346
+#: desktop/src/pages/Audit.tsx:873 desktop/src/pages/Network.tsx:346
 msgid "Process"
 msgstr "プロセス"
 
-#: desktop/src/pages/Audit.tsx:899 desktop/src/pages/Components.tsx:251
+#: desktop/src/pages/Audit.tsx:912 desktop/src/pages/Components.tsx:251
 msgid "Command copied to clipboard"
 msgstr "コマンドをクリップボードにコピーしました"
 
-#: desktop/src/pages/Audit.tsx:901 desktop/src/pages/Components.tsx:254
+#: desktop/src/pages/Audit.tsx:914 desktop/src/pages/Components.tsx:254
 msgid "Could not copy command: {error}"
 msgstr "コマンドをコピーできませんでした: {error}"
 
 #. Translators: Keep {name} as the tool or package name, for example fail2ban, rkhunter, or ClamAV.
 #. Translators: Keep {name} as the package or command name, for example ClamAV, freshclam, or clamdscan.
-#: desktop/src/pages/Audit.tsx:917 desktop/src/pages/Components.tsx:413
+#: desktop/src/pages/Audit.tsx:930 desktop/src/pages/Components.tsx:413
 msgid "Install {name}"
 msgstr "{name} をインストール"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:923 desktop/src/pages/Components.tsx:421
+#: desktop/src/pages/Audit.tsx:936 desktop/src/pages/Components.tsx:421
 msgid "Start {name}"
 msgstr "{name} を開始"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:928 desktop/src/pages/Components.tsx:426
+#: desktop/src/pages/Audit.tsx:941 desktop/src/pages/Components.tsx:426
 msgid "Stop {name}"
 msgstr "{name} を停止"
 
-#: desktop/src/pages/Audit.tsx:933
+#: desktop/src/pages/Audit.tsx:946
 msgid "Authorizing…"
 msgstr "認証中…"
 
-#: desktop/src/pages/Audit.tsx:935
+#: desktop/src/pages/Audit.tsx:948
 msgid "Learn more (opens in browser)"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:936
+#: desktop/src/pages/Audit.tsx:949
 msgid "Acknowledging…"
 msgstr "確認を記録中…"
 
-#: desktop/src/pages/Audit.tsx:936
+#: desktop/src/pages/Audit.tsx:949
 msgid "Acknowledge"
 msgstr "確認する"
 
-#: desktop/src/pages/Audit.tsx:938 desktop/src/pages/Components.tsx:468
+#: desktop/src/pages/Audit.tsx:951 desktop/src/pages/Components.tsx:468
 #: desktop/src/pages/Logs.tsx:521 desktop/src/pages/Logs.tsx:546
 #: desktop/src/pages/Scan.tsx:1091 desktop/src/pages/Scan.tsx:1155
 #: desktop/src/pages/SettingsPreferences.tsx:902

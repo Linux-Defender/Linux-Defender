@@ -1209,6 +1209,51 @@ describe("audit deep scans", () => {
   });
 });
 
+describe("audit deep scans", () => {
+  test("re-running rkhunter replaces its old findings and keeps chkrootkit", async () => {
+    const app = await openApp(() => {
+      let rkhunterRun = 0;
+      const row = (id, name, status, detail) => ({
+        id, fingerprint: `${id}-v1`, acknowledged: false, name, status, detail,
+        recommendation: null, install_command: null, info_url: "https://rkhunter.sourceforge.io/",
+        launch_command: null, launch_label: null, service_name: null, optional_missing: false,
+        essential: false, listening_ports: null,
+      });
+      window.__mockOverrides = {
+        "audit.deep": (args) => {
+          if (args.tool === "chkrootkit") {
+            return {
+              category: "deep_scan_rootkit", title: "Rootkit Detection", icon_name: "system-run-symbolic",
+              overall_status: "pass",
+              checks: [row("chkrootkit", "Rootkit Scan", "pass", "No rootkits detected")],
+            };
+          }
+          rkhunterRun += 1;
+          const finding = rkhunterRun === 1 ? "rkhunter_finding_old" : "rkhunter_finding_new";
+          return {
+            category: "deep_scan_rootkit", title: "Rootkit Detection", icon_name: "system-run-symbolic",
+            overall_status: "warning",
+            checks: [
+              row("rkhunter", "Rootkit Scan", "warning", "1 rkhunter warning to review"),
+              row(finding, "Finding", "warning", rkhunterRun === 1 ? "Warning: old" : "Warning: new"),
+            ],
+          };
+        },
+      };
+    });
+    await nav(app.page, "Audit (Ctrl+7)");
+    await app.page.getByRole("button", { name: "Run chkrootkit", exact: true }).click();
+    await app.page.getByText("No rootkits detected", { exact: true }).waitFor();
+    await app.page.getByRole("button", { name: "Run rkhunter", exact: true }).click();
+    await app.page.getByText("Warning: old", { exact: true }).waitFor();
+    await app.page.getByRole("button", { name: "Run rkhunter", exact: true }).click();
+    await app.page.getByText("Warning: new", { exact: true }).waitFor();
+    assert.equal(await app.page.getByText("Warning: old", { exact: true }).count(), 0);
+    await app.page.getByText("No rootkits detected", { exact: true }).waitFor();
+    await app.close();
+  });
+});
+
 describe("contextual help links", () => {
   test("Learn more opens the matching guide and documentation in the browser", async () => {
     const app = await openApp();

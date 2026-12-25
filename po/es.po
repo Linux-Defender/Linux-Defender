@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-25 05:40-0500\n"
+"POT-Creation-Date: 2026-12-25 14:40-0500\n"
 "PO-Revision-Date: 2026-04-27 19:42-0400\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -513,9 +513,9 @@ msgstr "Auditoría de Lynis"
 #: crates/linux-defender-core/src/audit.rs:1715
 #: crates/linux-defender-core/src/audit.rs:1736
 #: crates/linux-defender-core/src/audit.rs:1767
-#: crates/linux-defender-core/src/audit.rs:1934
-#: crates/linux-defender-core/src/audit.rs:1962
-#: crates/linux-defender-core/src/audit.rs:1974
+#: crates/linux-defender-core/src/audit.rs:1963
+#: crates/linux-defender-core/src/audit.rs:1981
+#: crates/linux-defender-core/src/audit.rs:2024
 msgid "Rootkit Scan"
 msgstr "Rootkit Scan"
 
@@ -566,34 +566,46 @@ msgstr ""
 msgid "Audit completed (exit code {code})"
 msgstr "Auditoría completada (código de salida {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1906
-#: crates/linux-defender-core/src/audit.rs:1920
+#: crates/linux-defender-core/src/audit.rs:1935
+#: crates/linux-defender-core/src/audit.rs:1949
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr "No se pudo completar el análisis de rootkits (código de salida {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1937
+#: crates/linux-defender-core/src/audit.rs:1966
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr "Install net-tools so chkrootkit can inspect network state"
 
-#: crates/linux-defender-core/src/audit.rs:1964
+#: crates/linux-defender-core/src/audit.rs:1983
 msgid "No rootkits detected"
 msgstr "No se han detectado rootkits"
 
-#: crates/linux-defender-core/src/audit.rs:1976
+#: crates/linux-defender-core/src/audit.rs:2005
+msgid "{count} rkhunter warning to review"
+msgid_plural "{count} rkhunter warnings to review"
+msgstr[0] "{count} rkhunter warning to review"
+msgstr[1] "{count} rkhunter warnings to review"
+
+#: crates/linux-defender-core/src/audit.rs:2013
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] "Se detectó {count} posible rootkit"
 msgstr[1] "Se detectaron {count} posibles rootkits"
 
-#: crates/linux-defender-core/src/audit.rs:1984
+#: crates/linux-defender-core/src/audit.rs:2033
+msgid ""
+"Review the rkhunter warnings and verify the listed files with your package "
+"manager"
+msgstr "Review the rkhunter warnings and verify the listed files with your package manager"
+
+#: crates/linux-defender-core/src/audit.rs:2038
 msgid "Investigate the detected threats immediately"
 msgstr "Investigue inmediatamente las amenazas detectadas"
 
-#: crates/linux-defender-core/src/audit.rs:1991
+#: crates/linux-defender-core/src/audit.rs:2051
 msgid "Finding"
 msgstr "Finding"
 
-#: crates/linux-defender-core/src/audit.rs:2147
+#: crates/linux-defender-core/src/audit.rs:2207
 #: crates/linux-defender-core/src/audit/firewall.rs:166
 #: crates/linux-defender-core/src/audit/firewall.rs:926
 msgid "Firewall"
@@ -3604,7 +3616,7 @@ msgid "Not now"
 msgstr "Ahora no"
 
 #: desktop/src/App.tsx:1395 desktop/src/HelperTrustErrorDialog.tsx:48
-#: desktop/src/pages/Audit.tsx:916 desktop/src/pages/Components.tsx:412
+#: desktop/src/pages/Audit.tsx:929 desktop/src/pages/Components.tsx:412
 msgid "Installing…"
 msgstr "Instalando…"
 
@@ -3675,7 +3687,7 @@ msgstr "Contenido de configuración"
 msgid "Could not open documentation: {error}"
 msgstr "No se pudo abrir la documentación: {error}"
 
-#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:935
+#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:948
 #: desktop/src/pages/Network.tsx:578
 msgid "Open in browser"
 msgstr "Abrir en el navegador"
@@ -4074,19 +4086,19 @@ msgstr "Actividad de análisis"
 msgid "Audit status"
 msgstr "Audit status"
 
-#: desktop/src/appIndex.ts:56 desktop/src/pages/Audit.tsx:666
+#: desktop/src/appIndex.ts:56 desktop/src/pages/Audit.tsx:679
 msgid "Deep scans"
 msgstr "Análisis profundos"
 
-#: desktop/src/appIndex.ts:57 desktop/src/pages/Audit.tsx:719
+#: desktop/src/appIndex.ts:57 desktop/src/pages/Audit.tsx:732
 msgid "Essentials"
 msgstr "Essentials"
 
-#: desktop/src/appIndex.ts:58 desktop/src/pages/Audit.tsx:736
+#: desktop/src/appIndex.ts:58 desktop/src/pages/Audit.tsx:749
 msgid "Hardening checks"
 msgstr "Hardening checks"
 
-#: desktop/src/appIndex.ts:59 desktop/src/pages/Audit.tsx:749
+#: desktop/src/appIndex.ts:59 desktop/src/pages/Audit.tsx:762
 msgid "Acknowledged"
 msgstr "Acknowledged"
 
@@ -4585,7 +4597,7 @@ msgstr ""
 "Escaneos opcionales con Lynis, chkrootkit y rkhunter autorizados por un "
 "administrador."
 
-#: desktop/src/pages/Audit.tsx:110 desktop/src/pages/Audit.tsx:715
+#: desktop/src/pages/Audit.tsx:110 desktop/src/pages/Audit.tsx:728
 msgid "Checking"
 msgstr "Comprobando"
 
@@ -4607,108 +4619,108 @@ msgid "Skipped"
 msgstr "Omitido"
 
 #. Translators: Preserve the {files} and {threats} placeholders.
-#: desktop/src/pages/Audit.tsx:317
+#: desktop/src/pages/Audit.tsx:330
 msgid "Limited local scan: {files} files checked, {threats} threats found"
 msgstr ""
 "Análisis local limitado: {files} archivos comprobados, {threats} amenazas "
 "encontradas"
 
-#: desktop/src/pages/Audit.tsx:326
+#: desktop/src/pages/Audit.tsx:339
 msgid "{count} security issue needs attention"
 msgid_plural "{count} security issues need attention"
 msgstr[0] "{count} problema de seguridad requiere atención"
 msgstr[1] "{count} problemas de seguridad requieren atención"
 
-#: desktop/src/pages/Audit.tsx:327
+#: desktop/src/pages/Audit.tsx:340
 msgid "{count} audit check needs review"
 msgid_plural "{count} audit checks need review"
 msgstr[0] "{count} comprobación de auditoría requiere revisión"
 msgstr[1] "{count} comprobaciones de auditoría requieren revisión"
 
-#: desktop/src/pages/Audit.tsx:328
+#: desktop/src/pages/Audit.tsx:341
 msgid "Security audit completed"
 msgstr "Auditoría de seguridad completada"
 
-#: desktop/src/pages/Audit.tsx:360 desktop/src/pages/Overview.tsx:165
+#: desktop/src/pages/Audit.tsx:373 desktop/src/pages/Overview.tsx:165
 msgid "Could not save the limited scan preference: {error}"
 msgstr "Could not save the limited scan preference: {error}"
 
-#: desktop/src/pages/Audit.tsx:380
+#: desktop/src/pages/Audit.tsx:393
 msgid "Could not receive progressive audit results: {error}"
 msgstr ""
 "No se pudieron recibir los resultados progresivos de la auditoría: {error}"
 
-#: desktop/src/pages/Audit.tsx:440
+#: desktop/src/pages/Audit.tsx:453
 msgid "The audit supplied an unsupported GUI launch action."
 msgstr ""
 "La auditoría proporcionó una acción de inicio de interfaz gráfica no "
 "compatible."
 
-#: desktop/src/pages/Audit.tsx:445
+#: desktop/src/pages/Audit.tsx:458
 msgid "The selected application did not start"
 msgstr "La aplicación seleccionada no se inició"
 
-#: desktop/src/pages/Audit.tsx:458
+#: desktop/src/pages/Audit.tsx:471
 msgid "Portmaster authorization granted; refreshing audit."
 msgstr "Autorización de Portmaster concedida; actualizando auditoría."
 
-#: desktop/src/pages/Audit.tsx:461
+#: desktop/src/pages/Audit.tsx:474
 msgid "Portmaster authorization was cancelled."
 msgstr "La autorización de Portmaster se canceló."
 
-#: desktop/src/pages/Audit.tsx:463
+#: desktop/src/pages/Audit.tsx:476
 msgid "Portmaster authorization was not granted."
 msgstr "No se concedió la autorización de Portmaster."
 
-#: desktop/src/pages/Audit.tsx:530 desktop/src/pages/Audit.tsx:564
+#: desktop/src/pages/Audit.tsx:543 desktop/src/pages/Audit.tsx:577
 #: desktop/src/pages/Components.tsx:264 desktop/src/pages/Components.tsx:296
 msgid "Administrator authorization was cancelled."
 msgstr "Se canceló la autorización de administrador."
 
-#: desktop/src/pages/Audit.tsx:534 desktop/src/pages/Components.tsx:300
+#: desktop/src/pages/Audit.tsx:547 desktop/src/pages/Components.tsx:300
 msgid "The service request did not complete."
 msgstr "La solicitud del servicio no se completó."
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:539 desktop/src/pages/Components.tsx:305
+#: desktop/src/pages/Audit.tsx:552 desktop/src/pages/Components.tsx:305
 msgid "Started {name}"
 msgstr "{name} iniciado"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:544 desktop/src/pages/Components.tsx:310
+#: desktop/src/pages/Audit.tsx:557 desktop/src/pages/Components.tsx:310
 msgid "Stopped {name}"
 msgstr "{name} detenido"
 
-#: desktop/src/pages/Audit.tsx:568 desktop/src/pages/Components.tsx:268
+#: desktop/src/pages/Audit.tsx:581 desktop/src/pages/Components.tsx:268
 msgid "The package install did not complete."
 msgstr "La instalación del paquete no se completó."
 
-#: desktop/src/pages/Audit.tsx:574 desktop/src/pages/Components.tsx:274
+#: desktop/src/pages/Audit.tsx:587 desktop/src/pages/Components.tsx:274
 msgid "Installed {name}. Reboot to finish."
 msgstr "Instalado: {name}. Reinicia para finalizar."
 
-#: desktop/src/pages/Audit.tsx:575 desktop/src/pages/Components.tsx:275
+#: desktop/src/pages/Audit.tsx:588 desktop/src/pages/Components.tsx:275
 msgid "Installed {name}"
 msgstr "{name} instalado"
 
-#: desktop/src/pages/Audit.tsx:614
+#: desktop/src/pages/Audit.tsx:627
 msgid "Running all security scans…"
 msgstr "Running all security scans…"
 
 #. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
-#: desktop/src/pages/Audit.tsx:616 desktop/src/pages/Audit.tsx:683
+#: desktop/src/pages/Audit.tsx:629 desktop/src/pages/Audit.tsx:696
 msgid "Running {tool}…"
 msgstr "Ejecutando {tool}…"
 
-#: desktop/src/pages/Audit.tsx:621
+#: desktop/src/pages/Audit.tsx:634
 msgid "Run all security scans"
 msgstr "Run all security scans"
 
-#: desktop/src/pages/Audit.tsx:627
+#: desktop/src/pages/Audit.tsx:640
 msgid "System security audit"
 msgstr "Auditoría de seguridad del sistema"
 
-#: desktop/src/pages/Audit.tsx:628
+#: desktop/src/pages/Audit.tsx:641
 msgid ""
 "Review your security posture, install missing tools, and start or stop "
 "protections. Actions run only when you choose them and ask for administrator "
@@ -4718,63 +4730,63 @@ msgstr ""
 "o detén las protecciones. Las acciones solo se ejecutan cuando las eliges y "
 "solicitan autorización de administrador."
 
-#: desktop/src/pages/Audit.tsx:635
+#: desktop/src/pages/Audit.tsx:648
 msgid "Auditing…"
 msgstr "Auditando…"
 
-#: desktop/src/pages/Audit.tsx:635
+#: desktop/src/pages/Audit.tsx:648
 msgid "Refresh audit"
 msgstr "Actualizar auditoría"
 
-#: desktop/src/pages/Audit.tsx:641
+#: desktop/src/pages/Audit.tsx:654
 msgid "Hide missing optional items"
 msgstr "Hide missing optional items"
 
-#: desktop/src/pages/Audit.tsx:642 desktop/src/pages/Overview.tsx:315
+#: desktop/src/pages/Audit.tsx:655 desktop/src/pages/Overview.tsx:315
 #: desktop/src/pages/SettingsPreferences.tsx:543
 msgid "Include limited local malware scan"
 msgstr "Incluir análisis local limitado de malware"
 
-#: desktop/src/pages/Audit.tsx:651 desktop/src/protection.ts:240
+#: desktop/src/pages/Audit.tsx:664 desktop/src/protection.ts:240
 msgid "Protected"
 msgstr "Protegido"
 
-#: desktop/src/pages/Audit.tsx:651
+#: desktop/src/pages/Audit.tsx:664
 msgid "Checking your system…"
 msgstr "Checking your system…"
 
-#: desktop/src/pages/Audit.tsx:651
+#: desktop/src/pages/Audit.tsx:664
 msgid "Action recommended"
 msgstr "Action recommended"
 
-#: desktop/src/pages/Audit.tsx:652
+#: desktop/src/pages/Audit.tsx:665
 msgid "Essential security checks are passing."
 msgstr "Essential security checks are passing."
 
-#: desktop/src/pages/Audit.tsx:652
+#: desktop/src/pages/Audit.tsx:665
 msgid "Running the essential security checks."
 msgstr "Running the essential security checks."
 
-#: desktop/src/pages/Audit.tsx:652
+#: desktop/src/pages/Audit.tsx:665
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
 msgstr ""
 "One or more essential checks need your attention. Review Essentials below."
 
-#: desktop/src/pages/Audit.tsx:656
+#: desktop/src/pages/Audit.tsx:669
 msgid "Issues"
 msgstr "Issues"
 
-#: desktop/src/pages/Audit.tsx:657
+#: desktop/src/pages/Audit.tsx:670
 msgid "Warnings"
 msgstr "Warnings"
 
-#: desktop/src/pages/Audit.tsx:658
+#: desktop/src/pages/Audit.tsx:671
 msgid "Passed"
 msgstr "Passed"
 
 #. Translators: Keep Lynis, chkrootkit, rkhunter, and the Run all security scans action label consistent with their translations.
-#: desktop/src/pages/Audit.tsx:667
+#: desktop/src/pages/Audit.tsx:680
 msgid ""
 "Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter "
 "individually, or use the Run all security scans action in the page header. "
@@ -4787,21 +4799,21 @@ msgstr ""
 "Install button in their result."
 
 #. Translators: "Deep scans" must match the section heading used elsewhere in this page.
-#: desktop/src/pages/Audit.tsx:673
+#: desktop/src/pages/Audit.tsx:686
 msgid "Learn more about Deep scans"
 msgstr "Más información sobre los escaneos profundos"
 
 #. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
-#: desktop/src/pages/Audit.tsx:688
+#: desktop/src/pages/Audit.tsx:701
 msgid "Run {tool}"
 msgstr "Ejecutar {tool}"
 
-#: desktop/src/pages/Audit.tsx:699
+#: desktop/src/pages/Audit.tsx:712
 msgid "Latest deep scan results"
 msgstr "Latest deep scan results"
 
 #. Translators: Keep ClamAV unchanged; it is the scanner product name.
-#: desktop/src/pages/Audit.tsx:720
+#: desktop/src/pages/Audit.tsx:733
 msgid ""
 "These checks decide the Protected status above: ClamAV installation, virus "
 "database, ClamAV daemon, and the active firewall manager. Acknowledged "
@@ -4811,12 +4823,12 @@ msgstr ""
 "database, ClamAV daemon, and the active firewall manager. Acknowledged "
 "warnings are no longer counted."
 
-#: desktop/src/pages/Audit.tsx:726
+#: desktop/src/pages/Audit.tsx:739
 msgid "Learn more about Essentials"
 msgstr "Learn more about Essentials"
 
 #. Translators: Keep ClamAV and SSH unchanged; they are product and protocol names.
-#: desktop/src/pages/Audit.tsx:737
+#: desktop/src/pages/Audit.tsx:750
 msgid ""
 "Recommended checks beyond Essentials: firewall details, access control, "
 "automatic updates, ClamAV updates and schedules, intrusion detection, SSH "
@@ -4830,11 +4842,11 @@ msgstr ""
 "above; categories needing attention are listed first. Each category keeps "
 "its description and Learn more link visible and opens to show its checks."
 
-#: desktop/src/pages/Audit.tsx:743
+#: desktop/src/pages/Audit.tsx:756
 msgid "Learn more about hardening checks"
 msgstr "Learn more about hardening checks"
 
-#: desktop/src/pages/Audit.tsx:750
+#: desktop/src/pages/Audit.tsx:763
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
@@ -4842,126 +4854,126 @@ msgstr ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
 
-#: desktop/src/pages/Audit.tsx:755
+#: desktop/src/pages/Audit.tsx:768
 msgid "Revoking…"
 msgstr "Revoking…"
 
-#: desktop/src/pages/Audit.tsx:755
+#: desktop/src/pages/Audit.tsx:768
 msgid "Revoke"
 msgstr "Revoke"
 
-#: desktop/src/pages/Audit.tsx:817
+#: desktop/src/pages/Audit.tsx:830
 msgid "{count} check"
 msgid_plural "{count} checks"
 msgstr[0] "{count} check"
 msgstr[1] "{count} checks"
 
 #. Translators: Keep {section} as the section heading it names in the accessible label.
-#: desktop/src/pages/Audit.tsx:820
+#: desktop/src/pages/Audit.tsx:833
 #: desktop/src/pages/SettingsPreferences.tsx:162
 #: desktop/src/pages/SettingsPreferences.tsx:250
 msgid "Learn more about {section}"
 msgstr "Más información sobre {section}"
 
-#: desktop/src/pages/Audit.tsx:828
+#: desktop/src/pages/Audit.tsx:841
 msgid "No audit details were returned."
 msgstr "No se devolvieron detalles de la auditoría."
 
-#: desktop/src/pages/Audit.tsx:850
+#: desktop/src/pages/Audit.tsx:863
 msgid "All interfaces"
 msgstr "All interfaces"
 
-#: desktop/src/pages/Audit.tsx:851
+#: desktop/src/pages/Audit.tsx:864
 msgid "IPv6"
 msgstr "IPv6"
 
-#: desktop/src/pages/Audit.tsx:851
+#: desktop/src/pages/Audit.tsx:864
 msgid "IPv4"
 msgstr "IPv4"
 
-#: desktop/src/pages/Audit.tsx:852 desktop/src/pages/Database.tsx:91
+#: desktop/src/pages/Audit.tsx:865 desktop/src/pages/Database.tsx:91
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
 #: desktop/src/pages/Overview.tsx:59 desktop/src/pages/Scan.tsx:1031
 msgid "Unavailable"
 msgstr "No disponible"
 
-#: desktop/src/pages/Audit.tsx:856
+#: desktop/src/pages/Audit.tsx:869
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
 msgstr[0] "{count} listener row"
 msgstr[1] "{count} listener rows"
 
-#: desktop/src/pages/Audit.tsx:856
+#: desktop/src/pages/Audit.tsx:869
 msgid "Snapshot limit reached"
 msgstr "Snapshot limit reached"
 
-#: desktop/src/pages/Audit.tsx:858
+#: desktop/src/pages/Audit.tsx:871
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 msgstr ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 
-#: desktop/src/pages/Audit.tsx:860
+#: desktop/src/pages/Audit.tsx:873
 msgid "Protocol"
 msgstr "Protocol"
 
-#: desktop/src/pages/Audit.tsx:860 desktop/src/pages/Network.tsx:341
+#: desktop/src/pages/Audit.tsx:873 desktop/src/pages/Network.tsx:341
 msgid "Local address"
 msgstr "Dirección local"
 
-#: desktop/src/pages/Audit.tsx:860
+#: desktop/src/pages/Audit.tsx:873
 msgid "Port"
 msgstr "Port"
 
-#: desktop/src/pages/Audit.tsx:860
+#: desktop/src/pages/Audit.tsx:873
 msgid "Binding"
 msgstr "Binding"
 
-#: desktop/src/pages/Audit.tsx:860 desktop/src/pages/Network.tsx:346
+#: desktop/src/pages/Audit.tsx:873 desktop/src/pages/Network.tsx:346
 msgid "Process"
 msgstr "Proceso"
 
-#: desktop/src/pages/Audit.tsx:899 desktop/src/pages/Components.tsx:251
+#: desktop/src/pages/Audit.tsx:912 desktop/src/pages/Components.tsx:251
 msgid "Command copied to clipboard"
 msgstr "Comando copiado al portapapeles"
 
-#: desktop/src/pages/Audit.tsx:901 desktop/src/pages/Components.tsx:254
+#: desktop/src/pages/Audit.tsx:914 desktop/src/pages/Components.tsx:254
 msgid "Could not copy command: {error}"
 msgstr "No se pudo copiar el comando: {error}"
 
 #. Translators: Keep {name} as the tool or package name, for example fail2ban, rkhunter, or ClamAV.
 #. Translators: Keep {name} as the package or command name, for example ClamAV, freshclam, or clamdscan.
-#: desktop/src/pages/Audit.tsx:917 desktop/src/pages/Components.tsx:413
+#: desktop/src/pages/Audit.tsx:930 desktop/src/pages/Components.tsx:413
 msgid "Install {name}"
 msgstr "Instalar {name}"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:923 desktop/src/pages/Components.tsx:421
+#: desktop/src/pages/Audit.tsx:936 desktop/src/pages/Components.tsx:421
 msgid "Start {name}"
 msgstr "Iniciar {name}"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:928 desktop/src/pages/Components.tsx:426
+#: desktop/src/pages/Audit.tsx:941 desktop/src/pages/Components.tsx:426
 msgid "Stop {name}"
 msgstr "Detener {name}"
 
-#: desktop/src/pages/Audit.tsx:933
+#: desktop/src/pages/Audit.tsx:946
 msgid "Authorizing…"
 msgstr "Autorizando…"
 
-#: desktop/src/pages/Audit.tsx:935
+#: desktop/src/pages/Audit.tsx:948
 msgid "Learn more (opens in browser)"
 msgstr "Learn more (opens in browser)"
 
-#: desktop/src/pages/Audit.tsx:936
+#: desktop/src/pages/Audit.tsx:949
 msgid "Acknowledging…"
 msgstr "Acknowledging…"
 
-#: desktop/src/pages/Audit.tsx:936
+#: desktop/src/pages/Audit.tsx:949
 msgid "Acknowledge"
 msgstr "Acknowledge"
 
-#: desktop/src/pages/Audit.tsx:938 desktop/src/pages/Components.tsx:468
+#: desktop/src/pages/Audit.tsx:951 desktop/src/pages/Components.tsx:468
 #: desktop/src/pages/Logs.tsx:521 desktop/src/pages/Logs.tsx:546
 #: desktop/src/pages/Scan.tsx:1091 desktop/src/pages/Scan.tsx:1155
 #: desktop/src/pages/SettingsPreferences.tsx:902
@@ -10531,7 +10543,10 @@ msgid ""
 "Automatic VirusTotal hash checks can take a while — especially with many "
 "eligible files or a slow network. When Automatic hash check is enabled, the "
 "scan finishes only after the check completes or is cancelled."
-msgstr "Automatic VirusTotal hash checks can take a while — especially with many eligible files or a slow network. When Automatic hash check is enabled, the scan finishes only after the check completes or is cancelled."
+msgstr ""
+"Automatic VirusTotal hash checks can take a while — especially with many "
+"eligible files or a slow network. When Automatic hash check is enabled, the "
+"scan finishes only after the check completes or is cancelled."
 
 #: desktop/src/virusTotalAuto.ts:315
 msgid "When enabled, every scan waits for the hash check before finishing."

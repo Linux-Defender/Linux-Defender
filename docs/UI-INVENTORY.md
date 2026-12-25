@@ -235,7 +235,13 @@ accessibility work while adopting safe upstream ideas additively.
   opened for recommendation/Learn more/Acknowledge. Do not restore the old
   `.audit-hero`/`.audit-overview` blocks. Each section has a short description
   and **Learn more** link to its guide anchor; refreshing preserves completed
-  deep-scan results, and one failing deep tool does not hide the others. Keep
+  deep-scan results, and one failing deep tool does not hide the others.
+  Both rootkit tools are merged by tool id in the page and in the saved report
+  (`last_report.rs`), so re-running one replaces only its own Finding rows and
+  never drops the other. rkhunter prerequisite/`--propupd` status lines are
+  ignored, ordinary rkhunter warnings are acknowledgeable Warning rows, and
+  only a line naming a rootkit is shown as a failure; up to 20 Finding rows are
+  shown so the count and visible rows agree. Keep
   the deep launcher card and action rows spaced so they do not look squished at
   narrow widths; the hardening `.audit-group-header` stays a wrapping row with
   `flex: 0 0 auto` copy at narrow widths so the column header rule cannot create

@@ -90,6 +90,8 @@ fn lsm_list_identifies_active_major_module() {
 fn rkhunter_findings_are_bounded_and_sanitized() {
     let output = [
         "Checking system commands...",
+        "Warning: Checking for prerequisites               [ Warning ]",
+        "Warning: WARNING! It is the users responsibility to ensure that when the '--propupd' option",
         "Warning: Command '/usr/bin/foo' has been replaced by a script",
         "Warning: Account 'root' has shell access",
         "0 warnings found",

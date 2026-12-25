@@ -3759,3 +3759,34 @@ validated with GIO (`get_commandline()` returns the three arguments) and
 `desktop-file-validate`. Because `v0.8.0` is immutable, the published Flatpak
 bundle still contains the old writer; do not toggle **Launch at login** in that
 bundle until installing a build with this fix, or keep the repaired entry as-is.
+
+## 2026-12-25 Audit rootkit warnings and saved deep-scan merge
+
+The user's manual Audit deep scan showed `Rootkit Detection` failing with
+“11 potential rootkits detected” even though the visible rkhunter lines were
+routine system warnings: the prerequisite marker, the `--propupd` reminder, and
+Debian/Ubuntu shell wrappers for `egrep`, `fgrep`, and `ldd`. `audit.rs` had
+treated every `Warning:` line from `rkhunter --rwo` as a potential rootkit.
+That parser now ignores the informational prerequisite/`--propupd` lines,
+accepts `rkhunter`'s warnings-only exit status as a completed scan, reports
+ordinary rkhunter warnings as acknowledgeable **Warning** rows with guidance to
+verify the listed files with the package manager, and keeps **Fail** only for
+lines that actually name a rootkit or infection.
+
+The saved deep-scan report also lost `chkrootkit` whenever `rkhunter` ran last:
+`last_report::merge` replaced the whole shared `deep_scan_rootkit` category
+instead of merging tools, and the frontend merge kept old Finding ids after a
+rerun. Both now group checks by rootkit tool id and replace only that tool's
+previous rows, preserving the other tool across restarts and removing stale
+findings.
+
+Proof: new Rust tests
+(`rkhunter_benign_warnings_are_reviewable_not_rootkit_failures`,
+`rkhunter_noise_only_output_passes_and_real_rootkit_text_fails`,
+`rootkit_tools_keep_their_own_checks_and_replace_only_their_old_findings`,
+updated `rkhunter_findings_are_bounded_and_sanitized`), updated fleet2 guard,
+new Playwright flow for rerun/preservation, synced security-audit guide + MDX
+mirror, UI inventory, status, readiness, ledger and changelog. `v0.8.1` remains
+latest; no tag. Boundary unchanged: no live privileged/Polkit action, package
+install, service change, desktop/tray click, external submission, store upload
+or malware sample was run.

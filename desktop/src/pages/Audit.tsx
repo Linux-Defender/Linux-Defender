@@ -128,14 +128,27 @@ function AuditStatusIndicator({ status }: { status: AuditStatus }): JSX.Element 
   return <span aria-label={label} className={`status-badge ${status} audit-status-icon`} role="img" title={label}><Icon name={statusIcon(status)} /></span>;
 }
 
+function checkGroup(id: string): string {
+  const index = id.indexOf("_finding_");
+  return index >= 0 ? id.slice(0, index) : id;
+}
+
 function replaceSection(sections: AuditSection[], next: AuditSection): AuditSection[] {
   // Deep scans share the "rootkit" category. Merge their checks instead of
   // replacing the section, so a finished chkrootkit result stays visible
   // while rkhunter is still running.
   const existingIndex = sections.findIndex((section) => section.category === next.category);
   if (existingIndex >= 0) {
-    const checks = [...sections[existingIndex].checks];
+    const existing = sections[existingIndex];
+    const groups = new Set(next.checks.map((check) => checkGroup(check.id || check.name)));
+    const checks = next.category === "deep_scan_rootkit"
+      ? existing.checks.filter((item) => !groups.has(checkGroup(item.id || item.name)))
+      : [...existing.checks];
     for (const check of next.checks) {
+      if (next.category === "deep_scan_rootkit") {
+        checks.push(check);
+        continue;
+      }
       const key = check.id || check.name;
       const index = checks.findIndex((item) => (item.id || item.name) === key);
       if (index >= 0) checks[index] = check;

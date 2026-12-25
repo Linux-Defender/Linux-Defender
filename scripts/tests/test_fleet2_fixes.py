@@ -36,7 +36,9 @@ class Fleet2FixTests(unittest.TestCase):
 
     def test_wave3_and_wave4_hardening(self) -> None:
         audit = read("crates/linux-defender-core/src/audit.rs")
-        self.assertIn('tool == "rkhunter" && !rkhunter_findings(&output.stdout).is_empty()', audit)
+        self.assertIn('let rkhunter_completed = tool == "rkhunter"', audit)
+        self.assertIn("rkhunter_informational", audit)
+        self.assertIn("rkhunter_rootkit_detection", audit)
         self.assertIn("file.take(512)", audit)
         self.assertIn("localize_known(ctx, &message)", read("crates/linux-defender-core/src/virustotal.rs"))
         scan = read("desktop/src/pages/Scan.tsx")
