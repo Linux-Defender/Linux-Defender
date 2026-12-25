@@ -1841,7 +1841,7 @@ fn run_history(ctx: &Context, args: &[String]) -> i32 {
             tr(
                 Some(ctx),
                 // Translators: Keep `linux-defender`, all `--` flags, `N`, and type choices unchanged; they are CLI syntax.
-                "Usage: linux-defender history [--limit N] [--type scan|update|virustotal] [--json]"
+                "Usage: linux-defender history [--limit N] [--type scan|update|virustotal|urlscan] [--json]"
             )
         );
         return 0;
@@ -1916,12 +1916,12 @@ fn run_history(ctx: &Context, args: &[String]) -> i32 {
                         ),
                     );
                 };
-                if !matches!(value.as_str(), "scan" | "update" | "virustotal") {
+                if !matches!(value.as_str(), "scan" | "update" | "virustotal" | "urlscan") {
                     return argument_error(
                         ctx,
                         tr!(
                             // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-                            "--type must be scan, update, or virustotal"
+                            "--type must be scan, update, virustotal, or urlscan"
                         ),
                     );
                 }
@@ -1929,12 +1929,12 @@ fn run_history(ctx: &Context, args: &[String]) -> i32 {
             }
             argument if argument.starts_with("-t") && argument.len() > 2 => {
                 let value = &argument[2..];
-                if !matches!(value, "scan" | "update" | "virustotal") {
+                if !matches!(value, "scan" | "update" | "virustotal" | "urlscan") {
                     return argument_error(
                         ctx,
                         tr!(
                             // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-                            "--type must be scan, update, or virustotal"
+                            "--type must be scan, update, virustotal, or urlscan"
                         ),
                     );
                 }
@@ -1942,12 +1942,12 @@ fn run_history(ctx: &Context, args: &[String]) -> i32 {
             }
             argument if argument.starts_with("--type=") => {
                 let value = &argument[7..];
-                if !matches!(value, "scan" | "update" | "virustotal") {
+                if !matches!(value, "scan" | "update" | "virustotal" | "urlscan") {
                     return argument_error(
                         ctx,
                         tr!(
                             // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-                            "--type must be scan, update, or virustotal"
+                            "--type must be scan, update, virustotal, or urlscan"
                         ),
                     );
                 }

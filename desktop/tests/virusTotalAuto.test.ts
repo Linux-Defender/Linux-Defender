@@ -9,10 +9,18 @@ import {
   autoHashStatusKind,
   autoHashStatusLabel,
   autoHashSummaryText,
+  autoHashTimeWarning,
   parseVTAutoSummary,
 } from "../src/virusTotalAuto";
 
 describe("automatic VirusTotal summaries", () => {
+  test("slow-check warning names automatic checks and the wait behavior", () => {
+    const warning = autoHashTimeWarning();
+    expect(warning).toContain("take a while");
+    expect(warning).toContain("VirusTotal");
+    expect(warning).toContain("slow network");
+    expect(warning).toContain("completes or is cancelled");
+  });
   test("parses adaptive counts, skip reasons and file results", () => {
     const parsed = parseVTAutoSummary({
       enabled: true,
@@ -24,8 +32,8 @@ describe("automatic VirusTotal summaries", () => {
       skipped_reasons: { too_large: 1, duplicate: 1, empty: 1, bogus: 0 },
       truncated: true,
       results: [
-        { status: "clean", file_path: "/home/user/a.txt", detections: 0, total_engines: 60 },
-        { status: "detected", file_path: "/home/user/b.bin", detections: 4, total_engines: 62 },
+        { status: "clean", file_path: "/home/user/a.txt", sha256: "a".repeat(64), detections: 0, total_engines: 60, duration: 0.9 },
+        { status: "detected", file_path: "/home/user/b.bin", sha256: "b".repeat(64), detections: 4, total_engines: 62, duration: 1.3 },
         { invalid: true },
       ],
     });
@@ -35,6 +43,8 @@ describe("automatic VirusTotal summaries", () => {
     expect(parsed!.skipped_reasons).toEqual({ too_large: 1, duplicate: 1, empty: 1 });
     expect(parsed!.truncated).toBe(true);
     expect(parsed!.results).toHaveLength(2);
+    expect(parsed!.results[0].sha256).toHaveLength(64);
+    expect(parsed!.results[0].duration).toBe(0.9);
     expect(autoHashStatusCounts(parsed!.results)).toMatchObject({ clean: 1, detected: 1, detections: 4 });
     expect(autoHashStatusKind(parsed!)).toBe("warning");
     expect(autoHashStatusLabel(parsed!)).toBe("Detections found");

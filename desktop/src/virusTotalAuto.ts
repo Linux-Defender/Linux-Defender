@@ -302,6 +302,14 @@ export function autoHashForScan(
   return null;
 }
 
+/** Slow-check guidance shown beside the automatic hash check and wait toggle. */
+export function autoHashTimeWarning(): string {
+  return _(
+    // Translators: "VirusTotal" is a product name; keep it unchanged. The em dash is a prose break.
+    "Automatic VirusTotal hash checks can take a while — especially with many eligible files or a slow network. When waiting is enabled, the scan finishes only after the check completes or is cancelled.",
+  );
+}
+
 export function autoHashNeedsSetup(summary: VTAutoSummary | null): boolean {
   return summary !== null
     && (summary.reason === "no_key" || summary.reason === "key_unavailable" || summary.reason === "error");

@@ -3,7 +3,7 @@ title: Read statistics
 description: Use protection status, trends, and quick actions without over-reading them.
 ---
 
-Open the [overview](/Linux-Defender/docs/guides/overview/) for protection status, all-time totals, quick actions, and the definition/engine checks. **Statistics** opens on **All Time**, so its scan and file totals initially match Overview. Choose Day, Week, or Month to filter the Statistics cards and chart to a shorter period. Use **Refresh** after scans, updates, or quarantine actions; the views do not continuously refresh themselves. When scan history exists, the **Latest scan** card at the top mirrors Overview's card, including the local verdict and any matching automatic VirusTotal badge and summary; its only action is **View Results**.
+Open the [overview](/Linux-Defender/docs/guides/overview/) for protection status, all-time totals, quick actions, and the definition/engine checks. **Statistics** opens on **All Time**, so its scan and file totals initially match Overview. Choose Day, Week, or Month to filter the Statistics cards and chart to a shorter period. Use **Refresh** after scans, updates, or quarantine actions; the views do not continuously refresh themselves. When scan history exists, the **Latest scan** card at the top mirrors Overview's card, including the local verdict and any matching automatic VirusTotal badge and summary; its only action is **View Results**. Results shows each automatic file hash with its SHA-256, **Copy Hash**, duration and **View on VirusTotal** link, and the automatic hash card warns that checks can take a while.
 
 ## Protection status
 

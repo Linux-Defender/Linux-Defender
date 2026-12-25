@@ -135,10 +135,11 @@ describe("scan", () => {
           results: [{
             status: "detected",
             file_path: "/home/user/Downloads/tool.bin",
-            sha256: "abc123",
+            sha256: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
             detections: 2,
             total_engines: 70,
-            permalink: "https://www.virustotal.com/gui/file/abc123",
+            permalink: "https://www.virustotal.com/gui/file/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            duration: 1.2,
           }],
         }),
       };
@@ -150,6 +151,7 @@ describe("scan", () => {
     const toggleCard = await app.page.locator(".scan-auto-hash-card").innerText();
     assert.match(toggleCard, /Hash-only: files are never uploaded/);
     assert.match(toggleCard, /active profile's limits and exclusions/);
+    assert.match(toggleCard, /Automatic VirusTotal hash checks can take a while/);
     await app.page.getByRole("button", { name: "Add Folders" }).click();
     await app.page.getByRole("button", { name: "Start Scan" }).click();
     await app.page.locator("#latest-scan-title").waitFor();
@@ -181,7 +183,14 @@ describe("scan", () => {
     await panel.getByText("Skipped by reason (1)", { exact: true }).click();
     await panel.getByText("Larger than the automatic hash size limit", { exact: true }).waitFor();
     assert.match(text, /\/home\/user\/Downloads\/tool\.bin/);
+    assert.ok(text.includes("SHA-256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"), "automatic VirusTotal row shows the full file hash");
+    assert.match(text, /Duration: 1\.2 s/);
+    assert.equal(await panel.getByRole("button", { name: "Copy Hash" }).count(), 1);
+    await panel.getByRole("button", { name: "Copy Hash" }).click();
+    await app.page.waitForFunction((hash) => (window.__ipcCalls ?? []).some((call) => call.action === "copy_text" && call.args.text === hash), "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb");
     assert.equal(await panel.getByRole("button", { name: "View on VirusTotal" }).count(), 1);
+    await panel.getByRole("button", { name: "View on VirusTotal" }).click();
+    await app.page.waitForFunction(() => (window.__ipcCalls ?? []).some((call) => call.action === "open_external" && String(call.args.url).endsWith("/gui/file/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")));
     await nav(app.page, "Overview (Ctrl+0)");
     const overviewLatest = app.page.locator(".overview-latest");
     await overviewLatest.getByText("Detections found", { exact: true }).waitFor();
@@ -192,6 +201,98 @@ describe("scan", () => {
     await statisticsLatest.getByText("Detections found", { exact: true }).waitFor();
     assert.match(await statisticsLatest.innerText(), /VirusTotal reported detections for 1 file hash/);
     assert.equal(await statisticsLatest.getByRole("button", { name: "View Results" }).count(), 1);
+    await app.close();
+  });
+
+  test("manual VirusTotal file scan shows hash, duration, copy action, report link and slow warning", async () => {
+    const file = "/home/user/Downloads/sample.bin";
+    const hash = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc";
+    const app = await openApp((payload) => {
+      const values = payload ?? {};
+      window.__mockOverrides = {
+        choose_paths: () => ({ paths: [values.file] }),
+        "virustotal.key_status": () => ({ present: true, backend: "keyring", status: "configured", masked: "0123…cdef" }),
+        "virustotal.scan": () => ({
+          status: "clean",
+          file_path: values.file,
+          sha256: values.hash,
+          detections: 0,
+          total_engines: 70,
+          detection_details: [],
+          scan_date: "2026-01-01T00:00:00Z",
+          permalink: "https://www.virustotal.com/gui/file/" + values.hash,
+          error_message: null,
+          duration: 1.3,
+        }),
+      };
+    }, { file, hash });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("button", { name: "Add Files" }).click();
+    await app.page.getByText(file, { exact: true }).waitFor();
+    await app.page.locator(".scan-actions").getByRole("button", { name: "Scan with VirusTotal" }).click();
+    const dialog = app.page.getByRole("dialog", { name: "VirusTotal Scan" });
+    await dialog.getByText("VirusTotal file lookups and uploads can take a while", { exact: false }).waitFor();
+    await dialog.getByRole("button", { name: "Scan with VirusTotal" }).click();
+    await dialog.waitFor({ state: "detached" });
+    await nav(app.page, "Results");
+    const panel = app.page.locator(".results-page");
+    await panel.getByRole("heading", { name: "VirusTotal Results" }).waitFor();
+    const text = await panel.innerText();
+    assert.ok(text.includes(hash), "manual VirusTotal result shows the full hash");
+    assert.match(text, /SHA-256/);
+    assert.match(text, /Duration[\s:]+1\.3 s/);
+    await panel.getByRole("button", { name: "Copy Hash" }).click();
+    await app.page.waitForFunction((value) => (window.__ipcCalls ?? []).some((call) => call.action === "copy_text" && call.args.text === value), hash);
+    await panel.getByRole("button", { name: "View on VirusTotal" }).click();
+    await app.page.waitForFunction((value) => (window.__ipcCalls ?? []).some((call) => call.action === "open_external" && call.args.url === "https://www.virustotal.com/gui/file/" + value), hash);
+    await app.close();
+  });
+
+  test("manual VirusTotal folder scan shows per-file hash, duration, copy action, report link and slow warning", async () => {
+    const folder = "/home/user/Documents/Reports";
+    const hash = "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd";
+    const app = await openApp((payload) => {
+      const values = payload ?? {};
+      window.__mockOverrides = {
+        choose_paths: () => ({ paths: [values.folder] }),
+        "virustotal.key_status": () => ({ present: true, backend: "keyring", status: "configured", masked: "0123…cdef" }),
+        "virustotal.folder_preview": () => ({
+          folder_path: values.folder,
+          files: [{ path: values.folder + "/report.pdf", size: 4096 }],
+          total_bytes: 4096,
+          skipped_entries: 0,
+        }),
+        "virustotal.folder_scan": () => ({
+          folder_path: values.folder,
+          total_files: 1,
+          scanned_files: 1,
+          skipped_entries: 0,
+          cancelled: false,
+          results: [{
+            file_path: values.folder + "/report.pdf",
+            status: "clean",
+            sha256: values.hash,
+            detections: 0,
+            total_engines: 70,
+            permalink: "https://www.virustotal.com/gui/file/" + values.hash,
+            duration: 1.7,
+          }],
+        }),
+      };
+    }, { folder, hash });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("button", { name: "Scan a folder with VirusTotal" }).click();
+    const dialog = app.page.getByRole("dialog", { name: "VirusTotal Folder Scan" });
+    await dialog.getByText("Folder checks send files one at a time and can take a while", { exact: false }).waitFor();
+    await dialog.getByRole("button", { name: "Upload and scan folder" }).click();
+    await dialog.getByText("1 of 1 file scanned", { exact: true }).waitFor();
+    const text = await dialog.innerText();
+    assert.ok(text.includes("SHA-256: " + hash), "folder VirusTotal result shows the full hash");
+    assert.match(text, /Duration: 1\.7 s/);
+    await dialog.getByRole("button", { name: "Copy Hash" }).click();
+    await app.page.waitForFunction((value) => (window.__ipcCalls ?? []).some((call) => call.action === "copy_text" && call.args.text === value), hash);
+    await dialog.getByRole("button", { name: "View on VirusTotal" }).click();
+    await app.page.waitForFunction((value) => (window.__ipcCalls ?? []).some((call) => call.action === "open_external" && call.args.url === "https://www.virustotal.com/gui/file/" + value), hash);
     await app.close();
   });
 
@@ -1307,11 +1408,13 @@ describe("URL inspection", () => {
     await nav(app.page, "Scan (Ctrl+1)");
     await app.page.getByRole("tab", { name: "Website URL" }).click();
     await app.page.getByText("Both services run automatically after one confirmation").waitFor();
+    await app.page.getByText("URL checks can take a while — especially VirusTotal analysis and urlscan processing.", { exact: false }).waitFor();
     assert.equal(await app.page.getByRole("group", { name: "URL scan service" }).isVisible(), false,
       "the provider choice stays hidden in the advanced disclosure");
     await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
     await app.page.getByRole("button", { name: "Review submission" }).click();
     const dialog = app.page.getByRole("dialog");
+    await dialog.getByText("URL checks can take a while — especially VirusTotal analysis and urlscan processing.", { exact: false }).waitFor();
     await dialog.getByRole("button", { name: "Submit URL" }).click();
     await app.page.getByRole("button", { name: "Cancel scan", exact: true }).waitFor();
     const [urlscanSubmit] = await app.calls("urlscan.submit");
@@ -1328,13 +1431,20 @@ describe("URL inspection", () => {
     assert.equal(urlscanCancel.id, urlscanSubmit.id);
     assert.equal(vtCancel.id, vtSubmit.id);
     await app.page.evaluate(() => {
-      window.__finishUrlscan({ uuid: "urlscan-1", url: "https://example.org/", visibility: "private", result_url: "https://urlscan.io/result/urlscan-1/" });
+      window.__finishUrlscan({
+        uuid: "urlscan-1", url: "https://example.org/", visibility: "private",
+        result_url: "https://urlscan.io/result/urlscan-1/",
+        sha256: "8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0",
+        duration: 0.8,
+      });
       window.__finishVirusTotal({
         status: "clean",
         url: "https://example.org/",
+        sha256: "8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0",
         detections: 0,
         total_engines: 90,
         analysis_url: "https://www.virustotal.com/gui/url/vt-url-1",
+        duration: 1.4,
       });
     });
     await app.page.getByRole("button", { name: "Review submission" }).waitFor();
@@ -1349,6 +1459,15 @@ describe("URL inspection", () => {
     assert.match(combinedDetails, /Status: clean/);
     assert.match(combinedDetails, /Analysis complete — no detections reported/);
     assert.match(combinedDetails, /0 of 90 URL engines reported suspicious or malicious/);
+    assert.match(combinedDetails, /URL SHA-256: 8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0/);
+    assert.match(combinedDetails, /Duration: 0\.8 s/);
+    assert.match(combinedDetails, /Duration: 1\.4 s/);
+    assert.equal(await combinedGrid.getByRole("button", { name: "Copy Hash" }).count(), 2);
+    await combinedGrid.getByRole("button", { name: "Copy Hash" }).first().click();
+    await app.page.waitForFunction(() => (window.__ipcCalls ?? []).some((call) => call.action === "copy_text"));
+    assert.deepEqual(await app.calls("copy_text"), [
+      { text: "8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0" },
+    ]);
     await combinedGrid.getByRole("button", { name: "Open urlscan result" }).click();
     await combinedGrid.getByRole("button", { name: "Open VirusTotal analysis" }).click();
     await app.page.waitForFunction(() => (window.__ipcCalls ?? []).filter((call) => call.action === "open_external").length === 2);
@@ -1398,9 +1517,11 @@ describe("URL inspection", () => {
         "virustotal.url_scan": () => ({
           status: "detected",
           url: "https://example.org/",
+          sha256: "8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0",
           detections: 3,
           total_engines: 90,
           analysis_url: "https://www.virustotal.com/gui/url/vt-url-1",
+          duration: 2.1,
         }),
       };
     });

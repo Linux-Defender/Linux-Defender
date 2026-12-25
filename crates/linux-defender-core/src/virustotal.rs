@@ -1,7 +1,7 @@
 use crate::credentials::{Account, CredentialStore};
 use crate::net::{desktop_route, environment_proxy_configured, ProxyLookupError, ProxyRoute};
 use crate::{
-    common::{path_from_wire, path_to_wire},
+    common::{path_from_wire, path_to_wire, sha256_hex},
     AppResult, Context,
 };
 use reqwest::blocking::{multipart, Client};
@@ -248,6 +248,7 @@ pub struct VTScanResult {
 pub struct VTUrlScanResult {
     pub status: VTScanStatus,
     pub url: String,
+    pub sha256: String,
     pub analysis_id: Option<String>,
     pub detections: u64,
     pub total_engines: u64,
@@ -259,9 +260,16 @@ pub struct VTUrlScanResult {
 
 impl VTUrlScanResult {
     fn error(url: &str, message: &'static str) -> Self {
+        let trimmed = url.trim();
+        let normalized = validate_scan_url(trimmed).ok();
         Self {
             status: VTScanStatus::Error,
             url: url.to_owned(),
+            sha256: if trimmed.is_empty() {
+                String::new()
+            } else {
+                sha256_hex(normalized.as_deref().unwrap_or(trimmed))
+            },
             analysis_id: None,
             detections: 0,
             total_engines: 0,
@@ -279,15 +287,18 @@ impl VTScanResult {
         file_path: impl Into<String>,
         sha256: impl Into<String>,
     ) -> Self {
+        let sha256 = sha256.into();
+        let permalink = (sha256.len() == 64 && sha256.bytes().all(|byte| byte.is_ascii_hexdigit()))
+            .then(|| format!("https://www.virustotal.com/gui/file/{sha256}"));
         Self {
             status,
             file_path: file_path.into(),
-            sha256: sha256.into(),
+            sha256,
             detections: 0,
             total_engines: 0,
             detection_details: Vec::new(),
             scan_date: None,
-            permalink: None,
+            permalink,
             error_message: None,
             duration: 0.0,
         }
@@ -1910,6 +1921,62 @@ fn save_log(ctx: &Context, result: &VTScanResult) {
     );
 }
 
+fn save_url_log(ctx: &Context, result: &VTUrlScanResult) {
+    let (status, summary) = match result.status {
+        VTScanStatus::Clean => ("clean", tr(ctx, "VirusTotal URL: Clean scan")),
+        VTScanStatus::Detected if result.detections > 0 && result.total_engines > 0 => (
+            "infected",
+            tr(
+                ctx,
+                "VirusTotal URL: {detections}/{total} engines detected threats",
+            )
+            .replace("{detections}", &result.detections.to_string())
+            .replace("{total}", &result.total_engines.to_string()),
+        ),
+        VTScanStatus::Detected => ("infected", tr(ctx, "VirusTotal URL: Threats detected")),
+        VTScanStatus::RateLimited => ("error", tr(ctx, "VirusTotal URL: Rate limit exceeded")),
+        VTScanStatus::Pending => ("pending", tr(ctx, "VirusTotal URL: Analysis pending")),
+        VTScanStatus::NotFound => ("unknown", tr(ctx, "VirusTotal URL: Analysis unavailable")),
+        VTScanStatus::FileTooLarge => ("error", tr(ctx, "VirusTotal URL: Scan error")),
+        VTScanStatus::Error => ("error", tr(ctx, "VirusTotal URL: Scan error")),
+    };
+    let mut details = Vec::new();
+    if let Some(analysis_id) = &result.analysis_id {
+        details.push(format!("Analysis ID: {analysis_id}"));
+    }
+    if result.total_engines > 0 {
+        details.push(
+            tr(ctx, "Detections: {detections}/{total}")
+                .replace("{detections}", &result.detections.to_string())
+                .replace("{total}", &result.total_engines.to_string()),
+        );
+    }
+    for detection in &result.detection_details {
+        details.push(format!(
+            "{} ({}): {}",
+            detection.engine_name,
+            detection.category,
+            detection.result.as_deref().unwrap_or("unknown")
+        ));
+    }
+    if let Some(error) = &result.error_message {
+        details.push(tr(ctx, "Error: {error}").replace("{error}", error));
+    }
+    let _ = crate::logs::save(
+        ctx,
+        json!({
+            "type": "virustotal",
+            "status": status,
+            "summary": summary,
+            "details": details.join("\n"),
+            "path": Value::Null,
+            "sha256": (!result.sha256.is_empty()).then_some(&result.sha256),
+            "duration": result.duration,
+            "scheduled": false,
+        }),
+    );
+}
+
 fn request_failure_result(file_path: &str, sha256: &str, failure: RequestFailure) -> VTScanResult {
     match failure {
         RequestFailure::RateLimited => {
@@ -2023,6 +2090,7 @@ fn url_analysis_pending(url: &str, analysis_id: &str, analysis_url: &str) -> VTU
     VTUrlScanResult {
         status: VTScanStatus::Pending,
         url: url.to_owned(),
+        sha256: sha256_hex(url),
         analysis_id: Some(analysis_id.to_owned()),
         detections: 0,
         total_engines: 0,
@@ -2081,6 +2149,7 @@ fn parse_url_analysis(
             VTScanStatus::Clean
         },
         url: url.to_owned(),
+        sha256: sha256_hex(url),
         analysis_id: Some(analysis_id.to_owned()),
         detections,
         total_engines,
@@ -3156,11 +3225,16 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
             };
             let finished = scan.outcome.finish();
             if !finished {
-                result = VTUrlScanResult::error(url, "Scan cancelled");
+                let mut cancelled = VTUrlScanResult::error(&result.url, "Scan cancelled");
+                cancelled.analysis_id = result.analysis_id.take();
+                cancelled.analysis_url = result.analysis_url.take();
+                cancelled.duration = result.duration;
+                result = cancelled;
             }
             if let Some(message) = result.error_message.take() {
                 result.error_message = Some(localize_known(ctx, &message));
             }
+            save_url_log(ctx, &result);
             let result_value = serde_json::to_value(&result)
                 .map_err(|_| "Unable to serialize VirusTotal URL result")?;
             if finished {
@@ -4099,5 +4173,73 @@ mod auto_hash_tests {
         assert_eq!(response["reason"], "disabled");
         assert_eq!(response["results"], json!([]));
         let _: StdHashMap<String, String> = StdHashMap::new();
+    }
+}
+
+#[cfg(test)]
+mod url_log_tests {
+    use super::*;
+    use crate::common::{Context, Paths};
+    use tempfile::TempDir;
+
+    fn context() -> (TempDir, Context) {
+        let temp = tempfile::tempdir().expect("tempdir");
+        let ctx = Context::with_paths(Paths {
+            home: temp.path().join("home"),
+            config_dir: temp.path().join("config"),
+            data_dir: temp.path().join("data"),
+        })
+        .expect("context");
+        (temp, ctx)
+    }
+
+    #[test]
+    fn url_logs_keep_hash_duration_and_never_the_raw_url() {
+        let (_temp, ctx) = context();
+        let raw_url = "https://example.org/private?token=secret";
+        let clean = VTUrlScanResult {
+            status: VTScanStatus::Clean,
+            url: raw_url.to_owned(),
+            sha256: sha256_hex(raw_url),
+            analysis_id: Some("u-analysis-1".to_owned()),
+            detections: 0,
+            total_engines: 90,
+            detection_details: Vec::new(),
+            analysis_url: Some("https://www.virustotal.com/gui/analysis/u-analysis-1".to_owned()),
+            error_message: None,
+            duration: 1.4,
+        };
+        save_url_log(&ctx, &clean);
+        let failed = VTUrlScanResult::error("HTTPS://Example.ORG:443/private", "Scan cancelled");
+        save_url_log(&ctx, &failed);
+
+        let entries = crate::logs::dispatch(&ctx, "list", json!({"log_type": "virustotal"}))
+            .expect("list logs");
+        let entries = entries.as_array().expect("log array");
+        assert_eq!(entries.len(), 2);
+        for entry in entries {
+            assert_eq!(entry["type"], "virustotal");
+            assert_eq!(entry["path"], Value::Null);
+            assert_eq!(entry["scheduled"], false);
+            assert_eq!(entry["sha256"].as_str().map(str::len), Some(64));
+            assert!(entry["duration"].as_f64().unwrap_or_default() >= 0.0);
+            let serialized = entry.to_string();
+            assert!(!serialized.contains("example.org"), "{serialized}");
+            assert!(!serialized.contains("token=secret"), "{serialized}");
+        }
+        let clean_found = entries
+            .iter()
+            .find(|entry| entry["status"] == "clean")
+            .expect("clean entry");
+        assert_eq!(clean_found["sha256"], sha256_hex(raw_url));
+        assert_eq!(clean_found["duration"], 1.4);
+        let failed_found = entries
+            .iter()
+            .find(|entry| entry["status"] == "error")
+            .expect("error entry");
+        assert_eq!(
+            failed_found["sha256"],
+            sha256_hex("https://example.org/private")
+        );
     }
 }

@@ -1,6 +1,7 @@
 use crate::{settings, AppResult};
 use serde::Serialize;
 use serde_json::Value;
+use sha2::{Digest, Sha256};
 use std::{
     any::{Any, TypeId},
     collections::HashMap,
@@ -23,6 +24,11 @@ use std::{
     },
 };
 use uuid::Uuid;
+
+/// Lowercase SHA-256 of a UTF-8 string, shared by URL scan identity paths.
+pub fn sha256_hex(input: &str) -> String {
+    hex::encode(Sha256::digest(input.as_bytes()))
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Paths {

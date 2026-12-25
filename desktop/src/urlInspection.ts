@@ -1,4 +1,6 @@
 /** Pure helpers for combined website URL inspection. No network or side effects. */
+import { _ } from "./i18n";
+
 export type UrlProvider = "urlscan" | "virustotal";
 export type InspectionMode = "auto" | UrlProvider;
 export type ProviderAvailability = Partial<Record<UrlProvider, boolean>>;
@@ -8,16 +10,28 @@ export type UrlscanSubmission = {
   url: string;
   visibility: "private" | "unlisted" | "public";
   result_url: string;
+  sha256: string;
+  duration: number;
 };
 export type VirusTotalSubmission = {
   status: "clean" | "detected" | "pending" | "rate_limited" | "error";
   url: string;
+  sha256: string;
   analysis_id?: string;
   detections: number;
   total_engines: number;
   analysis_url?: string;
   error_message?: string;
+  duration: number;
 };
+
+/** Consistent slow-check guidance shared by the URL form and confirmation. */
+export function urlInspectionTimeWarning(): string {
+  return _(
+    // Translators: "VirusTotal" and "urlscan.io" are product names; keep them unchanged. The em dash is a prose break.
+    "URL checks can take a while — especially VirusTotal analysis and urlscan processing. Keep Linux Defender open while a check runs; a cancelled or pending check is never a clean result.",
+  );
+}
 
 export type CombinedVerdict = "clean" | "detected" | "pending" | "partial" | "unavailable";
 

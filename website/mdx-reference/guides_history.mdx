@@ -5,7 +5,7 @@ description: Inspect scan and update records, daemon output, and exports.
 
 import { Aside } from '@astrojs/starlight/components';
 
-Open **Logs** and select **Historical Logs**. Entries are newest first and the initial view loads up to 100 entries with pagination. The **Log type** filter switches between **All**, **Scan**, **Update**, and **VirusTotal** records; the **Saved logs** total still counts every saved entry while the filter narrows the list, so export/clear stay available even when a filter has no rows. Each row labels its type, status, date, and (when present) **Scheduled** and file name. The list refreshes after a scan, database update, or VirusTotal check finishes. Stored records deliberately do not carry the target path; scan records keep a non-identifying target count so the latest-scan summary can still report how many targets were scanned. Timestamps in visible details use the application's localized display format; this does not change the canonical raw timestamp data used by **Copy** or text, CSV, and JSON exports.
+Open **Logs** and select **Historical Logs**. Entries are newest first and the initial view loads up to 100 entries with pagination. The **Log type** filter switches between **All**, **Scan**, **Update**, **VirusTotal**, and **urlscan.io** records; the **Saved logs** total still counts every saved entry while the filter narrows the list, so export/clear stay available even when a filter has no rows. Each row labels its type, status, date, and (when present) **Scheduled**, file name, or URL hash prefix. The list refreshes after a scan, database update, VirusTotal check, or urlscan submission finishes. Stored records deliberately do not carry the target path; scan records keep a non-identifying target count so the latest-scan summary can still report how many targets were scanned. Timestamps in visible details use the application's localized display format; this does not change the canonical raw timestamp data used by **Copy** or text, CSV, and JSON exports.
 
 The footer beneath the list shows how many loaded records have been revealed. **Load More** reveals the next 20 records; **Show All** reveals the whole currently loaded set, up to 100 records. These controls sit outside the list's own scroll area. Hover an action icon to read its label.
 
@@ -18,7 +18,7 @@ Native app packages (DEB, AUR, Nix), the AppImage, and the classic Snap share th
 
 ## Work with records
 
-Select an entry to copy it or export it as text, CSV, or JSON. **Copy** and all export formats retain the canonical raw timestamp data rather than the localized display date. **Export all** uses the complete historical-log set, not only the visible page. CSV keeps the legacy timestamp, type, status, summary, and duration columns plus an empty `path` column because stored records do not carry a target path; JSON also contains IDs, details, the scheduled marker, and VirusTotal file name/SHA-256 when recorded. The detail pane and text export show the type-specific heading (**SCAN LOG**, **UPDATE LOG**, **VIRUSTOTAL LOG**, or **LOG**) and include scheduled, file, and SHA-256 metadata where available. `clean`, `infected`, `detected`, `error`, `pending`, `not_found`, and update outcomes describe the recorded operation; scheduled scans and updates are marked in the stored record. The CLI's own CSV export additionally includes `scheduled`, `file_name`, and `sha256` columns.
+Select an entry to copy it or export it as text, CSV, or JSON. **Copy** and all export formats retain the canonical raw timestamp data rather than the localized display date. **Export all** uses the complete historical-log set, not only the visible page. CSV keeps the legacy timestamp, type, status, summary, and duration columns plus an empty `path` column because stored records do not carry a target path; JSON also contains IDs, details, the scheduled marker, and VirusTotal file name/SHA-256 or urlscan URL SHA-256 when recorded. The detail pane and text export show the type-specific heading (**SCAN LOG**, **UPDATE LOG**, **VIRUSTOTAL LOG**, **URLSCAN LOG**, or **LOG**) and include scheduled, file, and SHA-256 metadata where available. `clean`, `infected`, `detected`, `error`, `pending`, `not_found`, and update outcomes describe the recorded operation; scheduled scans and updates are marked in the stored record. The CLI's own CSV export additionally includes `scheduled`, `file_name`, and `sha256` columns.
 
 Use the CLI for scripts:
 
@@ -42,7 +42,7 @@ linux-defender-cli history --limit 50 --json
 linux-defender-cli history --type scan --json
 ```
 
-`--type` accepts `scan`, `update`, and `virustotal`; `--limit`/`-n` bounds the number of records. These are read-only queries against the same XDG history store the app uses.
+`--type` accepts `scan`, `update`, `virustotal`, and `urlscan`; `--limit`/`-n` bounds the number of records. These are read-only queries against the same XDG history store the app uses.
 
 ## Retention
 

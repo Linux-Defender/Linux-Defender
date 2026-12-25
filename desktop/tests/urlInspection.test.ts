@@ -1,18 +1,27 @@
 import { describe, expect, test } from "bun:test";
 import {
-  activeProviders, combinedVerdict, missingProviders, modeProviders,
+  activeProviders, combinedVerdict, missingProviders, modeProviders, urlInspectionTimeWarning,
   type UrlscanSubmission, type VirusTotalSubmission,
 } from "../src/urlInspection";
 
+const sha256 = "8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0";
 const us: UrlscanSubmission = {
-  uuid: "u", url: "https://example.org/", visibility: "private", result_url: "https://urlscan.io/result/u/",
+  uuid: "u", url: "https://example.org/", visibility: "private", result_url: "https://urlscan.io/result/u/", sha256, duration: 0.8,
 };
 const vt = (status: VirusTotalSubmission["status"], detections = 0): VirusTotalSubmission => ({
-  status, url: "https://example.org/", detections, total_engines: 60,
+  status, url: "https://example.org/", sha256, detections, total_engines: 60, duration: 1.4,
 });
 const both = ["urlscan", "virustotal"] as const;
 
 describe("combined URL inspection", () => {
+  test("URL slow-check guidance mentions both services and never treats pending as clean", () => {
+    const warning = urlInspectionTimeWarning();
+    expect(warning).toContain("take a while");
+    expect(warning).toContain("VirusTotal");
+    expect(warning).toContain("urlscan");
+    expect(warning).toContain("never a clean result");
+  });
+
   test("automatic mode targets both services and filters by configured keys", () => {
     expect(modeProviders("auto")).toEqual(["urlscan", "virustotal"]);
     expect(modeProviders("urlscan")).toEqual(["urlscan"]);

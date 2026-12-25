@@ -1,3 +1,4 @@
+use crate::common::sha256_hex;
 use crate::credentials::{Account, CredentialStatus, CredentialStore};
 use crate::i18n::translate as tr;
 use crate::net::{desktop_route, environment_proxy_configured, ProxyLookupError, ProxyRoute};
@@ -36,12 +37,14 @@ impl Visibility {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Submission {
     pub uuid: String,
     pub url: String,
     pub visibility: Visibility,
     pub result_url: String,
+    pub sha256: String,
+    pub duration: f64,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -193,6 +196,7 @@ impl UrlscanClient {
         visibility: Visibility,
         cancelled: &AtomicBool,
     ) -> AppResult<Submission> {
+        let started = Instant::now();
         let url = validate_url(input)?;
         if cancelled.load(Ordering::Acquire) {
             return Err("Scan cancelled".into());
@@ -222,10 +226,13 @@ impl UrlscanClient {
             .map_err(|_| "urlscan returned an invalid scan identifier")?
             .to_string();
         let visibility = accepted.visibility.unwrap_or(visibility);
+        let normalized = url.to_string();
         Ok(Submission {
             result_url: format!("https://urlscan.io/result/{uuid}/"),
             uuid,
-            url: url.to_string(),
+            sha256: sha256_hex(&normalized),
+            duration: started.elapsed().as_secs_f64(),
+            url: normalized,
             visibility,
         })
     }
@@ -352,9 +359,36 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
                 .ok_or_else(|| {
                     "Set a personal urlscan API key before submitting a URL".to_owned()
                 })?;
-            let result = UrlscanClient::new(&key)?
-                .submit_cancellable(url, visibility, &job.cancelled)
-                .map_err(|error| localize_submit_error(ctx, error))?;
+            let started = Instant::now();
+            let hash = validate_url(url).ok().map(|url| sha256_hex(url.as_str()));
+            let result =
+                match UrlscanClient::new(&key)?.submit_cancellable(url, visibility, &job.cancelled)
+                {
+                    Ok(result) => {
+                        save_submission_log(ctx, &result);
+                        result
+                    }
+                    Err(error) => {
+                        let localized = localize_submit_error(ctx, error);
+                        if let Some(sha256) = hash {
+                            save_submission_failure_log(
+                                ctx,
+                                &sha256,
+                                started.elapsed().as_secs_f64(),
+                                &localized,
+                            );
+                        }
+                        ctx.emit(
+                            "urlscan-complete",
+                            json!({"id": id, "result": Value::Null, "error": localized.clone()}),
+                        );
+                        return Err(localized);
+                    }
+                };
+            ctx.emit(
+                "urlscan-complete",
+                json!({"id": id, "result": serde_json::to_value(&result).unwrap_or(Value::Null)}),
+            );
             serde_json::to_value(result).map_err(|_| "Unable to serialize urlscan result".into())
         }
         "cancel" => {
@@ -363,6 +397,44 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
         }
         _ => Err(format!("Unknown urlscan action: {action}")),
     }
+}
+
+fn save_submission_log(ctx: &Context, result: &Submission) {
+    let visibility = result.visibility.as_str();
+    let details = [
+        tr(ctx, "Visibility: {visibility}").replace("{visibility}", visibility),
+        format!("UUID: {}", result.uuid),
+    ]
+    .join("\n");
+    let _ = crate::logs::save(
+        ctx,
+        json!({
+            "type": "urlscan",
+            "status": "success",
+            "summary": tr(ctx, "urlscan: Submission accepted"),
+            "details": details,
+            "path": Value::Null,
+            "sha256": result.sha256,
+            "duration": result.duration,
+            "scheduled": false,
+        }),
+    );
+}
+
+fn save_submission_failure_log(ctx: &Context, sha256: &str, duration: f64, error: &str) {
+    let _ = crate::logs::save(
+        ctx,
+        json!({
+            "type": "urlscan",
+            "status": "error",
+            "summary": tr(ctx, "urlscan: Submission failed"),
+            "details": tr(ctx, "Error: {error}").replace("{error}", error),
+            "path": Value::Null,
+            "sha256": sha256,
+            "duration": duration,
+            "scheduled": false,
+        }),
+    );
 }
 
 fn localize_submit_error(ctx: &Context, error: String) -> String {
@@ -403,4 +475,69 @@ fn required_string<'a>(args: &'a Value, key: &str) -> AppResult<&'a str> {
         .and_then(Value::as_str)
         .filter(|value| !value.is_empty())
         .ok_or_else(|| format!("{key} is required"))
+}
+
+#[cfg(test)]
+mod log_tests {
+    use super::*;
+    use crate::common::Paths;
+    use tempfile::TempDir;
+
+    fn context() -> (TempDir, Context) {
+        let temp = tempfile::tempdir().expect("tempdir");
+        let ctx = Context::with_paths(Paths {
+            home: temp.path().join("home"),
+            config_dir: temp.path().join("config"),
+            data_dir: temp.path().join("data"),
+        })
+        .expect("context");
+        (temp, ctx)
+    }
+
+    #[test]
+    fn urlscan_logs_keep_url_hash_duration_visibility_and_never_the_raw_url() {
+        let (_temp, ctx) = context();
+        let raw_url = "https://example.org/private?token=secret";
+        let result = Submission {
+            uuid: "68e26c59-2eae-437b-aeb1-cf750fafe7d7".to_owned(),
+            url: raw_url.to_owned(),
+            visibility: Visibility::Private,
+            result_url: "https://urlscan.io/result/68e26c59-2eae-437b-aeb1-cf750fafe7d7/"
+                .to_owned(),
+            sha256: sha256_hex(raw_url),
+            duration: 0.8,
+        };
+        save_submission_log(&ctx, &result);
+        save_submission_failure_log(&ctx, &result.sha256, 0.2, "Scan cancelled");
+
+        let entries =
+            crate::logs::dispatch(&ctx, "list", json!({"log_type": "urlscan"})).expect("list logs");
+        let entries = entries.as_array().expect("log array");
+        assert_eq!(entries.len(), 2);
+        for entry in entries {
+            assert_eq!(entry["type"], "urlscan");
+            assert_eq!(entry["path"], Value::Null);
+            assert_eq!(entry["scheduled"], false);
+            assert_eq!(entry["file_name"], Value::Null);
+            assert_eq!(entry["sha256"], sha256_hex(raw_url));
+            assert_eq!(entry["sha256"].as_str().map(str::len), Some(64));
+            let serialized = entry.to_string();
+            assert!(!serialized.contains("example.org"), "{serialized}");
+            assert!(!serialized.contains("token=secret"), "{serialized}");
+        }
+        let accepted = entries
+            .iter()
+            .find(|entry| entry["status"] == "success")
+            .expect("accepted entry");
+        assert_eq!(accepted["duration"], 0.8);
+        assert!(accepted["details"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("Visibility: private"));
+        let failed = entries
+            .iter()
+            .find(|entry| entry["status"] == "error")
+            .expect("failure entry");
+        assert_eq!(failed["duration"], 0.2);
+    }
 }

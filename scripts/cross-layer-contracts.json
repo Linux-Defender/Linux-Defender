@@ -494,7 +494,7 @@
     },
     {
       "id": "combined-url-inspection",
-      "why": "Automatic best-available URL inspection must stay wired in frontend, site and docs for every key combination, with both providers, one detailed result card per service with its status/details/open-result buttons, locked/unavailable keyring and per-service failure warnings, partial guidance, optional advanced override and the conservative combined verdict while a busy run withholds stale assessments.",
+      "why": "Automatic best-available URL inspection must stay wired in frontend, site and docs for every key combination, with both providers, one detailed result card per service with its status/details/open-result buttons, locked/unavailable keyring and per-service failure warnings, partial guidance, optional advanced override and the conservative combined verdict while a busy run withholds stale assessments. Every URL result must expose its SHA-256, duration, copy action and slow-check warning; URL logs use urlscan.io/URLSCAN LOG or VirusTotal URL types with URL hashes and no raw URLs.",
       "layers": {
         "frontend": [
           "modeProviders",
@@ -508,21 +508,33 @@
           "Open VirusTotal analysis",
           "isBlockedKeyStatus",
           "skippedProviderNotice",
-          "hasSubmissionOutcome"
+          "hasSubmissionOutcome",
+          "URL SHA-256",
+          "Copy Hash",
+          "URL checks can take a while",
+          "urlInspectionTimeWarning"
         ],
         "site": [
           "best available services automatically",
           "Advanced: choose one service",
           "Combined assessment",
           "one detailed card per service",
-          "locked or unavailable keyring"
+          "locked or unavailable keyring",
+          "URL SHA-256",
+          "Copy Hash",
+          "URL checks can take a while",
+          "URLSCAN LOG"
         ],
         "docs": [
           "Automatic best-available Website URL inspection",
           "optional Advanced",
           "inline add-key guidance",
           "one detailed result card per service",
-          "locked/unavailable keyring warnings"
+          "locked/unavailable keyring warnings",
+          "URL SHA-256",
+          "Copy Hash",
+          "URLSCAN LOG",
+          "slow-check warnings"
         ]
       }
     },
@@ -643,7 +655,7 @@
     },
     {
       "id": "adaptive-checks",
-      "why": "Opt-in hash-only VirusTotal follow-up and bounded local audit scan must stay wired across core, runtime, frontend, site and docs.",
+      "why": "Opt-in hash-only VirusTotal follow-up and bounded local audit scan must stay wired across core, runtime, frontend, site and docs. Automatic VirusTotal results and manual file/folder results must expose SHA-256, duration, copy/open actions and slow-check warnings.",
       "layers": {
         "core": [
           "virustotal_auto_hash_check",
@@ -660,16 +672,25 @@
           "Include limited local malware scan",
           "useLatestScanAuto",
           "autoHashForScan",
-          "Log type"
+          "Log type",
+          "autoHashTimeWarning",
+          "Copy Hash",
+          "VirusTotal file lookups and uploads can take a while",
+          "Folder checks send files one at a time and can take a while"
         ],
         "site": [
           "Automatic VirusTotal hash check",
           "100 files, 100 MiB per file and 512 MiB total",
-          "Limited local malware scan"
+          "Limited local malware scan",
+          "take a while",
+          "Copy Hash",
+          "URLSCAN LOG"
         ],
         "docs": [
           "Adaptive checks",
-          "512 MiB total"
+          "512 MiB total",
+          "Copy Hash",
+          "URLSCAN LOG"
         ]
       }
     },

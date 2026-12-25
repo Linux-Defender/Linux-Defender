@@ -33,11 +33,12 @@ export const features: Feature[] = [
     title: "VirusTotal and urlscan",
     eyebrow: "Online · opt in",
     blurb:
-      "Check file, folder, or URL reputation with a chosen service. The app asks before sending data and reports online reputation separately from the local ClamAV result.",
+      "Check file, folder, and website URL reputation with the best available configured services. One URL and one confirmation run VirusTotal and urlscan automatically, every result exposes its SHA-256, copy action and report link, and online reputation stays separate from the local ClamAV result.",
     bullets: [
-      "VirusTotal file and URL analysis",
-      "Bounded folder uploads and visible progress",
-      "urlscan URL checks with visibility selection",
+      "One confirmation runs both VirusTotal and urlscan when both keys exist",
+      "SHA-256 hashes, copy actions, durations, and direct report links on results",
+      "urlscan visibility selection, partial missing-key guidance, and slow-check warnings",
+      "Opt-in automatic file-hash checks with adaptive limits and per-file details",
     ],
     highlight: true,
   },

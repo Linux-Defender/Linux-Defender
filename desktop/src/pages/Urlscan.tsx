@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type JSX } from "react";
 
-import { isPublicHttpUrl, notify, openExternal, request } from "../api";
+import { copyText, isPublicHttpUrl, notify, openExternal, request } from "../api";
 import { providerKeyError, providerKeyHint, providerKeyPlaceholder, providerKeyStatusDetail, providerKeyStorageDescription, isValidProviderKey, type KeyStatus } from "../providerKeys";
 import { Icon } from "../Icon";
 import { _ } from "../i18n";
 import { Modal } from "../Modal";
-import { activeProviders, combinedVerdict, missingProviders, modeProviders, type InspectionMode, type UrlProvider, type UrlscanSubmission, type VirusTotalSubmission } from "../urlInspection";
+import { activeProviders, combinedVerdict, missingProviders, modeProviders, urlInspectionTimeWarning, type InspectionMode, type UrlProvider, type UrlscanSubmission, type VirusTotalSubmission } from "../urlInspection";
 import { errorMessage } from "../errorMessage";
 
 type Visibility = "private" | "unlisted" | "public";
@@ -66,6 +66,12 @@ function virusTotalResultTitle(result: VirusTotalSubmission): string {
   return _("VirusTotal analysis failed");
 }
 
+function inspectionDuration(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds <= 0) return "—";
+  if (seconds < 60) return `${seconds.toFixed(1)} s`;
+  return `${Math.floor(seconds / 60)}m ${Math.round(seconds % 60)}s`;
+}
+
 function visibilityLabel(visibility: string): string {
   return VISIBILITIES.find((item) => item.id === visibility)?.label() ?? _("Unknown");
 }
@@ -104,6 +110,10 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
   const urlscanKeyRef = useRef<HTMLInputElement>(null);
   const virusTotalKeyRef = useRef<HTMLInputElement>(null);
   const safeOpen = useSafeOpen(setError);
+  const copyHash = (hash: string): void => {
+    if (!hash) return;
+    void copyText(hash).catch((reason: unknown) => setError(errorMessage(reason)));
+  };
   const modeTargets = modeProviders(mode);
   const availability = {
     urlscan: urlscanStatus?.present === true,
@@ -353,8 +363,14 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
         {result ? <div className="combined-result-detail">
           <p><strong>{_("Submission accepted")}</strong></p>
           <p>{_("Visibility: {visibility}", { visibility: visibilityLabel(result.visibility) })}</p>
+          <p><span>{_("URL SHA-256")}: </span><code className="path-value">{result.sha256}</code></p>
+          <p>{_("Duration")}: {inspectionDuration(result.duration)}</p>
         </div> : missing && !isBlockedKeyStatus(serviceStatus) ? <p className="combined-result-detail">{skippedProviderNotice(service, serviceStatus)}</p> : null}
-        {missing ? <div className="combined-result-actions"><button className="button" type="button" onClick={() => openKeyEntry("urlscan")}>{_("Add urlscan API key")}</button></div> : result ? <div className="combined-result-actions"><button className="button" type="button" onClick={() => safeOpen(result.result_url)}><Icon name="external-link" />{_("Open urlscan result")}</button></div> : null}
+        {(missing || result) ? <div className="combined-result-actions">
+          {missing ? <button className="button" type="button" onClick={() => openKeyEntry("urlscan")}>{_("Add urlscan API key")}</button> : null}
+          {result?.sha256 ? <button className="button" type="button" onClick={() => copyHash(result.sha256)}><Icon name="copy" />{_("Copy Hash")}</button> : null}
+          {result ? <button className="button primary" type="button" onClick={() => safeOpen(result.result_url)}><Icon name="external-link" />{_("Open urlscan result")}</button> : null}
+        </div> : null}
       </article>;
     }
     const result = virusTotalResult;
@@ -368,8 +384,14 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
         <p><strong>{virusTotalResultTitle(result)}</strong></p>
         {result.status === "clean" || result.status === "detected" ? <p>{_("{detections} of {total} URL engines reported suspicious or malicious", { detections: result.detections, total: result.total_engines })}</p> : null}
         {result.error_message ? <p>{result.error_message}</p> : null}
+        {result.sha256 ? <p><span>{_("URL SHA-256")}: </span><code className="path-value">{result.sha256}</code></p> : null}
+        <p>{_("Duration")}: {inspectionDuration(result.duration)}</p>
       </div> : missing && !isBlockedKeyStatus(serviceStatus) ? <p className="combined-result-detail">{skippedProviderNotice(service, serviceStatus)}</p> : null}
-      {missing ? <div className="combined-result-actions"><button className="button" type="button" onClick={() => openKeyEntry("virustotal")}>{_("Add VirusTotal API key")}</button></div> : result?.analysis_url ? <div className="combined-result-actions"><button className="button" type="button" onClick={() => safeOpen(result.analysis_url!)}><Icon name="external-link" />{_("Open VirusTotal analysis")}</button></div> : null}
+      {(missing || result) ? <div className="combined-result-actions">
+        {missing ? <button className="button" type="button" onClick={() => openKeyEntry("virustotal")}>{_("Add VirusTotal API key")}</button> : null}
+        {result?.sha256 ? <button className="button" type="button" onClick={() => copyHash(result.sha256)}><Icon name="copy" />{_("Copy Hash")}</button> : null}
+        {result?.analysis_url ? <button className="button primary" type="button" onClick={() => safeOpen(result.analysis_url!)}><Icon name="external-link" />{_("Open VirusTotal analysis")}</button> : null}
+      </div> : null}
     </article>;
   });
 
@@ -380,6 +402,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
     <section className="preference-section form-section">
       <h3 className="section-heading">{_("Submit a website for inspection")}</h3>
       <p>{intro}</p>
+      <p className="notice warning" role="note">{urlInspectionTimeWarning()}</p>
       <div className="combined-results url-service-readiness" aria-label={_("URL inspection services")}>
         {modeTargets.map((service) => {
           const status = service === "urlscan" ? urlscanStatus : virusTotalStatus;
@@ -407,8 +430,8 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
         </div>
         <div className="combined-results combined-result-grid">{serviceRows}</div>
       </div> : null}
-      {mode !== "auto" && urlscanResult ? <div className="notice success" role="status"><div><strong>{_("Submission accepted")}</strong><p>{_("Visibility: {visibility}", { visibility: visibilityLabel(urlscanResult.visibility) })}</p></div><button className="button" type="button" onClick={() => safeOpen(urlscanResult.result_url)}><Icon name="external-link" />{_("Open urlscan result")}</button></div> : null}
-      {mode !== "auto" && virusTotalResult ? <div className={`notice ${virusTotalResult.status === "detected" ? "warning" : virusTotalResult.status === "error" || virusTotalResult.status === "rate_limited" ? "error" : virusTotalResult.status === "pending" ? "warning" : "success"}`} role="status"><div><strong>{virusTotalResultTitle(virusTotalResult)}</strong>{virusTotalResult.status === "clean" || virusTotalResult.status === "detected" ? <p>{_("{detections} of {total} URL engines reported suspicious or malicious", { detections: virusTotalResult.detections, total: virusTotalResult.total_engines })}</p> : null}{virusTotalResult.error_message ? <p>{virusTotalResult.error_message}</p> : null}</div>{virusTotalResult.analysis_url ? <button className="button" type="button" onClick={() => safeOpen(virusTotalResult.analysis_url!)}><Icon name="external-link" />{_("Open VirusTotal analysis")}</button> : null}</div> : null}
+      {mode !== "auto" && urlscanResult ? <div className="notice success" role="status"><div><strong>{_("Submission accepted")}</strong><p>{_("Visibility: {visibility}", { visibility: visibilityLabel(urlscanResult.visibility) })}</p>{urlscanResult.sha256 ? <p><span>{_("URL SHA-256")}: </span><code className="path-value">{urlscanResult.sha256}</code></p> : null}<p>{_("Duration")}: {inspectionDuration(urlscanResult.duration)}</p></div><div className="combined-result-actions">{urlscanResult.sha256 ? <button className="button" type="button" onClick={() => copyHash(urlscanResult.sha256)}><Icon name="copy" />{_("Copy Hash")}</button> : null}<button className="button primary" type="button" onClick={() => safeOpen(urlscanResult.result_url)}><Icon name="external-link" />{_("Open urlscan result")}</button></div></div> : null}
+      {mode !== "auto" && virusTotalResult ? <div className={`notice ${virusTotalResult.status === "detected" ? "warning" : virusTotalResult.status === "error" || virusTotalResult.status === "rate_limited" ? "error" : virusTotalResult.status === "pending" ? "warning" : "success"}`} role="status"><div><strong>{virusTotalResultTitle(virusTotalResult)}</strong>{virusTotalResult.status === "clean" || virusTotalResult.status === "detected" ? <p>{_("{detections} of {total} URL engines reported suspicious or malicious", { detections: virusTotalResult.detections, total: virusTotalResult.total_engines })}</p> : null}{virusTotalResult.error_message ? <p>{virusTotalResult.error_message}</p> : null}{virusTotalResult.sha256 ? <p><span>{_("URL SHA-256")}: </span><code className="path-value">{virusTotalResult.sha256}</code></p> : null}<p>{_("Duration")}: {inspectionDuration(virusTotalResult.duration)}</p></div><div className="combined-result-actions">{virusTotalResult.sha256 ? <button className="button" type="button" onClick={() => copyHash(virusTotalResult.sha256)}><Icon name="copy" />{_("Copy Hash")}</button> : null}{virusTotalResult.analysis_url ? <button className="button primary" type="button" onClick={() => safeOpen(virusTotalResult.analysis_url!)}><Icon name="external-link" />{_("Open VirusTotal analysis")}</button> : null}</div></div> : null}
       <div className="button-row"><button className="button primary" type="button" disabled={busy || !isPublicHttpUrl(url)} onClick={review}>{busy ? _("Submitting…") : _("Review submission")}</button>{busy ? <button className="button" type="button" onClick={() => void cancelSubmission()}>{_("Cancel scan")}</button> : null}</div>
     </section>
 
@@ -482,6 +505,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
       }) : null}
       <dl className="about-details"><dt>{_("URL")}</dt><dd><code className="path-value">{url.trim()}</code></dd>{submittedTargets.includes("urlscan") ? <><dt>{_("Visibility")}</dt><dd>{visibilityLabel(visibility)}</dd></> : null}</dl>
       {submittedTargets.includes("urlscan") ? <p>{visibilityDescription}</p> : null}
+      <p className="notice warning" role="note">{urlInspectionTimeWarning()}</p>
       <div className="dialog-actions"><button className="button" type="button" disabled={busy} onClick={() => setConfirm(false)}>{_("Cancel")}</button><button className="button primary" type="button" disabled={busy} onClick={() => void submit()}>{busy ? _("Submitting…") : _("Submit URL")}</button></div>
     </Modal> : null}
   </div>;

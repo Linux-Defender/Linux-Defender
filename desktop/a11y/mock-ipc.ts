@@ -342,13 +342,55 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
   }),
   "virustotal.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
   "virustotal.key_delete": () => ({ present: false, backend: "none", status: "not_configured" }),
+  "virustotal.scan": (args) => ({
+    status: "clean",
+    file_path: String(args.path ?? "/home/user/Downloads/sample.bin"),
+    sha256: "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    detections: 0,
+    total_engines: 70,
+    detection_details: [],
+    scan_date: "2026-01-01T00:00:00Z",
+    permalink: "https://www.virustotal.com/gui/file/cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    error_message: null,
+    duration: 1.3,
+  }),
+  "virustotal.folder_preview": (args) => {
+    const folder = String(args.path ?? "/home/user/Documents/Reports");
+    return {
+      folder_path: folder,
+      files: [{ path: `${folder}/report.pdf`, size: 4096 }],
+      total_bytes: 4096,
+      skipped_entries: 0,
+    };
+  },
+  "virustotal.folder_scan": (args) => {
+    const folder = String(args.path ?? "/home/user/Documents/Reports");
+    return {
+      folder_path: folder,
+      total_files: 1,
+      scanned_files: 1,
+      skipped_entries: 0,
+      cancelled: false,
+      results: [{
+        file_path: `${folder}/report.pdf`,
+        status: "clean",
+        sha256: "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        detections: 0,
+        total_engines: 70,
+        permalink: "https://www.virustotal.com/gui/file/dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        duration: 1.7,
+      }],
+    };
+  },
   "virustotal.url_scan": () => ({
     status: "clean",
     url: "https://example.org/",
+    sha256: "8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0",
     analysis_id: "vt-url-1",
     detections: 0,
     total_engines: 90,
     analysis_url: "https://www.virustotal.com/gui/url/vt-url-1",
+    duration: 1.4,
   }),
   "virustotal.cancel": () => ({ cancelled: true }),
   "virustotal.auto_hash_check": (args) => ({
@@ -371,6 +413,8 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
     url: "https://example.org/",
     visibility: "private",
     result_url: "https://urlscan.io/result/urlscan-1/",
+    sha256: "8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0",
+    duration: 0.8,
   }),
   "urlscan.cancel": () => ({ cancelled: true }),
   "quarantine.cleanup_preview": () => ({ days: 30, count: 0, total_size: 0, cutoff: iso(0) }),
@@ -453,13 +497,26 @@ export function mockInvoke(command: string, payload?: Payload): unknown {
       (window.__a11yUnmocked ??= []).push(action);
       return {};
     }
-    case "choose_paths":
+    case "choose_paths": {
+      const override = window.__mockOverrides?.choose_paths;
+      if (typeof override === "function") {
+        const result = (override as (payload: unknown) => unknown)(payload);
+        if (result !== undefined) return result;
+      }
       return { paths: ["/home/user/Downloads"] };
+    }
     case "open_external": {
       const fields = payload && !Array.isArray(payload) && typeof payload === "object"
         ? payload as { url?: unknown }
         : {};
       (window.__ipcCalls ??= []).push({ action: "open_external", args: { url: String(fields.url ?? "") } });
+      return null;
+    }
+    case "copy_text": {
+      const fields = payload && !Array.isArray(payload) && typeof payload === "object"
+        ? payload as { text?: unknown }
+        : {};
+      (window.__ipcCalls ??= []).push({ action: "copy_text", args: { text: String(fields.text ?? "") } });
       return null;
     }
     case "window_control":

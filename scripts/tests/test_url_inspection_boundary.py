@@ -36,6 +36,8 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
                 '  if (providers.includes("urlscan") && !urlscan) return "partial";\n'
                 '  return "clean";\n'
                 "}\n"
+                'export function urlInspectionTimeWarning() { return "URL checks can take a while — especially VirusTotal analysis and urlscan processing. Keep Linux Defender open while a check runs; a cancelled or pending check is never a clean result."; }\n'
+                "type InspectionIdentity = { sha256: string; duration: number };\n"
             ),
             "desktop/src/pages/Urlscan.tsx": (
                 'const [mode, setMode] = useState<InspectionMode>("auto");\n'
@@ -81,6 +83,13 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
                 "disabled={busy} onClick={() => void refreshKeys()}\n"
                 "disabled={busy} onClick={() => openKeyEntry(service)}\n"
                 "disabled={busy} disabled={busy}\n"
+                "urlInspectionTimeWarning()\n"
+                "function inspectionDuration(seconds: number) { return String(seconds); }\n"
+                "const copyHash = (hash: string) => copyText(hash);\n"
+                '"URL SHA-256"\n'
+                '"Duration"\n'
+                '"Copy Hash"\n'
+                "result.sha256 result.duration\n"
             ),
             "desktop/src/providerKeys.ts": (
                 'export type ApiKeyProvider = "virustotal" | "urlscan";\n'
@@ -136,26 +145,41 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
                 "advanced explicit urlscan check submits only urlscan and opens its result\n"
                 "advanced missing VirusTotal guidance still follows saved settings\n"
                 "adding a missing API key upgrades the next automatic check to both services\n"
+                "URL checks can take a while — especially VirusTotal analysis and urlscan processing.\n"
+                "URL SHA-256: 8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0\n"
+                "Copy Hash\n"
+                "assert.match(details, /Duration: 0\\.8 s/);\n"
+                'app.calls("copy_text")\n'
+                'app.calls("open_external")\n'
+                "manual VirusTotal file scan shows hash, duration, copy action, report link and slow warning\n"
+                "manual VirusTotal folder scan shows per-file hash, duration, copy action, report link and slow warning\n"
+                "Automatic VirusTotal hash checks can take a while\n"
+                "VirusTotal file lookups and uploads can take a while\n"
+                "Folder checks send files one at a time and can take a while\n"
             ),
             "desktop/tests/urlInspection.test.ts": (
                 "missingProviders\n"
                 "automatic mode targets both services and filters by configured keys\n"
                 "an automatic check with one missing key is partial even when VirusTotal is clean\n"
                 "every provider and failure combination stays conservative\n"
+                "URL slow-check guidance mentions both services and never treats pending as clean\n"
             ),
             "website/src/content/docs/docs/guides/scanning.md": (
                 "best available services automatically marked **Partial** inline **Add … API key** action Advanced: choose one service\n"
                 "one detailed card per service Open urlscan result Open VirusTotal analysis locked or unavailable keyring\n"
+                "URL SHA-256 Copy Hash Duration URL checks can take a while URLSCAN LOG\n"
             ),
             "website/src/content/docs/docs/guides/settings.md": (
                 "automatically with both VirusTotal and urlscan marked **Partial** Add … API key Advanced: choose one service\n"
                 "one detailed card per service Open urlscan result Open VirusTotal analysis locked or unavailable keyring\n"
                 "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
+                "URL SHA-256 Copy Hash Duration URL checks can take a while URLSCAN LOG\n"
             ),
             "website/mdx-reference/guides_settings.mdx": (
                 "automatically with both VirusTotal and urlscan marked **Partial** Add … API key Advanced: choose one service\n"
                 "one detailed card per service Open urlscan result Open VirusTotal analysis locked or unavailable keyring\n"
                 "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
+                "URL SHA-256 Copy Hash Duration URL checks can take a while URLSCAN LOG\n"
             ),
             "website/src/content/docs/docs/reference/configuration.md": (
                 "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
@@ -166,25 +190,84 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
             "website/src/content/docs/docs/guides/faq.md": (
                 "automatically checks the URL with both VirusTotal and urlscan marked **Partial** Advanced: choose one service\n"
                 "one detailed card per service open-report button locked or unavailable keyring\n"
+                "URL SHA-256 Copy Hash URL checks can take a while URLSCAN LOG\n"
             ),
             "website/mdx-reference/guides_faq.mdx": (
                 "automatically checks the URL with both VirusTotal and urlscan marked **Partial** Advanced: choose one service\n"
                 "one detailed card per service open-report button locked or unavailable keyring\n"
+                "URL SHA-256 Copy Hash URL checks can take a while URLSCAN LOG\n"
             ),
             "website/src/content/docs/docs/troubleshooting.md": (
                 "locked or unavailable keyring failed service shows its error on its card combined assessment **Partial**\n"
+                "URL SHA-256 Copy Hash URL checks can take a while URLSCAN LOG\n"
             ),
             "website/mdx-reference/troubleshooting.mdx": (
                 "locked or unavailable keyring failed service shows its error on its card combined assessment **Partial**\n"
+                "URL SHA-256 Copy Hash URL checks can take a while URLSCAN LOG\n"
+            ),
+            "website/src/content/docs/docs/guides/history.md": (
+                "urlscan.io URLSCAN LOG URL SHA-256 `--type` accepts `scan`, `update`, `virustotal`, and `urlscan`\n"
+            ),
+            "website/mdx-reference/guides_history.mdx": (
+                "urlscan.io URLSCAN LOG URL SHA-256 `--type` accepts `scan`, `update`, `virustotal`, and `urlscan`\n"
             ),
             "docs/UI-INVENTORY.md": (
                 "Automatic best-available Website URL inspection inline add-key guidance optional Advanced\n"
                 "one detailed result card per service Open urlscan result Open VirusTotal analysis\n"
                 "locked/unavailable keyring warnings and per-service failure cards\n"
                 "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
+                "URL SHA-256 Copy Hash Duration slow-check warnings URLSCAN LOG urlscan-complete URL hash prefix\n"
             ),
             "docs/clamui-fork/PARITY-MATRIX.md": (
                 "best available, one confirmation optional **Advanced: choose one service** partial missing-key guidance detailed result card per service locked/unavailable keyrings and per-service failure cards\n"
+                "URL SHA-256 Copy Hash slow-check warning URLSCAN LOG history --type urlscan\n"
+            ),
+            "desktop/src/pages/Logs.tsx": (
+                'if (type === "urlscan") return _("urlscan.io");\n'
+                'if (type === "urlscan") return _("URLSCAN LOG");\n'
+                'type LogTypeFilter = "all" | "scan" | "update" | "virustotal" | "urlscan";\n'
+                '"urlscan-complete"\n'
+                '["urlscan", _("urlscan.io")]\n'
+                "entry.sha256\n"
+            ),
+            "desktop/src/pages/Results.tsx": (
+                "auto-vt-row result.sha256 result.duration\n"
+                '"SHA-256" "Copy Hash" "Duration" "View on VirusTotal"\n'
+            ),
+            "desktop/src/pages/Scan.tsx": (
+                'providerKeyHint("virustotal") providerKeyError("virustotal")\n'
+                'providerKeyPlaceholder("virustotal") isValidProviderKey("virustotal", key)\n'
+                "autoHashTimeWarning()\n"
+                "VirusTotal file lookups and uploads can take a while\n"
+                "Folder checks send files one at a time and can take a while\n"
+                "item.sha256 item.duration\n"
+                '"Copy Hash" "View on VirusTotal"\n'
+            ),
+            "desktop/src/virusTotalAuto.ts": (
+                "export function autoHashTimeWarning() { return _('Automatic VirusTotal hash checks can take a while — especially with many eligible files or a slow network.'); }\n"
+                "export function autoHashForScan() {}\n"
+            ),
+            "crates/linux-defender-core/src/virustotal.rs": (
+                "pub sha256: String,\n"
+                "fn save_url_log() { tr(ctx, \"VirusTotal URL: Clean scan\"); sha256_hex(url); }\n"
+                "let permalink = (sha256.len() == 64 && sha256.bytes().all(|b| b.is_ascii_hexdigit())).then(|| format!(\"x\"));\n"
+            ),
+            "crates/linux-defender-core/src/urlscan.rs": (
+                "pub sha256: String,\n"
+                "pub duration: f64,\n"
+                "fn save_submission_log() {}\n"
+                "fn save_submission_failure_log() {}\n"
+                "let hash = sha256_hex(&normalized);\n"
+                '"type": "urlscan"\n'
+            ),
+            "crates/linux-defender-core/src/logs.rs": (
+                'if !matches!(log_type, "virustotal" | "urlscan") { return; }\n'
+                '"urlscan" => translate("URLSCAN LOG"),\n'
+            ),
+            "crates/linux-defender-core/src/cli.rs": (
+                '"Usage: linux-defender history [--limit N] [--type scan|update|virustotal|urlscan] [--json]"\n'
+                'matches!(value, "scan" | "update" | "virustotal" | "urlscan");\n'
+                'matches!(value.as_str(), "scan" | "update" | "virustotal" | "urlscan");\n'
             ),
         }
         for rel, content in files.items():
@@ -277,6 +360,42 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
             page.write_text(page.read_text().replace("attempted && !busy && hasSubmissionOutcome", "attempted && (urlscanResult || virusTotalResult || Object.keys(serviceErrors).length > 0 || missingTargets.length > 0)"))
             failures = guard.check(root)
             self.assertTrue(any("stale combined assessment" in f for f in failures), failures)
+
+    def test_missing_url_hash_or_copy_action_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            page = root / "desktop/src/pages/Urlscan.tsx"
+            page.write_text(page.read_text().replace("const copyHash =", "const copyHashRemoved ="))
+            failures = guard.check(root)
+            self.assertTrue(any("const copyHash =" in f for f in failures), failures)
+
+    def test_missing_slow_check_warning_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            helper = root / "desktop/src/urlInspection.ts"
+            helper.write_text(helper.read_text().replace("URL checks can take a while", "URL checks run"))
+            failures = guard.check(root)
+            self.assertTrue(any("URL checks can take a while" in f for f in failures), failures)
+
+    def test_missing_urlscan_log_identity_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            logs = root / "desktop/src/pages/Logs.tsx"
+            logs.write_text(logs.read_text().replace('if (type === "urlscan") return _("URLSCAN LOG");', ""))
+            failures = guard.check(root)
+            self.assertTrue(any("URLSCAN LOG" in f for f in failures), failures)
+
+    def test_missing_cli_urlscan_filter_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            cli = root / "crates/linux-defender-core/src/cli.rs"
+            cli.write_text(cli.read_text().replace('matches!(value, "scan" | "update" | "virustotal" | "urlscan")', 'matches!(value, "scan" | "update" | "virustotal")'))
+            failures = guard.check(root)
+            self.assertTrue(any("CLI urlscan history filter" in f for f in failures), failures)
 
     def test_non_conservative_verdict_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

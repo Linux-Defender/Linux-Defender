@@ -6,6 +6,34 @@ Date: 2026-12-25. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-25, for the next model)
 
+### Update 2026-12-25 (URL and hash evidence parity, slow warnings and structured urlscan logs)
+
+- Every manual and automatic VirusTotal file/folder result and every Website URL result
+  now shows full SHA-256 hashes, duration, **Copy Hash**, truthful report links and
+  slow-check warnings. `desktop/src/urlInspection.ts` owns `urlInspectionTimeWarning()`
+  and `desktop/src/virusTotalAuto.ts` owns `autoHashTimeWarning()`; `Urlscan.tsx`,
+  `Scan.tsx` and `Results.tsx` render the evidence and actions, including optional
+  per-file folder hashes and conservative pending/cancel wording.
+- `crates/linux-defender-core/src/common.rs` shares `sha256_hex`; `virustotal.rs` and
+  `urlscan.rs` hash normalized validated URLs, keep URL hashes on success/pending/error,
+  and write structured `virustotal`/`urlscan` log entries with status, details,
+  visibility/UUID, hash and duration while never logging raw URLs. `logs.rs` retains
+  both identities and only bare VirusTotal file names; `cli.rs` accepts
+  `history --type urlscan`; `Logs.tsx` adds `urlscan.io`, `URLSCAN LOG`, refresh on
+  `urlscan-complete` and narrow-width filter wrapping.
+- Guarded by expanded `scripts/check-url-inspection-boundary.py` (15 mutation tests),
+  support-parity/cross-layer contracts, new Rust unit/integration URL-hash/log tests,
+  expanded Bun warning/hash tests (213 tests/696 expects/42 files), four new manual/
+  automatic Playwright flows (70 total) and 56 desktop/34 website axe runs. Site/MDX
+  guides and features, UI inventory, parity matrix, 2,129-message catalogs (Japanese
+  draft 1,399/2,129), recaptured `history_view` screenshot with refreshed manifest/
+  verified digest, and release ledgers are synced; AppStream re-pins in the follow-up.
+- Proof: desktop typecheck/build, website check/build (51 pages), Rust fmt/clippy/
+  workspace tests with YARA, translation/POT checks and full static/deep audit.
+  `v0.8.1` remains latest; no new tag. Boundary unchanged: no live external submission,
+  malware sample, privileged/Polkit action, package install, service change, desktop/
+  tray click or store upload.
+
 ### Update 2026-12-25 (Latest-scan VirusTotal parity and cross-format logging)
 
 - Overview and Statistics now share `desktop/src/useLatestScanAuto.ts`: stored

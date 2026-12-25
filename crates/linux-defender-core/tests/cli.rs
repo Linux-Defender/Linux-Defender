@@ -180,7 +180,11 @@ fn each_cli_topic_has_a_subprocess_help_path() {
         ),
         (
             &["history", "--help"][..],
-            &["Usage: linux-defender history", "--limit"][..],
+            &[
+                "Usage: linux-defender history",
+                "--limit",
+                "scan|update|virustotal|urlscan",
+            ][..],
         ),
         (
             &["install-privileged-helper", "--help"][..],
@@ -336,6 +340,21 @@ fn history_short_options_and_oversized_limit_preserve_filtered_history() {
                 "scheduled": false,
             }),
         ),
+        (
+            "urlscan-entry.json",
+            serde_json::json!({
+                "id": "urlscan-entry",
+                "timestamp": "2026-01-01T12:00:00+00:00",
+                "type": "urlscan",
+                "status": "success",
+                "summary": "urlscan: Submission accepted",
+                "details": "Visibility: private\nUUID: urlscan-1",
+                "path": serde_json::Value::Null,
+                "sha256": "8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0",
+                "duration": 0.8,
+                "scheduled": false,
+            }),
+        ),
     ] {
         std::fs::write(
             logs.join(file_name),
@@ -365,6 +384,21 @@ fn history_short_options_and_oversized_limit_preserve_filtered_history() {
     assert_eq!(entries[0]["type"], "update");
 
     let output = cli_with_xdg(&root)
+        .args(["history", "--type=urlscan", "--json"])
+        .output()
+        .expect("run urlscan history filter");
+    assert!(output.status.success(), "{}", stderr(&output));
+    let entries: serde_json::Value =
+        serde_json::from_slice(&output.stdout).expect("parse urlscan filtered history JSON");
+    assert_eq!(entries.as_array().map(Vec::len), Some(1));
+    assert_eq!(entries[0]["type"], "urlscan");
+    assert_eq!(
+        entries[0]["sha256"],
+        "8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0"
+    );
+    assert_eq!(entries[0]["duration"], 0.8);
+
+    let output = cli_with_xdg(&root)
         .args(["history", "-n", "0_2", "--json"])
         .output()
         .expect("run history separated limit");
@@ -380,7 +414,7 @@ fn history_short_options_and_oversized_limit_preserve_filtered_history() {
     assert!(output.status.success(), "{}", stderr(&output));
     let entries: serde_json::Value =
         serde_json::from_slice(&output.stdout).expect("parse oversized-limit history JSON");
-    assert_eq!(entries.as_array().map(Vec::len), Some(2));
+    assert_eq!(entries.as_array().map(Vec::len), Some(3));
     let _ = std::fs::remove_dir_all(root);
 }
 

@@ -21,6 +21,7 @@ import {
   autoHashStatusKind,
   autoHashStatusLabel,
   autoHashSummaryText,
+  autoHashTimeWarning,
   parseVTAutoSummary,
   type VTAutoSummary,
 } from "../virusTotalAuto";
@@ -305,6 +306,7 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
     {uploadHash === null
       ? <p>{_("Linux Defender checks the file hash on VirusTotal first.")}</p>
       : <p>{_("VirusTotal does not know this file. Upload it?")}</p>}
+    <p className="notice warning" role="note">{_("VirusTotal file lookups and uploads can take a while, especially while analysis is processing. Keep Linux Defender open until the check finishes or cancel it.")}</p>
     <p className="monospace">{path}</p>
     {busy && progress && <div className="progress-block" role="status" aria-live="polite">
       <p>{progress.stage === "hashing" ? _("Calculating file hash…") : progress.stage === "checking" ? _("Checking the VirusTotal file report…") : progress.stage === "uploading" ? _("Uploading file to VirusTotal…") : _("VirusTotal is analyzing the file…")}</p>
@@ -332,7 +334,7 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
 }
 
 type VTFolderPreview = { folder_path: string; files: Array<{ path: string; size: number }>; total_bytes: number; skipped_entries: number };
-type VTFolderResult = { folder_path: string; total_files: number; scanned_files: number; skipped_entries: number; cancelled: boolean; results: Array<{ file_path: string; status: string; detections: number; total_engines: number; permalink?: string; error_message?: string }> };
+type VTFolderResult = { folder_path: string; total_files: number; scanned_files: number; skipped_entries: number; cancelled: boolean; results: Array<{ file_path: string; status: string; sha256?: string; detections: number; total_engines: number; permalink?: string; error_message?: string; duration?: number }> };
 
 function VirusTotalFolderDialog({ path, onClose }: { path: string; onClose: () => void }) {
   const [preview, setPreview] = useState<VTFolderPreview | null>(null);
@@ -414,6 +416,7 @@ function VirusTotalFolderDialog({ path, onClose }: { path: string; onClose: () =
 
   return <Modal title={_("VirusTotal Folder Scan")} busy={busy} onClose={onClose}>
     <p>{_("Review the folder contents before any files are sent. VirusTotal receives each file hash and filename; files without an existing report may be uploaded and shared with its security partners.")}</p>
+    <p className="notice warning" role="note">{_("Folder checks send files one at a time and can take a while, especially when files need analysis. Keep Linux Defender open until the check finishes or cancel it.")}</p>
     <p className="muted">{_("This action includes hidden files, skips symbolic links, and is limited to 100 files and 1 GiB total. Individual files must be no larger than 650 MiB.")}</p>
     <p className="monospace">{path}</p>
     {error && <p className="error" role="alert">{error}</p>}
@@ -435,7 +438,16 @@ function VirusTotalFolderDialog({ path, onClose }: { path: string; onClose: () =
     </div>}
     {result && <>
       <div className="notice" role="status"><strong>{ngettext("{count} of {total} file scanned", "{count} of {total} files scanned", result.scanned_files, { count: result.scanned_files, total: result.total_files })}</strong><p>{ngettext("{count} detection reported", "{count} detections reported", totalDetections, { count: totalDetections })}{result.cancelled ? ` — ${_("cancelled")}` : ""}</p></div>
-      <ul className="compact-list">{result.results.map((item) => <li key={item.file_path}><span className="row"><code className="path-value">{item.file_path}</code><strong>{item.detections}/{item.total_engines}</strong></span>{item.error_message && <small>{item.error_message}</small>}{item.permalink && <button className="button" type="button" onClick={() => void openExternal(item.permalink!).catch((reason: unknown) => setError(errorMessage(reason)))}>{_("View on VirusTotal")}</button>}</li>)}</ul>
+      <ul className="compact-list">{result.results.map((item) => <li key={item.file_path}>
+        <span className="row"><code className="path-value">{item.file_path}</code><strong>{item.detections}/{item.total_engines}</strong></span>
+        {item.sha256 && <p><span>{_("SHA-256")}: </span><code className="path-value">{item.sha256}</code></p>}
+        {item.duration !== undefined && <small>{_("Duration")}: {item.duration.toFixed(1)} s</small>}
+        {item.error_message && <small>{item.error_message}</small>}
+        <div className="actions">
+          {item.sha256 && <button className="button" type="button" onClick={() => void copyText(item.sha256!).catch((reason: unknown) => setError(errorMessage(reason)))}><Icon name="copy" />{_("Copy Hash")}</button>}
+          {item.permalink && <button className="button primary" type="button" onClick={() => void openExternal(item.permalink!).catch((reason: unknown) => setError(errorMessage(reason)))}>{_("View on VirusTotal")}</button>}
+        </div>
+      </li>)}</ul>
       <div className="dialog-actions"><button className="button primary" type="button" onClick={onClose}>{_("Close")}</button></div>
     </>}
   </Modal>;
@@ -1076,6 +1088,7 @@ export default function Scan({ active = true }: { active?: boolean }) {
           <p className="muted">{_("After a completed scan, check every eligible file hash with VirusTotal using the active profile's limits and exclusions. Hash-only: files are never uploaded. Skipped files are counted in the result.")}</p>
         </div>
       </div>
+      <p className="notice warning" role="note">{autoHashTimeWarning()}</p>
       <label className="setting-row scan-after-toggle">
         <span className="row-copy">
           {_("Wait for the hash check before finishing")}

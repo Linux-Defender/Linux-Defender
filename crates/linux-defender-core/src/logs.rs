@@ -185,7 +185,8 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
 /// `{id,timestamp,type,status,summary,details,path,duration,scheduled}`.
 /// Scan entries also retain optional structured `scanned_files`, `infected_count`, and
 /// non-identifying `target_count` values. VirusTotal entries retain a bare file `file_name`
-/// and a validated `sha256` so History can identify the scan without a directory.
+/// plus a validated `sha256`; urlscan entries retain only a validated URL `sha256`,
+/// so History can identify online checks without storing a directory or raw URL.
 /// `path` is always persisted as null, even when callers provide it.
 pub fn save(ctx: &Context, entry: Value) -> AppResult<Value> {
     let raw = entry
@@ -948,21 +949,24 @@ fn read_entry_with_timestamp_source(path: &Path) -> AppResult<(Value, bool)> {
     Ok((entry, generated_timestamp))
 }
 
-/// Keeps which file a VirusTotal entry is about without storing where it lives:
-/// only a bare file name (no directory) and a well-formed SHA-256 survive.
-/// The hash is structured because free text redacts hex runs as secrets.
+/// Keeps a safe structured identity for online checks without storing where a file
+/// lives. VirusTotal entries keep a bare file name and SHA-256; urlscan entries keep
+/// only the SHA-256 of the submitted URL. The hash is structured because free text
+/// redacts hex runs and URLs as secrets.
 fn retain_virustotal_identity(log_type: &str, raw: &Map<String, Value>, entry: &mut Value) {
-    if log_type != "virustotal" {
+    if !matches!(log_type, "virustotal" | "urlscan") {
         return;
     }
-    if let Some(name) = raw
-        .get("file_name")
-        .and_then(Value::as_str)
-        .filter(|name| !name.contains(['/', '\\']) && name.chars().count() <= 255)
-        .map(private_line)
-        .filter(|name| !name.trim().is_empty())
-    {
-        entry["file_name"] = json!(name);
+    if log_type == "virustotal" {
+        if let Some(name) = raw
+            .get("file_name")
+            .and_then(Value::as_str)
+            .filter(|name| !name.contains(['/', '\\']) && name.chars().count() <= 255)
+            .map(private_line)
+            .filter(|name| !name.trim().is_empty())
+        {
+            entry["file_name"] = json!(name);
+        }
     }
     if let Some(sha256) = raw
         .get("sha256")
@@ -1395,6 +1399,7 @@ fn ui_detail_text(ctx: &Context, entry: &Value) -> String {
     let heading = match entry["type"].as_str().unwrap_or_default() {
         "scan" => translate("SCAN LOG"),
         "virustotal" => translate("VIRUSTOTAL LOG"),
+        "urlscan" => translate("URLSCAN LOG"),
         "update" => translate("UPDATE LOG"),
         _ => translate("LOG"),
     };

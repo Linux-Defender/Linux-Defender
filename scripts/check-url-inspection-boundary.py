@@ -12,8 +12,14 @@ prefixes out of service errors, and never weaken the conservative combined
 verdict or consent boundary. VirusTotal and urlscan.io key panels must share one
 source of guidance/validation text so their descriptions cannot drift apart
 again.
-Docs and MDX mirrors must describe the automatic behavior, not the retired
-manual "Both services" default, and must state both key formats consistently.
+Every URL and VirusTotal result must carry its SHA-256 identity, duration,
+copy/open actions and slow-check warning; URL submissions must log URL-typed
+entries (`urlscan.io`/`URLSCAN LOG` and VirusTotal URL) without storing raw URLs,
+and the CLI must accept the urlscan history filter. File/folder VirusTotal
+results and automatic hash rows must expose their hashes, durations, copy actions
+and report links. Docs and MDX mirrors must describe the automatic behavior, not
+the retired manual "Both services" default, and must state both key formats
+consistently.
 """
 from __future__ import annotations
 
@@ -81,6 +87,11 @@ def check(root: Path = ROOT) -> list[str]:
             'if (virustotal.status === "pending") return "pending";',
             'if (virustotal.status !== "clean") return "partial";',
             'if (providers.includes("urlscan") && !urlscan) return "partial";',
+            "export function urlInspectionTimeWarning(",
+            "URL checks can take a while — especially VirusTotal analysis and urlscan processing.",
+            "never a clean result",
+            "sha256: string",
+            "duration: number",
         ),
         "URL inspection helper",
         failures,
@@ -130,6 +141,15 @@ def check(root: Path = ROOT) -> list[str]:
             'disabled={busy} aria-pressed={mode === "virustotal"}',
             'disabled={busy} onClick={() => void refreshKeys()}',
             'disabled={busy} onClick={() => openKeyEntry(service)}',
+            "urlInspectionTimeWarning()",
+            "function inspectionDuration(",
+            "const copyHash =",
+            "copyText(hash)",
+            '"URL SHA-256"',
+            '"Duration"',
+            '"Copy Hash"',
+            "result.sha256",
+            "result.duration",
         ),
         "URL inspection page",
         failures,
@@ -171,6 +191,17 @@ def check(root: Path = ROOT) -> list[str]:
             "advanced explicit urlscan check submits only urlscan and opens its result",
             "advanced missing VirusTotal guidance still follows saved settings",
             "adding a missing API key upgrades the next automatic check to both services",
+            "URL checks can take a while — especially VirusTotal analysis and urlscan processing.",
+            "URL SHA-256: 8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0",
+            "Copy Hash",
+            "Duration: 0\\.8 s",
+            'app.calls("copy_text")',
+            'app.calls("open_external")',
+            "manual VirusTotal file scan shows hash, duration, copy action, report link and slow warning",
+            "manual VirusTotal folder scan shows per-file hash, duration, copy action, report link and slow warning",
+            "Automatic VirusTotal hash checks can take a while",
+            "VirusTotal file lookups and uploads can take a while",
+            "Folder checks send files one at a time and can take a while",
         ),
         "URL inspection Playwright flows",
         failures,
@@ -183,6 +214,7 @@ def check(root: Path = ROOT) -> list[str]:
             "automatic mode targets both services and filters by configured keys",
             "an automatic check with one missing key is partial even when VirusTotal is clean",
             "every provider and failure combination stays conservative",
+            "URL slow-check guidance mentions both services and never treats pending as clean",
         ),
         "URL inspection unit tests",
         failures,
@@ -198,6 +230,11 @@ def check(root: Path = ROOT) -> list[str]:
             "Open urlscan result",
             "Open VirusTotal analysis",
             "locked or unavailable keyring",
+            "URL SHA-256",
+            "Copy Hash",
+            "Duration",
+            "URL checks can take a while",
+            "URLSCAN LOG",
         ),
         "website/src/content/docs/docs/guides/settings.md": (
             "automatically with both VirusTotal and urlscan",
@@ -208,6 +245,11 @@ def check(root: Path = ROOT) -> list[str]:
             "Open urlscan result",
             "Open VirusTotal analysis",
             "locked or unavailable keyring",
+            "URL SHA-256",
+            "Copy Hash",
+            "Duration",
+            "URL checks can take a while",
+            "URLSCAN LOG",
         ),
         "website/mdx-reference/guides_settings.mdx": (
             "automatically with both VirusTotal and urlscan",
@@ -218,6 +260,10 @@ def check(root: Path = ROOT) -> list[str]:
             "Open urlscan result",
             "Open VirusTotal analysis",
             "locked or unavailable keyring",
+            "URL SHA-256",
+            "Copy Hash",
+            "URL checks can take a while",
+            "URLSCAN LOG",
         ),
         "website/src/content/docs/docs/guides/faq.md": (
             "automatically checks the URL with both VirusTotal and urlscan",
@@ -226,6 +272,10 @@ def check(root: Path = ROOT) -> list[str]:
             "one detailed card per service",
             "open-report button",
             "locked or unavailable keyring",
+            "URL SHA-256",
+            "Copy Hash",
+            "URL checks can take a while",
+            "URLSCAN LOG",
         ),
         "website/mdx-reference/guides_faq.mdx": (
             "automatically checks the URL with both VirusTotal and urlscan",
@@ -239,11 +289,19 @@ def check(root: Path = ROOT) -> list[str]:
             "locked or unavailable keyring",
             "failed service shows its error on its card",
             "combined assessment **Partial**",
+            "URL SHA-256",
+            "Copy Hash",
+            "URL checks can take a while",
+            "URLSCAN LOG",
         ),
         "website/mdx-reference/troubleshooting.mdx": (
             "locked or unavailable keyring",
             "failed service shows its error on its card",
             "combined assessment **Partial**",
+            "URL SHA-256",
+            "Copy Hash",
+            "URL checks can take a while",
+            "URLSCAN LOG",
         ),
     }
     for rel, markers in docs.items():
@@ -252,6 +310,128 @@ def check(root: Path = ROOT) -> list[str]:
         for phrase in FORBIDDEN_DOC_PHRASES:
             if phrase in text:
                 failures.append(f"{rel} still carries stale manual-provider wording {phrase!r}")
+
+    for rel in (
+        "website/src/content/docs/docs/guides/history.md",
+        "website/mdx-reference/guides_history.mdx",
+    ):
+        text = read(root, rel, failures)
+        require_markers(
+            text,
+            (
+                "urlscan.io",
+                "URLSCAN LOG",
+                "URL SHA-256",
+                "`--type` accepts `scan`, `update`, `virustotal`, and `urlscan`",
+            ),
+            f"URL/history docs {rel}",
+            failures,
+        )
+
+    logs_page = read(root, "desktop/src/pages/Logs.tsx", failures)
+    require_markers(
+        logs_page,
+        (
+            'if (type === "urlscan") return _("urlscan.io");',
+            'if (type === "urlscan") return _("URLSCAN LOG");',
+            'type LogTypeFilter = "all" | "scan" | "update" | "virustotal" | "urlscan";',
+            '"urlscan-complete"',
+            '["urlscan", _("urlscan.io")]',
+            "entry.sha256",
+        ),
+        "Logs page urlscan entries",
+        failures,
+    )
+    results_page = read(root, "desktop/src/pages/Results.tsx", failures)
+    require_markers(
+        results_page,
+        (
+            "auto-vt-row",
+            "result.sha256",
+            "result.duration",
+            '"SHA-256"',
+            '"Copy Hash"',
+            '"Duration"',
+            '"View on VirusTotal"',
+        ),
+        "Results VirusTotal identity fields",
+        failures,
+    )
+    scan_page = read(root, "desktop/src/pages/Scan.tsx", failures)
+    require_markers(
+        scan_page,
+        (
+            "autoHashTimeWarning()",
+            "VirusTotal file lookups and uploads can take a while",
+            "Folder checks send files one at a time and can take a while",
+            "item.sha256",
+            "item.duration",
+            '"Copy Hash"',
+            '"View on VirusTotal"',
+        ),
+        "Scan VirusTotal hash/warning fields",
+        failures,
+    )
+    vt_auto = read(root, "desktop/src/virusTotalAuto.ts", failures)
+    require_markers(
+        vt_auto,
+        (
+            "export function autoHashTimeWarning(",
+            "Automatic VirusTotal hash checks can take a while",
+            "autoHashForScan",
+        ),
+        "automatic VirusTotal warning helper",
+        failures,
+    )
+
+    core_vt = read(root, "crates/linux-defender-core/src/virustotal.rs", failures)
+    require_markers(
+        core_vt,
+        (
+            "pub sha256: String,",
+            "save_url_log",
+            '"VirusTotal URL:',
+            "sha256_hex(url)",
+            "permalink = (sha256.len() == 64",
+        ),
+        "core VirusTotal URL/file identity",
+        failures,
+    )
+    core_urlscan = read(root, "crates/linux-defender-core/src/urlscan.rs", failures)
+    require_markers(
+        core_urlscan,
+        (
+            "pub sha256: String,",
+            "pub duration: f64,",
+            "save_submission_log",
+            "save_submission_failure_log",
+            "sha256_hex(&normalized)",
+            '"type": "urlscan"',
+        ),
+        "core urlscan identity and logging",
+        failures,
+    )
+    logs_core = read(root, "crates/linux-defender-core/src/logs.rs", failures)
+    require_markers(
+        logs_core,
+        (
+            'matches!(log_type, "virustotal" | "urlscan")',
+            'translate("URLSCAN LOG")',
+        ),
+        "core log identity/headings",
+        failures,
+    )
+    cli_core = read(root, "crates/linux-defender-core/src/cli.rs", failures)
+    require_markers(
+        cli_core,
+        (
+            "scan|update|virustotal|urlscan",
+            'matches!(value, "scan" | "update" | "virustotal" | "urlscan")',
+            'matches!(value.as_str(), "scan" | "update" | "virustotal" | "urlscan")',
+        ),
+        "CLI urlscan history filter",
+        failures,
+    )
 
     provider_keys = read(root, "desktop/src/providerKeys.ts", failures)
     require_markers(
@@ -361,6 +541,13 @@ def check(root: Path = ROOT) -> list[str]:
             "Open urlscan result",
             "Open VirusTotal analysis",
             "locked/unavailable keyring warnings and per-service failure cards",
+            "URL SHA-256",
+            "Copy Hash",
+            "Duration",
+            "slow-check warnings",
+            "URLSCAN LOG",
+            "urlscan-complete",
+            "URL hash prefix",
             KEY_FORMAT,
         ),
         "UI inventory",
@@ -390,6 +577,11 @@ def check(root: Path = ROOT) -> list[str]:
             "partial missing-key guidance",
             "detailed result card per service",
             "locked/unavailable keyrings and per-service failure cards",
+            "URL SHA-256",
+            "Copy Hash",
+            "slow-check warning",
+            "URLSCAN LOG",
+            "history --type urlscan",
         ),
         "parity matrix",
         failures,

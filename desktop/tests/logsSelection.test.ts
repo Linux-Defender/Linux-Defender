@@ -71,6 +71,7 @@ describe("log type filters and details", () => {
     expect(source).toContain('role="group" aria-label={_("Log type")}');
     expect(source).toContain('event.event === "virustotal-auto-complete"');
     expect(source).toContain('event.event === "virustotal-complete"');
+    expect(source).toContain('event.event === "urlscan-complete"');
     expect(source).toContain('request<unknown>("logs.count", {})');
     expect(source).toContain('const savedTotal = totalLogs ?? entries.length;');
     expect(source).toContain('disabled={savedTotal === 0}');
@@ -81,6 +82,8 @@ describe("log type filters and details", () => {
     expect(source).toContain('function logTypeLabel(type: string): string {');
     expect(source).toMatch(/if \(type === "update"\) return _\("Update"\);/);
     expect(source).toContain('if (type === "virustotal") return _("VIRUSTOTAL LOG");');
+    expect(source).toContain('if (type === "urlscan") return _("URLSCAN LOG");');
+    expect(source).toContain('["urlscan", _("urlscan.io")]');
     expect(source).toContain('entry.scheduled ? _("Scheduled") : null');
     expect(source).toContain('entry.file_name ? `${_("File")}: ${entry.file_name}` : null');
     expect(source).toContain('entry.sha256 ? `SHA256: ${entry.sha256}` : null');

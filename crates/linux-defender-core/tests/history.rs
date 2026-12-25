@@ -1171,6 +1171,57 @@ fn virus_total_logs_keep_hash_identity_in_list_details_and_exports() {
 }
 
 #[test]
+fn urlscan_logs_keep_url_hash_identity_without_raw_urls_or_file_names() {
+    let (_temp, context) = context();
+    let sha256 = "8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0";
+    let saved = logs::save(
+        &context,
+        json!({
+            "type": "urlscan", "status": "success",
+            "summary": "urlscan: Submission accepted",
+            "details": "Visibility: private\nUUID: 68e26c59-2eae-437b-aeb1-cf750fafe7d7",
+            "file_name": "should-not-survive.txt",
+            "sha256": sha256, "duration": 0.8, "scheduled": false,
+        }),
+    )
+    .expect("save urlscan log");
+    assert!(saved.get("file_name").is_none());
+    assert_eq!(saved["sha256"], sha256);
+
+    let listed = logs::dispatch(
+        &context,
+        "list",
+        json!({"limit": 10, "log_type": "urlscan"}),
+    )
+    .expect("filtered list");
+    assert_eq!(listed.as_array().expect("list").len(), 1);
+    assert_eq!(listed[0]["type"], "urlscan");
+    assert!(listed[0].get("file_name").is_none());
+    assert_eq!(listed[0]["sha256"], sha256);
+
+    let detail = logs::dispatch(
+        &context,
+        "export",
+        json!({"schema": "ui", "format": "text", "ids": [saved["id"]]}),
+    )
+    .expect("UI detail text");
+    let detail = detail.as_str().expect("detail text");
+    assert!(detail.contains("URLSCAN LOG"));
+    assert!(detail.contains(&format!("SHA256: {sha256}")));
+
+    let csv = logs::dispatch(
+        &context,
+        "export",
+        json!({"format": "csv", "ids": [saved["id"]]}),
+    )
+    .expect("CLI CSV");
+    assert!(csv
+        .as_str()
+        .expect("CSV text")
+        .contains(&format!("{sha256}\n")));
+}
+
+#[test]
 fn clear_removes_entries_and_reports_a_machine_readable_result() {
     let (_temp, context) = context();
     logs::save(

@@ -2995,6 +2995,11 @@ button.log-row:hover:not(:disabled),
   .segmented-control { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
   .tab-list button,
   .segmented-control button { flex: 1 0 auto; }
+  .logs-page .log-type-filter {
+    flex-wrap: wrap;
+    overflow-x: hidden;
+  }
+  .logs-page .log-type-filter button { flex: 1 1 auto; }
 
   .scan-profile-row > .field {
     grid-template-columns: minmax(0, 1fr);

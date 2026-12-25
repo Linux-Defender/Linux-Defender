@@ -129,10 +129,12 @@ accessibility work while adopting safe upstream ideas additively.
   status whenever a refresh is scheduled (hidden otherwise), fullscreen log viewport. Both tab panels stay mounted with the inactive
   one `hidden` so On this page section jumps select the matching tab. Keep the visible note
   that history is local to each installation format and that **Clear All** affects only
-  that installation. The **Log type** filter switches **All / Scan / Update / VirusTotal**,
-  rows label their type, status, scheduled marker and file name, details/text exports show
+  that installation. The **Log type** filter switches **All / Scan / Update / VirusTotal / urlscan.io**,
+  rows label their type, status, scheduled marker, file name and URL hash prefix, details/text exports show
   the type heading plus scheduled/file/SHA-256 metadata, and the list refreshes on
-  `virustotal-complete` and `virustotal-auto-complete` as well as scan/update completion.
+  `virustotal-complete`, `virustotal-auto-complete` and `urlscan-complete` as well as scan/update completion.
+  VirusTotal URL entries use the VirusTotal type with a URL SHA-256; urlscan entries use the
+  urlscan.io type, **URLSCAN LOG** heading and URL SHA-256, never a raw URL or file name.
   The **Saved logs** count comes from `logs.count` so it stays the total under a filter,
   and export/clear remain available when the filtered list is empty.
 - **Components** (`pages/Components.tsx`): host-tool status, a **Host environment**
@@ -174,7 +176,9 @@ accessibility work while adopting safe upstream ideas additively.
   `Arc<AtomicBool>` cancellation flag, a cancelled hash check stops the pass and skips
   shutdown, online detections block Shut Down When Done like a local finding without
   relabeling the local verdict, and skipped/not-found/pending/error outcomes never appear
-  as a clean check. The opt-in bounded
+  as a clean check. The auto-hash card warns that checks can take a while, and the manual
+  VirusTotal file/folder dialogs warn the same way; file/folder results show SHA-256,
+  **Copy Hash**, **View on VirusTotal**, and duration where present. The opt-in bounded
   local audit scan (`audit_limited_scan`, non-recursive over `/etc`, `/home`, `/tmp`) stays
   default-off, visible in Preferences/Audit, and documented in the site reference.
 - **Audit** (`pages/Audit.tsx`): seven hardening categories, deep scans (Lynis,
@@ -346,8 +350,9 @@ accessibility work while adopting safe upstream ideas additively.
 - Automatic best-available Website URL inspection (urlscan + VirusTotal when configured,
   partial result with inline add-key guidance when one key is missing, locked/unavailable keyring warnings and per-service failure cards while the other service still runs, optional Advanced
   single-service override) with one confirmation, conservative **Combined assessment**,
-  one detailed result card per service (status, visibility/engine counts, errors, direct
-  **Open urlscan result** / **Open VirusTotal analysis** buttons) and two-way key-page deep links.
+  one detailed result card per service (status, visibility/engine counts, errors, **URL SHA-256**,
+  **Copy Hash**, **Duration**, direct **Open urlscan result** / **Open VirusTotal analysis** buttons,
+  and slow-check warnings on the page and confirmation) and two-way key-page deep links.
 - System security audit with read-only checks and optional privileged deep scans.
 - Network Connections view with explicit IP-report disclosure.
 - Bounded VirusTotal file/folder scans with progress, cancellation, and an explicit-consent upload path pinned to the reviewed SHA-256.

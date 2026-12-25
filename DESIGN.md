@@ -126,9 +126,11 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
 - **Combined URL result cards:** the automatic Website URL check leads with a
   conservative **Combined assessment** summary and then one detailed card per
   service inside the same notice. Each card carries its status, explanatory
-  details (urlscan visibility, VirusTotal verdict/engine counts or errors) and
-  its own **Open urlscan result** / **Open VirusTotal analysis** button or
-  inline missing-key action; the cards sit side by side when space allows and
+  details (urlscan visibility, VirusTotal verdict/engine counts or errors), its
+  **URL SHA-256** with **Copy Hash** and **Duration**, and its own **Open
+  urlscan result** / **Open VirusTotal analysis** button alongside any inline
+  missing-key action; the page and confirmation state that URL checks can take
+  a while and never show cancelled or pending work as clean; the cards sit side by side when space allows and
   stack at narrow widths without horizontal overflow. Automatic mode resolves
   the live key-status combination on every submission (both services, one
   service, or none), names a missing, locked, or unavailable keyring in the

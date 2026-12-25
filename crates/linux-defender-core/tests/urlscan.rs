@@ -94,6 +94,12 @@ fn submission_sends_selected_visibility_and_builds_only_the_official_result_url(
         "https://urlscan.io/result/68e26c59-2eae-437b-aeb1-cf750fafe7d7/"
     );
     assert_eq!(
+        result.sha256,
+        linux_defender_core::common::sha256_hex(&result.url)
+    );
+    assert_eq!(result.sha256.len(), 64);
+    assert!(result.duration >= 0.0);
+    assert_eq!(
         *captured.lock().unwrap(),
         vec![(
             "test-api-key".into(),
@@ -101,6 +107,26 @@ fn submission_sends_selected_visibility_and_builds_only_the_official_result_url(
             Visibility::Private,
         )]
     );
+}
+
+#[test]
+fn submission_identity_hash_uses_the_normalized_url() {
+    let (transport, _) = fake(
+        r#"{"uuid":"68e26c59-2eae-437b-aeb1-cf750fafe7d7","visibility":"private"}"#,
+        200,
+    );
+    let client = UrlscanClient::with_transport("test-api-key", Box::new(transport)).unwrap();
+    let result = client
+        .submit("HTTPS://Example.TEST:443/path", Visibility::Private)
+        .unwrap();
+
+    assert_eq!(result.url, "https://example.test/path");
+    assert_eq!(
+        result.sha256,
+        linux_defender_core::common::sha256_hex("https://example.test/path")
+    );
+    assert_eq!(result.sha256.len(), 64);
+    assert!(result.duration >= 0.0);
 }
 
 #[test]

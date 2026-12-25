@@ -273,6 +273,134 @@
       ],
       "reason": "The AppImage launcher changes into the AppDir before it starts the application, so it must export the caller's directory and the application must restore it at startup; otherwise a relative CLI scan path resolves inside the mounted image.",
       "mode": "union"
+    },
+    {
+      "name": "online-url-identity-duration",
+      "files": [
+        "crates/linux-defender-core/src/urlscan.rs",
+        "crates/linux-defender-core/src/virustotal.rs"
+      ],
+      "patterns": [
+        "sha256_hex",
+        "duration"
+      ],
+      "reason": "Every URL result from both remote providers must carry a deterministic URL SHA-256 and duration."
+    },
+    {
+      "name": "online-url-structured-logging",
+      "files": [
+        "crates/linux-defender-core/src/urlscan.rs",
+        "crates/linux-defender-core/src/virustotal.rs"
+      ],
+      "patterns": [
+        "\"path\": Value::Null",
+        "\"sha256\"",
+        "\"duration\"",
+        "\"scheduled\": false"
+      ],
+      "forbidden": [
+        "\"details\": result.url",
+        "\"details\": &result.url"
+      ],
+      "reason": "Both URL providers must record structured, privacy-safe logs with URL hash and duration without persisting raw URLs."
+    },
+    {
+      "name": "urlscan-log-type-logging-cli",
+      "files": [
+        "desktop/src/pages/Logs.tsx"
+      ],
+      "patterns": [
+        "urlscan",
+        "URLSCAN LOG",
+        "urlscan-complete"
+      ],
+      "reason": "urlscan.io entries must have a filter/type, URLSCAN LOG heading and refresh event in the Logs UI and core exports."
+    },
+    {
+      "name": "urlscan-log-type-cli-filter",
+      "files": [
+        "crates/linux-defender-core/src/cli.rs"
+      ],
+      "patterns": [
+        "scan|update|virustotal|urlscan",
+        "\"urlscan\""
+      ],
+      "reason": "The CLI history type filter and its help must accept urlscan like the UI."
+    },
+    {
+      "name": "url-slow-warning-helper",
+      "files": [
+        "desktop/src/urlInspection.ts"
+      ],
+      "patterns": [
+        "urlInspectionTimeWarning",
+        "URL checks can take a while",
+        "never a clean result"
+      ],
+      "reason": "URL checks must warn that they can take a while and never treat cancelled or pending work as clean."
+    },
+    {
+      "name": "url-slow-warning-ui",
+      "files": [
+        "desktop/src/pages/Urlscan.tsx"
+      ],
+      "patterns": [
+        "urlInspectionTimeWarning()",
+        "URL SHA-256",
+        "Copy Hash",
+        "Duration",
+        "copyHash",
+        "result.sha256"
+      ],
+      "reason": "The Website URL page must show its slow-check warning, URL SHA-256, duration, copy action and report links."
+    },
+    {
+      "name": "auto-hash-slow-warning",
+      "files": [
+        "desktop/src/virusTotalAuto.ts"
+      ],
+      "patterns": [
+        "autoHashTimeWarning",
+        "Automatic VirusTotal hash checks can take a while"
+      ],
+      "reason": "Automatic VirusTotal hash checks must warn that they can take a while."
+    },
+    {
+      "name": "manual-vt-slow-warnings",
+      "files": [
+        "desktop/src/pages/Scan.tsx"
+      ],
+      "patterns": [
+        "autoHashTimeWarning()",
+        "VirusTotal file lookups and uploads can take a while",
+        "Folder checks send files one at a time and can take a while"
+      ],
+      "reason": "Manual VirusTotal file/folder checks and the automatic hash card must warn that they can take a while."
+    },
+    {
+      "name": "vt-result-hash-copy-open",
+      "files": [
+        "desktop/src/pages/Scan.tsx",
+        "desktop/src/pages/Results.tsx"
+      ],
+      "patterns": [
+        "Copy Hash",
+        "View on VirusTotal",
+        "Duration",
+        "SHA-256"
+      ],
+      "reason": "Manual, folder and automatic VirusTotal results must expose SHA-256, duration, copy hash and report links."
+    },
+    {
+      "name": "urlscan-log-core-axis",
+      "files": [
+        "crates/linux-defender-core/src/logs.rs"
+      ],
+      "patterns": [
+        "\"virustotal\" | \"urlscan\"",
+        "URLSCAN LOG"
+      ],
+      "reason": "Core log retention and UI detail headings must recognize urlscan entries alongside VirusTotal."
     }
   ]
 }

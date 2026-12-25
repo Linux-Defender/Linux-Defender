@@ -399,6 +399,9 @@ fn url_submission_polls_the_analysis_and_reports_url_engine_detections() {
 
     assert_eq!(result.status, VTScanStatus::Detected);
     assert_eq!(result.url, url);
+    assert_eq!(result.sha256, linux_defender_core::common::sha256_hex(url));
+    assert_eq!(result.sha256.len(), 64);
+    assert!(result.duration >= 0.0);
     assert_eq!(result.detections, 2);
     assert_eq!(result.total_engines, 7);
     assert_eq!(result.detection_details.len(), 2);
@@ -491,6 +494,25 @@ fn url_submission_rejects_credentials_and_non_web_schemes_before_network() {
 }
 
 #[test]
+fn url_error_hash_uses_the_normalized_url() {
+    let fake = Arc::new(FakeHttp::scripted(vec![json_response(429, "{}")]));
+    let client =
+        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+    let raw = "HTTPS://Example.ORG:443/path?campaign=demo";
+    let normalized = "https://example.org/path?campaign=demo";
+
+    let result = client.scan_url(raw, &AtomicBool::new(false));
+
+    assert_eq!(result.status, VTScanStatus::RateLimited);
+    assert_eq!(result.url, normalized);
+    assert_eq!(
+        result.sha256,
+        linux_defender_core::common::sha256_hex(normalized)
+    );
+    assert!(result.duration >= 0.0);
+}
+
+#[test]
 fn lookup_only_reports_unknown_files_without_uploading_them() {
     let fake = Arc::new(FakeHttp::scripted(vec![json_response(404, "{}")]));
     let client =
@@ -501,6 +523,11 @@ fn lookup_only_reports_unknown_files_without_uploading_them() {
     let result = client.scan_file(path.to_str().unwrap(), &AtomicBool::new(false));
 
     assert_eq!(result.status, VTScanStatus::NotFound);
+    assert_eq!(result.sha256.len(), 64);
+    assert_eq!(
+        result.permalink.as_deref(),
+        Some(format!("https://www.virustotal.com/gui/file/{}", result.sha256).as_str())
+    );
     let requests = fake.requests();
     assert_eq!(requests.len(), 1);
     assert!(matches!(requests[0].body, HttpBody::Empty));
