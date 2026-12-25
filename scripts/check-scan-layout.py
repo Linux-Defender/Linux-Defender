@@ -7,9 +7,10 @@ because nothing stated the expectation. This gate states it: inside the Files
 panel the Scan overview card comes first, the action row precedes the result,
 and both stay above the reference cards; the opt-in automatic VirusTotal hash
 check setting lives with those post-scan reference cards instead of pushing the
-result down; every scan action must carry visible text. A finished scan must
-also focus and scroll the Latest scan card into view without moving it from
-that accepted place.
+result down and uses the same Automatic hash check wording, wait note, slow
+warning and VirusTotal preferences shortcut as Preferences; every scan action
+must carry visible text. A finished scan must also focus and scroll the Latest
+scan card into view without moving it from that accepted place.
 """
 from __future__ import annotations
 
@@ -62,6 +63,19 @@ def main() -> int:
             "the automatic VirusTotal hash check card must sit below the Latest scan result "
             "and directly above the post-scan reference cards, not between the action row and the result"
         )
+    if auto_card >= 0:
+        auto_end = page.find("</section>", auto_card)
+        auto_block = page[auto_card:auto_end] if auto_end >= 0 else ""
+        card_markers = (
+            ('className="button scan-auto-preferences"', "link to VirusTotal preferences"),
+            ('onClick={() => navigate("preferences", { section: "virustotal" })}', "link to VirusTotal preferences"),
+            ('_("Automatic hash check")', "label the toggle Automatic hash check, matching Preferences"),
+            ("autoHashWaitNote()", "explain that every scan waits for the hash check"),
+            ("autoHashTimeWarning()", "warn that automatic hash checks can take a while"),
+        )
+        for needle, description in card_markers:
+            if needle not in auto_block:
+                failures.append(f"the automatic hash check card must {description}")
 
     # The summary belongs directly under On this page, above the mode tabs, so
     # Files & Folders / Website URL live beneath Scan overview like the other

@@ -14,18 +14,18 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 2131 translated messages. | 173 |
-| es | 2131 translated messages. | 174 |
-| et | 2131 translated messages. | 76 |
-| fr | 2131 translated messages. | 174 |
-| hu | 2131 translated messages. | 174 |
-| it | 2131 translated messages. | 174 |
+| de | 2131 translated messages. | 175 |
+| es | 2131 translated messages. | 176 |
+| et | 2131 translated messages. | 78 |
+| fr | 2131 translated messages. | 176 |
+| hu | 2131 translated messages. | 176 |
+| it | 2131 translated messages. | 176 |
 | ja (draft, not shipped) | 1399 translated messages, 732 untranslated messages. | n/a |
-| nb | 2131 translated messages. | 174 |
-| pt_BR | 2131 translated messages. | 174 |
-| vi | 2131 translated messages. | 181 |
-| zh_CN | 2131 translated messages. | 174 |
-| sv | 2131 translated messages. | 81 |
+| nb | 2131 translated messages. | 176 |
+| pt_BR | 2131 translated messages. | 176 |
+| vi | 2131 translated messages. | 183 |
+| zh_CN | 2131 translated messages. | 176 |
+| sv | 2131 translated messages. | 83 |
 
 ## de
 
@@ -69,7 +69,7 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 133 more
+- … 135 more
 
 ## es
 
@@ -113,7 +113,7 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 134 more
+- … 136 more
 
 ## et
 
@@ -157,7 +157,7 @@ expected state, not a gap in a shipped language.
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
 - `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
 - `Practical answers for scanning, detections, performance, and external drives.`
-- … 36 more
+- … 38 more
 
 ## fr
 
@@ -201,7 +201,7 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 134 more
+- … 136 more
 
 ## hu
 
@@ -245,7 +245,7 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 134 more
+- … 136 more
 
 ## it
 
@@ -289,7 +289,7 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 134 more
+- … 136 more
 
 ## nb
 
@@ -333,7 +333,7 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 134 more
+- … 136 more
 
 ## pt_BR
 
@@ -377,7 +377,7 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 134 more
+- … 136 more
 
 ## vi
 
@@ -421,7 +421,7 @@ expected state, not a gap in a shipped language.
 - `Connection error. Please check your network connection.`
 - `Connection timed out. Please check your network connection.`
 - `Contributor Covenant 2.1 and its enforcement process.`
-- … 141 more
+- … 143 more
 
 ## zh_CN
 
@@ -465,7 +465,7 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 134 more
+- … 136 more
 
 ## sv
 
@@ -509,7 +509,7 @@ expected state, not a gap in a shipped language.
 - `No scanned files needed an automatic hash check.`
 - `One starting point for every Linux desktop and package format.`
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
-- … 41 more
+- … 43 more
 
 ## Draft catalogs
 

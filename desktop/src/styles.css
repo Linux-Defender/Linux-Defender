@@ -3998,6 +3998,18 @@ pre.notice {
   margin: 0 0 12px;
   padding: 10px 12px;
 }
+.scan-auto-hash-card .scan-after-head {
+  flex-wrap: wrap;
+}
+.scan-auto-hash-card .scan-after-head .row-copy {
+  flex: 1 1 220px;
+}
+.scan-auto-preferences {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  min-height: 30px;
+  padding: 4px 10px;
+}
 .scan-auto-hash-card .setting-row {
   min-height: 0;
   padding: 8px 10px;

@@ -10,16 +10,19 @@ import {
   autoHashStatusLabel,
   autoHashSummaryText,
   autoHashTimeWarning,
+  autoHashWaitNote,
   parseVTAutoSummary,
 } from "../src/virusTotalAuto";
 
 describe("automatic VirusTotal summaries", () => {
-  test("slow-check warning names automatic checks and the wait behavior", () => {
+  test("slow-check warning and wait note name the one automatic hash setting", () => {
     const warning = autoHashTimeWarning();
     expect(warning).toContain("take a while");
     expect(warning).toContain("VirusTotal");
     expect(warning).toContain("slow network");
+    expect(warning).toContain("When Automatic hash check is enabled");
     expect(warning).toContain("completes or is cancelled");
+    expect(autoHashWaitNote()).toBe("When enabled, every scan waits for the hash check before finishing.");
   });
   test("parses adaptive counts, skip reasons and file results", () => {
     const parsed = parseVTAutoSummary({

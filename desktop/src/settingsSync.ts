@@ -1,7 +1,7 @@
 /** Keep the same saved preference in sync across pages that stay mounted. */
 export const SETTINGS_CHANGED_EVENT = "linux-defender-settings-changed";
 
-export type SettingChangeOrigin = "audit" | "overview" | "preferences";
+export type SettingChangeOrigin = "audit" | "overview" | "preferences" | "scan";
 
 type SettingChangeDetail = {
   key: string;
@@ -28,7 +28,7 @@ export function onSettingChange(
     if (!(event instanceof CustomEvent)) return;
     const detail = event.detail as Partial<SettingChangeDetail> | null;
     if (detail?.key !== key) return;
-    if (detail.origin !== "audit" && detail.origin !== "overview" && detail.origin !== "preferences") return;
+    if (detail.origin !== "audit" && detail.origin !== "overview" && detail.origin !== "preferences" && detail.origin !== "scan") return;
     handler(detail.value, detail.origin);
   };
   window.addEventListener(SETTINGS_CHANGED_EVENT, listener);

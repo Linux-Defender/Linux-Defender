@@ -680,7 +680,11 @@
           "autoHashTimeWarning",
           "Copy Hash",
           "VirusTotal file lookups and uploads can take a while",
-          "Folder checks send files one at a time and can take a while"
+          "Folder checks send files one at a time and can take a while",
+          "VIRUSTOTAL_AUTO_HASH_CHECK_SETTING",
+          "autoHashWaitNote",
+          "VirusTotal preferences",
+          "same option is on the Scan page"
         ],
         "site": [
           "Automatic VirusTotal hash check",
@@ -692,7 +696,9 @@
           "audit_limited_scan",
           "take a while",
           "Copy Hash",
-          "URLSCAN LOG"
+          "URLSCAN LOG",
+          "VirusTotal preferences",
+          "**Automatic hash check** switch"
         ],
         "docs": [
           "Adaptive checks",
@@ -701,7 +707,9 @@
           "settingsSync.ts",
           "shutdown_after: false",
           "Copy Hash",
-          "URLSCAN LOG"
+          "URLSCAN LOG",
+          "VirusTotal preferences",
+          "same option is on the Scan page"
         ]
       }
     },

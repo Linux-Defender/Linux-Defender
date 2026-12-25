@@ -11,7 +11,8 @@ import { resultStore } from "../resultStore";
 import { missingScannerTool, type ScannerStatus } from "../scannerTool";
 import { formatScanOutput } from "../scanOutput";
 // Shared with the Preferences page so one shut-down choice drives both places.
-import { SHUTDOWN_AFTER_SCAN_SETTING } from "../settingsKeys";
+import { SHUTDOWN_AFTER_SCAN_SETTING, VIRUSTOTAL_AUTO_HASH_CHECK_SETTING } from "../settingsKeys";
+import { announceSettingChange, onSettingChange } from "../settingsSync";
 import { scanLogChunks } from "../scanLog";
 import { ScanLogViewport } from "../ScanLogViewport";
 import { virusTotalActionState, type VirusTotalTargetCheck } from "../virusTotalTarget";
@@ -22,6 +23,7 @@ import {
   autoHashStatusLabel,
   autoHashSummaryText,
   autoHashTimeWarning,
+  autoHashWaitNote,
   parseVTAutoSummary,
   type VTAutoSummary,
 } from "../virusTotalAuto";
@@ -606,10 +608,16 @@ export default function Scan({ active = true }: { active?: boolean }) {
       .then((settings) => {
         if (!active) return;
         if (typeof settings[SHUTDOWN_AFTER_SCAN_SETTING] === "boolean") setShutdownAfterScan(settings[SHUTDOWN_AFTER_SCAN_SETTING] as boolean);
-        if (typeof settings.virustotal_auto_hash_check === "boolean") setAutoHashEnabled(settings.virustotal_auto_hash_check);
+        if (typeof settings[VIRUSTOTAL_AUTO_HASH_CHECK_SETTING] === "boolean") setAutoHashEnabled(settings[VIRUSTOTAL_AUTO_HASH_CHECK_SETTING]);
       })
       .catch(() => undefined);
-    return () => { active = false; };
+    const stop = onSettingChange(VIRUSTOTAL_AUTO_HASH_CHECK_SETTING, (value, origin) => {
+      if (origin !== "scan" && typeof value === "boolean") setAutoHashEnabled(value);
+    });
+    return () => {
+      active = false;
+      stop();
+    };
   }, []);
   const chooseShutdownAfterScan = useCallback((next: boolean) => {
     setShutdownAfterScan(next);
@@ -625,10 +633,12 @@ export default function Scan({ active = true }: { active?: boolean }) {
   }, []);
   const chooseAutoHash = useCallback((next: boolean) => {
     setAutoHashEnabled(next);
-    void request<Record<string, unknown>>("settings.update", { virustotal_auto_hash_check: next })
+    void request<Record<string, unknown>>("settings.update", { [VIRUSTOTAL_AUTO_HASH_CHECK_SETTING]: next })
       .then((saved) => {
-        const stored = saved !== null && typeof saved === "object" ? saved.virustotal_auto_hash_check : undefined;
-        if (typeof stored === "boolean" && stored !== next) setAutoHashEnabled(stored);
+        const stored = saved !== null && typeof saved === "object" ? saved[VIRUSTOTAL_AUTO_HASH_CHECK_SETTING] : undefined;
+        const durable = typeof stored === "boolean" ? stored : next;
+        if (durable !== next) setAutoHashEnabled(durable);
+        announceSettingChange(VIRUSTOTAL_AUTO_HASH_CHECK_SETTING, durable, "scan");
       })
       .catch((reason: unknown) => {
         setAutoHashEnabled((current) => current === next ? !next : current);
@@ -1087,12 +1097,13 @@ export default function Scan({ active = true }: { active?: boolean }) {
           <strong id="scan-auto-hash-title">{_("Automatic VirusTotal hash check")}</strong>
           <p className="muted">{_("After a completed scan, check every eligible file hash with VirusTotal using the active profile's limits and exclusions. Hash-only: files are never uploaded. Skipped files are counted in the result.")}</p>
         </div>
+        <button className="button scan-auto-preferences" type="button" onClick={() => navigate("preferences", { section: "virustotal" })}>{_("VirusTotal preferences")}</button>
       </div>
       <p className="notice warning" role="note">{autoHashTimeWarning()}</p>
       <label className="setting-row scan-after-toggle">
         <span className="row-copy">
-          {_("Wait for the hash check before finishing")}
-          <small>{_("When enabled, the scan completes only after its hash check finishes.")}</small>
+          {_("Automatic hash check")}
+          <small>{autoHashWaitNote()}</small>
         </span>
         <span className="switch-control"><input type="checkbox" aria-labelledby="scan-auto-hash-title" checked={autoHashEnabled} disabled={scanning} onChange={(event) => chooseAutoHash(event.target.checked)} /></span>
       </label>

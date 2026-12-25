@@ -302,12 +302,17 @@ export function autoHashForScan(
   return null;
 }
 
-/** Slow-check guidance shown beside the automatic hash check and wait toggle. */
+/** Slow-check guidance shown in both Scan and Preferences beside the automatic hash check. */
 export function autoHashTimeWarning(): string {
   return _(
     // Translators: "VirusTotal" is a product name; keep it unchanged. The em dash is a prose break.
-    "Automatic VirusTotal hash checks can take a while — especially with many eligible files or a slow network. When waiting is enabled, the scan finishes only after the check completes or is cancelled.",
+    "Automatic VirusTotal hash checks can take a while — especially with many eligible files or a slow network. When Automatic hash check is enabled, the scan finishes only after the check completes or is cancelled.",
   );
+}
+
+/** Shared explanation of the waiting behavior that accompanies the one saved setting. */
+export function autoHashWaitNote(): string {
+  return _("When enabled, every scan waits for the hash check before finishing.");
 }
 
 export function autoHashNeedsSetup(summary: VTAutoSummary | null): boolean {

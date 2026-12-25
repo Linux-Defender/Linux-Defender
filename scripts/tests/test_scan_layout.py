@@ -103,6 +103,42 @@ class ScanLayout(unittest.TestCase):
         self.rewrite(change)
         self.assert_rejected("must sit below the Latest scan result and directly above the post-scan reference cards")
 
+    def test_auto_hash_card_without_preferences_shortcut_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            button = re.search(r'\n        <button className="button scan-auto-preferences".*?</button>', text, re.S)
+            assert button, "the preferences shortcut is gone"
+            return text.replace(button.group(0), "", 1)
+
+        self.rewrite(change)
+        self.assert_rejected("link to VirusTotal preferences")
+
+    def test_auto_hash_card_with_misleading_wait_toggle_label_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            needle = '{_("Automatic hash check")}\n          <small>{autoHashWaitNote()}</small>'
+            assert needle in text
+            return text.replace(needle, '{_("Wait for the hash check before finishing")}\n          <small>{autoHashWaitNote()}</small>', 1)
+
+        self.rewrite(change)
+        self.assert_rejected("label the toggle Automatic hash check")
+
+    def test_auto_hash_card_without_wait_explanation_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            needle = "<small>{autoHashWaitNote()}</small>"
+            assert needle in text
+            return text.replace(needle, "<small>{}</small>", 1)
+
+        self.rewrite(change)
+        self.assert_rejected("explain that every scan waits for the hash check")
+
+    def test_auto_hash_card_without_slow_warning_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            needle = '<p className="notice warning" role="note">{autoHashTimeWarning()}</p>'
+            assert needle in text
+            return text.replace(needle, "", 1)
+
+        self.rewrite(change)
+        self.assert_rejected("warn that automatic hash checks can take a while")
+
     def test_scan_overview_below_a_notice_is_rejected(self) -> None:
         def change(text: str) -> str:
             notice = next(line for line in text.splitlines() if line.strip().startswith("{notice && <div"))

@@ -6,6 +6,30 @@ Date: 2026-12-25. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-25, for the next model)
 
+### Update 2026-12-25 (Unified Automatic hash check across Scan and Preferences)
+
+- `desktop/src/settingsKeys.ts` now names `VIRUSTOTAL_AUTO_HASH_CHECK_SETTING` and
+  `desktop/src/settingsSync.ts` accepts the `scan` origin, so the Scan page and
+  Preferences → VirusTotal → Behavior edit the same saved setting and stay synchronized.
+  Scan's compact post-scan card labels the switch **Automatic hash check**, shows the shared
+  wait note (`autoHashWaitNote()`: **When enabled, every scan waits for the hash check before
+  finishing.**), the shared slow-check warning (`autoHashTimeWarning()`), and a
+  **VirusTotal preferences** shortcut that opens Preferences → VirusTotal. Preferences shows
+  the same wait note and warning and says **The same option is on the Scan page.** No second
+  wait boolean or duplicate behavior was added; the scan still waits whenever the one setting
+  is enabled.
+- Guarded by updated `desktop/tests/{settingsSync,virusTotalAuto}.test.ts`, a new Playwright
+  flow (73 total) checking defaults, shared wording, bidirectional sync and the Scan shortcut,
+  `scripts/check-scan-layout.py` with four new negative mutation tests, adaptive and
+  cross-layer contracts, UI inventory, live site guides/reference plus MDX mirrors, feature
+  copy and catalogs at 2,131 messages (Japanese draft 1,399/2,131). Proof: 214 Bun tests
+  (699 expects/43 files), 73 Playwright flows, 56 desktop/34 website axe runs, website
+  check/build (51 pages), translation/POT checks, 14/14 screenshot recapture with refreshed
+  `screenshots/verified.json` (shipped images/manifest/AppStream pins unchanged), full static
+  and deep audit. `v0.8.1` remains latest; no tag. Boundary unchanged: no live
+  privileged/Polkit action, package install, service change, desktop/tray click, external
+  submission, store upload or real malware sample.
+
 ### Update 2026-12-25 (Clear CodeQL duplicate-key alert #883)
 
 - `scripts/tests/test_url_inspection_boundary.py` had a duplicate `desktop/src/pages/Scan.tsx` key in its fixture dictionary; the earlier provider-key block was dropped at runtime. Removed the duplicate while keeping the later complete entry and added an AST guard test rejecting duplicate string keys in this file. Proof: 16 boundary tests, `check-url-inspection-boundary.py`, full static/pre-push audit and the follow-up `check-code-scanning.py` run. `v0.8.1` remains latest; no tag. Boundary unchanged: no live external submission, malware sample, privileged/Polkit action, package install, service change, desktop/tray click or store upload was run.
@@ -91,7 +115,7 @@ Date: 2026-12-25. Scope: the whole Linux Defender workspace — Rust core, Tauri
   outcomes.
 - `desktop/src/pages/Scan.tsx` moves the **Automatic VirusTotal hash check**
   card to a full-width post-scan card below **Latest scan** and **Details**,
-  directly above `.scan-after-grid`, explains **Wait for the hash check before finishing**,
+  directly above `.scan-after-grid`, explains that every scan waits for the hash check,
   and moves the hash phase into `ScanProgressPanel`. Latest scan separates the
   local badge from the automatic badge, whose completed clean label is now
   **No detections** with `VirusTotal checked N file hash(es): no detections; M

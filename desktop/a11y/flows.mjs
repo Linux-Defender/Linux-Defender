@@ -152,6 +152,8 @@ describe("scan", () => {
     assert.match(toggleCard, /Hash-only: files are never uploaded/);
     assert.match(toggleCard, /active profile's limits and exclusions/);
     assert.match(toggleCard, /Automatic VirusTotal hash checks can take a while/);
+    assert.match(toggleCard, /When enabled, every scan waits for the hash check before finishing\./);
+    assert.equal(await app.page.locator(".scan-auto-hash-card").getByRole("button", { name: "VirusTotal preferences" }).count(), 1);
     await app.page.getByRole("button", { name: "Add Folders" }).click();
     await app.page.getByRole("button", { name: "Start Scan" }).click();
     await app.page.locator("#latest-scan-title").waitFor();
@@ -201,6 +203,53 @@ describe("scan", () => {
     await statisticsLatest.getByText("Detections found", { exact: true }).waitFor();
     assert.match(await statisticsLatest.innerText(), /VirusTotal reported detections for 1 file hash/);
     assert.equal(await statisticsLatest.getByRole("button", { name: "View Results" }).count(), 1);
+    await app.close();
+  });
+
+  test("automatic hash check stays synced between Scan and Preferences with the same warning", async () => {
+    const app = await openApp();
+    await nav(app.page, "Scan (Ctrl+1)");
+    const scanCard = app.page.locator(".scan-auto-hash-card");
+    const scanToggle = scanCard.locator('input[type="checkbox"]');
+    await scanToggle.waitFor();
+    assert.equal(await scanToggle.isChecked(), false, "automatic hash checks start off by default");
+    const scanText = await scanCard.innerText();
+    assert.match(scanText, /Automatic hash check/);
+    assert.match(scanText, /When enabled, every scan waits for the hash check before finishing\./);
+    assert.match(scanText, /Automatic VirusTotal hash checks can take a while/);
+    assert.equal(await scanCard.getByRole("button", { name: "VirusTotal preferences" }).count(), 1);
+
+    await nav(app.page, "Preferences");
+    await choosePreferencesCategory(app.page, "VirusTotal");
+    const preferencesPage = app.page.locator('section.content-page[data-page="preferences"]:not([hidden])');
+    const prefToggle = preferencesPage.locator(".setting-row")
+      .filter({ hasText: "Automatic hash check" })
+      .locator('input[type="checkbox"]');
+    await prefToggle.waitFor();
+    assert.equal(await prefToggle.isChecked(), false);
+    const prefText = await preferencesPage.innerText();
+    assert.match(prefText, /When enabled, every scan waits for the hash check before finishing\./);
+    assert.match(prefText, /Automatic VirusTotal hash checks can take a while/);
+    assert.match(prefText, /The same option is on the Scan page\./);
+
+    await prefToggle.check();
+    await app.page.waitForFunction(() => (window.__ipcCalls ?? []).some((call) =>
+      call.action === "settings.update" && call.args.virustotal_auto_hash_check === true));
+    await nav(app.page, "Scan (Ctrl+1)");
+    assert.equal(await scanToggle.isChecked(), true, "Preferences updates the mounted Scan toggle");
+
+    await scanCard.getByRole("button", { name: "VirusTotal preferences" }).click();
+    await preferencesPage.waitFor();
+    await preferencesPage.locator('.preferences-navigation button[aria-current="page"]').filter({ hasText: "VirusTotal" }).waitFor();
+    assert.equal(await prefToggle.isChecked(), true, "the shortcut opens the same saved toggle");
+
+    await nav(app.page, "Scan (Ctrl+1)");
+    await scanToggle.uncheck();
+    await app.page.waitForFunction(() => (window.__ipcCalls ?? []).some((call) =>
+      call.action === "settings.update" && call.args.virustotal_auto_hash_check === false));
+    await nav(app.page, "Preferences");
+    await choosePreferencesCategory(app.page, "VirusTotal");
+    assert.equal(await prefToggle.isChecked(), false, "Scan updates the mounted Preferences toggle");
     await app.close();
   });
 

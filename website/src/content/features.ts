@@ -38,7 +38,7 @@ export const features: Feature[] = [
       "One confirmation runs both VirusTotal and urlscan when both keys exist",
       "SHA-256 hashes, copy actions, durations, and direct report links on results",
       "urlscan visibility selection, partial missing-key guidance, and slow-check warnings",
-      "Opt-in automatic file-hash checks with adaptive limits and per-file details",
+      "Opt-in automatic file-hash checks with adaptive limits, one shared Scan/Preferences switch, and per-file details",
     ],
     highlight: true,
   },

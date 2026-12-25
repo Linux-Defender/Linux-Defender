@@ -98,7 +98,10 @@ accessibility work while adopting safe upstream ideas additively.
   the **Automatic VirusTotal hash check** card sits full-width directly below Latest scan and
   Details and directly above `.scan-after-grid` with the Shut Down When Done and Full System
   Check cards (never between the actions and the result it would push down; outside the grid
-  so it never inherits a stretched row height). Latest scan shows the local verdict badge and a separate
+  so it never inherits a stretched row height). Its **Automatic hash check** switch is the same
+  saved setting as Preferences → VirusTotal → Behavior, explains that every scan waits for the
+  hash check before finishing, warns that checks can take a while, and carries a
+  **VirusTotal preferences** shortcut. Latest scan shows the local verdict badge and a separate
   automatic hash badge (`No detections`, `Detections found`, `Not found on VirusTotal`, `Pending`,
   `Completed with errors`, `Skipped — no key`, etc.) with a summary that names VirusTotal.
   **No detections** is green only when checked results are clean; not-found is neutral alone
@@ -323,6 +326,10 @@ accessibility work while adopting safe upstream ideas additively.
   description, masked status, Refresh
   and Get/Save/Delete key actions, with provider-specific Behavior, Request Limits,
   Information and delete-confirmation copy preserved. VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces.
+  The **Automatic hash check** row under VirusTotal → Behavior uses the same saved
+  switch as the Scan page, shows the same wait explanation and slow-check warning,
+  and notes that the same option is on the Scan page; both mounted views stay in sync
+  through `settingsSync.ts`.
   **YARA Rules** leads with the optional YARA-X card (enable/disable,
   Core/Extended/Full package choice, weekly-update note, and the **Rules**
   group with status/skipped-rule count and **Update Rules Now**). The

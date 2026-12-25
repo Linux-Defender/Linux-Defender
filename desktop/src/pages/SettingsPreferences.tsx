@@ -9,7 +9,8 @@ import { SUGGESTED_YARA_SOURCES, YARA_EXAMPLE_RULES } from "../suggestedYara";
 import { Modal } from "../Modal";
 import { NumberStepper } from "../NumberStepper";
 import { applyTheme, BUILTIN_THEMES, setSystemAccentEnabled, themeKeepsOwnAccent, type ThemesResponse } from "../theme";
-import { AUDIT_LIMITED_SCAN_SETTING } from "../settingsKeys";
+import { AUDIT_LIMITED_SCAN_SETTING, VIRUSTOTAL_AUTO_HASH_CHECK_SETTING } from "../settingsKeys";
+import { autoHashTimeWarning, autoHashWaitNote } from "../virusTotalAuto";
 type Settings = Record<string, unknown>;
 type SaveSetting = (key: string, value: unknown) => Promise<boolean>;
 type Integration = {
@@ -769,8 +770,11 @@ function VirusTotalPage({ settings, saveSetting }: { settings: Settings; saveSet
         </select>
       </Field>
       <Field label={_("Automatic hash check")} detail={_("After a completed scan, check every eligible file hash with VirusTotal, including Quick Scan, custom targets, and custom profiles. Hash-only: files are never uploaded. Requires a configured key.")}>
-        <input type="checkbox" checked={valueBoolean(settings, "virustotal_auto_hash_check", false)} onChange={(event) => void saveSetting("virustotal_auto_hash_check", event.target.checked)} />
+        <input type="checkbox" checked={valueBoolean(settings, VIRUSTOTAL_AUTO_HASH_CHECK_SETTING, false)} onChange={(event) => void saveSetting(VIRUSTOTAL_AUTO_HASH_CHECK_SETTING, event.target.checked)} />
       </Field>
+      <p className="muted">{autoHashWaitNote()}</p>
+      <p className="notice warning" role="note">{autoHashTimeWarning()}</p>
+      <p className="muted">{_("The same option is on the Scan page.")}</p>
       <p className="muted">{_("Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.")}</p>
     </Section>
     <Section title={_("Request Limits")} description={_("The defaults match the free tier. Raise them if your API key allows more requests; 0 turns a limit off and leaves throttling to VirusTotal.")}>

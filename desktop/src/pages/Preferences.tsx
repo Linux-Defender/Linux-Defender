@@ -5,7 +5,7 @@ import { errorMessage } from "../errorMessage";
 import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { _ } from "../i18n";
-import { AUDIT_LIMITED_SCAN_SETTING } from "../settingsKeys";
+import { AUDIT_LIMITED_SCAN_SETTING, VIRUSTOTAL_AUTO_HASH_CHECK_SETTING } from "../settingsKeys";
 import { announceSettingChange, onSettingChange } from "../settingsSync";
 import ConfigPreferences, { type ConfigPreferencesHandle } from "./ConfigPreferences";
 import SettingsPreferences from "./SettingsPreferences";
@@ -173,6 +173,14 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
     if (settingsRef.current[AUDIT_LIMITED_SCAN_SETTING] === value) return;
     confirmedSettingsRef.current = { ...confirmedSettingsRef.current, [AUDIT_LIMITED_SCAN_SETTING]: value };
     settingsRef.current = { ...settingsRef.current, [AUDIT_LIMITED_SCAN_SETTING]: value };
+    setSettings(settingsRef.current);
+  }), []);
+
+  useEffect(() => onSettingChange(VIRUSTOTAL_AUTO_HASH_CHECK_SETTING, (value, origin) => {
+    if (origin === "preferences" || typeof value !== "boolean") return;
+    if (settingsRef.current[VIRUSTOTAL_AUTO_HASH_CHECK_SETTING] === value) return;
+    confirmedSettingsRef.current = { ...confirmedSettingsRef.current, [VIRUSTOTAL_AUTO_HASH_CHECK_SETTING]: value };
+    settingsRef.current = { ...settingsRef.current, [VIRUSTOTAL_AUTO_HASH_CHECK_SETTING]: value };
     setSettings(settingsRef.current);
   }), []);
 
