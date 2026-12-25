@@ -81,4 +81,95 @@ describe("automatic VirusTotal summaries", () => {
     expect(autoHashStatusLabel(empty)).toBe("No eligible files");
     expect(autoHashSummaryText(empty)).toContain("No eligible scanned files");
   });
+
+  test("states a clean completed hash check as a no-detections result", () => {
+    const clean = parseVTAutoSummary({
+      enabled: true,
+      skipped: false,
+      checked: 2,
+      eligible_files: 2,
+      skipped_files: 0,
+      skipped_reasons: {},
+      results: [
+        { status: "clean", file_path: "/home/user/a.txt", detections: 0, total_engines: 60 },
+        { status: "clean", file_path: "/home/user/b.txt", detections: 0, total_engines: 60 },
+      ],
+    })!;
+    expect(autoHashStatusKind(clean)).toBe("success");
+    expect(autoHashStatusLabel(clean)).toBe("No detections");
+    expect(autoHashSummaryText(clean)).toBe("VirusTotal checked 2 file hashes: no detections; 0 skipped.");
+  });
+
+  test("never reads not-found, pending, unknown or malformed detection results as clean", () => {
+    const notFound = parseVTAutoSummary({
+      enabled: true,
+      skipped: false,
+      checked: 2,
+      eligible_files: 2,
+      skipped_files: 1,
+      skipped_reasons: { empty: 1 },
+      results: [
+        { status: "not_found", file_path: "/home/user/a.txt", detections: 0 },
+        { status: "not_found", file_path: "/home/user/b.txt", detections: 0 },
+      ],
+    })!;
+    expect(autoHashStatusKind(notFound)).toBe("info");
+    expect(autoHashStatusLabel(notFound)).toBe("Not found on VirusTotal");
+    expect(autoHashSummaryText(notFound)).toBe("VirusTotal checked 2 file hashes: 2 not found, 0 clean; 1 skipped.");
+
+    const mixed = parseVTAutoSummary({
+      enabled: true,
+      skipped: false,
+      checked: 2,
+      eligible_files: 2,
+      skipped_files: 0,
+      skipped_reasons: {},
+      results: [
+        { status: "clean", file_path: "/home/user/a.txt", detections: 0 },
+        { status: "not_found", file_path: "/home/user/b.txt", detections: 0 },
+      ],
+    })!;
+    expect(autoHashStatusKind(mixed)).toBe("warning");
+    expect(autoHashStatusLabel(mixed)).toBe("Not found on VirusTotal");
+    expect(autoHashSummaryText(mixed)).toBe("VirusTotal checked 2 file hashes: 1 not found, 1 clean; 0 skipped.");
+
+    const pending = parseVTAutoSummary({
+      enabled: true,
+      skipped: false,
+      checked: 1,
+      eligible_files: 1,
+      skipped_files: 0,
+      skipped_reasons: {},
+      results: [{ status: "pending", file_path: "/home/user/a.txt", detections: 0 }],
+    })!;
+    expect(autoHashStatusKind(pending)).toBe("info");
+    expect(autoHashStatusLabel(pending)).toBe("Pending");
+    expect(autoHashSummaryText(pending)).toBe("VirusTotal did not finish every file hash check; 0 skipped.");
+
+    const unknown = parseVTAutoSummary({
+      enabled: true,
+      skipped: false,
+      checked: 1,
+      eligible_files: 1,
+      skipped_files: 0,
+      skipped_reasons: {},
+      results: [{ status: "mystery", file_path: "/home/user/a.txt", detections: 0 }],
+    })!;
+    expect(autoHashStatusKind(unknown)).toBe("warning");
+    expect(autoHashStatusLabel(unknown)).toBe("Completed with errors");
+    expect(autoHashSummaryText(unknown)).toBe("VirusTotal hash check finished with 1 error");
+
+    const malformed = parseVTAutoSummary({
+      enabled: true,
+      skipped: false,
+      checked: 1,
+      eligible_files: 1,
+      skipped_files: 0,
+      skipped_reasons: {},
+      results: [{ status: "clean", file_path: "/home/user/a.bin", detections: 2 }],
+    })!;
+    expect(autoHashStatusKind(malformed)).toBe("warning");
+    expect(autoHashStatusLabel(malformed)).toBe("Detections found");
+    expect(autoHashSummaryText(malformed)).toMatch(/detections for 1 file hash/);
+  });
 });

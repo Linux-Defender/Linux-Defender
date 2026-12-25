@@ -126,10 +126,16 @@ export function autoHashStatusCounts(results: readonly VTAutoFileResult[]): VTAu
     detections: 0,
   };
   for (const result of results) {
-    counts.detections += nonNegativeNumber(result.detections);
+    const detections = nonNegativeNumber(result.detections);
+    counts.detections += detections;
+    // A reported detection always wins, even if a malformed payload used a
+    // different status; otherwise a green summary could hide it.
+    if (result.status === "detected" || detections > 0) {
+      counts.detected += 1;
+      continue;
+    }
     switch (result.status) {
       case "clean": counts.clean += 1; break;
-      case "detected": counts.detected += 1; break;
       case "not_found": counts.notFound += 1; break;
       case "error": counts.error += 1; break;
       case "pending": counts.pending += 1; break;
@@ -148,7 +154,12 @@ export function autoHashStatusKind(summary: VTAutoSummary): VTAutoStatusKind {
   if (summary.reason === "no_key" || summary.reason === "cancelled" || summary.cancelled) return "warning";
   const counts = autoHashStatusCounts(summary.results);
   if (counts.detected > 0) return "warning";
-  if (counts.error + counts.rateLimited + counts.tooLarge > 0) return "warning";
+  if (counts.error + counts.rateLimited + counts.tooLarge + counts.other > 0) return "warning";
+  // A file VirusTotal has no record of, or a still-pending result, is not a
+  // clean report. Keep it neutral (or warning when mixed with clean files),
+  // matching the manual VirusTotal/Pending presentation upstream #479.
+  if (counts.pending > 0) return "info";
+  if (counts.notFound > 0) return counts.clean > 0 ? "warning" : "info";
   if (summary.checked > 0) return "success";
   return "info";
 }
@@ -163,8 +174,10 @@ export function autoHashStatusLabel(summary: VTAutoSummary): string {
   if (summary.reason === "already_scheduled") return _("Already running");
   const counts = autoHashStatusCounts(summary.results);
   if (counts.detected > 0) return _("Detections found");
-  if (counts.error + counts.rateLimited + counts.tooLarge > 0) return _("Completed with errors");
-  if (summary.checked > 0) return _("Hash check complete");
+  if (counts.error + counts.rateLimited + counts.tooLarge + counts.other > 0) return _("Completed with errors");
+  if (counts.pending > 0) return _("Pending");
+  if (counts.notFound > 0) return _("Not found on VirusTotal");
+  if (summary.checked > 0) return _("No detections");
   if (summary.skipped_files > 0 || summary.truncated) return _("No eligible files");
   return _("Skipped");
 }
@@ -237,7 +250,7 @@ export function autoHashSummaryText(summary: VTAutoSummary): string {
       { count: counts.detected },
     )}${suffix}`;
   }
-  const errors = counts.error + counts.rateLimited + counts.tooLarge;
+  const errors = counts.error + counts.rateLimited + counts.tooLarge + counts.other;
   if (errors > 0) {
     return `${ngettext(
       "VirusTotal hash check finished with {count} error",
@@ -246,14 +259,32 @@ export function autoHashSummaryText(summary: VTAutoSummary): string {
       { count: errors },
     )}${suffix}`;
   }
+  if (counts.pending > 0) {
+    return `${_("VirusTotal did not finish every file hash check; {skipped} skipped.", {
+      skipped: summary.skipped_files,
+    })}${suffix}`;
+  }
+  if (counts.notFound > 0) {
+    return `${ngettext(
+      "VirusTotal checked {checked} file hash: {not_found} not found, {clean} clean; {skipped} skipped.",
+      "VirusTotal checked {checked} file hashes: {not_found} not found, {clean} clean; {skipped} skipped.",
+      summary.checked,
+      {
+        checked: summary.checked,
+        not_found: counts.notFound,
+        clean: counts.clean,
+        skipped: summary.skipped_files,
+      },
+    )}${suffix}`;
+  }
   if (summary.checked === 0) {
     return summary.skipped_files > 0 || summary.truncated
       ? _("No eligible scanned files were found for automatic hash checks.")
       : _("No scanned files needed an automatic hash check.");
   }
   return `${ngettext(
-    "VirusTotal checked {checked} file hash; {skipped} skipped",
-    "VirusTotal checked {checked} file hashes; {skipped} skipped",
+    "VirusTotal checked {checked} file hash: no detections; {skipped} skipped.",
+    "VirusTotal checked {checked} file hashes: no detections; {skipped} skipped.",
     summary.checked,
     { checked: summary.checked, skipped: summary.skipped_files },
   )}${suffix}`;

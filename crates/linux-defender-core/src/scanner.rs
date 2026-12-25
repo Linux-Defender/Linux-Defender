@@ -853,7 +853,7 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
             );
         }
     }
-    let value = serde_json::to_value(&aggregate).map_err(|error| error.to_string())?;
+    let mut value = serde_json::to_value(&aggregate).map_err(|error| error.to_string())?;
     if !request.self_test {
         // Register the opt-in VirusTotal follow-up before announcing completion
         // so a frontend duplicate call can see it and every scan path (UI, CLI,
@@ -867,10 +867,29 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
                 request.profile_id.clone(),
                 request.profile_name.clone(),
                 request.exclusions.clone(),
+                Arc::clone(&job.cancelled),
             );
         }
-        // Only after the verdict is safely recorded, so a power-off can never lose it.
-        crate::shutdown::after_scan(ctx, &aggregate, request.shutdown_after);
+        // When the opt-in hash check is enabled, finish the scan only after
+        // its helper pass completes (or is cancelled). Every scan path then
+        // reports one settled result, matching the headless wait below.
+        let auto_hash = crate::virustotal::wait_for_auto_hash(ctx, &id);
+        let mut shutdown_result = value.clone();
+        if auto_hash
+            .as_ref()
+            .is_some_and(crate::virustotal::auto_hash_reported_detections)
+        {
+            // Online detections keep an unattended machine awake just like a
+            // local finding, without relabeling the local ClamAV verdict.
+            shutdown_result["infected_count"] = json!(1);
+        }
+        // Only after the verdict is safely recorded, so a power-off can never lose it,
+        // and never after the user cancelled the in-flight hash check. Report
+        // the core's decision so the UI never claims a countdown the core
+        // withheld (online detection, cancellation or interrupted process).
+        let shutdown_requested = !job.cancelled.load(Ordering::Acquire)
+            && crate::shutdown::after_scan(ctx, &shutdown_result, request.shutdown_after);
+        value["shutdown_requested"] = json!(shutdown_requested);
         ctx.emit("scan-complete", json!({"id": id, "result": value}));
     }
     Ok(value)

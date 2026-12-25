@@ -1,6 +1,6 @@
 {
-  "ui_digest": "sha256:e82fbb0cf8eb74feffe84f660887ccf10c066fec525a2553b2719f6f75f4f0e7",
-  "ui_commit": "4805ef95a167f957243dddc534d22e94eed1179e",
-  "ui_commit_line": "4805ef95 2026-12-24",
-  "verified_epoch": 1798157796
+  "ui_digest": "sha256:d05c49617ad51c8fc923148b800a2e97c1093ffd42e598266a98706a0c68d9c3",
+  "ui_commit": "2ed481d6e5ce2949360e98f2b67879a2d7e126f9",
+  "ui_commit_line": "2ed481d6 2026-12-24",
+  "verified_epoch": 1798168591
 }

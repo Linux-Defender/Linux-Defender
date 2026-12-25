@@ -72,13 +72,13 @@ pub fn dry_run(settings: &Value) -> bool {
 }
 
 /// Called once a scan result has been recorded; asks for the power-off the
-/// user's settings allow.
+/// user's settings allow and returns whether the countdown was requested.
 ///
 /// A machine that is about to power off must not do it silently, so this only
 /// announces the request: the graphical app shows a cancellable countdown and
 /// calls [`power_off`] when the user lets it run out. Nothing here decides to
 /// shut down on its own, which is what makes an unattended scan safe.
-pub fn after_scan(ctx: &crate::Context, aggregate: &Value, per_run: Option<bool>) {
+pub fn after_scan(ctx: &crate::Context, aggregate: &Value, per_run: Option<bool>) -> bool {
     let settings = ctx.settings().unwrap_or(Value::Null);
     let scheduled = aggregate
         .get("scheduled")
@@ -92,13 +92,13 @@ pub fn after_scan(ctx: &crate::Context, aggregate: &Value, per_run: Option<bool>
     // count as unsafe rather than as zero: a partial "infected" result must
     // never power the machine off.
     let Some(threats) = recorded_threats(aggregate) else {
-        return;
+        return false;
     };
     if !requested(&settings, scheduled, verdict, threats, per_run) {
-        return;
+        return false;
     }
     if ctx.interrupted() {
-        return;
+        return false;
     }
     ctx.emit(
         "shutdown-requested",
@@ -110,6 +110,7 @@ pub fn after_scan(ctx: &crate::Context, aggregate: &Value, per_run: Option<bool>
             "dry_run": dry_run(&settings),
         }),
     );
+    true
 }
 
 /// Power the machine off after the user let the countdown run out.

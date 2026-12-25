@@ -89,11 +89,22 @@ accessibility work while adopting safe upstream ideas additively.
   target count, database state) directly below **On this page** and above the
   **Files & Folders** / **Website URL** tabs, before any notice, profile, or target
   controls; the tabs sit beneath the overview, then profile select, drag-and-drop targets,
-  progress panel, EICAR self-test, VirusTotal file/folder dialogs, system-check callout.
-  Keep the Latest scan summary above the shutdown and Full System Check cards;
-  the action row sits between the target list and those cards. Starting Quick Scan (or a
-  profile, dropped target, or overview shortcut) selects Files & Folders, and a finished
-  scan scrolls the Latest scan card into view once and focuses it without moving it.
+  progress panel (which names the automatic hash-check phase when an opted-in pass is
+  running), EICAR self-test, VirusTotal file/folder dialogs, system-check callout.
+  Keep the Latest scan summary directly below the action row and above the post-scan cards;
+  the **Automatic VirusTotal hash check** card sits full-width directly below Latest scan and
+  Details and directly above `.scan-after-grid` with the Shut Down When Done and Full System
+  Check cards (never between the actions and the result it would push down; outside the grid
+  so it never inherits a stretched row height). Latest scan shows the local verdict badge and a separate
+  automatic hash badge (`No detections`, `Detections found`, `Not found on VirusTotal`, `Pending`,
+  `Completed with errors`, `Skipped — no key`, etc.) with a summary that names VirusTotal.
+  **No detections** is green only when checked results are clean; not-found is neutral alone
+  or a warning when mixed with clean files, pending is neutral, unknown/error results warn,
+  and a malformed detection count never renders clean. The scan result carries the core's
+  authoritative `shutdown_requested` decision, so the Shut Down When Done card never claims
+  a countdown that online detections, cancellation or interruption withheld. Starting Quick Scan (or a profile, dropped target, or overview
+  shortcut) selects Files & Folders, and a finished scan scrolls the Latest scan card into
+  view once and focuses it without moving it.
   A Run EICAR Test result carries `self_test`, shows an **EICAR self-test** badge
   in Latest scan and Results, offers no quarantine or exclude actions, is never
   written to scan history, statistics, events or persisted result storage, and
@@ -148,7 +159,12 @@ accessibility work while adopting safe upstream ideas additively.
   available on the Scan page and in Preferences → VirusTotal → Behavior) reuses the active
   profile's recursion, hidden-file, symlink, size, exclusion and file-count rules, runs after UI,
   CLI, scheduled and device scans, skips ineligible files with counted reasons, and caps a pass at
-  100 files / 100 MiB per file / 512 MiB total without ever uploading contents. The opt-in bounded
+  100 files / 100 MiB per file / 512 MiB total without ever uploading contents. Every scan path
+  waits for an enabled pass before emitting `scan-complete`; the worker shares the job's
+  `Arc<AtomicBool>` cancellation flag, a cancelled hash check stops the pass and skips
+  shutdown, online detections block Shut Down When Done like a local finding without
+  relabeling the local verdict, and skipped/not-found/pending/error outcomes never appear
+  as a clean check. The opt-in bounded
   local audit scan (`audit_limited_scan`, non-recursive over `/etc`, `/home`, `/tmp`) stays
   default-off, visible in Preferences/Audit, and documented in the site reference.
 - **Audit** (`pages/Audit.tsx`): seven hardening categories, deep scans (Lynis,

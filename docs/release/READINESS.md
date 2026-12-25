@@ -6,6 +6,43 @@ Date: 2026-12-25. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-25, for the next model)
 
+### Update 2026-12-25 (Opted-in automatic hash checks finish before the scan does; clearer Scan card)
+
+- `crates/linux-defender-core/src/scanner.rs` now waits for the scheduled
+  automatic VirusTotal pass before emitting `scan-complete` on GUI, CLI,
+  scheduled and device scan paths, shares the scan job's cancellation flag with
+  the worker so Cancel stops the pass, skips shutdown after cancellation, and
+  blocks **Shut Down When Done** when an online detection is reported without
+  changing the local ClamAV verdict. `virustotal.rs` returns the settled
+  response from `wait_for_auto_hash`, emits `virustotal-auto-complete` before
+  releasing the waiter, exposes the detection check and returns the core's
+  authoritative `shutdown_requested` decision on the scan result; the worker
+  shares the scan job's `Arc<AtomicBool>` cancellation flag. A new scanner
+  integration test asserts the completion event ordering and both shutdown
+  outcomes.
+- `desktop/src/pages/Scan.tsx` moves the **Automatic VirusTotal hash check**
+  card to a full-width post-scan card below **Latest scan** and **Details**,
+  directly above `.scan-after-grid`, explains **Wait for the hash check before finishing**,
+  and moves the hash phase into `ScanProgressPanel`. Latest scan separates the
+  local badge from the automatic badge, whose completed clean label is now
+  **No detections** with `VirusTotal checked N file hash(es): no detections; M
+  skipped.` Not-found shows **Not found on VirusTotal** (neutral alone, warning
+  mixed with clean), pending shows **Pending**, unknown/error results show
+  **Completed with errors**, malformed detections never render clean, and
+  Results counts not-found/pending outcomes. The Shut Down When Done card uses
+  the core's `shutdown_requested` result field. `desktop/src/appIndex.ts`,
+  styles, Playwright flow assertions, layout guard/mutation tests, adaptive
+  guard, UI inventory, live site/MDX docs, scripts index, status, changelog and
+  ledgers are synced.
+- Proof: Rust fmt/clippy/workspace tests and the new scanner integration test;
+  desktop typecheck, 204 Bun tests (630 expects across 41 files), 68 Playwright
+  flows and 56 axe runs; screenshot recapture and freshness verification;
+  translation/POT/review checks and 2,109-message catalog regeneration
+  (Japanese draft 1,397/2,109); website check/build/axe; full static and deep
+  audit on the final tree. `v0.8.1` remains latest; no tag. Boundary unchanged: no live
+  external submission, real malware sample, privileged/Polkit action, package
+  install, service change, desktop/tray click or store upload.
+
 ### Update 2026-12-25 (ClamUI Dependabot PR review and tracker refresh)
 
 - The post-push `check-upstream-freshness.py` audit reported only

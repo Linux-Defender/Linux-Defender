@@ -86,6 +86,23 @@ class ScanLayout(unittest.TestCase):
         self.rewrite(change)
         self.assert_rejected("must read actions, then the latest result")
 
+    def test_auto_hash_card_above_the_result_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            card = re.search(
+                r'    <section className="preference-section scan-after-card scan-auto-hash-card".*?\n    </section>\n\n',
+                text,
+                re.S,
+            )
+            assert card, "the automatic hash check card is gone"
+            block = card.group(0)
+            text = text.replace(block, "", 1)
+            anchor = '    {result && <><section ref={latestScanRef}'
+            assert anchor in text
+            return text.replace(anchor, block + anchor, 1)
+
+        self.rewrite(change)
+        self.assert_rejected("must sit below the Latest scan result and directly above the post-scan reference cards")
+
     def test_scan_overview_below_a_notice_is_rejected(self) -> None:
         def change(text: str) -> str:
             notice = next(line for line in text.splitlines() if line.strip().startswith("{notice && <div"))

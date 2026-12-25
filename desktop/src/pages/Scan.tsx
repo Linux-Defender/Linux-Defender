@@ -30,7 +30,7 @@ import { errorMessage } from "../errorMessage";
 
 type Profile = { id: string; name: string; targets: string[]; exclusions: { paths?: string[]; patterns?: string[] }; is_default: boolean; description: string; options: Record<string, unknown> };
 type ExcludedRule = { rule: string; kind: string; count: number };
-type ScanResult = { id?: string; status: string; path?: string; stdout?: string; stderr?: string; exit_code?: number; scanned_files?: number; scanned_dirs?: number; infected_count?: number; infected_files?: string[]; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; excluded_count?: number; excluded_rules?: ExcludedRule[]; skipped_symlink_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; self_test?: boolean; per_target_results?: ScanResult[] };
+type ScanResult = { id?: string; status: string; path?: string; stdout?: string; stderr?: string; exit_code?: number; scanned_files?: number; scanned_dirs?: number; infected_count?: number; infected_files?: string[]; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; excluded_count?: number; excluded_rules?: ExcludedRule[]; skipped_symlink_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; self_test?: boolean; shutdown_requested?: boolean; per_target_results?: ScanResult[] };
 type StatusNotice = { kind: "success" | "warning" | "error" | "info"; message: string; detail?: string };
 type EventRecord = Record<string, unknown>;
 type ProgressEvent = ScanProgress & { id: string };
@@ -541,9 +541,15 @@ export default function Scan({ active = true }: { active?: boolean }) {
     setProgress({});
     // Keep the user's "After the Scan" choice for the next run; the card
     // reports what this run did instead of silently resetting the switch.
+    // The core's shutdown_requested is authoritative (it accounts for online
+    // hash detections, cancellation and interruption); fall back only for
+    // older/mocked results that do not carry it.
     const settled = scanResult.status === "clean" || scanResult.status === "infected";
     const threats = scanResult.infected_count ?? scanResult.threat_details?.length ?? 0;
-    setShutdownOutcome(!shutdownAfterScan ? null : settled && threats === 0 ? "powered_off" : "stayed_awake");
+    const startedCountdown = typeof scanResult.shutdown_requested === "boolean"
+      ? scanResult.shutdown_requested
+      : settled && threats === 0;
+    setShutdownOutcome(!shutdownAfterScan ? null : startedCountdown ? "powered_off" : "stayed_awake");
     // EICAR self-tests stay out of history, statistics and the latest-scan
     // cards so a harmless test file never looks like a real detection (#543).
     if (!scanResult.self_test) {
@@ -1048,7 +1054,7 @@ export default function Scan({ active = true }: { active?: boolean }) {
       <div className="grouped-list scan-targets target-list">{paths.length === 0 ? <p className="empty-state">{_("No targets added")}</p> : paths.map((path) => <div className="group-row target-row" key={path}><code className="path-value">{path}</code><button className="button danger icon-button" title={_("Remove")} aria-label={_("Remove")} onClick={() => setPaths((current) => current.filter((candidate) => candidate !== path))} disabled={scanning}><Icon name="trash" /></button></div>)}</div>
     </section>
 
-    {scanning && <ScanProgressPanel progress={progress} liveThreats={liveThreats} showLiveProgress={showLiveProgress} multipleTargets={paths.length > 1} onCancel={() => void cancel()} />}
+    {scanning && <ScanProgressPanel progress={progress} liveThreats={liveThreats} showLiveProgress={showLiveProgress} multipleTargets={paths.length > 1} autoHashMessage={autoSummary?.pending ? autoHashSummaryText(autoSummary) : null} onCancel={() => void cancel()} />}
 
     <div className="actions scan-actions">
       <button className="button primary scan-action" type="button" onClick={() => void startScan()} disabled={scanning || scannerMissing !== null || paths.length === 0}><Icon name="play" /><span>{scanning ? _("Scanning…") : _("Start Scan")}</span></button>
@@ -1058,17 +1064,24 @@ export default function Scan({ active = true }: { active?: boolean }) {
       {virusTotalHint && <p id="virustotal-hint" className="scan-actions-hint">{virusTotalHint}</p>}
     </div>
 
-    <section className="preference-section scan-auto-hash-card" aria-labelledby="scan-auto-hash-title">
+    {result && <><section ref={latestScanRef} tabIndex={-1} className="scan-result-summary grouped-list" aria-labelledby="latest-scan-title"><div className="group-row"><div className="row-copy"><div className="row"><strong id="latest-scan-title">{_("Latest scan")}</strong><span className={`status-badge ${resultStatus}`}>{scanStatusLabel(result.status)}</span>{autoSummary && <span className={`status-badge ${autoHashStatusKind(autoSummary)}`}>{autoHashStatusLabel(autoSummary)}</span>}{result.self_test && <span className="status-badge">{_("EICAR self-test")}</span>}</div><p className="row-description inline-metadata"><span className="metadata-item">{ngettext("{count} file scanned", "{count} files scanned", result.scanned_files ?? 0, { count: result.scanned_files ?? 0 })}</span><span className="metadata-item">{ngettext("{count} threat", "{count} threats", result.infected_count ?? result.threat_details?.length ?? 0, { count: result.infected_count ?? result.threat_details?.length ?? 0 })}</span></p>{autoSummary && <p className="row-description auto-vt-summary" role="status"><span>{autoHashSummaryText(autoSummary)}</span></p>}</div><div className="actions">{autoNeedsSetup && <button className="button" onClick={() => navigate("preferences", { section: "virustotal" })}>{_("VirusTotal preferences")}</button>}<button className="button" onClick={() => navigate("results", { result })}>{_("View Results")}</button></div></div></section>{detailChunks.length > 0 && <details className="scan-details" onToggle={(event) => setDetailsOpen(event.currentTarget.open)}><summary>{_("Details")}</summary>{detailsOpen && <><div className="actions"><button className="button" onClick={() => void copyDetails(result)}><Icon name="copy" />{_("Copy")}</button><button className="button" onClick={() => setFullscreenDetails(true)}><Icon name="expand" />{_("Fullscreen")}</button></div><ScanLogViewport chunks={detailChunks} label={_("Scan details")} /></>}</details>}</>}
+
+    <section className="preference-section scan-after-card scan-auto-hash-card" aria-labelledby="scan-auto-hash-title">
+      <div className="scan-after-head">
+        <Icon name="check-circle" />
+        <div className="row-copy">
+          <strong id="scan-auto-hash-title">{_("Automatic VirusTotal hash check")}</strong>
+          <p className="muted">{_("After a completed scan, check every eligible file hash with VirusTotal using the active profile's limits and exclusions. Hash-only: files are never uploaded. Skipped files are counted in the result.")}</p>
+        </div>
+      </div>
       <label className="setting-row scan-after-toggle">
         <span className="row-copy">
-          <strong id="scan-auto-hash-title">{_("Automatic VirusTotal hash check")}</strong>
-          <small>{_("After a completed scan, check every eligible file hash with VirusTotal using the active profile's limits and exclusions. Hash-only: files are never uploaded. Skipped files are counted in the result.")}</small>
+          {_("Wait for the hash check before finishing")}
+          <small>{_("When enabled, the scan completes only after its hash check finishes.")}</small>
         </span>
-        <span className="switch-control"><input type="checkbox" checked={autoHashEnabled} disabled={scanning} onChange={(event) => chooseAutoHash(event.target.checked)} /></span>
+        <span className="switch-control"><input type="checkbox" aria-labelledby="scan-auto-hash-title" checked={autoHashEnabled} disabled={scanning} onChange={(event) => chooseAutoHash(event.target.checked)} /></span>
       </label>
     </section>
-
-    {result && <><section ref={latestScanRef} tabIndex={-1} className="scan-result-summary grouped-list" aria-labelledby="latest-scan-title"><div className="group-row"><div className="row-copy"><div className="row"><strong id="latest-scan-title">{_("Latest scan")}</strong><span className={`status-badge ${resultStatus}`}>{scanStatusLabel(result.status)}</span>{result.self_test && <span className="status-badge">{_("EICAR self-test")}</span>}</div><p className="row-description inline-metadata"><span className="metadata-item">{ngettext("{count} file scanned", "{count} files scanned", result.scanned_files ?? 0, { count: result.scanned_files ?? 0 })}</span><span className="metadata-item">{ngettext("{count} threat", "{count} threats", result.infected_count ?? result.threat_details?.length ?? 0, { count: result.infected_count ?? result.threat_details?.length ?? 0 })}</span></p>{autoSummary && <p className="row-description auto-vt-summary" role="status"><span className={`status-badge ${autoHashStatusKind(autoSummary)}`}>{autoHashStatusLabel(autoSummary)}</span><span>{autoHashSummaryText(autoSummary)}</span></p>}</div><div className="actions">{autoNeedsSetup && <button className="button" onClick={() => navigate("preferences", { section: "virustotal" })}>{_("VirusTotal preferences")}</button>}<button className="button" onClick={() => navigate("results", { result })}>{_("View Results")}</button></div></div></section>{detailChunks.length > 0 && <details className="scan-details" onToggle={(event) => setDetailsOpen(event.currentTarget.open)}><summary>{_("Details")}</summary>{detailsOpen && <><div className="actions"><button className="button" onClick={() => void copyDetails(result)}><Icon name="copy" />{_("Copy")}</button><button className="button" onClick={() => setFullscreenDetails(true)}><Icon name="expand" />{_("Fullscreen")}</button></div><ScanLogViewport chunks={detailChunks} label={_("Scan details")} /></>}</details>}</>}
 
     <div className="scan-after-grid">
       <section className="preference-section scan-after-card" aria-labelledby="scan-after-title">

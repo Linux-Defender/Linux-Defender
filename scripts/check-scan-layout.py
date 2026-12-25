@@ -5,9 +5,11 @@ The Scan tab once put four 32px icon-only buttons at the very bottom, below two
 reference cards, with the latest result under all of it. Nothing caught it
 because nothing stated the expectation. This gate states it: inside the Files
 panel the Scan overview card comes first, the action row precedes the result,
-and both stay above the reference cards; every scan action must carry visible
-text. A finished scan must also focus and scroll the Latest scan card into view
-without moving it from that accepted place.
+and both stay above the reference cards; the opt-in automatic VirusTotal hash
+check setting lives with those post-scan reference cards instead of pushing the
+result down; every scan action must carry visible text. A finished scan must
+also focus and scroll the Latest scan card into view without moving it from
+that accepted place.
 """
 from __future__ import annotations
 
@@ -46,6 +48,20 @@ def main() -> int:
                 "the Scan tab must read actions, then the latest result, then the "
                 f"reference cards; found {' -> '.join(order)}"
             )
+
+    # Automatic VirusTotal hash check is a post-scan preference: it belongs with
+    # the Shut Down When Done / Full System Check cards, below Latest scan, not
+    # between the action row and the result it would otherwise push down.
+    auto_card = page.find('className="preference-section scan-after-card scan-auto-hash-card"')
+    if auto_card < 0:
+        failures.append("the automatic VirusTotal hash check card is missing from the post-scan cards")
+    elif not failures and not (
+        anchors["the latest result"] < auto_card < anchors["the reference cards"]
+    ):
+        failures.append(
+            "the automatic VirusTotal hash check card must sit below the Latest scan result "
+            "and directly above the post-scan reference cards, not between the action row and the result"
+        )
 
     # The summary belongs directly under On this page, above the mode tabs, so
     # Files & Folders / Website URL live beneath Scan overview like the other
@@ -145,7 +161,7 @@ def main() -> int:
             print(f"  {failure}", file=sys.stderr)
         return 1
 
-    print("Scan layout OK: overview above tabs, actions, result focus/reveal, reference cards; every action is labelled")
+    print("Scan layout OK: overview above tabs, actions, result focus/reveal, auto-hash setting with post-scan cards; every action is labelled")
     return 0
 
 

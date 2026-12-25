@@ -2405,16 +2405,17 @@ fn record_auto_hash_result(registry: &AutoHashRegistry, id: &str, response: Valu
     registry.finished.notify_all();
 }
 
-/// Waits for a scheduled automatic hash pass to finish. Headless CLI and
-/// scheduled-scan processes exit immediately after a scan, so without this wait
-/// their detached worker would be killed before completing its lookups. GUI
-/// callers never call this and keep the worker asynchronous.
-pub(crate) fn wait_for_auto_hash(ctx: &Context, scan_id: &str) {
+/// Waits for a scheduled automatic hash pass to finish and returns its settled
+/// response when one was recorded. Every scan path shares this wait (the
+/// scanner before `scan-complete`, and headless CLI/scheduled callers are
+/// idempotent): without it, process exit or a scan-complete event could race
+/// ahead of the worker and drop or misreport the automatic verdict.
+pub(crate) fn wait_for_auto_hash(ctx: &Context, scan_id: &str) -> Option<Value> {
     let Ok(registry) = auto_hash_registry(ctx) else {
-        return;
+        return None;
     };
     let Ok(mut inner) = registry.inner.lock() else {
-        return;
+        return None;
     };
     let deadline = Instant::now() + Duration::from_secs(30 * 60);
     while inner.active.contains_key(scan_id) {
@@ -2425,10 +2426,29 @@ pub(crate) fn wait_for_auto_hash(ctx: &Context, scan_id: &str) {
             .finished
             .wait_timeout(inner, Duration::from_millis(250))
         else {
-            return;
+            return None;
         };
         inner = guard;
     }
+    inner.cached(scan_id)
+}
+
+/// True when an automatic hash pass reported at least one VirusTotal detection.
+pub(crate) fn auto_hash_reported_detections(response: &Value) -> bool {
+    response
+        .get("results")
+        .and_then(Value::as_array)
+        .map(|results| {
+            results.iter().any(|result| {
+                result.get("status").and_then(Value::as_str) == Some("detected")
+                    || result
+                        .get("detections")
+                        .and_then(Value::as_u64)
+                        .unwrap_or(0)
+                        > 0
+            })
+        })
+        .unwrap_or(false)
 }
 
 fn auto_hash_scan_id(args: &Value) -> AppResult<Option<String>> {
@@ -2762,6 +2782,7 @@ fn auto_hash_check(ctx: &Context, args: &Value) -> AppResult<Value> {
 /// Schedules the same adaptive hash pass for any completed scan path (UI, CLI,
 /// scheduled, device). It registers the scan id synchronously before the worker
 /// starts so a duplicate frontend compatibility call is harmless.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn schedule_auto_hash_after_scan(
     ctx: &Context,
     scan_id: &str,
@@ -2770,6 +2791,7 @@ pub(crate) fn schedule_auto_hash_after_scan(
     profile_id: Option<String>,
     profile_name: Option<String>,
     exclusions: Option<Value>,
+    cancel: Arc<AtomicBool>,
 ) {
     let enabled = ctx
         .settings()
@@ -2812,22 +2834,17 @@ pub(crate) fn schedule_auto_hash_after_scan(
     let spawn = thread::Builder::new()
         .name("vt-auto-hash".into())
         .spawn(move || {
-            let job = worker_ctx.job(&format!("vt-auto-{worker_id}")).ok();
-            let cancelled = job
-                .as_ref()
-                .map(|job| Arc::clone(&job.cancelled))
-                .unwrap_or_else(|| Arc::new(AtomicBool::new(false)));
-            let result =
-                auto_hash_check_inner(&worker_ctx, &args, &cancelled, Some(&worker_id), None);
-            drop(job);
+            let result = auto_hash_check_inner(&worker_ctx, &args, &cancel, Some(&worker_id), None);
             let response = match result {
                 Ok(response) => response,
                 Err(error) => auto_hash_error_response(Some(&worker_id), &error),
             };
+            // Announce completion before releasing the waiter so a completed
+            // scan always publishes its hash summary before scan-complete.
+            worker_ctx.emit("virustotal-auto-complete", response.clone());
             if let Ok(registry) = auto_hash_registry(&worker_ctx) {
-                record_auto_hash_result(&registry, &worker_id, response.clone());
+                record_auto_hash_result(&registry, &worker_id, response);
             }
-            worker_ctx.emit("virustotal-auto-complete", response);
         });
     if let Err(error) = spawn {
         if let Ok(mut inner) = registry.inner.lock() {
@@ -3947,14 +3964,24 @@ mod auto_hash_tests {
                 json!({"enabled": true, "reason": "no_key"}),
             );
         });
-        wait_for_auto_hash(&ctx, "scan-wait");
+        let waited = wait_for_auto_hash(&ctx, "scan-wait").expect("waited response");
         worker.join().expect("worker thread");
+        assert_eq!(waited["reason"], "no_key");
         let inner = registry.inner.lock().expect("registry lock");
         assert!(!inner.active.contains_key("scan-wait"));
         assert_eq!(
             inner.cached("scan-wait").expect("cached")["reason"],
             "no_key"
         );
+        assert!(!auto_hash_reported_detections(&waited));
+        assert!(auto_hash_reported_detections(&json!({
+            "results": [{"status": "detected", "detections": 2}]
+        })));
+        assert!(auto_hash_reported_detections(&json!({
+            "results": [{"status": "clean", "detections": 3}]
+        })));
+        drop(inner);
+        assert!(wait_for_auto_hash(&ctx, "missing-scan").is_none());
     }
 
     #[test]

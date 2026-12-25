@@ -154,6 +154,19 @@ describe("scan", () => {
     await app.page.getByRole("button", { name: "Start Scan" }).click();
     await app.page.locator("#latest-scan-title").waitFor();
     await app.page.getByText("Detections found", { exact: true }).waitFor();
+    const scanLayout = await app.page.evaluate(() => {
+      const latest = document.querySelector(".scan-result-summary");
+      const after = document.querySelector(".scan-after-grid");
+      const auto = document.querySelector(".scan-auto-hash-card");
+      const follows = (first, second) => !!first && !!second
+        && (first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+      return {
+        latestBeforeAuto: follows(latest, auto),
+        autoBeforeAfter: follows(auto, after),
+      };
+    });
+    assert.equal(scanLayout.latestBeforeAuto, true, "Latest scan stays directly below the scan actions");
+    assert.equal(scanLayout.autoBeforeAfter, true, "Automatic hash check sits between Latest scan and the post-scan cards");
     assert.match(await app.page.locator(".scan-result-summary").innerText(), /VirusTotal reported detections for 1 file hash/);
     const autoCalls = await app.calls("virustotal.auto_hash_check");
     assert.equal(autoCalls.length, 1);
@@ -169,6 +182,61 @@ describe("scan", () => {
     await panel.getByText("Larger than the automatic hash size limit", { exact: true }).waitFor();
     assert.match(text, /\/home\/user\/Downloads\/tool\.bin/);
     assert.equal(await panel.getByRole("button", { name: "View on VirusTotal" }).count(), 1);
+    await app.close();
+  });
+
+  test("a clean local scan with an online detection keeps the shutdown countdown off", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "settings.get": () => ({
+          virustotal_auto_hash_check: true,
+          shutdown_after_scan: true,
+          shutdown_after_manual_scan: true,
+        }),
+        "scanner.scan": () => ({
+          id: "scan-clean-online",
+          status: "clean",
+          path: "/home/user/Downloads",
+          scanned_files: 12,
+          scanned_dirs: 1,
+          infected_count: 0,
+          threat_details: [],
+          skipped_files: [],
+          skipped_count: 0,
+          shutdown_requested: false,
+        }),
+        "virustotal.auto_hash_check": (args) => ({
+          enabled: true,
+          skipped: false,
+          scan_id: args.scan_id,
+          checked: 1,
+          eligible_files: 1,
+          skipped_files: 0,
+          skipped_reasons: {},
+          truncated: false,
+          cancelled: false,
+          results: [{
+            status: "detected",
+            file_path: "/home/user/Downloads/tool.bin",
+            sha256: "abc123",
+            detections: 2,
+            total_engines: 70,
+            permalink: "https://www.virustotal.com/gui/file/abc123",
+          }],
+        }),
+      };
+    });
+    await startScan(app.page);
+    await app.page.locator("#latest-scan-title").waitFor();
+    const latest = app.page.locator(".scan-result-summary");
+    await latest.getByText("Detections found", { exact: true }).waitFor();
+    assert.equal(await latest.getByText("Clean", { exact: true }).count(), 1);
+    assert.equal(await latest.getByText("No detections", { exact: true }).count(), 0);
+    assert.match(await latest.innerText(), /VirusTotal reported detections for 1 file hash/);
+    assert.equal(
+      await app.page.locator(".scan-after-outcome").innerText(),
+      "The last scan did not start the shut-down countdown.",
+    );
     await app.close();
   });
 

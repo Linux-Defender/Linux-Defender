@@ -1,3 +1,41 @@
+## 2026-12-25 Opted-in automatic hash checks finish before the scan and Scan page hierarchy
+
+The Scan page previously showed the automatic VirusTotal hash card between the
+action row and Latest scan, and the core scan returned before the detached
+auto-hash worker finished; only headless CLI and scheduled callers waited. The
+result card could then show a local green `Clean` beside `Hash check complete`
+while the pass was still running, and a finished scan could emit `scan-complete`
+before its automatic verdict was known. This round waits for the pass in
+`scanner::scan` before `scan-complete` on every scan path, shares the job
+cancellation flag with the worker, stops shutdown after cancellation, and
+blocks **Shut Down When Done** for online detections without changing the local
+verdict. `virustotal-auto-complete` is emitted before the waiter is released so
+the frontend always receives the settled summary first. The Scan page moves
+**Automatic VirusTotal hash check** to a full-width post-scan card below
+Latest scan and Details, directly above `.scan-after-grid`, explains that enabled checks hold
+the scan until they finish, shows the hash phase next to scan progress, and
+separates the local badge from the VirusTotal badge/summary. A completed clean
+pass now reads **No detections** with `VirusTotal checked N file hash(es): no
+detections; M skipped.` instead of the ambiguous `Hash check complete`.
+The final review tightened truthfulness: the worker now receives the scan job's
+`Arc<AtomicBool>` cancellation flag directly, the core returns the authoritative
+`shutdown_requested` decision on the scan result (online detections, cancellation
+or interruption never claim a countdown), and the frontend uses it for the
+Shut Down When Done card. Status labels never render not-found, pending, unknown,
+malformed-detection or error results as green **No detections**: missing records
+show **Not found on VirusTotal** (neutral alone, warning when mixed with clean
+files), pending shows **Pending**, unknown/errors show **Completed with errors**,
+and Results counts not-found and pending outcomes.
+Validation covers the new scanner integration event-order and shutdown-outcome
+test, Rust auto-hash tests, desktop typecheck/Bun tests (204 tests/630 expects
+across 41 files), the adaptive Playwright flow with card placement assertions
+plus the clean-local/online-detection shutdown flow (68 flows), layout and
+adaptive mutation guards, website build and docs mirrors, 2,109-message
+catalogs/review regeneration (Japanese draft 1,397/2,109), screenshot freshness,
+and the full static/deep audit. Boundary unchanged: no live external submission, real
+malware sample, privileged/Polkit action, package install, service change,
+desktop/tray click or store upload was run.
+
 ## 2026-12-25 ClamUI Dependabot PR review and tracker refresh
 
 After the adaptive auto-hash push, the post-push freshness audit reported only

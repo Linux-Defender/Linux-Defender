@@ -379,7 +379,9 @@ function AutoVirusTotalPanel({ summary }: { summary: VTAutoSummary }) {
           <div><dt>{_("Checked")}</dt><dd>{summary.checked.toLocaleString()}</dd></div>
           <div><dt>{_("Skipped")}</dt><dd>{summary.skipped_files.toLocaleString()}</dd></div>
           {counts.detected > 0 && <div><dt>{_("Detections")}</dt><dd className="danger">{counts.detected.toLocaleString()}</dd></div>}
-          {counts.error + counts.rateLimited + counts.tooLarge > 0 && <div><dt>{_("Errors")}</dt><dd>{counts.error + counts.rateLimited + counts.tooLarge}</dd></div>}
+          {counts.notFound > 0 && <div><dt>{_("Not found")}</dt><dd>{counts.notFound.toLocaleString()}</dd></div>}
+          {counts.pending > 0 && <div><dt>{_("Pending")}</dt><dd>{counts.pending.toLocaleString()}</dd></div>}
+          {counts.error + counts.rateLimited + counts.tooLarge + counts.other > 0 && <div><dt>{_("Errors")}</dt><dd>{counts.error + counts.rateLimited + counts.tooLarge + counts.other}</dd></div>}
         </dl>
       </div>
       <div className="actions">

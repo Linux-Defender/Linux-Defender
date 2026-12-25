@@ -3976,11 +3976,12 @@ pre.notice {
 
 /* Scan page: opt-in adaptive VirusTotal hash check indicator and toggle. */
 .scan-auto-hash-card {
-  padding: 4px 8px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
 }
 .scan-auto-hash-card .setting-row {
   min-height: 0;
-  padding: 8px;
+  padding: 8px 10px;
 }
 .auto-vt-summary {
   display: flex;

@@ -417,6 +417,98 @@ fn scanner_process_fixture_drains_stderr_and_keeps_found_output() {
 }
 
 #[test]
+fn enabled_auto_hash_check_settles_before_scan_complete_event() {
+    let _environment = environment_lock();
+    let (temp, context) = fixture_context();
+    let bin = temp.path().join("bin");
+    fs::create_dir_all(&bin).expect("bin directory");
+    let executable = bin.join("clamscan");
+    fs::write(
+        &executable,
+        "#!/bin/sh\nfor argument in \"$@\"; do [ \"$argument\" = \"--version\" ] && { printf 'ClamAV fixture\\n'; exit 0; }; done\nfor last; do :; done\nprintf '%s: OK\\n' \"$last\"\nprintf 'Scanned files: 1\\nInfected files: 0\\n'\nexit 0\n",
+    )
+    .expect("fixture scanner");
+    fs::set_permissions(&executable, fs::Permissions::from_mode(0o700)).expect("fixture mode");
+    let target = temp.path().join("target.txt");
+    fs::write(&target, b"fixture").expect("target");
+    let events = Arc::new(Mutex::new(Vec::<Event>::new()));
+    let captured = Arc::clone(&events);
+    let context = context.with_emitter(move |event| {
+        captured.lock().expect("event lock").push(event);
+    });
+    context
+        .update_settings(json!({"scan_backend": "clamscan", "virustotal_auto_hash_check": true}))
+        .expect("settings");
+    let mut environment = prepend_fixture_path(&bin);
+    environment.set(
+        "DBUS_SESSION_BUS_ADDRESS",
+        "unix:path=/nonexistent/linux-defender-test-bus",
+    );
+
+    let result = scanner::dispatch(
+        &context,
+        "scan",
+        json!({"id": "auto-hash-wait", "paths": [target], "recursive": false}),
+    )
+    .expect("scan result");
+    assert_eq!(result["status"], "clean");
+    assert_eq!(result["shutdown_requested"], false);
+    {
+        let events = events.lock().expect("event lock");
+        let auto_complete = events
+            .iter()
+            .position(|event| event.event == "virustotal-auto-complete")
+            .expect("auto hash completion event");
+        let scan_complete = events
+            .iter()
+            .position(|event| event.event == "scan-complete")
+            .expect("scan completion event");
+        assert!(
+            auto_complete < scan_complete,
+            "scan-complete must follow the automatic hash pass"
+        );
+        assert_eq!(events[auto_complete].data["reason"], "no_key");
+        assert_eq!(events[auto_complete].data["scan_id"], "auto-hash-wait");
+        assert_eq!(events[scan_complete].data["id"], "auto-hash-wait");
+        assert!(events
+            .iter()
+            .all(|event| event.event != "shutdown-requested"));
+    }
+
+    let shutdown_scan = scanner::dispatch(
+        &context,
+        "scan",
+        json!({
+            "id": "auto-hash-shutdown",
+            "paths": [target],
+            "recursive": false,
+            "shutdown_after": true
+        }),
+    )
+    .expect("shutdown scan result");
+    assert_eq!(shutdown_scan["status"], "clean");
+    assert_eq!(shutdown_scan["shutdown_requested"], true);
+    let events = events.lock().expect("event lock");
+    let shutdown_requested = events
+        .iter()
+        .position(|event| event.event == "shutdown-requested")
+        .expect("shutdown request event");
+    let scan_complete = events
+        .iter()
+        .rposition(|event| event.event == "scan-complete")
+        .expect("second scan completion event");
+    assert!(
+        shutdown_requested < scan_complete,
+        "shutdown-requested must follow the hash pass and precede scan-complete"
+    );
+    assert_eq!(events[shutdown_requested].data["verdict"], "clean");
+    assert_eq!(
+        events[scan_complete].data["result"]["shutdown_requested"],
+        true
+    );
+}
+
+#[test]
 fn eicar_self_test_is_marked_and_stays_out_of_history_and_events() {
     let _environment = environment_lock();
     let (temp, context) = fixture_context();

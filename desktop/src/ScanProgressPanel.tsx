@@ -3,11 +3,12 @@ import { _, ngettext } from "./i18n";
 export type Threat = { file_path: string; threat_name: string; category?: string; severity?: string; engine?: string };
 export type ScanProgress = { path?: string; target_index?: number; target_count?: number; files_scanned_total?: number; total_estimate?: number | null; estimate_approximate?: boolean; percentage?: number | null; current_file?: string; files_scanned?: number; scanned_files?: number; files_total?: number | null; total_files?: number | null; infected_count?: number; new_threats?: Threat[]; bytes_scanned?: number; estimate_exceeded?: boolean; yara_files_scanned?: number; yara_files_total?: number };
 
-export function ScanProgressPanel({ progress, liveThreats, showLiveProgress, multipleTargets, onCancel }: {
+export function ScanProgressPanel({ progress, liveThreats, showLiveProgress, multipleTargets, autoHashMessage, onCancel }: {
   progress: ScanProgress;
   liveThreats: Threat[];
   showLiveProgress: boolean;
   multipleTargets: boolean;
+  autoHashMessage?: string | null;
   onCancel: () => void;
 }) {
   const filesScanned = progress.files_scanned ?? progress.scanned_files ?? 0;
@@ -20,6 +21,7 @@ export function ScanProgressPanel({ progress, liveThreats, showLiveProgress, mul
 
   return <section className="scan-progress grouped-list" aria-labelledby="scan-progress-title"><div className="group-row"><div className="row-copy">
     <h2 id="scan-progress-title" className="row-title">{_("Scanning")}</h2>
+    {autoHashMessage && <p className="row-description auto-hash-progress" role="status">{autoHashMessage}</p>}
     {targetLabel && <p id="scan-progress-target" className="row-description path-value">{targetLabel}</p>}
     {progress.files_scanned_total !== undefined && <p className="muted">{ngettext("{count} file scanned overall", "{count} files scanned overall", progress.files_scanned_total, { count: progress.files_scanned_total })}</p>}
     {showLiveProgress ? <>
