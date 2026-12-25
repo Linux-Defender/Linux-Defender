@@ -1516,6 +1516,27 @@ details.audit-row > .audit-details {
   border-radius: 999px;
 }
 
+/* A native <progress> without a value is indeterminate. With appearance:none
+   the platform animation can disappear, so draw a visible moving segment; the
+   reduced-motion query below replaces it with a static filled bar. */
+.progress.progress-indeterminate {
+  background-image: linear-gradient(90deg, transparent 0%, var(--accent-line) 30%, var(--accent) 50%, var(--accent-line) 70%, transparent 100%);
+  background-size: 45% 100%;
+  background-position: -45% 0;
+  background-repeat: no-repeat;
+  animation: progress-indeterminate 1.4s ease-in-out infinite;
+}
+
+.progress.progress-indeterminate::-webkit-progress-bar,
+.progress.progress-indeterminate::-moz-progress-bar {
+  background: transparent;
+}
+
+@keyframes progress-indeterminate {
+  from { background-position: -45% 0; }
+  to { background-position: 100% 0; }
+}
+
 .table {
   width: 100%;
   border-collapse: separate;
@@ -3436,6 +3457,12 @@ button.log-row:hover:not(:disabled),
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .progress.progress-indeterminate {
+    animation: none;
+    background-image: linear-gradient(90deg, var(--accent-line), var(--accent));
+    background-size: 100% 100%;
+    background-position: 0 0;
   }
 }
 

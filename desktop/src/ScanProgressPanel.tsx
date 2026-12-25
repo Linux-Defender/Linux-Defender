@@ -13,8 +13,12 @@ export function ScanProgressPanel({ progress, liveThreats, showLiveProgress, mul
 }) {
   const filesScanned = progress.files_scanned ?? progress.scanned_files ?? 0;
   const filesTotal = progress.files_total ?? progress.total_files;
-  const estimateIndeterminate = progress.estimate_approximate || progress.estimate_exceeded || !filesTotal || filesScanned > filesTotal || progress.percentage === null;
-  const scanPercent = estimateIndeterminate ? null : progress.percentage ?? (filesScanned / filesTotal!) * 100;
+  const hasValidTotal = typeof filesTotal === "number" && Number.isFinite(filesTotal) && filesTotal > 0;
+  const estimateIndeterminate = !hasValidTotal || Boolean(progress.estimate_exceeded) || (hasValidTotal && filesScanned > filesTotal) || progress.percentage === null;
+  const computedPercent = progress.percentage ?? (hasValidTotal ? (filesScanned / filesTotal!) * 100 : null);
+  const scanPercent = estimateIndeterminate || computedPercent === null || !Number.isFinite(computedPercent)
+    ? null
+    : Math.max(0, Math.min(100, computedPercent));
   const targetLabel = progress.path && progress.target_index && progress.target_count
     ? _("Target {index}/{count}: {path}", { index: progress.target_index, count: progress.target_count, path: progress.path })
     : progress.path ? `${_("Scan target")}: ${progress.path}` : null;
@@ -26,11 +30,13 @@ export function ScanProgressPanel({ progress, liveThreats, showLiveProgress, mul
     {progress.files_scanned_total !== undefined && <p className="muted">{ngettext("{count} file scanned overall", "{count} files scanned overall", progress.files_scanned_total, { count: progress.files_scanned_total })}</p>}
     {showLiveProgress ? <>
       <p className="row-description path-value">{progress.current_file || _("Waiting for scan data…")}</p>
-      {scanPercent === null ? <progress className="progress" aria-label={targetLabel ?? _("Scan progress")} /> : <progress className="progress" value={scanPercent} max="100" aria-label={targetLabel ?? _("Scan progress")}>{scanPercent}</progress>}
+      {scanPercent === null ? <progress className="progress progress-indeterminate" aria-label={targetLabel ?? _("Scan progress")} /> : <progress className="progress" value={scanPercent} max="100" aria-label={targetLabel ?? _("Scan progress")}>{scanPercent}</progress>}
       <p className="muted inline-metadata"><span className="metadata-item">{ngettext("{count} file scanned", "{count} files scanned", filesScanned, { count: filesScanned })}</span><span className="metadata-item">{ngettext("{count} threat", "{count} threats", progress.infected_count ?? liveThreats.length, { count: progress.infected_count ?? liveThreats.length })}</span></p>
       {progress.yara_files_total !== undefined
         ? <p className="muted">{_("Checking YARA rules: {done} of {total} files", { done: progress.yara_files_scanned ?? 0, total: progress.yara_files_total })}</p>
-        : estimateIndeterminate && <p className="muted">{_("File estimate is approximate; progress is indeterminate.")}</p>}
+        : estimateIndeterminate
+          ? <p className="muted">{_("File estimate is approximate; progress is indeterminate.")}</p>
+          : progress.estimate_approximate && <p className="muted">{_("File estimate is approximate; progress may adjust as scanning continues.")}</p>}
       {liveThreats.length > 0 && <ul className="summary-list">{liveThreats.slice(-10).map((threat, index) => <li key={`${threat.file_path}-${index}`}><strong>{threat.threat_name}</strong>{threat.engine === "yara" && <span className="status-badge">{_("Rule match (YARA)")}</span>}<span className="path-value">{threat.file_path}</span></li>)}</ul>}
     </> : <p className="row-description">{_("Live progress is disabled. The completed scan result will remain available.")}</p>}
   </div><button className="button danger" onClick={onCancel}>{multipleTargets ? _("Cancel All") : _("Cancel")}</button></div></section>;

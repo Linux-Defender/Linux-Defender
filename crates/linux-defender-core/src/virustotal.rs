@@ -448,7 +448,7 @@ impl PinnedFile {
         file.seek(SeekFrom::Start(0))
             .map_err(|_| "Cannot read file".to_owned())?;
         let mut digest = Sha256::new();
-        let mut buffer = [0u8; 8192];
+        let mut buffer = [0u8; 64 * 1024];
         let mut bytes_read = 0u64;
         let mut last_reported = 0u64;
         loop {
@@ -2620,6 +2620,38 @@ fn record_auto_skip(reasons: &mut BTreeMap<&'static str, u64>, reason: &'static 
     *entry = entry.saturating_add(1);
 }
 
+/// Intermediate result of hashing one automatic candidate on the producer
+/// thread. The API phase consumes these in candidate order so result and log
+/// ordering stays identical to the sequential implementation.
+enum AutoHashCandidateOutcome {
+    Hashed { wire_path: String, sha256: String },
+    Skipped(&'static str),
+    Cancelled,
+}
+
+fn auto_hash_progress_payload(
+    scan_id: Option<&str>,
+    checked: usize,
+    eligible_files: usize,
+    skipped_reasons: &BTreeMap<&'static str, u64>,
+    truncated: bool,
+) -> Value {
+    let mut response = auto_hash_response(AutoHashResponse {
+        enabled: true,
+        skipped: false,
+        reason: None,
+        scan_id,
+        checked,
+        eligible_files,
+        skipped_reasons,
+        truncated,
+        cancelled: false,
+        results: Vec::new(),
+    });
+    response["pending"] = json!(true);
+    response
+}
+
 fn auto_hash_open_reason(message: &str) -> &'static str {
     match message {
         "File not found" => "missing",
@@ -2786,69 +2818,130 @@ fn auto_hash_check_inner(
     let mut clean = 0usize;
     let mut detected = 0usize;
     let mut errors = 0usize;
-    for candidate in &selection.candidates {
-        if is_cancelled {
-            break;
-        }
-        let wire_path = path_to_wire(&candidate.path);
-        let pinned = match PinnedFile::open_with_follow(&candidate.path, candidate.follow_symlink) {
-            Ok(pinned) => pinned,
-            Err(message) => {
-                record_auto_skip(&mut skipped_reasons, auto_hash_open_reason(message));
-                continue;
+    let mut hash_cache: HashMap<String, VTScanResult> = HashMap::new();
+    // Hash files on a producer thread while the rate-limited API phase looks
+    // up earlier files. Hashing overlaps the per-minute wait instead of adding
+    // to it, and results still arrive in the exact candidate order. Identical
+    // contents within one pass reuse the first lookup instead of spending
+    // another request against the user's quota.
+    let candidates = &selection.candidates;
+    let max_file_bytes = selection.max_file_bytes;
+    let (sender, receiver) = std::sync::mpsc::channel::<AutoHashCandidateOutcome>();
+    std::thread::scope(|scope| {
+        scope.spawn(move || {
+            for candidate in candidates {
+                if cancelled.load(Ordering::Acquire) {
+                    let _ = sender.send(AutoHashCandidateOutcome::Cancelled);
+                    return;
+                }
+                let wire_path = path_to_wire(&candidate.path);
+                let pinned =
+                    match PinnedFile::open_with_follow(&candidate.path, candidate.follow_symlink) {
+                        Ok(pinned) => pinned,
+                        Err(message) => {
+                            let _ = sender.send(AutoHashCandidateOutcome::Skipped(
+                                auto_hash_open_reason(message),
+                            ));
+                            continue;
+                        }
+                    };
+                if (candidate.device != 0 || candidate.inode != 0)
+                    && (pinned.identity.device != candidate.device
+                        || pinned.identity.inode != candidate.inode)
+                {
+                    let _ = sender.send(AutoHashCandidateOutcome::Skipped("changed"));
+                    continue;
+                }
+                if pinned.identity.size == 0 {
+                    let _ = sender.send(AutoHashCandidateOutcome::Skipped("empty"));
+                    continue;
+                }
+                if pinned.identity.size > max_file_bytes {
+                    let _ = sender.send(AutoHashCandidateOutcome::Skipped("too_large"));
+                    continue;
+                }
+                let sha256 = match pinned.calculate_sha256(cancelled, None) {
+                    Ok(hash) if pinned.unchanged() => hash,
+                    Ok(_) => {
+                        let _ = sender.send(AutoHashCandidateOutcome::Skipped("changed"));
+                        continue;
+                    }
+                    Err(message) if message == "Scan cancelled" => {
+                        let _ = sender.send(AutoHashCandidateOutcome::Cancelled);
+                        return;
+                    }
+                    Err(_) => {
+                        let _ = sender.send(AutoHashCandidateOutcome::Skipped("unreadable"));
+                        continue;
+                    }
+                };
+                if sender
+                    .send(AutoHashCandidateOutcome::Hashed { wire_path, sha256 })
+                    .is_err()
+                {
+                    return;
+                }
             }
-        };
-        if (candidate.device != 0 || candidate.inode != 0)
-            && (pinned.identity.device != candidate.device
-                || pinned.identity.inode != candidate.inode)
-        {
-            record_auto_skip(&mut skipped_reasons, "changed");
-            continue;
-        }
-        if pinned.identity.size == 0 {
-            record_auto_skip(&mut skipped_reasons, "empty");
-            continue;
-        }
-        if pinned.identity.size > selection.max_file_bytes {
-            record_auto_skip(&mut skipped_reasons, "too_large");
-            continue;
-        }
-        let sha256 = match pinned.calculate_sha256(cancelled, None) {
-            Ok(hash) if pinned.unchanged() => hash,
-            Ok(_) => {
-                record_auto_skip(&mut skipped_reasons, "changed");
-                continue;
-            }
-            Err(message) if message == "Scan cancelled" => {
+        });
+        for outcome in receiver {
+            if is_cancelled || cancelled.load(Ordering::Acquire) {
                 is_cancelled = true;
                 break;
             }
-            Err(_) => {
-                record_auto_skip(&mut skipped_reasons, "unreadable");
-                continue;
+            let (wire_path, sha256) = match outcome {
+                AutoHashCandidateOutcome::Hashed { wire_path, sha256 } => (wire_path, sha256),
+                AutoHashCandidateOutcome::Skipped(reason) => {
+                    record_auto_skip(&mut skipped_reasons, reason);
+                    continue;
+                }
+                AutoHashCandidateOutcome::Cancelled => {
+                    is_cancelled = true;
+                    break;
+                }
+            };
+            let mut result = if let Some(cached) = hash_cache.get(&sha256) {
+                let mut reused = cached.clone();
+                reused.file_path = wire_path;
+                reused
+            } else {
+                let mut fresh = client.check_file_hash(&sha256, cancelled);
+                fresh.file_path = wire_path;
+                if !matches!(
+                    fresh.status,
+                    VTScanStatus::Error | VTScanStatus::RateLimited
+                ) {
+                    hash_cache.insert(sha256, fresh.clone());
+                }
+                fresh
+            };
+            checked += 1;
+            localize_result(ctx, &mut result);
+            match result.status {
+                VTScanStatus::Clean => clean += 1,
+                VTScanStatus::Detected => detected += 1,
+                VTScanStatus::Error | VTScanStatus::RateLimited | VTScanStatus::FileTooLarge => {
+                    errors += 1;
+                }
+                VTScanStatus::Pending | VTScanStatus::NotFound => {}
             }
-        };
-        checked += 1;
-        let mut result = client.check_file_hash(&sha256, cancelled);
-        result.file_path = wire_path;
-        localize_result(ctx, &mut result);
-        match result.status {
-            VTScanStatus::Clean => clean += 1,
-            VTScanStatus::Detected => detected += 1,
-            VTScanStatus::Error | VTScanStatus::RateLimited | VTScanStatus::FileTooLarge => {
-                errors += 1;
+            save_log(ctx, &result);
+            if let Ok(value) = serde_json::to_value(&result) {
+                results.push(value);
             }
-            VTScanStatus::Pending | VTScanStatus::NotFound => {}
+            let progress = auto_hash_progress_payload(
+                scan_id,
+                checked,
+                eligible_files,
+                &skipped_reasons,
+                selection.truncated,
+            );
+            ctx.emit("virustotal-auto-progress", progress);
+            if is_cancelled || cancelled.load(Ordering::Acquire) {
+                is_cancelled = true;
+                break;
+            }
         }
-        save_log(ctx, &result);
-        if let Ok(value) = serde_json::to_value(&result) {
-            results.push(value);
-        }
-        if is_cancelled || cancelled.load(Ordering::Acquire) {
-            is_cancelled = true;
-            break;
-        }
-    }
+    });
     is_cancelled = is_cancelled || cancelled.load(Ordering::Acquire);
     let no_results = checked == 0 && is_cancelled;
     let mut response = auto_hash_response(AutoHashResponse {
@@ -4115,6 +4208,93 @@ mod auto_hash_tests {
         }
         let events = events.lock().unwrap().clone();
         assert!(events.iter().any(|event| event == "virustotal-auto-start"));
+    }
+
+    #[test]
+    fn automatic_hash_check_reuses_identical_content_and_emits_incremental_progress() {
+        let events = Arc::new(Mutex::new(Vec::new()));
+        let (temp, ctx) = context(Arc::clone(&events));
+        let root = temp.path().join("root");
+        std::fs::create_dir_all(&root).expect("root");
+        std::fs::write(root.join("a.txt"), b"same content").expect("a");
+        std::fs::write(root.join("b.txt"), b"same content").expect("b");
+        std::fs::write(root.join("c.txt"), b"different content").expect("c");
+        let transport = Arc::new(HashTransport::default());
+        let client =
+            VirusTotalClient::with_transport("key", "http://fake/api/v3", transport.clone())
+                .expect("client")
+                .with_rate_limits(
+                    VtRateLimits {
+                        per_minute: 0,
+                        per_day: 0,
+                    },
+                    None,
+                );
+        let response = auto_hash_check_inner(
+            &ctx,
+            &json!({
+                "scan_id": "scan-dedupe",
+                "paths": [root.to_string_lossy()],
+            }),
+            &AtomicBool::new(false),
+            Some("scan-dedupe"),
+            Some(client),
+        )
+        .expect("auto hash");
+        assert_eq!(response["checked"], 3);
+        assert_eq!(response["eligible_files"], 3);
+        let results = response["results"].as_array().expect("results");
+        assert_eq!(results.len(), 3);
+        let mut paths = results
+            .iter()
+            .map(|result| result["file_path"].as_str().expect("path").to_owned())
+            .collect::<Vec<_>>();
+        paths.sort();
+        assert_eq!(
+            paths,
+            [
+                root.join("a.txt").to_string_lossy().into_owned(),
+                root.join("b.txt").to_string_lossy().into_owned(),
+                root.join("c.txt").to_string_lossy().into_owned(),
+            ]
+        );
+        assert_eq!(results[0]["sha256"], results[1]["sha256"]);
+        assert_ne!(results[0]["sha256"], results[2]["sha256"]);
+        assert!(results.iter().all(|result| result["status"] == "clean"));
+        let requests = transport.requests.lock().unwrap().clone();
+        assert_eq!(
+            requests.len(),
+            2,
+            "identical content must share one hash lookup"
+        );
+        assert!(requests
+            .iter()
+            .all(|request| matches!(request.method, HttpMethod::Get)
+                && matches!(request.body, HttpBody::Empty)));
+        let logs = crate::logs::dispatch(&ctx, "list", json!({"log_type": "virustotal"}))
+            .expect("logs")
+            .as_array()
+            .expect("log array")
+            .len();
+        assert_eq!(
+            logs, 3,
+            "every checked file still receives its own log entry"
+        );
+        let events = events.lock().unwrap().clone();
+        assert_eq!(
+            events
+                .iter()
+                .filter(|event| *event == "virustotal-auto-progress")
+                .count(),
+            3
+        );
+        assert_eq!(
+            events
+                .iter()
+                .filter(|event| *event == "virustotal-auto-start")
+                .count(),
+            1
+        );
     }
 
     #[test]

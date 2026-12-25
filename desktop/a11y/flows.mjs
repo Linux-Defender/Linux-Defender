@@ -118,6 +118,100 @@ describe("scan", () => {
     await app.close();
   });
 
+  test("live scan progress stays determinate with an approximate note and shows automatic hash progress", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "scanner.scan": () => new Promise((resolve) => { window.__finishMockScan = resolve; }),
+      };
+    });
+    await startScan(app.page);
+    const [scan] = await app.calls("scanner.scan");
+    assert.equal(typeof scan.id, "string");
+    await app.page.evaluate(({ id }) => window.dispatchEvent(new CustomEvent("linux-defender-event", {
+      detail: {
+        event: "scan-progress",
+        data: {
+          id,
+          path: "/home/user/Downloads",
+          target_index: 2,
+          target_count: 3,
+          current_file: "/home/user/Downloads/report.pdf",
+          files_scanned: 4,
+          files_total: 10,
+          files_scanned_total: 14,
+          total_estimate: 20,
+          percentage: 40,
+          estimate_approximate: true,
+          infected_count: 0,
+        },
+      },
+    })), { id: scan.id });
+    const panel = app.page.locator(".scan-progress");
+    const determinate = panel.locator("progress.progress");
+    await panel.getByText("14 files scanned overall", { exact: true }).waitFor();
+    await panel.getByText("Target 2/3: /home/user/Downloads", { exact: true }).waitFor();
+    await panel.getByText("4 files scanned", { exact: true }).waitFor();
+    await panel.getByText("File estimate is approximate; progress may adjust as scanning continues.", { exact: true }).waitFor();
+    assert.equal(await determinate.getAttribute("value"), "40");
+    assert.equal(await determinate.evaluate((element) => element.classList.contains("progress-indeterminate")), false);
+    assert.equal(await panel.getByText("File estimate is approximate; progress is indeterminate.", { exact: true }).count(), 0);
+
+    await app.page.evaluate(({ id }) => window.dispatchEvent(new CustomEvent("linux-defender-event", {
+      detail: {
+        event: "scan-progress",
+        data: {
+          id,
+          path: "/home/user/Downloads",
+          files_scanned: 4,
+          files_total: null,
+          percentage: null,
+          estimate_approximate: true,
+          infected_count: 0,
+        },
+      },
+    })), { id: scan.id });
+    await panel.getByText("File estimate is approximate; progress is indeterminate.", { exact: true }).waitFor();
+    assert.equal(await panel.locator("progress.progress-indeterminate").count(), 1);
+
+    await app.page.evaluate(({ id }) => {
+      const send = (event, data) => window.dispatchEvent(new CustomEvent("linux-defender-event", { detail: { event, data } }));
+      send("virustotal-auto-start", {
+        enabled: true,
+        skipped: false,
+        scan_id: id,
+        checked: 0,
+        eligible_files: 4,
+        skipped_files: 0,
+        skipped_reasons: {},
+        truncated: false,
+        cancelled: false,
+        results: [],
+      });
+      send("virustotal-auto-progress", {
+        enabled: true,
+        pending: true,
+        scan_id: id,
+        checked: 2,
+        eligible_files: 4,
+        skipped_files: 1,
+        skipped_reasons: { too_large: 1 },
+        truncated: false,
+        cancelled: false,
+        results: [],
+      });
+    }, { id: scan.id });
+    await panel.locator(".auto-hash-progress").getByText("Checking file hashes with VirusTotal: 2 of 4…", { exact: true }).waitFor();
+    await app.page.evaluate(({ id }) => window.__finishMockScan({
+      id,
+      status: "clean",
+      scanned_files: 4,
+      infected_count: 0,
+      threat_details: [],
+    }), { id: scan.id });
+    await app.page.locator("#latest-scan-title").waitFor();
+    await app.close();
+  });
+
   test("automatic VirusTotal hash check is easy to find and shows adaptive results and skips", async () => {
     const app = await openApp(() => {
       window.__mockOverrides = {

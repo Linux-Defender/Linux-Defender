@@ -322,7 +322,7 @@ struct ScanExecution<'a> {
     database_directory: Option<&'a str>,
     target_index: usize,
     target_count: usize,
-    overall_files: u64,
+    files_scanned_before: u64,
 }
 
 impl ScanOptions {
@@ -575,7 +575,7 @@ struct ProgressState {
     files_scanned: u64,
     infected_paths: HashSet<String>,
     infected_count: u64,
-    total_files: u64,
+    files_scanned_before: u64,
     target_index: Option<usize>,
     target_count: Option<usize>,
 }
@@ -770,6 +770,7 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
         }
     };
     let mut results = Vec::with_capacity(request.paths.len());
+    let mut files_scanned_before = 0_u64;
 
     for (index, path) in request.paths.iter().enumerate() {
         if job.cancelled.load(Ordering::Acquire) {
@@ -803,7 +804,7 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
                     database_directory: database_directory.as_deref(),
                     target_index: index + 1,
                     target_count: request.paths.len(),
-                    overall_files: request.paths.len() as u64,
+                    files_scanned_before,
                 },
             )
         };
@@ -819,7 +820,7 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
                     rules,
                     index + 1,
                     request.paths.len(),
-                    request.paths.len() as u64,
+                    files_scanned_before,
                     &mut result,
                 );
             }
@@ -828,6 +829,7 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
             }
         }
         localize_result(ctx, &mut result);
+        files_scanned_before = files_scanned_before.saturating_add(result.scanned_files);
         results.push(result);
         if job.cancelled.load(Ordering::Acquire) {
             for skipped in request.paths.iter().skip(index + 1) {
@@ -967,7 +969,7 @@ fn scan_target(
         database_directory,
         target_index,
         target_count,
-        overall_files,
+        files_scanned_before,
     } = execution;
     let path = match scan_path_from_wire(ctx, raw_path) {
         Ok(path) => path,
@@ -1100,7 +1102,7 @@ fn scan_target(
                 force_stream,
                 target_index,
                 target_count,
-                overall_files,
+                files_scanned_before,
             },
         );
         apply_skip_summary(&mut result, &count, options);
@@ -1117,7 +1119,7 @@ fn scan_target(
         database_directory,
     );
     let mut progress = ProgressState {
-        total_files: overall_files,
+        files_scanned_before,
         target_index: Some(target_index),
         target_count: Some(target_count),
         ..ProgressState::default()
@@ -1154,7 +1156,7 @@ fn run_yara_pass(
     rules: &yara_x::Rules,
     target_index: usize,
     target_count: usize,
-    overall_files: u64,
+    files_scanned_before: u64,
     result: &mut ScanResult,
 ) {
     if result.status == ScanStatus::Cancelled {
@@ -1205,8 +1207,8 @@ fn run_yara_pass(
         percentage: (total > 0).then_some(0.0),
         target_index: Some(target_index),
         target_count: Some(target_count),
-        files_scanned_total: Some(overall_files),
-        total_estimate: Some(overall_files),
+        files_scanned_total: Some(files_scanned_before.saturating_add(result.scanned_files)),
+        total_estimate: Some(files_scanned_before.saturating_add(total)),
         estimate_approximate: true,
         yara_files_scanned: Some(0),
         yara_files_total: Some(total),
@@ -1355,7 +1357,7 @@ struct DaemonTargetContext {
     force_stream: bool,
     target_index: usize,
     target_count: usize,
-    overall_files: u64,
+    files_scanned_before: u64,
 }
 
 fn scan_daemon_target(
@@ -1369,7 +1371,7 @@ fn scan_daemon_target(
         force_stream,
         target_index,
         target_count,
-        overall_files,
+        files_scanned_before,
     } = target;
     let config_path = clamd_config_path(&ctx);
     let base_arguments = match daemon_arguments(&ctx, force_stream) {
@@ -1385,7 +1387,7 @@ fn scan_daemon_target(
     let stdin_count = (fd_stdin.len() + stream_stdin.len()) as u64;
     let safe_files = count.files.saturating_sub(stdin_count);
     let mut progress = ProgressState {
-        total_files: overall_files,
+        files_scanned_before,
         target_index: Some(target_index),
         target_count: Some(target_count),
         ..ProgressState::default()
@@ -1941,7 +1943,7 @@ fn run_daemon_file_lists(
                 let mut local = {
                     let shared = progress.lock().unwrap_or_else(|poison| poison.into_inner());
                     ProgressState {
-                        total_files: shared.total_files,
+                        files_scanned_before: shared.files_scanned_before,
                         target_index: shared.target_index,
                         target_count: shared.target_count,
                         ..ProgressState::default()
@@ -1956,9 +1958,25 @@ fn run_daemon_file_lists(
                         let mut shared =
                             progress.lock().unwrap_or_else(|poison| poison.into_inner());
                         let before = local.files_scanned;
-                        update_progress(bytes, "daemon", None, &mut local, Some(total), |event| {
-                            emit_scan_progress(&ctx, job, &raw_path, "daemon", event);
-                        });
+                        let shared_before = shared.files_scanned;
+                        let overall_before = shared.files_scanned_before;
+                        let local_before = local.files_scanned;
+                        update_progress(
+                            bytes,
+                            "daemon",
+                            None,
+                            &mut local,
+                            Some(total),
+                            |mut event| {
+                                let delta = event.files_scanned.saturating_sub(local_before);
+                                event.files_scanned_total = Some(
+                                    overall_before
+                                        .saturating_add(shared_before)
+                                        .saturating_add(delta),
+                                );
+                                emit_scan_progress(&ctx, job, &raw_path, "daemon", event);
+                            },
+                        );
                         // Fold only this shard's contribution into the shared state.
                         let delta = local.files_scanned.saturating_sub(before);
                         // `local` only ever holds this shard's own detections, so
@@ -3630,8 +3648,16 @@ fn update_progress(
         percentage,
         target_index: state.target_index,
         target_count: state.target_count,
-        files_scanned_total: Some(state.total_files),
-        total_estimate: Some(state.total_files),
+        files_scanned_total: Some(
+            state
+                .files_scanned_before
+                .saturating_add(state.files_scanned),
+        ),
+        total_estimate: Some(
+            state
+                .files_scanned_before
+                .saturating_add(total.unwrap_or(state.files_scanned)),
+        ),
         estimate_approximate: true,
         yara_files_scanned: None,
         yara_files_total: None,
@@ -4841,6 +4867,39 @@ mod tests {
         let pattern = format!("{}b", "*a".repeat(14));
         assert!(!glob_matches(&value, &pattern));
         assert!(glob_matches("aaaaaaaaaaaaaaaaaaaa", "*a*a*a*a*a*a"));
+    }
+
+    #[test]
+    fn progress_reports_cumulative_overall_counts_before_the_current_target() {
+        let mut state = ProgressState {
+            files_scanned_before: 5,
+            target_index: Some(2),
+            target_count: Some(2),
+            ..ProgressState::default()
+        };
+        let mut events = Vec::new();
+        update_progress(
+            b"Scanning /target/one\n",
+            "clamscan",
+            None,
+            &mut state,
+            Some(3),
+            |event| events.push(event),
+        );
+        update_progress(
+            b"Scanning /target/two\n",
+            "clamscan",
+            None,
+            &mut state,
+            Some(3),
+            |event| events.push(event),
+        );
+        assert_eq!(events[0].files_scanned, 1);
+        assert_eq!(events[0].files_scanned_total, Some(6));
+        assert_eq!(events[0].total_estimate, Some(8));
+        assert_eq!(events[1].files_scanned, 2);
+        assert_eq!(events[1].files_scanned_total, Some(7));
+        assert_eq!(events[1].total_estimate, Some(8));
     }
 
     fn capture_fixture(

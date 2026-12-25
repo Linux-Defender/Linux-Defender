@@ -851,6 +851,71 @@ fn daemon_all_long_paths_honor_force_stream_and_keep_original_identities() {
 }
 
 #[test]
+fn multi_target_progress_is_cumulative_across_targets() {
+    let _environment = environment_lock();
+    let (temp, context) = fixture_context();
+    let events = Arc::new(Mutex::new(Vec::<Event>::new()));
+    let captured_events = Arc::clone(&events);
+    let context = context.with_emitter(move |event| {
+        captured_events.lock().expect("event lock").push(event);
+    });
+    let first = temp.path().join("first");
+    let second = temp.path().join("second");
+    fs::create_dir_all(&first).expect("first target");
+    fs::create_dir_all(&second).expect("second target");
+    fs::write(first.join("one.txt"), b"clean").expect("first file");
+    fs::write(first.join("two.txt"), b"clean").expect("second file");
+    fs::write(second.join("three.txt"), b"clean").expect("third file");
+    context
+        .update_settings(json!({
+            "scan_backend": "daemon",
+            "exclusion_patterns": disabled_default_exclusions(),
+        }))
+        .expect("settings");
+    let _path = install_daemon_fixture(&temp);
+
+    let result = scanner::dispatch(
+        &context,
+        "scan",
+        json!({"id": "multi-target-progress", "paths": [first, second]}),
+    )
+    .expect("multi-target scan result");
+
+    assert_eq!(result["status"], "clean");
+    assert_eq!(result["scanned_files"], 3);
+    let events = events.lock().expect("event lock");
+    let progress = scan_progress(&events);
+    assert!(!progress.is_empty(), "no progress emitted");
+    let first_target = progress
+        .iter()
+        .filter(|event| event["target_index"] == 1)
+        .collect::<Vec<_>>();
+    let second_target = progress
+        .iter()
+        .filter(|event| event["target_index"] == 2)
+        .collect::<Vec<_>>();
+    assert_eq!(first_target.len(), 2);
+    assert_eq!(second_target.len(), 1);
+    assert_eq!(
+        first_target
+            .iter()
+            .map(|event| event["files_scanned_total"]
+                .as_u64()
+                .expect("overall count"))
+            .collect::<Vec<_>>(),
+        vec![1, 2]
+    );
+    assert!(first_target.iter().all(|event| {
+        event["target_count"] == 2 && event["files_total"] == 2 && event["total_estimate"] == 2
+    }));
+    assert_eq!(second_target[0]["target_count"], 2);
+    assert_eq!(second_target[0]["files_scanned"], 1);
+    assert_eq!(second_target[0]["files_total"], 1);
+    assert_eq!(second_target[0]["files_scanned_total"], 3);
+    assert_eq!(second_target[0]["total_estimate"], 3);
+}
+
+#[test]
 fn daemon_long_path_open_failure_keeps_other_results_and_exact_skip() {
     let _environment = environment_lock();
     let (temp, context) = fixture_context();
@@ -1576,8 +1641,8 @@ fn enabled_yara_rules_add_rule_matches_and_preserve_target_progress() {
     assert!(yara_events.iter().all(|event| {
         event["target_index"] == 1
             && event["target_count"] == 1
-            && event["files_scanned_total"] == 1
-            && event["total_estimate"] == 1
+            && event["files_scanned_total"] == 3
+            && event["total_estimate"] == 3
             && event["files_total"] == 3
             && event["total_files"] == 3
             && event["estimate_approximate"] == true

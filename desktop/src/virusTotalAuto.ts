@@ -113,6 +113,43 @@ export function parseVTAutoSummary(value: unknown): VTAutoSummary | null {
   };
 }
 
+export type VTAutoProgress = {
+  scan_id?: string;
+  checked: number;
+  eligible_files: number;
+  skipped_files: number;
+  truncated: boolean;
+};
+
+/** Parse an intermediate automatic hash-progress event. Only payloads that
+ * explicitly mark themselves pending with numeric checked/eligible fields
+ * update the live panel; completion replaces them with the settled summary. */
+export function parseVTAutoProgress(value: unknown): VTAutoProgress | null {
+  const record = autoRecord(value);
+  if (!record || typeof record.enabled !== "boolean" || record.pending !== true) return null;
+  if (!("checked" in record) || !("eligible_files" in record)) return null;
+  return {
+    scan_id: typeof record.scan_id === "string" && record.scan_id ? record.scan_id : undefined,
+    checked: nonNegativeNumber(record.checked),
+    eligible_files: nonNegativeNumber(record.eligible_files),
+    skipped_files: nonNegativeNumber(record.skipped_files),
+    truncated: record.truncated === true,
+  };
+}
+
+export function applyVTAutoProgress(summary: VTAutoSummary, progress: VTAutoProgress): VTAutoSummary | null {
+  if (!summary.pending) return null;
+  if (summary.scan_id && progress.scan_id && summary.scan_id !== progress.scan_id) return null;
+  const checked = Math.min(progress.checked, progress.eligible_files);
+  return {
+    ...summary,
+    checked,
+    eligible_files: progress.eligible_files,
+    skipped_files: progress.skipped_files,
+    truncated: progress.truncated,
+  };
+}
+
 export function autoHashStatusCounts(results: readonly VTAutoFileResult[]): VTAutoCounts {
   const counts: VTAutoCounts = {
     clean: 0,
@@ -217,6 +254,12 @@ export function autoHashSkipReasonLabel(reason: string): string {
 
 export function autoHashSummaryText(summary: VTAutoSummary): string {
   if (summary.pending) {
+    if (summary.checked > 0 && summary.eligible_files > 0) {
+      return _("Checking file hashes with VirusTotal: {checked} of {total}…", {
+        checked: summary.checked,
+        total: summary.eligible_files,
+      });
+    }
     return ngettext(
       "Checking {count} file hash with VirusTotal…",
       "Checking {count} file hashes with VirusTotal…",
@@ -307,6 +350,9 @@ export function autoHashTimeWarning(): string {
   return _(
     // Translators: "VirusTotal" is a product name; keep it unchanged. The em dash is a prose break.
     "Automatic VirusTotal hash checks can take a while — especially with many eligible files or a slow network. When Automatic hash check is enabled, the scan finishes only after the check completes or is cancelled.",
+  ) + " " + _(
+    // Translators: "VirusTotal" and "Request Limits" are product/UI names; keep them unchanged. The arrow is a navigation path.
+    "By default, VirusTotal allows 4 hash lookups per minute and 500 per day; raise Request Limits in Preferences → VirusTotal if your key allows more.",
   );
 }
 

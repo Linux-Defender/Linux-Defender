@@ -92,7 +92,10 @@ accessibility work while adopting safe upstream ideas additively.
   target count, database state) directly below **On this page** and above the
   **Files & Folders** / **Website URL** tabs, before any notice, profile, or target
   controls; the tabs sit beneath the overview, then profile select, drag-and-drop targets,
-  progress panel (which names the automatic hash-check phase when an opted-in pass is
+  progress panel (which shows cumulative overall files scanned across multi-target scans,
+  keeps a valid approximate estimate as a moving determinate bar with an adjustment note,
+  switches to a visible animated indeterminate bar for unknown/exceeded estimates, and names
+  the automatic hash-check phase with live checked-of-total progress when an opted-in pass is
   running), EICAR self-test, VirusTotal file/folder dialogs, system-check callout.
   Keep the Latest scan summary directly below the action row and above the post-scan cards;
   the **Automatic VirusTotal hash check** card sits full-width directly below Latest scan and
@@ -179,7 +182,12 @@ accessibility work while adopting safe upstream ideas additively.
   `Arc<AtomicBool>` cancellation flag, a cancelled hash check stops the pass and skips
   shutdown, online detections block Shut Down When Done like a local finding without
   relabeling the local verdict, and skipped/not-found/pending/error outcomes never appear
-  as a clean check. The auto-hash card warns that checks can take a while, and the manual
+  as a clean check. Candidate hashing runs on a producer thread with a 64 KiB buffer while
+  ordered VirusTotal lookups stream through the shared rate limiter, identical file contents
+  within one pass reuse the first lookup without dropping per-file results or logs, and
+  `virustotal-auto-progress` drives the live checked-of-total summary; the shared defaults of
+  4 lookups per minute and 500 per day are named in the slow-check warning with a pointer to
+  Request Limits. The auto-hash card warns that checks can take a while, and the manual
   VirusTotal file/folder dialogs warn the same way; file/folder results show SHA-256,
   **Copy Hash**, **View on VirusTotal**, and duration where present. The opt-in bounded
   local audit scan (`audit_limited_scan`, non-recursive over `/etc`, `/home`, `/tmp`) stays

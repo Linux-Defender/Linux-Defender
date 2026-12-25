@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 GATE = ROOT / "scripts/check-scan-layout.py"
 PAGE = ROOT / "desktop/src/pages/Scan.tsx"
+PANEL = ROOT / "desktop/src/ScanProgressPanel.tsx"
 STYLES = ROOT / "desktop/src/styles.css"
 
 
@@ -27,6 +28,7 @@ class ScanLayout(unittest.TestCase):
         self.tree = Path(self.tmp.name)
         (self.tree / "desktop/src/pages").mkdir(parents=True)
         shutil.copy(PAGE, self.tree / PAGE.relative_to(ROOT))
+        shutil.copy(PANEL, self.tree / PANEL.relative_to(ROOT))
         shutil.copy(STYLES, self.tree / STYLES.relative_to(ROOT))
         staged = self.tree / "scripts/check-scan-layout.py"
         staged.parent.mkdir(parents=True)
@@ -218,6 +220,26 @@ class ScanLayout(unittest.TestCase):
 
         self.rewrite(change)
         self.assert_rejected("renders no visible text")
+
+    def test_indeterminate_progress_without_animation_is_rejected(self) -> None:
+        styles = self.tree / STYLES.relative_to(ROOT)
+        before = styles.read_text(encoding="utf-8")
+        after = before.replace("@keyframes progress-indeterminate {", "@keyframes progress-indeterminate-removed {", 1)
+        self.assertNotEqual(before, after, "the progress animation is gone already")
+        styles.write_text(after, encoding="utf-8")
+        self.assert_rejected("animate the indeterminate progress bar")
+
+    def test_approximate_progress_without_adjustment_note_is_rejected(self) -> None:
+        panel = self.tree / PANEL.relative_to(ROOT)
+        before = panel.read_text(encoding="utf-8")
+        after = before.replace(
+            "File estimate is approximate; progress may adjust as scanning continues.",
+            "File estimate is approximate; progress is indeterminate.",
+            1,
+        )
+        self.assertNotEqual(before, after, "the approximate adjustment note is gone already")
+        panel.write_text(after, encoding="utf-8")
+        self.assert_rejected("explain that a valid approximate estimate may adjust")
 
     def test_unstyled_actions_are_rejected(self) -> None:
         styles = self.tree / STYLES.relative_to(ROOT)

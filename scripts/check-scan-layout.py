@@ -20,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "desktop/src/pages/Scan.tsx"
+PANEL = ROOT / "desktop/src/ScanProgressPanel.tsx"
 STYLES = ROOT / "desktop/src/styles.css"
 
 
@@ -166,6 +167,35 @@ def main() -> int:
                 failures.append(".scan-action has no min-height, so the row can shrink below a tap target")
         if ".scan-after-grid" not in styles:
             failures.append("the reference-card grid has no styling")
+    else:
+        failures.append("desktop/src/styles.css is missing")
+
+    # Live progress must stay visible and truthful: a valid approximate estimate
+    # keeps a determinate bar with an adjustment note, while unknown or exceeded
+    # estimates use an animated class instead of a blank platform progress bar.
+    if not PANEL.exists():
+        failures.append("desktop/src/ScanProgressPanel.tsx is missing")
+    else:
+        panel = PANEL.read_text(encoding="utf-8")
+        for needle, description in (
+            ('progress-indeterminate', "mark unknown/exceeded progress with the animated indeterminate class"),
+            ('"File estimate is approximate; progress may adjust as scanning continues."', "explain that a valid approximate estimate may adjust"),
+            ('"File estimate is approximate; progress is indeterminate."', "keep the indeterminate explanation for unknown estimates"),
+            ('estimateIndeterminate || computedPercent === null', "keep valid approximate estimates determinate"),
+        ):
+            if needle not in panel:
+                failures.append(f"ScanProgressPanel must {description}")
+    if STYLES.exists():
+        styles = STYLES.read_text(encoding="utf-8")
+        if ".progress.progress-indeterminate" not in styles:
+            failures.append("styles.css must style the indeterminate progress bar")
+        if not re.search(r"animation:\s*progress-indeterminate\b", styles):
+            failures.append("styles.css must animate the indeterminate progress bar")
+        if not re.search(r"@keyframes\s+progress-indeterminate\s*\{", styles):
+            failures.append("styles.css must animate the indeterminate progress bar")
+        reduced = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*)\}", styles, re.S)
+        if reduced is None or ".progress.progress-indeterminate" not in reduced.group(1) or "animation: none" not in reduced.group(1):
+            failures.append("styles.css must preserve a reduced-motion progress state")
     else:
         failures.append("desktop/src/styles.css is missing")
 

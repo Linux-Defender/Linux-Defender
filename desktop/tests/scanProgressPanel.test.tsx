@@ -44,17 +44,35 @@ describe("ScanProgressPanel", () => {
     expect(markup).not.toContain("File estimate is approximate; progress is indeterminate.");
   });
 
-  test("uses indeterminate progress and a neutral explanation for approximate, missing, or exceeded estimates", () => {
+  test("keeps a determinate, movable bar for approximate estimates with a valid count or percentage", () => {
+    const markup = renderProgress({
+      files_scanned: 4,
+      files_total: 10,
+      files_scanned_total: 14,
+      percentage: 40,
+      estimate_approximate: true,
+    });
+    expect(progressTag(markup)).toContain('value="40"');
+    expect(markup).toContain("File estimate is approximate; progress may adjust as scanning continues.");
+    expect(markup).not.toContain("progress is indeterminate");
+    expect(progressTag(markup)).not.toContain("progress-indeterminate");
+
+    const computed = renderProgress({ files_scanned: 3, files_total: 10, estimate_approximate: true });
+    expect(progressTag(computed)).toContain('value="30"');
+  });
+
+  test("uses a visible animated indeterminate bar and explanation for missing, exceeded, or unknown estimates", () => {
     const cases: Progress[] = [
-      { files_scanned: 4, files_total: 10, percentage: 40, estimate_approximate: true },
       { files_scanned: 4, files_total: null, percentage: null },
       { files_scanned: 11, files_total: 10, estimate_exceeded: true },
       { files_scanned: 11, files_total: 10 },
       { files_scanned: 4, files_total: 10, percentage: null },
+      { files_scanned: 4, files_total: 0, percentage: 0 },
     ];
     for (const progress of cases) {
       const markup = renderProgress(progress);
       expect(progressTag(markup)).not.toContain("value=");
+      expect(progressTag(markup)).toContain("progress-indeterminate");
       expect(markup).toContain("File estimate is approximate; progress is indeterminate.");
       expect(markup).not.toContain("Estimated file count exceeded");
     }

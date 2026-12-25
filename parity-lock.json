@@ -194,9 +194,9 @@
       "source": "linx-systems/clamui",
       "kind": "issues",
       "count": 33,
-      "sha256": "7c20a4b29461dfce7057b9de82c2c975fceb6bfe204377e40f3f98b07ac6ae56",
+      "sha256": "2f5cd53b1711a3594167d38348449e3db8766eded8fd1485a030c44377db887a",
       "reviewedAt": "2026-12-25",
-      "note": "Open issue titles, bodies, labels and activity. Every reviewed issue is dispositioned in docs/clamui-fork/PARITY-MATRIX.md. 2026-12-25 refresh reviewed the new reporter screenshot/comment on #543 (EICAR self-test result); #543 is already implemented and guarded in this fork, and the comment adds no new code, issue or PR."
+      "note": "Open issue titles, bodies, labels and activity. Every reviewed issue is dispositioned in docs/clamui-fork/PARITY-MATRIX.md. 2026-12-25 refresh reviewed the #543 reporter screenshot/comment and maintainer Pdzly follow-up confirming EICAR self-tests should be excluded from statistics; #543 is already implemented and guarded in this fork, the count stays 33, and the comment adds no new code, issue or PR."
     },
     {
       "id": "clamui-pulls",

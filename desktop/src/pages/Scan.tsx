@@ -17,6 +17,7 @@ import { scanLogChunks } from "../scanLog";
 import { ScanLogViewport } from "../ScanLogViewport";
 import { virusTotalActionState, type VirusTotalTargetCheck } from "../virusTotalTarget";
 import {
+  applyVTAutoProgress,
   autoHashForScan,
   autoHashNeedsSetup,
   autoHashStatusKind,
@@ -24,6 +25,7 @@ import {
   autoHashSummaryText,
   autoHashTimeWarning,
   autoHashWaitNote,
+  parseVTAutoProgress,
   parseVTAutoSummary,
   type VTAutoSummary,
 } from "../virusTotalAuto";
@@ -546,6 +548,15 @@ export default function Scan({ active = true }: { active?: boolean }) {
     resultStore.remember("virustotal-auto", next);
     window.dispatchEvent(new CustomEvent("linux-defender-vt-auto-result", { detail: next }));
   }, []);
+  const acceptAutoHashProgress = useCallback((raw: unknown) => {
+    const progress = parseVTAutoProgress(raw);
+    if (!progress) return;
+    setVtAuto((current) => {
+      if (!current) return current;
+      if (latestScanIdRef.current && progress.scan_id && progress.scan_id !== latestScanIdRef.current) return current;
+      return applyVTAutoProgress(current, progress) ?? current;
+    });
+  }, []);
   const finish = useCallback((scanResult: ScanResult) => {
     const completedId = activeIdRef.current;
     const scanId = scanResult.id ?? completedId ?? null;
@@ -846,6 +857,8 @@ export default function Scan({ active = true }: { active?: boolean }) {
         if (data?.id === activeIdRef.current && completed) finish(completed);
       } else if (event.event === "virustotal-auto-start") {
         acceptAutoHashPayload(event.data, true);
+      } else if (event.event === "virustotal-auto-progress") {
+        acceptAutoHashProgress(event.data);
       } else if (event.event === "virustotal-auto-complete") {
         acceptAutoHashPayload(event.data);
       } else if (event.event === "open-targets") {
@@ -865,7 +878,7 @@ export default function Scan({ active = true }: { active?: boolean }) {
       window.removeEventListener("linux-defender-page-selected", pageSelected);
       void unlisten.then((dispose) => dispose()).catch(() => undefined);
     };
-  }, [acceptAutoHashPayload, addPaths, applyProfile, finish, replacePaths]);
+  }, [acceptAutoHashPayload, acceptAutoHashProgress, addPaths, applyProfile, finish, replacePaths]);
 
   useEffect(() => {
     const reloadProfiles = () => {

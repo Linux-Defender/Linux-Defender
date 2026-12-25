@@ -1,6 +1,6 @@
 # MDX reference copies
 
-These 14 `.mdx` files are **not built by Starlight**. The published site uses the
+These 15 `.mdx` files are **not built by Starlight**. The published site uses the
 Markdown pages in `../src/content/docs/docs/`; only the reference changelog and
 release-notes pages there are real MDX entry points.
 
@@ -24,6 +24,7 @@ fails a test rather than silently accumulating.
 | [guides_history.mdx](guides_history.mdx) | `../src/content/docs/docs/guides/history.md` |
 | [guides_profiles.mdx](guides_profiles.mdx) | `../src/content/docs/docs/guides/profiles.md` |
 | [guides_quarantine.mdx](guides_quarantine.mdx) | `../src/content/docs/docs/guides/quarantine.md` |
+| [guides_scanning.mdx](guides_scanning.mdx) | `../src/content/docs/docs/guides/scanning.md` |
 | [guides_scheduling.mdx](guides_scheduling.mdx) | `../src/content/docs/docs/guides/scheduling.md` |
 | [guides_security-audit.mdx](guides_security-audit.mdx) | `../src/content/docs/docs/guides/security-audit.md` |
 | [guides_settings.mdx](guides_settings.mdx) | `../src/content/docs/docs/guides/settings.md` |

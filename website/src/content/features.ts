@@ -14,7 +14,7 @@ export const features: Feature[] = [
       "Use the host-installed ClamAV engine for on-demand file, folder, home, and system scans. ClamAV and its configured signature database stay under your distro's package and FreshClam services.",
     bullets: [
       "Standalone and optional daemon backends",
-      "Profiles, exclusions, progress, and readable results",
+      "Cumulative scan progress with a moving determinate bar or visible indeterminate fallback",
       "No second bundled engine or private database copy",
     ],
   },
@@ -38,7 +38,7 @@ export const features: Feature[] = [
       "One confirmation runs both VirusTotal and urlscan when both keys exist",
       "SHA-256 hashes, copy actions, durations, and direct report links on results",
       "urlscan visibility selection, partial missing-key guidance, and slow-check warnings",
-      "Opt-in automatic file-hash checks with adaptive limits, one shared Scan/Preferences switch, and per-file details",
+      "Opt-in automatic file-hash checks with adaptive limits, live checked-of-total progress, shared-content lookup reuse, one shared Scan/Preferences switch, and per-file details",
     ],
     highlight: true,
   },

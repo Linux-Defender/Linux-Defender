@@ -986,3 +986,33 @@ ClamUI head pin advanced to `99984e98`, and the 32 open issues were unchanged
 | [#655](https://github.com/linx-systems/clamui/issues/655) Include YARA-X engine | **Implemented:** opt-in YARA-X feature, YARA Forge downloads with SHA-256 verification, combined Preferences → YARA Rules page (top YARA-X card with local ClamAV rules inside), status/update/scan integration, CLI, tests and docs. |
 | [#674](https://github.com/linx-systems/clamui/issues/674) Scanner Daemon (clamd) on Fedora | Support question, no upstream code fix or open PR. Linux Defender detects Fedora's `clamd@scan` unit and `/etc/clamd.d/scan.conf`, calls host ClamAV under Flatpak via `flatpak-spawn --host`, and keeps **Auto**/`clamscan` and scheduled scans working when the daemon is unavailable; troubleshooting and FAQ now cover `start-limit-hit`, `systemctl reset-failed clamd@scan`, the `clamd -c /etc/clamd.d/scan.conf --foreground` diagnostic, journal/SELinux-denial checks and optional-daemon guidance. Live host systemd/SELinux repair remains a human boundary. |
 | [PR #672](https://github.com/linx-systems/clamui/pull/672) daemon refresh countdown | **Implemented additively from the PR; merged upstream as `99984e98`:** Logs live refresh displays a localized one-second **Refresh in N s** countdown next to daemon status while a refresh is scheduled, with countdown unit tests and Playwright coverage. Reviewed PR head `e495050fc6cd1a080d15e43e8308a233f5ef97a3` (`fix(logs): hide the refresh countdown when no refresh is scheduled`) and the merged squash commit; ported its `daemonLiveAvailable` (`running`/`stopped`) guard to `desktop/src/pages/Logs.tsx` and added a Bun source-contract regression test in `desktop/tests/logsSelection.test.ts`. The PR tracker is now empty (count 0) at the refreshed pin. |
+
+## Scan progress truthfulness and automatic hash throughput (2026-12-25, `99984e98`)
+
+Scan progress now reports cumulative `files_scanned_total` and `total_estimate` across all
+targets and daemon shards (`files_scanned_before` in `scanner.rs`), so overall progress no
+longer resets when the next target begins. `ScanProgressPanel.tsx` keeps a valid approximate
+estimate as a moving determinate bar with **File estimate is approximate; progress may adjust
+as scanning continues.**, clamps percentages 0–100, and reserves the animated
+`.progress-indeterminate` bar and **File estimate is approximate; progress is indeterminate.**
+for missing, exceeded, or null-percentage estimates; `styles.css` adds the moving gradient and
+a reduced-motion static state. Automatic VirusTotal file-hash sweeps pipeline local 64 KiB
+SHA-256 hashing on a producer thread with ordered GET lookups through the shared limiter,
+reuse one lookup for identical content within a pass while keeping every checked file in the
+per-file results and logs, and emit `virustotal-auto-progress` for live checked-of-total
+progress in Scan. Rate limits stay shared at the defaults of 4 lookups/minute and 500/day, and
+the slow-check warning now names those limits and points to Request Limits. Guarded by Rust
+scanner/VirusTotal tests, Bun tests, a Playwright flow, layout/adaptive mutation guards,
+site/MDX/feature/UI docs and catalogs (2,136 messages; Japanese draft 1,402/2,136). No source
+files were copied from ClamUI and `99984e98` remains the pin.
+
+## ClamUI tracker refresh after #543 maintainer comment (2026-12-25, `99984e98`)
+
+The `clamui-issues` tracker digest moved while the default-branch head stayed `99984e98`, the
+release stayed `v0.6.2`, and the open-issue count stayed 33. The change was a maintainer
+follow-up comment from Pdzly on [#543](https://github.com/linx-systems/clamui/issues/543)
+confirming that EICAR self-test results should be excluded from statistics; Linux Defender
+already excludes EICAR self-tests from history, statistics, results storage and events. No
+code, issue or PR was added. `parity-lock.json` records the reviewed 33-issue digest
+`2f5cd53b1711a3594167d38348449e3db8766eded8fd1485a030c44377db887a` (reviewed 2026-12-25);
+`check-upstream-freshness.py` reports zero drift and zero errors.

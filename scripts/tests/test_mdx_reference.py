@@ -22,6 +22,7 @@ PAIRS = {
     "guides_history.mdx": "guides/history.md",
     "guides_profiles.mdx": "guides/profiles.md",
     "guides_quarantine.mdx": "guides/quarantine.md",
+    "guides_scanning.mdx": "guides/scanning.md",
     "guides_scheduling.mdx": "guides/scheduling.md",
     "guides_security-audit.mdx": "guides/security-audit.md",
     "guides_settings.mdx": "guides/settings.md",

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import {
+  applyVTAutoProgress,
   autoHashForScan,
   autoHashNeedsSetup,
   autoHashReasonLabel,
@@ -11,6 +12,7 @@ import {
   autoHashSummaryText,
   autoHashTimeWarning,
   autoHashWaitNote,
+  parseVTAutoProgress,
   parseVTAutoSummary,
 } from "../src/virusTotalAuto";
 
@@ -22,6 +24,8 @@ describe("automatic VirusTotal summaries", () => {
     expect(warning).toContain("slow network");
     expect(warning).toContain("When Automatic hash check is enabled");
     expect(warning).toContain("completes or is cancelled");
+    expect(warning).toContain("4 hash lookups per minute and 500 per day");
+    expect(warning).toContain("Request Limits in Preferences → VirusTotal");
     expect(autoHashWaitNote()).toBe("When enabled, every scan waits for the hash check before finishing.");
   });
   test("parses adaptive counts, skip reasons and file results", () => {
@@ -95,6 +99,45 @@ describe("automatic VirusTotal summaries", () => {
     })!;
     expect(autoHashStatusLabel(empty)).toBe("No eligible files");
     expect(autoHashSummaryText(empty)).toContain("No eligible scanned files");
+  });
+
+  test("applies live checked-of-total progress only while pending for the same scan", () => {
+    const pending = parseVTAutoSummary({
+      enabled: true,
+      skipped: false,
+      scan_id: "scan-live",
+      eligible_files: 4,
+      pending: true,
+      results: [],
+    })!;
+    const progress = parseVTAutoProgress({
+      enabled: true,
+      pending: true,
+      scan_id: "scan-live",
+      checked: 2,
+      eligible_files: 4,
+      skipped_files: 1,
+      truncated: false,
+    });
+    expect(progress).toEqual({
+      scan_id: "scan-live",
+      checked: 2,
+      eligible_files: 4,
+      skipped_files: 1,
+      truncated: false,
+    });
+    const updated = applyVTAutoProgress(pending, progress!)!;
+    expect(updated.checked).toBe(2);
+    expect(updated.eligible_files).toBe(4);
+    expect(updated.skipped_files).toBe(1);
+    expect(autoHashSummaryText(updated)).toBe("Checking file hashes with VirusTotal: 2 of 4…");
+    expect(applyVTAutoProgress({ ...pending, scan_id: "scan-other" }, progress!)).toBeNull();
+    expect(applyVTAutoProgress({ ...pending, pending: false }, progress!)).toBeNull();
+    expect(parseVTAutoProgress({ enabled: true, checked: 1, eligible_files: 2 })).toBeNull();
+    expect(parseVTAutoProgress({ enabled: true, pending: true, checked: 1 })).toBeNull();
+    expect(parseVTAutoProgress(null)).toBeNull();
+    const clamped = applyVTAutoProgress(pending, { ...progress!, checked: 9 })!;
+    expect(clamped.checked).toBe(4);
   });
 
   test("states a clean completed hash check as a no-detections result", () => {

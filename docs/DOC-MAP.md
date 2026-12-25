@@ -157,6 +157,7 @@ forgotten or orphaned.
 - [website/mdx-reference/guides_history](../website/mdx-reference/guides_history.mdx)
 - [website/mdx-reference/guides_profiles](../website/mdx-reference/guides_profiles.mdx)
 - [website/mdx-reference/guides_quarantine](../website/mdx-reference/guides_quarantine.mdx)
+- [website/mdx-reference/guides_scanning](../website/mdx-reference/guides_scanning.mdx)
 - [website/mdx-reference/guides_scheduling](../website/mdx-reference/guides_scheduling.mdx)
 - [website/mdx-reference/guides_security-audit](../website/mdx-reference/guides_security-audit.mdx)
 - [website/mdx-reference/guides_settings](../website/mdx-reference/guides_settings.mdx)

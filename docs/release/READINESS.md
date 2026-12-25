@@ -6,6 +6,37 @@ Date: 2026-12-25. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-25, for the next model)
 
+### Update 2026-12-25 (Scan progress truthfulness and faster automatic VirusTotal hash checks)
+
+- The Scan progress panel previously looked blank during real scans: the core marked
+  estimates approximate and the frontend treated that as indeterminate, while an
+  overwritten `<progress>` without a determinate `value` had no visible animation.
+  `crates/linux-defender-core/src/scanner.rs` now carries cumulative `files_scanned_before`
+  across targets and daemon shards so `files_scanned_total` and `total_estimate` never reset
+  to zero; `desktop/src/ScanProgressPanel.tsx` keeps a valid approximate estimate as a moving
+  determinate bar with **File estimate is approximate; progress may adjust as scanning
+  continues.** and only falls back to the animated indeterminate bar and **File estimate is
+  approximate; progress is indeterminate.** for missing, exceeded, or null-percentage
+  estimates. `desktop/src/styles.css` draws the moving indeterminate segment and a
+  reduced-motion static state.
+- `crates/linux-defender-core/src/virustotal.rs` hashes candidates on a producer thread with
+  a 64 KiB buffer while ordered lookups stream through the shared rate limiter, reuses one
+  lookup for identical SHA-256 content within one pass while still logging/listing every
+  checked file, and emits `virustotal-auto-progress`. `desktop/src/virusTotalAuto.ts` and
+  `Scan.tsx` render live **Checking file hashes with VirusTotal: {checked} of {total}…**
+  progress; `autoHashTimeWarning()` names the default 4-per-minute and 500-per-day limits and
+  points to Request Limits. The reviewed ClamUI #543 maintainer comment confirms EICAR
+  self-tests should be excluded from statistics (already implemented here); `parity-lock.json`
+  records the refreshed 33-issue tracker digest `2f5cd53b1711a3594167d38348449e3db8766eded8fd1485a030c44377db887a`.
+- Guarded by Rust scanner/VirusTotal tests, Bun tests (216 tests / 730 expects across 43
+  files), the new Playwright flow (75 total), expanded `check-scan-layout.py` mutation tests,
+  adaptive checks, site/MDX/feature/UI docs and catalogs at 2,136 messages (Japanese draft
+  1,402/2,136). Proof: full Rust workspace tests, desktop typecheck/build, 75 Playwright
+  flows, 56 desktop axe runs, website check/build (51 pages), translation/POT guards,
+  14/14 screenshot recapture and full static/deep audit. `v0.8.1` remains latest; no tag.
+  Boundary unchanged: no live privileged/Polkit action, package install, service change,
+  desktop/tray click, external submission, store upload or real malware sample.
+
 ### Update 2026-12-25 (Audit rkhunter warning classification and deep-scan persistence)
 
 - The user's manual deep-scan snapshot showed `Rootkit Detection` as a failure with
