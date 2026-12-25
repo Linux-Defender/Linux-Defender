@@ -202,10 +202,10 @@
       "id": "clamui-pulls",
       "source": "linx-systems/clamui",
       "kind": "pulls",
-      "count": 0,
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "reviewedAt": "2026-12-23",
-      "note": "Open pull requests including body and head commit. PR #672 merged upstream as default-branch commit 99984e98 (PR head e495050f); both the countdown and its final hide-when-unavailable guard are ported."
+      "count": 5,
+      "sha256": "b47947215176564ede6bf696cc59a81ed0054c4afc3e2d729f6e9ee05b0c9c4f",
+      "reviewedAt": "2026-12-25",
+      "note": "Open pull requests including body and head commit. The five 2026-12-25 Dependabot PRs are dispositioned in docs/clamui-fork/PARITY-MATRIX.md: #679's action bumps are already current except taiki-e/install-action (now v2.91.3); #675 is already covered by desktop TypeScript 7.1.2; #678 website TypeScript 7 is intentionally deferred because Astro 7 check requires TypeScript 6; #676/#677 dev-only patch updates stay with this repository's Dependabot/toolchain cadence. PR #672 from the previous snapshot remains ported."
     }
   ]
 }

@@ -2,9 +2,33 @@
 
 Index: [release](README.md).
 
-Date: 2026-12-24. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-12-25. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
-## Current handoff state (2026-12-24, for the next model)
+## Current handoff state (2026-12-25, for the next model)
+
+### Update 2026-12-25 (ClamUI Dependabot PR review and tracker refresh)
+
+- The post-push `check-upstream-freshness.py` audit reported only
+  `clamui-pulls` drift: ClamUI opened five Dependabot PRs (#675-#679) on
+  2026-12-25 while `master` stayed at `99984e98`, the release/site surfaces
+  and the 33 open issues were unchanged. Reviewed every PR's changed files and
+  commit.
+- #679's action bumps are already current here except
+  `taiki-e/install-action`; `.github/workflows/consistency.yml` now pins
+  `v2.91.3` (`501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c`). Our CodeQL `v4.39.7`,
+  `actions/upload-pages-artifact` `v5.0.1` and
+  `softprops/action-gh-release` `v3.0.6` refs already matched. #675 desktop
+  TypeScript `7.1.2` is already resolved in `desktop/bun.lock`; #678 website
+  TypeScript 7 is intentionally not copied because Astro 7 `astro check`
+  requires TypeScript 6; #676/#677 website/a11y dev patch bumps remain under
+  this repository's Dependabot/toolchain cadence.
+- `parity-lock.json` `clamui-pulls` now records count 5, digest
+  `b47947215176564ede6bf696cc59a81ed0054c4afc3e2d729f6e9ee05b0c9c4f`, reviewed
+  2026-12-25; parity matrix/status, readiness and ledgers/changelog synced.
+  `check-upstream-freshness.py` reports zero drift/errors; no app, catalog,
+  packaging, screenshot or source-commit pin change. Boundary unchanged: no
+  live external action, package install, service change, desktop/tray click or
+  store upload was performed.
 
 ### Update 2026-12-24 (Adaptive automatic VirusTotal hash sweeps and skipped-reason UI)
 

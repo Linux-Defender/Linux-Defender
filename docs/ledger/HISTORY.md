@@ -1,3 +1,30 @@
+## 2026-12-25 ClamUI Dependabot PR review and tracker refresh
+
+After the adaptive auto-hash push, the post-push freshness audit reported only
+`clamui-pulls` drift: five Dependabot PRs (#675-#679) opened upstream on
+2026-12-25 while ClamUI `master` remained at
+`99984e98eccf59c74d1cb88587b87651ca6118ab`, the release and site surfaces
+were unchanged, and the 33 open issues kept their reviewed digest. Each PR was
+inspected through its changed files: #675 bumps desktop TypeScript from
+7.0.2 to 7.1.2, already covered here by `desktop/package.json` and
+`desktop/bun.lock`; #676 bumps website `@lhci/cli`/Playwright dev patches;
+#677 bumps `desktop/a11y` Playwright; #678 bumps website TypeScript from 6.0.3
+to 7.1.2 (not ported because Astro 7 `astro check` requires TypeScript 6 and
+our Dependabot config already ignores that major); and #679 bumps six GitHub
+Actions pins. Our CodeQL `v4.39.7`, `actions/upload-pages-artifact` `v5.0.1`
+and `softprops/action-gh-release` `v3.0.6` pins were already current; the one
+stale action, `taiki-e/install-action`, was advanced from `v2.90.19`
+(`b1bff72f...`) to `v2.91.3` (`501bf359...`) in `.github/workflows/consistency.yml`.
+Dev-only website/a11y patch bumps were left to this repository's
+Dependabot/toolchain cadence rather than changing pinned locks without an
+installed-browser verification. Refreshed `parity-lock.json` `clamui-pulls` to
+count 5, digest `b47947215176564ede6bf696cc59a81ed0054c4afc3e2d729f6e9ee05b0c9c4f`,
+reviewed 2026-12-25; synced parity matrix, status, readiness, ledgers and
+changelog. No app, catalog, packaging, screenshot or source-commit pin change;
+`check-upstream-freshness.py` reports zero drift and zero fetch errors. Boundary
+unchanged: no live external action, package install, service change,
+desktop/tray click or store upload was performed.
+
 ## 2026-12-24 Adaptive automatic VirusTotal hash sweeps and skipped-reason UI
 
 The opt-in VirusTotal hash follow-up was previously hard-coded to a narrow file

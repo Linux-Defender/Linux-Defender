@@ -2,7 +2,7 @@
 
 Index: [clamui-fork](README.md). External research lives in [`../upstream/`](../upstream/README.md); this page records what we adopted, deferred, or declined.
 
-Review snapshots: 2026-11-11 → 2026-12-23 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit. The reviewed pin in `parity-lock.json` (`99984e98`, 2026-12-23) is authoritative for current state; the dated sections below explain how it was reached. Refresh it with `scripts/check-upstream-freshness.py` at the end of a pass rather than by reading a stale row here.
+Review snapshots: 2026-11-11 → 2026-12-25 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit. The reviewed pin in `parity-lock.json` (`99984e98`, 2026-12-23) is authoritative for current state; the dated sections below explain how it was reached. Refresh it with `scripts/check-upstream-freshness.py` at the end of a pass rather than by reading a stale row here.
 
 The ClamUI default branch advanced after the earlier v0.5.1 snapshot documented below. This pass checked the official v0.6.0 release and website, then reviewed the newer default-branch commit `30a72f036870e80c487bf95b13aa80bfc906bd4a` (2026-11-11), which fixes update inactivity handling for #307. That runtime fix is ported locally with a configurable inactivity timeout and regression tests. Vietnamese (`vi`) from v0.6.0 is active in the desktop and CLI catalogs. At that earlier review the two open upstream PRs were website dependency changes; #298 is adopted and validated, while #299’s TypeScript 7.0.2 bump is deferred because Astro 7.4.5 `astro check` explicitly rejects TypeScript 7 and requires TypeScript 6. At the 2026-11-25 recheck #298 is closed and ClamUI has six open dependency-bump PRs (see the dated upstream snapshot table below). At that 2026-11-11 snapshot, Linux Defender's 0.6.0 version was a development snapshot with local additions; it is not the upstream ClamUI release. The public v0.6.0 GitHub release publishes 14 signed local assets (Debian/RPM helper packages, a signed AppImage, Flatpak bundles, and SHA256SUMS); at that v0.6.0 snapshot Snap was a CI preview artifact. An installed upstream ClamUI remains identified as `io.github.linx_systems.ClamUI` and is not replaced; Linux Defender migrates its legacy settings/data into the Linux Defender XDG directories on first launch and keeps the pre-rename identifiers as compatibility contracts.
 
@@ -780,6 +780,31 @@ Reviewed the default branch at `1b7bffcde9d18c7db27df60b7960bf5192112509` togeth
 | [#560](https://github.com/linx-systems/clamui/pull/560) themes and custom CSS | **Shipped:** System, Light, Dark, High Contrast, and Sepia are real palettes; System resolves before the first paint from the saved `appearance_theme`. A custom `.css` is listed, read, and template-created by the core (`appearance.list/read/template`) with a 256 KiB cap, regular-file and inside-folder checks, and no FIFO or escaping symlink. CSS is applied through the CSSOM, so the desktop CSP stays at `style-src 'self'`; High Contrast, Sepia, and custom themes keep their own accent. `LINUX_DEFENDER_NO_CUSTOM_CSS=1` is the escape hatch. Covered by Rust and Bun tests plus the configuration reference. |
 
 
+
+## ClamUI open Dependabot PR review and tracker refresh (2026-12-25, `99984e98`)
+
+The post-push freshness audit saw the open `clamui-pulls` tracker move from 0
+to 5 while the ClamUI default-branch head stayed `99984e98eccf59c74d1cb88587b87651ca6118ab`
+and the 33 open issues, release, branches and site surfaces were unchanged.
+All five new PRs were opened by Dependabot on 2026-12-25 and were reviewed
+commit by commit through the GitHub API:
+
+| PR | Change | Disposition |
+| --- | --- | --- |
+| [#679](https://github.com/linx-systems/clamui/pull/679) | `github-actions-minor-patch` group (6 workflow action updates) | **Ported where needed:** our CodeQL refs already resolve to `v4.39.7` (`536ab0cf`), `actions/upload-pages-artifact` to `v5.0.1` (`184611a9`) and `softprops/action-gh-release` to `v3.0.6` (`76df9a0d`); our stale `taiki-e/install-action` pin was advanced from `v2.90.19` to `v2.91.3` (`501bf359`) in `.github/workflows/consistency.yml`. |
+| [#678](https://github.com/linx-systems/clamui/pull/678) | Website TypeScript `6.0.3` → `7.1.2` | **Not ported:** Astro 7.5's `astro check`/`@astrojs/check` toolchain explicitly requires TypeScript 6, so our own Dependabot config deliberately ignores website TypeScript 7 majors. Keeping `6.0.3` preserves the working site check. |
+| [#677](https://github.com/linx-systems/clamui/pull/677) | `desktop/a11y` Playwright `1.66.0` → `1.66.1` | **Reviewed, dev-only patch:** our `desktop/a11y/package.json` remains at its tested Playwright line and does not carry an upstream lockfile; the repository's own Dependabot/toolchain cadence owns this playwright-only bump so the installed browser matches the pinned version. |
+| [#676](https://github.com/linx-systems/clamui/pull/676) | Website `@lhci/cli` `0.17.0` → `0.18.0`, Playwright `1.66.0` → `1.66.1` | **Reviewed, dev-only patch group:** not copied without a lockfile/browser and Lighthouse verification; our pinned `0.17.0`/`1.66.0` line stays under this repository's Dependabot cadence. |
+| [#675](https://github.com/linx-systems/clamui/pull/675) | Desktop TypeScript `7.0.2` → `7.1.2` | **Already covered:** `desktop/package.json` already declares `^7.1.2` and `desktop/bun.lock` resolves TypeScript `7.1.2`; no change needed. |
+
+`parity-lock.json` now records the reviewed 5-PR tracker digest
+`b47947215176564ede6bf696cc59a81ed0054c4afc3e2d729f6e9ee05b0c9c4f` (reviewed
+2026-12-25), and `check-upstream-freshness.py` reports zero drift and zero
+fetch errors. No application code, catalog, packaging, screenshot or source
+commit pin changed; the only tool change is the consistency workflow action
+pin, validated by the workflow/static guards. Boundary unchanged: no live
+external action, package install, service change, desktop/tray click or store
+upload was performed.
 
 ## ClamUI all-tabs verification (2026-12-24, `99984e98`)
 
