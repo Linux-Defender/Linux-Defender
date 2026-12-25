@@ -670,6 +670,10 @@
           "Automatic VirusTotal hash check",
           "Skipped by reason",
           "Include limited local malware scan",
+          "AUDIT_LIMITED_SCAN_SETTING",
+          "announceSettingChange",
+          "shutdown_after: false",
+          "Could not save the limited scan preference:",
           "useLatestScanAuto",
           "autoHashForScan",
           "Log type",
@@ -682,6 +686,10 @@
           "Automatic VirusTotal hash check",
           "100 files, 100 MiB per file and 512 MiB total",
           "Limited local malware scan",
+          "Scan Behavior",
+          "Quick actions",
+          "Shut Down When Done",
+          "audit_limited_scan",
           "take a while",
           "Copy Hash",
           "URLSCAN LOG"
@@ -689,6 +697,9 @@
         "docs": [
           "Adaptive checks",
           "512 MiB total",
+          "Quick actions",
+          "settingsSync.ts",
+          "shutdown_after: false",
           "Copy Hash",
           "URLSCAN LOG"
         ]

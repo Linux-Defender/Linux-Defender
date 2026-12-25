@@ -6,6 +6,12 @@ Date: 2026-12-25. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-25, for the next model)
 
+### Update 2026-12-25 (Limited local audit scan parity across Audit, Overview and Preferences)
+
+- `desktop/src/settingsSync.ts` adds the origin/key-validated `linux-defender-settings-changed` event helpers, `desktop/src/settingsKeys.ts` names `AUDIT_LIMITED_SCAN_SETTING`, and Audit, Overview Quick actions and Preferences → Behavior → Scan Behavior now share one `audit_limited_scan` checkbox. Every surface persists through `settings.update`, reconciles the returned value, rolls back with a translated error toast on failure, and mirrors changes from the other mounted views without loops.
+- Audit's opted-in limited scan is bounded to top-level `/etc`, `/home`, and `/tmp` without recursing, always passes `shutdown_after: false`, reports scanned files and infected count with a warning toast when threats exist, stores its normal result through `resultStore` for Overview **Latest scan**/Results and emits `linux-defender-scan-result`; opted-in automatic VirusTotal hash behavior uses the normal pipeline. Shared compact styles keep the Overview checkbox in the Quick actions header without growing the page or breaking the 900×700/1084×700 layout.
+- Guarded by `desktop/tests/settingsSync.test.ts`, two new Playwright flows (three-way sync; limited scan result/warning/no shutdown), cross-layer/adaptive tests, site/MDX/config/integration docs, feature cards, UI inventory and catalogs at 2,131 messages (Japanese draft 1,399/2,131). Proof: 214 Bun tests (697 expects/43 files), 72 Playwright flows, desktop axe, website check/build (51 pages) and axe, translation/POT/MDX guards, 14/14 screenshot recapture with refreshed `screenshots/verified.json` (manifest/AppStream unchanged) and full static/deep audit. `v0.8.1` remains latest; no tag. Boundary unchanged: no live privileged/Polkit action, package install, service change, desktop/tray click, external submission, store upload or malware sample.
+
 ### Update 2026-12-25 (URL and hash evidence parity, slow warnings and structured urlscan logs)
 
 - Every manual and automatic VirusTotal file/folder result and every Website URL result

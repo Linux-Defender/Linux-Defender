@@ -14,18 +14,18 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 2129 translated messages. | 172 |
-| es | 2129 translated messages. | 173 |
-| et | 2129 translated messages. | 75 |
-| fr | 2129 translated messages. | 173 |
-| hu | 2129 translated messages. | 173 |
-| it | 2129 translated messages. | 173 |
-| ja (draft, not shipped) | 1399 translated messages, 730 untranslated messages. | n/a |
-| nb | 2129 translated messages. | 173 |
-| pt_BR | 2129 translated messages. | 173 |
-| vi | 2129 translated messages. | 180 |
-| zh_CN | 2129 translated messages. | 173 |
-| sv | 2129 translated messages. | 80 |
+| de | 2131 translated messages. | 173 |
+| es | 2131 translated messages. | 174 |
+| et | 2131 translated messages. | 76 |
+| fr | 2131 translated messages. | 174 |
+| hu | 2131 translated messages. | 174 |
+| it | 2131 translated messages. | 174 |
+| ja (draft, not shipped) | 1399 translated messages, 732 untranslated messages. | n/a |
+| nb | 2131 translated messages. | 174 |
+| pt_BR | 2131 translated messages. | 174 |
+| vi | 2131 translated messages. | 181 |
+| zh_CN | 2131 translated messages. | 174 |
+| sv | 2131 translated messages. | 81 |
 
 ## de
 
@@ -67,9 +67,9 @@ expected state, not a gap in a shipped language.
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the automatic hash check preference: {error}`
+- `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- … 132 more
+- … 133 more
 
 ## es
 
@@ -111,9 +111,9 @@ expected state, not a gap in a shipped language.
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the automatic hash check preference: {error}`
+- `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- … 133 more
+- … 134 more
 
 ## et
 
@@ -137,6 +137,7 @@ expected state, not a gap in a shipped language.
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not save the automatic hash check preference: {error}`
+- `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
@@ -156,8 +157,7 @@ expected state, not a gap in a shipped language.
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
 - `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
 - `Practical answers for scanning, detections, performance, and external drives.`
-- `Published from the canonical release change history.`
-- … 35 more
+- … 36 more
 
 ## fr
 
@@ -199,9 +199,9 @@ expected state, not a gap in a shipped language.
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the automatic hash check preference: {error}`
+- `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- … 133 more
+- … 134 more
 
 ## hu
 
@@ -243,9 +243,9 @@ expected state, not a gap in a shipped language.
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the automatic hash check preference: {error}`
+- `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- … 133 more
+- … 134 more
 
 ## it
 
@@ -287,9 +287,9 @@ expected state, not a gap in a shipped language.
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the automatic hash check preference: {error}`
+- `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- … 133 more
+- … 134 more
 
 ## nb
 
@@ -331,9 +331,9 @@ expected state, not a gap in a shipped language.
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the automatic hash check preference: {error}`
+- `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- … 133 more
+- … 134 more
 
 ## pt_BR
 
@@ -375,9 +375,9 @@ expected state, not a gap in a shipped language.
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the automatic hash check preference: {error}`
+- `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- … 133 more
+- … 134 more
 
 ## vi
 
@@ -421,7 +421,7 @@ expected state, not a gap in a shipped language.
 - `Connection error. Please check your network connection.`
 - `Connection timed out. Please check your network connection.`
 - `Contributor Covenant 2.1 and its enforcement process.`
-- … 140 more
+- … 141 more
 
 ## zh_CN
 
@@ -463,9 +463,9 @@ expected state, not a gap in a shipped language.
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the automatic hash check preference: {error}`
+- `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- … 133 more
+- … 134 more
 
 ## sv
 
@@ -490,6 +490,7 @@ expected state, not a gap in a shipped language.
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not save the automatic hash check preference: {error}`
+- `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
@@ -508,12 +509,11 @@ expected state, not a gap in a shipped language.
 - `No scanned files needed an automatic hash check.`
 - `One starting point for every Linux desktop and package format.`
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
-- `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
-- … 40 more
+- … 41 more
 
 ## Draft catalogs
 
-- `ja` — 1399 translated messages, 730 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1399 translated messages, 732 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

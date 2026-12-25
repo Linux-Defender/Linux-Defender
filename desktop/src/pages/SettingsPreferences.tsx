@@ -9,6 +9,7 @@ import { SUGGESTED_YARA_SOURCES, YARA_EXAMPLE_RULES } from "../suggestedYara";
 import { Modal } from "../Modal";
 import { NumberStepper } from "../NumberStepper";
 import { applyTheme, BUILTIN_THEMES, setSystemAccentEnabled, themeKeepsOwnAccent, type ThemesResponse } from "../theme";
+import { AUDIT_LIMITED_SCAN_SETTING } from "../settingsKeys";
 type Settings = Record<string, unknown>;
 type SaveSetting = (key: string, value: unknown) => Promise<boolean>;
 type Integration = {
@@ -538,6 +539,7 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isSourceCheckout }
     <Section title={_("Scan Behavior")}>
       <Field label={_("Show Live Scan Progress")} detail={_("Display files being scanned in real time.")}><input type="checkbox" checked={valueBoolean(settings, "show_live_progress", true)} onChange={(event) => void saveSetting("show_live_progress", event.target.checked)} /></Field>
       <Field label={_("Desktop Notifications")} detail={_("Allow scan, update, device, and VirusTotal notifications.")}><input type="checkbox" checked={valueBoolean(settings, "notifications_enabled", true)} onChange={(event) => void saveSetting("notifications_enabled", event.target.checked)} /></Field>
+      <Field label={_("Include limited local malware scan")} detail={_("Off by default. During the security audit, also scan top-level files in /etc, /home, and /tmp without recursing; the automatic VirusTotal hash check applies when enabled.")}><input type="checkbox" checked={valueBoolean(settings, AUDIT_LIMITED_SCAN_SETTING, false)} onChange={(event) => void saveSetting(AUDIT_LIMITED_SCAN_SETTING, event.target.checked)} /></Field>
     </Section>
     <Section title={_("Database Updates")}>
       <Field label={_("Update inactivity timeout (minutes)")} detail={_("Minutes without output before stopping a manual database update. Active updates have no total time limit.")}>

@@ -9,7 +9,7 @@ Open **Preferences** with `Ctrl+,`. Most app preferences and exclusions save imm
 
 | Task | Page |
 | --- | --- |
-| Language, launch at login, close behavior, tray startup, live progress, manual update timeout, theme and desktop accent, window title bar | Behavior |
+| Language, launch at login, close behavior, tray startup, live progress, limited local audit scan, manual update timeout, theme and desktop accent, window title bar | Behavior |
 | Select ClamAV mode and socket | Scanner |
 | Schedule recurring scans | Scheduled |
 | Definition update settings | Database |
@@ -53,6 +53,10 @@ Open **Preferences → Behavior → Language** to use **Automatic (system langua
 In **Preferences → Behavior → Database Updates**, set **Update inactivity timeout (minutes)** to a whole number from 1 to 1440. It saves automatically and applies to manual and forced updates started afterwards. The default is 10 minutes; zero does not disable the timeout.
 
 The timeout measures time without any `freshclam` standard-output or standard-error bytes, not total update duration. An update that continues producing output can run longer than the configured limit. Updates requested by signaling the existing service do not use this limit.
+
+## Limited local malware scan
+
+**Preferences → Behavior → Scan Behavior → Include limited local malware scan** sets `audit_limited_scan` and is off by default. When enabled, opening **Audit** or selecting **Refresh audit** also runs a bounded, non-recursive local ClamAV scan of top-level files in `/etc`, `/home`, and `/tmp` after the audit checks, then reports the file and threat counts. The same checkbox is in the Audit controls and the **Quick actions** header on **Overview**, and the three controls stay in sync. The limited scan uses the shared **Latest scan** and **Results** pipeline; when **Automatic VirusTotal hash check** is enabled, its eligible hash pass applies to the limited scan targets too, and it never triggers **Shut Down When Done**.
 
 ## Global scan exclusions
 

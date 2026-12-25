@@ -60,6 +60,7 @@ export const features: Feature[] = [
       "Review a clear audit summary with Deep scans near the top, Essentials that decide Protected status, and compact attention-first hardening groups whose descriptions and guidance stay visible while checks open on demand. Optional administrator-authorized deep scans keep saved results folded, and Components detects the host family and package format so ClamAV tool status and explicit setup actions work across formats.",
     bullets: [
       "Protected status card with labeled issue, warning, pass, and unknown counts",
+      "Optional limited local malware scan shared by Audit, Overview, and Preferences",
       "Host family, package format, and ClamAV tool status in every format",
       "Explicit Install, Start/Stop, and Lynis, chkrootkit, or rkhunter actions",
     ],

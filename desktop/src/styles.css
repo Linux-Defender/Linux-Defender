@@ -1969,6 +1969,17 @@ button.log-row:hover:not(:disabled),
 .overview-page .overview-check-mark { inline-size: 28px; block-size: 28px; flex-basis: 28px; }
 .overview-page .quick-actions { gap: 8px; margin-bottom: 0; }
 .overview-page .quick-actions > button { min-height: 0; gap: 0; padding: 7px 9px; line-height: 1.25; }
+.overview-page .overview-actions-header { align-items: center; gap: 4px 10px; }
+.overview-page .overview-actions-header > div { flex: 0 1 auto; }
+.overview-page .overview-limited-option {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: right;
+  white-space: normal;
+}
 
 .overview-hero {
   display: flex;

@@ -19,6 +19,8 @@ import {
 import { useActivityRefresh } from "./useActivityRefresh";
 import { resultStore } from "../resultStore";
 import { errorMessage } from "../errorMessage";
+import { AUDIT_LIMITED_SCAN_SETTING } from "../settingsKeys";
+import { announceSettingChange, onSettingChange } from "../settingsSync";
 import { autoHashStatusKind, autoHashStatusLabel, autoHashSummaryText } from "../virusTotalAuto";
 import { useLatestScanAuto } from "../useLatestScanAuto";
 
@@ -63,6 +65,7 @@ export default function Overview({ active }: { active: boolean }) {
   const [quarantineCount, setQuarantineCount] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [includeLimitedScan, setIncludeLimitedScan] = useState(false);
 
   const loadOverview = useCallback(async () => {
     setLoading(true);
@@ -133,6 +136,35 @@ export default function Overview({ active }: { active: boolean }) {
   useEffect(() => {
     setLatestScan((current) => mergeLatestScan(current, statistics?.lastScan ?? null));
   }, [statistics]);
+  useEffect(() => {
+    let active = true;
+    void request<Record<string, unknown>>("settings.get")
+      .then((settings) => {
+        if (active) setIncludeLimitedScan(settings[AUDIT_LIMITED_SCAN_SETTING] === true);
+      })
+      .catch(() => undefined);
+    const stop = onSettingChange(AUDIT_LIMITED_SCAN_SETTING, (value, origin) => {
+      if (origin !== "overview" && typeof value === "boolean") setIncludeLimitedScan(value);
+    });
+    return () => {
+      active = false;
+      stop();
+    };
+  }, []);
+  const toggleLimitedScan = (enabled: boolean): void => {
+    setIncludeLimitedScan(enabled);
+    void request<Record<string, unknown>>("settings.update", { [AUDIT_LIMITED_SCAN_SETTING]: enabled })
+      .then((saved) => {
+        const stored = saved?.[AUDIT_LIMITED_SCAN_SETTING];
+        const next = typeof stored === "boolean" ? stored : enabled;
+        setIncludeLimitedScan(next);
+        announceSettingChange(AUDIT_LIMITED_SCAN_SETTING, next, "overview");
+      })
+      .catch((reason: unknown) => {
+        setIncludeLimitedScan(!enabled);
+        notify(_("Could not save the limited scan preference: {error}", { error: errorMessage(reason) }), "error");
+      });
+  };
   const autoSummary = useLatestScanAuto(latestScan?.id);
 
   const protection = statistics?.protection ?? (error
@@ -272,8 +304,16 @@ export default function Overview({ active }: { active: boolean }) {
       </section>
 
       <section aria-labelledby="overview-actions-heading">
-        <header className="section-header">
+        <header className="section-header overview-actions-header">
           <div><h2 id="overview-actions-heading">{_("Quick Actions")}</h2></div>
+          <label className="label-inline overview-limited-option">
+            <input
+              type="checkbox"
+              checked={includeLimitedScan}
+              onChange={(event) => toggleLimitedScan(event.target.checked)}
+            />
+            {_("Include limited local malware scan")}
+          </label>
         </header>
         <div className="quick-actions">
           <button className="group-row" type="button" onClick={() => navigate("scan", { quickScan: true })}>

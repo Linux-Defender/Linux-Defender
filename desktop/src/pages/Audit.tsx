@@ -6,6 +6,9 @@ import { errorMessage } from "../errorMessage";
 import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { _, ngettext } from "../i18n";
+import { resultStore } from "../resultStore";
+import { AUDIT_LIMITED_SCAN_SETTING } from "../settingsKeys";
+import { announceSettingChange, onSettingChange } from "../settingsSync";
 import {
   acknowledgedChecks,
   bannerStatusOfRun,
@@ -295,18 +298,27 @@ export default function Audit(): JSX.Element {
       updateSections(() => next);
       if (includeLimitedScan) {
         // Opt-in, bounded local scan: top-level files of a few critical paths,
-        // no recursion, so an audit stays predictable and transparent.
-        const limited = await request<{ status: string; scanned_files?: number; infected_count?: number }>("scanner.scan", {
+        // no recursion, so an audit stays predictable and transparent. It uses
+        // the normal result pipeline but must never inherit an unattended
+        // shutdown policy from the regular Scan page.
+        const limited = await request<Record<string, unknown>>("scanner.scan", {
           id: `audit-limited-${Date.now()}`,
           paths: ["/etc", "/home", "/tmp"],
           recursive: false,
+          shutdown_after: false,
         });
         if (runSequence.current !== sequence) return;
+        const files = typeof limited.scanned_files === "number" ? limited.scanned_files : 0;
+        const threats = typeof limited.infected_count === "number" ? limited.infected_count : 0;
+        if (limited.self_test !== true) {
+          resultStore.remember("scan", limited);
+          window.dispatchEvent(new CustomEvent("linux-defender-scan-result", { detail: limited }));
+        }
         notify(_(
           // Translators: Preserve the {files} and {threats} placeholders.
           "Limited local scan: {files} files checked, {threats} threats found",
-          { files: (limited.scanned_files ?? 0).toLocaleString(), threats: (limited.infected_count ?? 0).toLocaleString() },
-        ), "info");
+          { files: files.toLocaleString(), threats: threats.toLocaleString() },
+        ), threats > 0 ? "warning" : "info");
       }
       setAuditComplete(true);
       if (notifyResult) {
@@ -325,15 +337,28 @@ export default function Audit(): JSX.Element {
     let active = true;
     void request<Record<string, unknown>>("settings.get")
       .then((settings) => {
-        if (active) setIncludeLimitedScan(settings.audit_limited_scan === true);
+        if (active) setIncludeLimitedScan(settings[AUDIT_LIMITED_SCAN_SETTING] === true);
       })
       .catch(() => undefined)
       .finally(() => { if (active) setSettingsReady(true); });
     return () => { active = false; };
   }, []);
+  useEffect(() => onSettingChange(AUDIT_LIMITED_SCAN_SETTING, (value, origin) => {
+    if (origin !== "audit" && typeof value === "boolean") setIncludeLimitedScan(value);
+  }), []);
   const toggleLimitedScan = (enabled: boolean): void => {
     setIncludeLimitedScan(enabled);
-    void request("settings.update", { audit_limited_scan: enabled }).catch(() => undefined);
+    void request<Record<string, unknown>>("settings.update", { [AUDIT_LIMITED_SCAN_SETTING]: enabled })
+      .then((saved) => {
+        const stored = saved?.[AUDIT_LIMITED_SCAN_SETTING];
+        const next = typeof stored === "boolean" ? stored : enabled;
+        setIncludeLimitedScan(next);
+        announceSettingChange(AUDIT_LIMITED_SCAN_SETTING, next, "audit");
+      })
+      .catch((reason: unknown) => {
+        setIncludeLimitedScan(!enabled);
+        notify(_("Could not save the limited scan preference: {error}", { error: errorMessage(reason) }), "error");
+      });
   };
   useEffect(() => {
     if (!settingsReady) return;

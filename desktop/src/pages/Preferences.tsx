@@ -5,6 +5,8 @@ import { errorMessage } from "../errorMessage";
 import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { _ } from "../i18n";
+import { AUDIT_LIMITED_SCAN_SETTING } from "../settingsKeys";
+import { announceSettingChange, onSettingChange } from "../settingsSync";
 import ConfigPreferences, { type ConfigPreferencesHandle } from "./ConfigPreferences";
 import SettingsPreferences from "./SettingsPreferences";
 
@@ -166,6 +168,14 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
     };
   }, []);
 
+  useEffect(() => onSettingChange(AUDIT_LIMITED_SCAN_SETTING, (value, origin) => {
+    if (origin === "preferences" || typeof value !== "boolean") return;
+    if (settingsRef.current[AUDIT_LIMITED_SCAN_SETTING] === value) return;
+    confirmedSettingsRef.current = { ...confirmedSettingsRef.current, [AUDIT_LIMITED_SCAN_SETTING]: value };
+    settingsRef.current = { ...settingsRef.current, [AUDIT_LIMITED_SCAN_SETTING]: value };
+    setSettings(settingsRef.current);
+  }), []);
+
   const saveSetting = useCallback(async (key: string, value: unknown): Promise<boolean> => {
     const serial = (writes.current.get(key) ?? 0) + 1;
     writes.current.set(key, serial);
@@ -178,6 +188,7 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
         const saved = await request<Settings>("settings.update", { [key]: value });
         const durableValue = Object.prototype.hasOwnProperty.call(saved, key) ? saved[key] : value;
         confirmedSettingsRef.current = { ...confirmedSettingsRef.current, [key]: durableValue };
+        announceSettingChange(key, durableValue, "preferences");
         if (writes.current.get(key) === serial && JSON.stringify(settingsRef.current[key]) === JSON.stringify(value)) {
           settingsRef.current = { ...settingsRef.current, [key]: durableValue };
           setSettings(settingsRef.current);

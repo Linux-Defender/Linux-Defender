@@ -2170,6 +2170,85 @@ describe("page organization and summaries", () => {
     await app.close();
   });
 
+  test("limited local scan setting stays synced across Overview, Audit, and Preferences", async () => {
+    const app = await openApp();
+    const overviewToggle = app.page.locator(".overview-limited-option input");
+    await overviewToggle.waitFor();
+    assert.equal(await overviewToggle.isChecked(), false, "the limited audit scan starts off by default");
+
+    // Visit Audit first so all three controls are mounted at the same time.
+    await nav(app.page, "Audit (Ctrl+7)");
+    await app.page.locator(".audit-controls").waitFor();
+    const auditToggle = app.page.locator(".audit-controls input").nth(1);
+    assert.equal(await auditToggle.isChecked(), false);
+    await nav(app.page, "Overview (Ctrl+0)");
+    await overviewToggle.check();
+    await app.page.waitForFunction(() => (window.__ipcCalls ?? []).some((call) =>
+      call.action === "settings.update" && call.args.audit_limited_scan === true));
+    assert.equal(await auditToggle.isChecked(), true, "Overview updates the mounted Audit control");
+
+    await nav(app.page, "Preferences");
+    await choosePreferencesCategory(app.page, "Behavior");
+    const prefToggle = app.page.locator(".setting-row")
+      .filter({ hasText: "Include limited local malware scan" })
+      .locator('input[type="checkbox"]');
+    assert.equal(await prefToggle.isChecked(), true, "Preferences mirrors the saved Overview value");
+    await prefToggle.uncheck();
+    await app.page.waitForFunction(() => (window.__ipcCalls ?? []).some((call) =>
+      call.action === "settings.update" && call.args.audit_limited_scan === false));
+    assert.equal(await overviewToggle.isChecked(), false, "Preferences updates Overview");
+    assert.equal(await auditToggle.isChecked(), false, "Preferences updates Audit");
+
+    await nav(app.page, "Audit (Ctrl+7)");
+    await auditToggle.check();
+    await app.page.waitForFunction(() => (window.__ipcCalls ?? []).filter((call) =>
+      call.action === "settings.update" && call.args.audit_limited_scan === true).length >= 2);
+    assert.equal(await overviewToggle.isChecked(), true, "Audit updates Overview");
+    assert.equal(await prefToggle.isChecked(), true, "Audit updates the mounted Preferences control");
+    await app.close();
+  });
+
+  test("an opted-in Audit limited scan records its result and a warning without inheriting shutdown", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "settings.get": () => ({
+          audit_limited_scan: true,
+          shutdown_after_scan: true,
+          shutdown_after_manual_scan: true,
+        }),
+        "scanner.scan": (args) => ({
+          id: typeof args.id === "string" ? args.id : "audit-limited-test",
+          status: "infected",
+          path: "/etc",
+          scanned_files: 7,
+          infected_count: 1,
+          threat_details: [{ file_path: "/etc/bad.bin", threat_name: "Test.EICAR" }],
+          shutdown_requested: false,
+        }),
+      };
+    });
+    await nav(app.page, "Audit (Ctrl+7)");
+    await app.page.locator(".audit-status").waitFor();
+    await app.page.locator(".toast.warning")
+      .getByText("Limited local scan: 7 files checked, 1 threats found", { exact: true })
+      .waitFor();
+    const scans = await app.calls("scanner.scan");
+    assert.equal(scans.length, 1);
+    assert.deepEqual(scans[0].paths, ["/etc", "/home", "/tmp"]);
+    assert.equal(scans[0].recursive, false);
+    assert.equal(scans[0].shutdown_after, false, "the Audit scan must never inherit the unattended shutdown policy");
+    assert.equal(await app.page.getByText(/The computer shuts down/).count(), 0);
+
+    await nav(app.page, "Overview (Ctrl+0)");
+    await app.page.locator("#overview-latest-heading").waitFor();
+    const latest = app.page.locator(".overview-latest");
+    await latest.getByText("Infected", { exact: true }).waitFor();
+    const latestText = await latest.innerText();
+    assert.match(latestText, /7/);
+    assert.match(latestText, /1/);
+    await app.close();
+  });
+
   test("every data page leads with the shared summary card", async () => {
     const app = await openApp();
 

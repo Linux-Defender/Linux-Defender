@@ -29,6 +29,10 @@ A warning can be **Acknowledged** from its row. Linux Defender stores a fingerpr
 
 Select **Hide missing optional items** to hide only optional entries reported as missing or not detected. This changes the view, not the audit totals: installed or inactive components, unknown results, essential findings and the Protected/Action recommended summary stay unchanged. Clear the checkbox to show them again.
 
+## Limited local malware scan
+
+The **Include limited local malware scan** checkbox beside the Audit controls also runs a bounded, non-recursive local ClamAV scan of top-level files in `/etc`, `/home`, and `/tmp` after the audit checks complete. It is off by default and can be changed from that checkbox, **Preferences → Behavior → Scan Behavior**, or the **Quick actions** header on **Overview**; the three controls share `audit_limited_scan` and stay in sync. The audit waits for the local pass and reports its file and threat counts; a positive threat count is shown as a warning. The result enters the shared **Latest scan** and **Results** views, and when **Automatic VirusTotal hash check** is enabled the same eligible hash pass applies to the limited scan targets. The Audit pass always disables **Shut Down When Done**, so it cannot inherit an unattended shutdown from the Scan page. It scans only the named directories without recursion, so it is not a full filesystem scan.
+
 ## ClamAV health
 
 This section reviews ClamAV installation, virus definitions, the ClamAV daemon, the Freshclam automatic-update service, and scheduled scans. Essentials shows the scanner installation, virus database, and daemon; the **ClamAV Updates & Schedules** hardening card shows the Freshclam automatic-update service and scheduled-scan readiness. The Components view carries the per-component status, **Install {name}** for missing ClamAV components, **Start/Stop clamd** for the daemon, and copyable per-distribution setup commands as the manual fallback, with a **Learn more** link to the matching upstream ClamAV manual page.

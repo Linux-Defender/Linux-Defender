@@ -8,3 +8,6 @@
 
 /** Power the computer off after an unattended scan that finds no threats. */
 export const SHUTDOWN_AFTER_SCAN_SETTING = "shutdown_after_scan";
+
+/** Run the bounded, non-recursive local ClamAV scan as part of the security audit. */
+export const AUDIT_LIMITED_SCAN_SETTING = "audit_limited_scan";

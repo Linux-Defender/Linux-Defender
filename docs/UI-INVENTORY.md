@@ -180,7 +180,13 @@ accessibility work while adopting safe upstream ideas additively.
   VirusTotal file/folder dialogs warn the same way; file/folder results show SHA-256,
   **Copy Hash**, **View on VirusTotal**, and duration where present. The opt-in bounded
   local audit scan (`audit_limited_scan`, non-recursive over `/etc`, `/home`, `/tmp`) stays
-  default-off, visible in Preferences/Audit, and documented in the site reference.
+  default-off and is available in Preferences → Behavior → Scan Behavior, the Audit
+  controls, and the Overview **Quick actions** header; those controls share the saved
+  value and stay in sync through `settingsSync.ts`. The Audit path uses the normal
+  `scanner.scan` result pipeline (stored for Overview **Latest scan** and Results, with
+  the same automatic VirusTotal hash handling) but always passes `shutdown_after: false`
+  so an audit can never inherit the unattended shutdown policy. The site guides,
+  reference, and highlighted control states document the same behavior.
 - **Audit** (`pages/Audit.tsx`): seven hardening categories, deep scans (Lynis,
   chkrootkit, rkhunter), issue/warning/pass summary, Protected/Action status,
   Essentials and Acknowledged groups, hide-missing-optional toggle, Open Ports
