@@ -7,7 +7,8 @@ examples are the [0.7.5 post](../../website/src/content/docs/blog/2026-12-06-lin
 the [0.7.6 post](../../website/src/content/docs/blog/2026-12-06-linux-defender-0-7-6.md),
 the [0.8.0 post](../../website/src/content/docs/blog/2026-12-22-linux-defender-0-8-0.md),
 the [0.8.1 post](../../website/src/content/docs/blog/2026-12-22-linux-defender-0-8-1.md)
-and the [0.8.2 post](../../website/src/content/docs/blog/2026-12-25-linux-defender-0-8-2.md).
+the [0.8.2 post](../../website/src/content/docs/blog/2026-12-25-linux-defender-0-8-2.md)
+and the [0.8.3 post](../../website/src/content/docs/blog/2026-12-26-linux-defender-0-8-3.md).
 Keep the same frontmatter, intro links, section order and verification block;
 change the version, date, prose and cover, not the structure.
 

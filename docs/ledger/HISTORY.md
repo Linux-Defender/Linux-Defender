@@ -1,3 +1,47 @@
+## 2026-12-26 0.8.3 release preparation (no tag or publication)
+
+Prepared the 0.8.3 scan-progress hotfix release on top of the immutable signed
+`v0.8.2` release without creating a tag, publishing a release, or moving
+`v0.8.2`. Bumped every live version surface to 0.8.3: `Cargo.toml`,
+`desktop/src-tauri/Cargo.toml`, `Cargo.lock`, `fuzz/Cargo.lock`,
+`desktop/src-tauri/tauri.conf.json`, `desktop/package.json`,
+`ai/mcp/linux-defender-assist/package.json`,
+`ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json`,
+`website/src/content/latest-release.ts`, `website/src/layouts/Base.astro`,
+both AUR `PKGBUILD` files and regenerated `.SRCINFO` files. Added the live 0.8.3
+release notes, Flatpak notes, `docs/release/NOTES-0.8.3.md` draft, AppStream
+0.8.3 release entry, the closed `[0.8.3] - 2026-12-26` changelog section with
+an empty `[Unreleased]`, and a template-compliant featured release post
+`website/src/content/docs/blog/2026-12-26-linux-defender-0-8-3.md` with local
+SVG cover `website/src/assets/blog/linux-defender-0-8-3.svg` listed first on
+the release-notes page. Updated current documentation, website guides and MDX
+mirrors to 0.8.3 while keeping historical 0.8.2/0.8.1/0.8.0 records intact.
+Updated `scripts/check-stale-phrases.py` guidance and release-template/index/
+store records, pointed website axe/Lighthouse at the 0.8.3 post, kept the AUR
+source commit/checksum at immutable `v0.8.2` until post-release
+`scripts/pin-aur-release.py v0.8.3`, and regenerated POT (2,136 messages;
+Japanese draft 1,402/2,136), catalogs, translation review and doc map (234
+documents). Boundary unchanged: no live privileged/Polkit action, package
+install, service change, desktop pointer/tray click, external submission, store
+upload or real malware sample was run.
+
+Proof on 2026-12-26 before commit: `cargo fmt --check --all`,
+`cargo clippy --workspace --all-targets --locked -- -D warnings`, and
+`cargo test --workspace --locked` (core library 409 passed, 1 ignored; scanner
+integration 31 passed; all workspace crates green); desktop typecheck/build and
+`bun test` (217 passed, 751 expects across 43 files); 75 desktop Playwright
+flows through Bun's `node:test` compatibility with a 120 s timeout (host has no
+Node binary; CI uses Node 22); desktop axe (56 page runs, zero violations);
+website check/build (53 pages), built-link validation, website axe (34 page
+runs), and 4-URL Lighthouse with Playwright Chromium `CHROME_PATH`;
+`appstreamcli validate --no-net`; headless CLI `linux-defender 0.8.3` with
+`status`, `history`, `yara status`, and an isolated EICAR scan; release-blog,
+version, copy, format-coverage, root-release-doc, stale-phrase,
+packaging-consistency, upstream-freshness and dependency-inventory guards.
+Full `check-all.sh`, `audit-consistency.sh`, deep audit, push, post-push
+workflows and `release-readiness.py --check-ci` remain for the pushed
+release-prep commit; no `v0.8.3` tag or release exists yet.
+
 ## 2026-12-26 Post-0.8.2 scan-progress parity, monotonic bar and WebKitGTK fluidity
 
 Installed 0.8.2 Flatpak and AppImage verification found the scan progress bar still reset

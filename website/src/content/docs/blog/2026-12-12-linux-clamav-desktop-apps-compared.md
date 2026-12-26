@@ -75,7 +75,7 @@ Linux Defender's release assets are built and verified by CI. It is not publishe
 
 It would be odd to write this page and then pretend otherwise:
 
-- **It is young.** Linux Defender is a fork at 0.8.2. ClamUI has years of use behind it.
+- **It is young.** Linux Defender is a fork at 0.8.3. ClamUI has years of use behind it.
 - **It is not on a store.** No Flathub, Snap Store, or AUR publication, so there is no automatic update path for most people yet.
 - **It changes the engine less.** Scheduled scans, on-access scanning, and signature updates are reported from the host ClamAV rather than configured through the app, on purpose: the system, not the desktop app, owns those.
 

@@ -5,7 +5,7 @@ description: Build and validate the Linux Defender Rust core, Tauri desktop, pac
 
 ## Prerequisites
 
-Python 3 is required for the built-site link checker, catalog tools, and Flatpak source generation. Linux Defender 0.8.2 is the latest published release, built on the reviewed ClamUI Rust/Tauri/React source baseline. It has a headless Rust core (`crates/linux-defender-core`) and a Tauri 2 desktop (`desktop/src-tauri`) with a React/TypeScript frontend (`desktop/`). The desktop needs the Linux WebKitGTK **4.1** API and GTK 3 development libraries. Python is not an application build or runtime dependency. The `Release` workflow builds the attached DEB, RPM, AppImage, Flatpak, and classic Snap artifacts, and the AUR recipes remain a separate source path.
+Python 3 is required for the built-site link checker, catalog tools, and Flatpak source generation. Linux Defender 0.8.3 is the latest published release, built on the reviewed ClamUI Rust/Tauri/React source baseline. It has a headless Rust core (`crates/linux-defender-core`) and a Tauri 2 desktop (`desktop/src-tauri`) with a React/TypeScript frontend (`desktop/`). The desktop needs the Linux WebKitGTK **4.1** API and GTK 3 development libraries. Python is not an application build or runtime dependency. The `Release` workflow builds the attached DEB, RPM, AppImage, Flatpak, and classic Snap artifacts, and the AUR recipes remain a separate source path.
 
 ### Debian or Ubuntu
 
@@ -150,7 +150,7 @@ sudo linux-defender install-privileged-helper
 linux-defender-scheduled-scan --dry-run
 ```
 
-`install-privileged-helper` is the inherited manual native/source-host path. Its real installation requires root and stages a compiled helper with its polkit policy; retain it only for **mutable** source hosts. The `v0.8.2` helper packages are signed and attached to the same published release. Never pair a helper with a GUI from a different version. Fedora Atomic contributors must use verified RPM layering and reboot for manual repair, never this source installer against immutable `/usr`. The Flatpak rejects this host command, so do not use `sudo flatpak`.
+`install-privileged-helper` is the inherited manual native/source-host path. Its real installation requires root and stages a compiled helper with its polkit policy; retain it only for **mutable** source hosts. The `v0.8.3` helper packages are signed and attached to the same published release. Never pair a helper with a GUI from a different version. Fedora Atomic contributors must use verified RPM layering and reboot for manual repair, never this source installer against immutable `/usr`. The Flatpak rejects this host command, so do not use `sudo flatpak`.
 
 For source-host development, build only the headless binaries, then use the non-privileged staging mode in a directory you own:
 
@@ -242,7 +242,7 @@ The Flatpak equivalents live beneath `~/.var/app/io.github.linuxdefender.linuxde
 
 Linux Defender uses host `clamscan` and `freshclam`; daemon mode also uses host `clamd` and `clamdscan`. Under Flatpak, calls cross the explicit `flatpak-spawn --host` boundary. Do not bundle or emulate ClamAV.
 
-Protected configuration changes use the inherited authenticated protocol-v4 helper at `/usr/bin/linux-defender-apply-preferences` and `io.github.linuxdefender.linuxdefender.policy`. Preserve its allowlists, `PKEXEC_UID` validation, exit codes, and compatibility with an already-installed trusted helper. The helper is native Rust, not a Python wrapper. The `v0.8.2` release publishes its own signed helper packages for Debian/Ubuntu and Fedora/RHEL; the in-app installer does not fetch packages automatically, so install the matching package manually. Keep the trust boundary fail-closed; never bypass a missing or invalid signature.
+Protected configuration changes use the inherited authenticated protocol-v4 helper at `/usr/bin/linux-defender-apply-preferences` and `io.github.linuxdefender.linuxdefender.policy`. Preserve its allowlists, `PKEXEC_UID` validation, exit codes, and compatibility with an already-installed trusted helper. The helper is native Rust, not a Python wrapper. The `v0.8.3` release publishes its own signed helper packages for Debian/Ubuntu and Fedora/RHEL; the in-app installer does not fetch packages automatically, so install the matching package manually. Keep the trust boundary fail-closed; never bypass a missing or invalid signature.
 
 ## Test before a pull request
 
@@ -274,7 +274,7 @@ Recorded migration evidence includes Rust workspace tests and strict Clippy, rea
 
 ## Packaging boundaries
 
-Linux Defender currently has build definitions for all seven formats: Debian application and privileged-helper packages (amd64/arm64), a Fedora/RHEL privileged-helper RPM (x86_64/aarch64), native x86_64 and aarch64 AppImages, a GNOME 51 Flatpak (x86_64/aarch64) with Flathub manifests, a classic-confinement Snap (amd64/arm64), a Nix flake with NixOS and Home Manager modules (`flake.nix`, `nix/`), and CachyOS/Arch AUR source recipes in `aur/` for the app and matching helper (x86_64/aarch64); the AUR recipes are not submitted to the AUR yet. These are packaging targets, not a tested all-distro support guarantee; the `v0.8.2` release publishes the signed native, AppImage, Flatpak, and Snap artifacts.
+Linux Defender currently has build definitions for all seven formats: Debian application and privileged-helper packages (amd64/arm64), a Fedora/RHEL privileged-helper RPM (x86_64/aarch64), native x86_64 and aarch64 AppImages, a GNOME 51 Flatpak (x86_64/aarch64) with Flathub manifests, a classic-confinement Snap (amd64/arm64), a Nix flake with NixOS and Home Manager modules (`flake.nix`, `nix/`), and CachyOS/Arch AUR source recipes in `aur/` for the app and matching helper (x86_64/aarch64); the AUR recipes are not submitted to the AUR yet. These are packaging targets, not a tested all-distro support guarantee; the `v0.8.3` release publishes the signed native, AppImage, Flatpak, and Snap artifacts.
 
 A Debian release is a version- and architecture-matched application/helper pair. Flatpak declares GNOME 51 and dependencies for `x86_64` and `aarch64`, but a local build validates only its native architecture. AppImage builds natively for `x86_64` and `aarch64`; there is no cross-compilation. Fedora RPMs are helper-only. The Snap uses classic confinement so it can call host ClamAV directly, and the AUR recipes build from the pinned source commit. Every format retains the host ClamAV boundary and the same version and application id.
 
@@ -371,7 +371,7 @@ flatpak-builder --user --arch="$(flatpak --default-arch)" \
   flathub/io.github.linuxdefender.linuxdefender.release.yml
 ```
 
-This local build neither installs nor replaces a Flatpak, and it proves only the host architecture. The manifest retains legacy compatibility identifiers. The `v0.8.2` release publishes x86_64/aarch64 bundles built by the same workflow; no Flathub listing is published. Validate `x86_64` and `aarch64`, obtain Flathub review, and keep the application-ID/data migration behavior under continuity tests before publishing a Flathub listing.
+This local build neither installs nor replaces a Flatpak, and it proves only the host architecture. The manifest retains legacy compatibility identifiers. The `v0.8.3` release publishes x86_64/aarch64 bundles built by the same workflow; no Flathub listing is published. Validate `x86_64` and `aarch64`, obtain Flathub review, and keep the application-ID/data migration behavior under continuity tests before publishing a Flathub listing.
 
 Before publishing, inspect package payloads for the right architecture, native command names, helper/policy paths, and absence of a Python application runtime. Build compatibility still requires proof from the baseline environment and target package/OS; do not infer it from this development guide.
 

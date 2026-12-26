@@ -32,7 +32,7 @@ const pages = [
   "/index.html",
   "/docs/installation/index.html",
   "/docs/contributing/architecture/index.html",
-  "/blog/2026-12-25-linux-defender-0-8-2/index.html",
+  "/blog/2026-12-26-linux-defender-0-8-3/index.html",
 ];
 
 const origin = process.env.LHCI_ORIGIN;

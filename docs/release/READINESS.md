@@ -6,6 +6,57 @@ Date: 2026-12-26. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-26, for the next model)
 
+### Update 2026-12-26 (0.8.3 scan-progress hotfix release preparation — no tag created)
+
+- Prepared the 0.8.3 scan-progress hotfix release on top of the immutable signed
+  `v0.8.2` release (`v0.8.2` tag object
+  `cce0ead84bc5485c0d0bbd7cbcdc27bd6b533f8c` peeled to commit
+  `b204e5efaf78171f9c8b7b649567526f5dd7b177`) without creating a tag, publishing
+  a release, or modifying `v0.8.2`; `v0.8.2` remains the latest published
+  release until the maintainer says the word and signs `v0.8.3`.
+- Bumped every live version surface to 0.8.3: workspace and Tauri Cargo
+  manifests, `Cargo.lock`, `fuzz/Cargo.lock`, `tauri.conf.json`,
+  `desktop/package.json`, MCP assist package, enforcement plugin, website
+  `latest-release.ts` and `Base.astro`, both AUR `PKGBUILD` files with
+  regenerated `.SRCINFO` files. Added `docs/release/NOTES-0.8.3.md`, rewrote
+  `RELEASE_NOTES.md` and `flathub/RELEASE_NOTES.md` for 0.8.3, prepended the
+  0.8.3 AppStream entry, closed `[0.8.3] - 2026-12-26` in `CHANGELOG.md` with an
+  empty `[Unreleased]`, added the local SVG cover
+  `website/src/assets/blog/linux-defender-0-8-3.svg` and template-compliant
+  featured release post
+  `website/src/content/docs/blog/2026-12-26-linux-defender-0-8-3.md`, and listed
+  it first on the release-notes page. Synced current README/SECURITY/docs/
+  website guides and MDX mirrors; historical 0.8.2/0.8.1/0.8.0 records remain
+  intact.
+- Updated `scripts/check-stale-phrases.py` current-release guidance to 0.8.3,
+  added the 0.8.3 post to the release-blog template examples and release
+  indexes, updated the website axe/Lighthouse targets to the 0.8.3 post, and
+  kept the AUR source commit/checksum pinned to immutable `v0.8.2` until the
+  post-release `scripts/pin-aur-release.py v0.8.3` step. Regenerated the POT with
+  the 0.8.3 project header (2,136 messages, Japanese draft 1,402/2,136),
+  catalogs, `TRANSLATION-REVIEW.md` and the doc map (234 documents).
+- Proof on the preparation tree before commit: `cargo fmt --check --all`,
+  `cargo clippy --workspace --all-targets --locked -- -D warnings`, and
+  `cargo test --workspace --locked` pass (core library 409 passed, 1 ignored;
+  scanner integration 31 passed; all workspace crates green); desktop
+  typecheck/build and Bun tests pass (217 passed, 751 expects, 43 files); 75
+  desktop Playwright flows pass through Bun's `node:test` compatibility with a
+  120 s timeout because this host has no Node binary (CI uses Node 22); desktop
+  axe passes 56 page runs; website check/build passes (53 pages), built-link
+  validation passes, website axe passes 34 page runs, and 4-URL Lighthouse
+  assertions pass using the Playwright Chromium `CHROME_PATH`; AppStream
+  `appstreamcli validate --no-net` succeeds; headless CLI reports
+  `linux-defender 0.8.3` with working `status`, `history`, `yara status`, and an
+  isolated EICAR scan; release-blog, version, copy, format-coverage,
+  root-release-doc, stale-phrase, packaging-consistency, upstream-freshness and
+  dependency-inventory guards pass. Full `check-all.sh`,
+  `audit-consistency.sh`, deep audit, commit, push, post-push workflows and
+  `release-readiness.py --check-ci` are recorded after the release-prep commit;
+  no `v0.8.3` tag or release exists yet.
+- Boundary unchanged: no live privileged/Polkit action, real package install,
+  service change, desktop pointer/tray click, external submission, store upload
+  or real malware sample was run.
+
 ### Update 2026-12-26 (Post-0.8.2 progress parity, monotonic bar and WebKitGTK fluidity)
 
 - Post-release verification of installed 0.8.2 Flatpak and AppImage found the scan progress bar

@@ -3254,7 +3254,7 @@ checksum = "91d3c7928816ab9ebef4682f0ade7e64c74f0ecd50428cef4eeaa5aa62155307"
 
 [[package]]
 name = "linux-defender"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "base64 0.23.1",
  "futures-util",
@@ -3278,7 +3278,7 @@ dependencies = [
 
 [[package]]
 name = "linux-defender-core"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "aes-gcm",
  "base64 0.23.1",

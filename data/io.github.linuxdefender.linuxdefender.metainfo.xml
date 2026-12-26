@@ -121,6 +121,17 @@
     </keywords>
 
     <releases>
+        <release version="0.8.3" date="2026-12-26">
+            <description>
+                <p>Linux Defender 0.8.3 is a scan-progress hotfix that keeps progress cumulative and monotonic across targets and daemon shards, aligns native and Flatpak directory counts with ClamAV's 15-level default, and replaces the snapping native progress control with a smooth accessible bar.</p>
+                <ul>
+                    <li>Multi-target and daemon-shard scan progress stays cumulative and monotonic, with matching overall file and directory counts.</li>
+                    <li>Native and Flatpak scans cap directory traversal at ClamAV's default 15-level recursion and report the same root and directory totals.</li>
+                    <li>The custom transform-driven progress bar animates smoothly in WebKitGTK with a reduced-motion fallback and accessible progressbar semantics.</li>
+                    <li>Guarded by Rust depth/parity/shard tests, Bun monotonic-progress tests, updated Playwright flows and layout mutation checks.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.8.2" date="2026-12-25">
             <description>
                 <p>Linux Defender 0.8.2 makes scan progress cumulative and automatic VirusTotal hash checks faster and more visible, unifies VirusTotal and urlscan.io inspection, merges YARA Rules and YARA-X, and improves audit and deep-scan results.</p>

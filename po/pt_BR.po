@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-25 22:34-0500\n"
+"POT-Creation-Date: 2026-12-26 06:42-0500\n"
 "PO-Revision-Date: 2026-08-09 00:00-0300\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: Brazilian Portuguese <pt_BR@li.org>\n"
@@ -1351,7 +1351,7 @@ msgstr[1] "Verificados {count} arquivos em {duration:.1f}s"
 
 #: crates/linux-defender-core/src/cli.rs:937
 #: crates/linux-defender-core/src/cli.rs:2355
-#: crates/linux-defender-core/src/scanner.rs:4266
+#: crates/linux-defender-core/src/scanner.rs:4309
 msgid "Scan cancelled by user"
 msgstr "Verificação cancelada pelo usuário"
 
@@ -2436,13 +2436,13 @@ msgstr "Não foi possível colocar {path} em quarentena: {error}"
 msgid "File hash mismatch — file may be corrupted"
 msgstr "Hash do arquivo não corresponde — o arquivo pode estar corrompido"
 
-#: crates/linux-defender-core/src/scanner.rs:680
+#: crates/linux-defender-core/src/scanner.rs:684
 msgid "No ClamAV database files were found in standard host locations"
 msgstr ""
 "Nenhum arquivo de banco de dados do ClamAV foi encontrado nos locais padrão "
 "do host"
 
-#: crates/linux-defender-core/src/scanner.rs:788
+#: crates/linux-defender-core/src/scanner.rs:792
 msgid ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
@@ -2451,7 +2451,7 @@ msgstr ""
 "the scan backend preference to automatic or clamscan."
 
 #. Translators: Keep the Linux group name 'clamav' unchanged.
-#: crates/linux-defender-core/src/scanner.rs:4273
+#: crates/linux-defender-core/src/scanner.rs:4316
 msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
@@ -2461,35 +2461,35 @@ msgstr ""
 "arquivos do banco de dados existem e se você tem acesso de leitura (por "
 "exemplo, pelo grupo 'clamav'), ou use o backend do daemon ClamAV."
 
-#: crates/linux-defender-core/src/scanner.rs:4286
+#: crates/linux-defender-core/src/scanner.rs:4329
 msgid "No files could be scanned"
 msgstr "Nenhum arquivo pôde ser verificado"
 
-#: crates/linux-defender-core/src/scanner.rs:4292
+#: crates/linux-defender-core/src/scanner.rs:4335
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "O alvo da verificação não existe ou contém um byte NUL inválido"
 
-#: crates/linux-defender-core/src/scanner.rs:4299
+#: crates/linux-defender-core/src/scanner.rs:4342
 msgid "Scan target is not a regular file or directory"
 msgstr "O alvo da verificação não é um arquivo regular nem um diretório"
 
-#: crates/linux-defender-core/src/scanner.rs:4308
+#: crates/linux-defender-core/src/scanner.rs:4351
 msgid "Threats were detected, but details are unavailable."
 msgstr "Ameaças foram detectadas, mas os detalhes não estão disponíveis."
 
-#: crates/linux-defender-core/src/scanner.rs:4320
+#: crates/linux-defender-core/src/scanner.rs:4363
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "Não foi possível acessar {count} arquivo"
 msgstr[1] "Não foi possível acessar {count} arquivos"
 
-#: crates/linux-defender-core/src/scanner.rs:4333
+#: crates/linux-defender-core/src/scanner.rs:4376
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "Não foi possível ler {count} arquivo"
 msgstr[1] "Não foi possível ler {count} arquivos"
 
-#: crates/linux-defender-core/src/scanner.rs:4352
+#: crates/linux-defender-core/src/scanner.rs:4395
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -3515,7 +3515,7 @@ msgid "Remember my choice"
 msgstr "Lembre-se da minha escolha"
 
 #: desktop/src/App.tsx:1378 desktop/src/App.tsx:1382
-#: desktop/src/ScanProgressPanel.tsx:42 desktop/src/pages/Database.tsx:398
+#: desktop/src/ScanProgressPanel.tsx:54 desktop/src/pages/Database.tsx:398
 #: desktop/src/pages/Database.tsx:424 desktop/src/pages/Logs.tsx:545
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
@@ -3838,73 +3838,73 @@ msgstr "Modo de teste: o computador seria desligado agora."
 msgid "Shutting down…"
 msgstr "Desligando…"
 
-#: desktop/src/ScanProgressPanel.tsx:23
+#: desktop/src/ScanProgressPanel.tsx:33
 msgid "Target {index}/{count}: {path}"
 msgstr "Destino {index}/{count}: {path}"
 
-#: desktop/src/ScanProgressPanel.tsx:24 desktop/src/pages/Overview.tsx:231
+#: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Overview.tsx:231
 #: desktop/src/pages/Results.tsx:175 desktop/src/pages/Scan.tsx:996
 msgid "Scan target"
 msgstr "Alvo da verificação"
 
-#: desktop/src/ScanProgressPanel.tsx:27
+#: desktop/src/ScanProgressPanel.tsx:37
 msgid "Scanning"
 msgstr "Verificando"
 
-#: desktop/src/ScanProgressPanel.tsx:30
+#: desktop/src/ScanProgressPanel.tsx:40
 msgid "{count} file scanned overall"
 msgid_plural "{count} files scanned overall"
 msgstr[0] "{count} file scanned overall"
 msgstr[1] "{count} arquivos verificados"
 
-#: desktop/src/ScanProgressPanel.tsx:32
+#: desktop/src/ScanProgressPanel.tsx:42
 msgid "Waiting for scan data…"
 msgstr "Aguardando dados da verificação…"
 
-#: desktop/src/ScanProgressPanel.tsx:33
+#: desktop/src/ScanProgressPanel.tsx:44 desktop/src/ScanProgressPanel.tsx:45
 msgid "Scan progress"
 msgstr "Progresso da verificação"
 
-#: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Scan.tsx:1104
+#: desktop/src/ScanProgressPanel.tsx:46 desktop/src/pages/Scan.tsx:1104
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] "{count} arquivo verificado"
 msgstr[1] "{count} arquivos verificados"
 
-#: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Scan.tsx:1104
+#: desktop/src/ScanProgressPanel.tsx:46 desktop/src/pages/Scan.tsx:1104
 #: desktop/src/pages/Statistics.tsx:52
 msgid "{count} threat"
 msgid_plural "{count} threats"
 msgstr[0] "{count} ameaça"
 msgstr[1] "{count} ameaças"
 
-#: desktop/src/ScanProgressPanel.tsx:36
+#: desktop/src/ScanProgressPanel.tsx:48
 msgid "Checking YARA rules: {done} of {total} files"
 msgstr "Verificando regras YARA: {done} de {total} arquivos"
 
-#: desktop/src/ScanProgressPanel.tsx:38
+#: desktop/src/ScanProgressPanel.tsx:50
 msgid "File estimate is approximate; progress is indeterminate."
 msgstr "A estimativa de arquivos é aproximada; o progresso é indeterminado."
 
-#: desktop/src/ScanProgressPanel.tsx:39
+#: desktop/src/ScanProgressPanel.tsx:51
 msgid ""
 "File estimate is approximate; progress may adjust as scanning continues."
 msgstr ""
 "A estimativa de arquivos é aproximada; o progresso pode se ajustarconforme a "
 "verificação continua."
 
-#: desktop/src/ScanProgressPanel.tsx:40 desktop/src/pages/Results.tsx:285
+#: desktop/src/ScanProgressPanel.tsx:52 desktop/src/pages/Results.tsx:285
 msgid "Rule match (YARA)"
 msgstr "Correspondência de regra (YARA)"
 
-#: desktop/src/ScanProgressPanel.tsx:41
+#: desktop/src/ScanProgressPanel.tsx:53
 msgid ""
 "Live progress is disabled. The completed scan result will remain available."
 msgstr ""
 "O progresso em tempo real está desativado. O resultado da verificação "
 "concluída continuará disponível."
 
-#: desktop/src/ScanProgressPanel.tsx:42
+#: desktop/src/ScanProgressPanel.tsx:54
 msgid "Cancel All"
 msgstr "Cancelar tudo"
 

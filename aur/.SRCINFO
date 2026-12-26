@@ -1,6 +1,6 @@
 pkgbase = linux-defender
 	pkgdesc = Linux desktop frontend for host-installed ClamAV (Rust/Tauri/React)
-	pkgver = 0.8.2
+	pkgver = 0.8.3
 	pkgrel = 1
 	url = https://github.com/Linux-Defender/Linux-Defender
 	arch = x86_64
@@ -30,7 +30,7 @@ pkgbase = linux-defender
 	optdepends = nemo: Nemo context actions
 	optdepends = nautilus: Nautilus scripts
 	optdepends = dolphin: KDE service menus
-	source = linux-defender-0.8.2-b204e5efaf78171f9c8b7b649567526f5dd7b177.tar.gz::https://github.com/Linux-Defender/Linux-Defender/archive/b204e5efaf78171f9c8b7b649567526f5dd7b177.tar.gz
+	source = linux-defender-0.8.3-b204e5efaf78171f9c8b7b649567526f5dd7b177.tar.gz::https://github.com/Linux-Defender/Linux-Defender/archive/b204e5efaf78171f9c8b7b649567526f5dd7b177.tar.gz
 	sha256sums = 6f701e14e54e328ecba75f2d24dd58b4e6537ff3b6dffd617406aea74ca7d3b9
 
 pkgname = linux-defender
