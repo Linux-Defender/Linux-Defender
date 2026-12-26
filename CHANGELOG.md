@@ -41,6 +41,26 @@
 
 - Prepared the 0.8.2 release across every live version surface, website docs/MDX mirrors, AppStream, changelog, release notes, AUR metadata, release blog post and local SVG cover. Closed `[0.8.2] - 2026-12-25` with an empty `[Unreleased]` section, added `docs/release/NOTES-0.8.2.md`, and kept all seven formats explicit, including Nix source builds and CI-built Flatpak/Snap bundles. The release-prep commit creates no `v0.8.2` tag, does not publish a release, and leaves `v0.8.1` as the latest published release.
 
+- Published `v0.8.2` as the latest GitHub release: `sign-release-tag.yml` run
+  `51905415420` signed annotated tag object `cce0ead84bc5485c0d0bbd7cbcdc27bd6b533f8c`
+  at commit `b204e5efaf78171f9c8b7b649567526f5dd7b177`, and the explicitly
+  dispatched `release.yml` run `51905477874` built the 20-asset set and published
+  it at `2026-12-26T06:09:27Z`. Verification passed exact asset names/sizes,
+  `SHA256SUMS` 19/19, detached GPG signatures for both AppImages and both RPM
+  helper packages, embedded DEB signatures and metadata, Flatpak import/metadata
+  for both architectures, Snap metadata, RPM helper metadata, the CycloneDX 1.7
+  SBOM (758 components), build-provenance attestations for all 20 assets, and the
+  release body against `RELEASE_NOTES.md`. The AUR recipes were re-pinned in
+  commit `a817a952` to archive SHA-256
+  `6f701e14e54e328ecba75f2d24dd58b4e6537ff3b6dffd617406aea74ca7d3b9`
+  (`python3 scripts/check-packaging-consistency.py` OK across seven formats), and
+  `deploy-website.yml` run `51908655788` deployed the site with verified live
+  `v0.8.2` home, docs, installation, download, FAQ, signing, release-notes, blog
+  and RSS surfaces. External store channels remain unsubmitted, and no live
+  privileged/Polkit action, real package install, service change, desktop
+  pointer/tray click, external submission, store upload or real malware sample
+  was run.
+
 ## [0.8.1] - 2026-12-22
 
 ### Fixed

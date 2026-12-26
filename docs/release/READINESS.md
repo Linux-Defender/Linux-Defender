@@ -2,9 +2,55 @@
 
 Index: [release](README.md).
 
-Date: 2026-12-25. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-12-26. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
-## Current handoff state (2026-12-25, for the next model)
+## Current handoff state (2026-12-26, for the next model)
+
+### Update 2026-12-26 (0.8.2 published, 20 assets verified, AUR re-pinned and website deployed)
+
+- `sign-release-tag.yml` run
+  [51905415420](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51905415420)
+  created the signed tag `v0.8.2`: annotated tag object
+  `cce0ead84bc5485c0d0bbd7cbcdc27bd6b533f8c`, peeled commit
+  `b204e5efaf78171f9c8b7b649567526f5dd7b177`, `git tag -v v0.8.2` good against
+  fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. The explicitly
+  dispatched `release.yml` run
+  [51905477874](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51905477874)
+  completed successfully and published
+  [v0.8.2](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.2)
+  at `2026-12-26T06:09:27Z`. `gh release view v0.8.2` and the GitHub API
+  `/releases/latest` both confirm `v0.8.2`, draft false, prerelease false and
+  exactly 20 non-zero assets.
+- Asset verification passed exact names and sizes, `sha256sum -c SHA256SUMS`
+  19/19, detached GPG signatures for both AppImages and both RPM helper `.asc`
+  files, embedded `_gpgbuilder` signatures and member checks plus control
+  metadata for all four DEBs, Flatpak bundle import and metadata for x86_64 and
+  aarch64, Snap metadata (`0.8.2`, classic), RPM helper metadata (`0.8.2-1`),
+  CycloneDX 1.7 SBOM JSON (758 components), `gh attestation verify` for all 20
+  assets, and release body equality with `RELEASE_NOTES.md` minus the title. No
+  nonexistent store listing is claimed.
+- AUR re-pin commit
+  [a817a952](https://github.com/Linux-Defender/Linux-Defender/commit/a817a9525aadd76b1ea868fc1aa5c98965cc7c71)
+  (`chore(aur): pin 0.8.2 source archive`) pins both recipes to tag commit
+  `b204e5ef` and the archive SHA-256
+  `6f701e14e54e328ecba75f2d24dd58b4e6537ff3b6dffd617406aea74ca7d3b9`;
+  `python3 scripts/check-packaging-consistency.py` reports seven formats
+  version-matched, rebranded and wired. All push workflows on `a817a952`
+  completed green, and the manual post-publish `deploy-website.yml` run
+  [51908655788](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51908655788)
+  succeeded.
+- Live site checks at `2026-12-26T06:36Z` returned HTTP 200 and verified the
+  home, docs, installation, download, FAQ, signing, release-notes, release blog
+  post, blog index and RSS feed: the header release link is `v0.8.2`, the docs
+  say 0.8.2 is the latest published release with 20 assets, and the 0.8.2 post
+  is first in the blog index, release-notes page and RSS. The README `Release`
+  badge reports `Release - passing` from the `workflow_dispatch` release run.
+- Boundary unchanged: no live privileged/Polkit action, real package install,
+  service change, desktop pointer/tray click, external submission, store upload
+  or real malware sample was run; aarch64 packages were inspected rather than
+  executed on this x86_64 host. `v0.8.1` remains immutable at
+  `4a78a388efd872336adc3f7595d2200785bfd3d3`; external store submissions remain
+  unsubmitted human actions.
 
 ### Update 2026-12-25 (0.8.2 release preparation — no tag created)
 
