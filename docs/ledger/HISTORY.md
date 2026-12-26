@@ -1,3 +1,41 @@
+## 2026-12-26 Post-0.8.2 scan-progress parity, monotonic bar and WebKitGTK fluidity
+
+Installed 0.8.2 Flatpak and AppImage verification found the scan progress bar still reset
+between daemon shards, Flatpak directory totals differed from native, and the native
+`<progress>` element snapped or looked blank in WebKitGTK. `crates/linux-defender-core/src/scanner.rs`
+adds `CLAMSCAN_DEFAULT_DIRECTORY_DEPTH = 15` shared with the Flatpak host count/collection
+path, so native traversal and Flatpak `find` stop at the same directory depth; Flatpak daemon
+collection now reports matching directory and root counts, and sharded daemon progress events
+rewrite shard-local counters/percentage/infected count/overall totals to target-cumulative
+values before emitting. `desktop/src/ScanProgressPanel.tsx` combines target position with
+target percentage for a monotonic bar and uses cumulative overall counts;
+`desktop/src/styles.css` replaces the scanned `<progress>` snap with a transform-transition
+`.progress-fill` and a transform-driven `.progress-segment` indeterminate animation with a
+reduced-motion static fallback, exposed as `role="progressbar"` with `aria-valuenow`.
+Guarded by Rust depth/parity/shard tests (`count_targets_stops_at_clamscan_default_directory_depth`,
+host count collection checks, `sharded_daemon_progress_is_target_cumulative_and_monotonic`),
+Bun monotonic progress tests, updated Playwright flow assertions and stronger
+`scripts/check-scan-layout.py` mutation checks. Scanning guide/MDX, UI inventory, parity
+matrix/status, release readiness and request ledger are synced; 14/14 screenshot recapture
+matched shipped pixels and refreshed `screenshots/verified.json`. `v0.8.2` remains the latest
+published release and this fix is on `main` for the next patch. Boundary unchanged: no live
+privileged/Polkit action, package install, service change, desktop pointer/tray click, external
+submission, store upload or real malware sample was run.
+
+Proof on 2026-12-26: `cargo test -p linux-defender-core --lib` (392 passed,
+1 ignored), scanner integration suite (28 passed), `cargo clippy -p
+linux-defender-core --all-targets -- -D warnings`; desktop `bun test` (217
+passed, 751 expects across 43 files); Playwright flows (75 passed, run locally
+through Bun's `node:test` compatibility with a 120 s timeout because this host
+has no Node binary; CI runs Node 22); desktop axe (56 page runs, zero
+violations); `scripts/check-scan-layout.py` with 23 mutation tests; real
+`clamscan` depth-boundary checks confirming 15 scanned directories (root plus
+14 nested levels) and files through depth 14; `update-all.sh --check` OK;
+`check-all.sh` CHECK OK; `audit-consistency.sh` AUDIT OK with
+`SKIP_GIT_SYNC=1`; and `deep-audit.sh --no-report` passed every gate except
+`check-cloud-actions.py`, which cannot pass until the commit is pushed and its
+workflows run.
+
 ## 2026-12-26 Publish 0.8.2, verify 20 assets, re-pin AUR and deploy website
 
 The signed tag `v0.8.2` was created by successful `sign-release-tag.yml` run

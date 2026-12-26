@@ -916,6 +916,77 @@ fn multi_target_progress_is_cumulative_across_targets() {
 }
 
 #[test]
+fn sharded_daemon_progress_is_target_cumulative_and_monotonic() {
+    let _environment = environment_lock();
+    let (temp, context) = fixture_context();
+    let events = Arc::new(Mutex::new(Vec::<Event>::new()));
+    let captured_events = Arc::clone(&events);
+    let context = context.with_emitter(move |event| {
+        captured_events.lock().expect("event lock").push(event);
+    });
+    let target = temp.path().join("sharded");
+    fs::create_dir_all(&target).expect("scan directory");
+    for index in 0..32 {
+        let path = target.join(format!("file-{index:02}.txt"));
+        let contents: &[u8] = if index == 17 { b"INFECTED" } else { b"clean" };
+        fs::write(path, contents).expect("scan file");
+    }
+    // Force a second stream phase after the sharded file-list phase; target
+    // progress metadata must survive the phase handoff too.
+    let long = file_with_path_length(&target.join("long-path"), 1100, false);
+    fs::write(long, b"clean").expect("long clean file");
+    context
+        .update_settings(json!({
+            "scan_backend": "daemon",
+            "exclusion_patterns": disabled_default_exclusions(),
+        }))
+        .expect("settings");
+    let _path = install_daemon_fixture(&temp);
+
+    let result = scanner::dispatch(
+        &context,
+        "scan",
+        json!({"id": "sharded-progress", "paths": [target]}),
+    )
+    .expect("sharded scan result");
+
+    assert_eq!(result["status"], "infected");
+    assert_eq!(result["scanned_files"], 33);
+    assert_eq!(result["infected_count"], 1);
+    let events = events.lock().expect("event lock");
+    let progress = scan_progress(&events);
+    assert_eq!(
+        progress.len(),
+        33,
+        "one event per scanned file across both phases"
+    );
+    assert_eq!(
+        progress
+            .iter()
+            .map(|event| event["files_scanned"].as_u64().expect("target count"))
+            .collect::<Vec<_>>(),
+        (1..=33).collect::<Vec<_>>(),
+        "sharded files_scanned must be target-cumulative, never shard-local"
+    );
+    let mut last_infected = 0_u64;
+    for (index, event) in progress.iter().enumerate() {
+        let scanned = (index + 1) as u64;
+        assert_eq!(event["target_index"], json!(1));
+        assert_eq!(event["target_count"], json!(1));
+        assert_eq!(event["files_scanned_total"], json!(scanned));
+        assert_eq!(event["files_total"], json!(33));
+        assert_eq!(event["total_estimate"], json!(33));
+        let expected = (scanned as f64 / 33.0) * 100.0;
+        let actual = event["percentage"].as_f64().expect("percentage");
+        assert!((actual - expected).abs() < 1e-6, "{actual} != {expected}");
+        let infected = event["infected_count"].as_u64().expect("infected count");
+        assert!(infected >= last_infected);
+        last_infected = infected;
+    }
+    assert_eq!(last_infected, 1);
+}
+
+#[test]
 fn daemon_long_path_open_failure_keeps_other_results_and_exact_skip() {
     let _environment = environment_lock();
     let (temp, context) = fixture_context();

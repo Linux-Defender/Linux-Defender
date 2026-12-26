@@ -182,6 +182,11 @@ def main() -> int:
             ('"File estimate is approximate; progress may adjust as scanning continues."', "explain that a valid approximate estimate may adjust"),
             ('"File estimate is approximate; progress is indeterminate."', "keep the indeterminate explanation for unknown estimates"),
             ('estimateIndeterminate || computedPercent === null', "keep valid approximate estimates determinate"),
+            ('role="progressbar"', "expose the custom progress bar to assistive technology"),
+            ('className="progress-fill"', "render a transform-driven determinate fill"),
+            ('className="progress-segment"', "render a transform-driven indeterminate segment"),
+            ('aria-valuenow={scanPercent}', "announce the determinate progress value"),
+            ('scaleX(${scanPercent / 100})', "drive the determinate fill with a compositor transform"),
         ):
             if needle not in panel:
                 failures.append(f"ScanProgressPanel must {description}")
@@ -189,12 +194,17 @@ def main() -> int:
         styles = STYLES.read_text(encoding="utf-8")
         if ".progress.progress-indeterminate" not in styles:
             failures.append("styles.css must style the indeterminate progress bar")
+        fill_rule = re.search(r"\.progress-fill\s*\{([^}]*)\}", styles, re.S)
+        if fill_rule is None or not re.search(r"transition:\s*transform\b", fill_rule.group(1)):
+            failures.append("styles.css must ease the determinate progress fill with a transform transition")
+        if not re.search(r"\.progress-segment\s*\{([^}]*)\}", styles, re.S):
+            failures.append("styles.css must style the indeterminate progress segment")
         if not re.search(r"animation:\s*progress-indeterminate\b", styles):
             failures.append("styles.css must animate the indeterminate progress bar")
-        if not re.search(r"@keyframes\s+progress-indeterminate\s*\{", styles):
+        if not re.search(r"@keyframes\s+progress-indeterminate\s*\{[^}]*transform:", styles, re.S):
             failures.append("styles.css must animate the indeterminate progress bar")
         reduced = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*)\}", styles, re.S)
-        if reduced is None or ".progress.progress-indeterminate" not in reduced.group(1) or "animation: none" not in reduced.group(1):
+        if reduced is None or ".progress.progress-indeterminate" not in reduced.group(1) or ".progress-segment" not in reduced.group(1) or "animation: none" not in reduced.group(1):
             failures.append("styles.css must preserve a reduced-motion progress state")
     else:
         failures.append("desktop/src/styles.css is missing")

@@ -229,6 +229,31 @@ class ScanLayout(unittest.TestCase):
         styles.write_text(after, encoding="utf-8")
         self.assert_rejected("animate the indeterminate progress bar")
 
+
+    def test_progress_without_progressbar_role_is_rejected(self) -> None:
+        panel = self.tree / PANEL.relative_to(ROOT)
+        before = panel.read_text(encoding="utf-8")
+        after = before.replace('role="progressbar"', 'role="presentation"')
+        self.assertNotEqual(before, after, "the progressbar role is gone already")
+        panel.write_text(after, encoding="utf-8")
+        self.assert_rejected("expose the custom progress bar to assistive technology")
+
+    def test_determinate_progress_without_transform_fill_is_rejected(self) -> None:
+        styles = self.tree / STYLES.relative_to(ROOT)
+        before = styles.read_text(encoding="utf-8")
+        after = before.replace("transition: transform 180ms linear;", "transition: none;", 1)
+        self.assertNotEqual(before, after, "the determinate transition is gone already")
+        styles.write_text(after, encoding="utf-8")
+        self.assert_rejected("ease the determinate progress fill with a transform transition")
+
+    def test_indeterminate_progress_without_transform_animation_is_rejected(self) -> None:
+        styles = self.tree / STYLES.relative_to(ROOT)
+        before = styles.read_text(encoding="utf-8")
+        after = before.replace("transform: translateX(-110%);", "opacity: 0;", 1)
+        self.assertNotEqual(before, after, "the transform animation is gone already")
+        styles.write_text(after, encoding="utf-8")
+        self.assert_rejected("animate the indeterminate progress bar")
+
     def test_approximate_progress_without_adjustment_note_is_rejected(self) -> None:
         panel = self.tree / PANEL.relative_to(ROOT)
         before = panel.read_text(encoding="utf-8")

@@ -147,12 +147,12 @@ describe("scan", () => {
       },
     })), { id: scan.id });
     const panel = app.page.locator(".scan-progress");
-    const determinate = panel.locator("progress.progress");
+    const determinate = panel.locator(".progress[role=\"progressbar\"]");
     await panel.getByText("14 files scanned overall", { exact: true }).waitFor();
     await panel.getByText("Target 2/3: /home/user/Downloads", { exact: true }).waitFor();
     await panel.getByText("4 files scanned", { exact: true }).waitFor();
     await panel.getByText("File estimate is approximate; progress may adjust as scanning continues.", { exact: true }).waitFor();
-    assert.equal(await determinate.getAttribute("value"), "40");
+    assert.equal(await determinate.getAttribute("aria-valuenow"), "46.67");
     assert.equal(await determinate.evaluate((element) => element.classList.contains("progress-indeterminate")), false);
     assert.equal(await panel.getByText("File estimate is approximate; progress is indeterminate.", { exact: true }).count(), 0);
 
@@ -171,7 +171,7 @@ describe("scan", () => {
       },
     })), { id: scan.id });
     await panel.getByText("File estimate is approximate; progress is indeterminate.", { exact: true }).waitFor();
-    assert.equal(await panel.locator("progress.progress-indeterminate").count(), 1);
+    assert.equal(await panel.locator(".progress.progress-indeterminate").count(), 1);
 
     await app.page.evaluate(({ id }) => {
       const send = (event, data) => window.dispatchEvent(new CustomEvent("linux-defender-event", { detail: { event, data } }));

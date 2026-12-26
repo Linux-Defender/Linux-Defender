@@ -21,6 +21,10 @@ use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 const OUTPUT_LIMIT: usize = 64 * 1024 * 1024;
+/// ClamAV's default `--max-dir-recursion` (15 levels). Native traversal and the
+/// Flatpak host `find` cap both stop at the same depth so progress totals and
+/// daemon file lists match across formats.
+const CLAMSCAN_DEFAULT_DIRECTORY_DEPTH: usize = 15;
 /// User-supplied rules are bounded so a local directory cannot turn a scan
 /// into an unbounded command line or a huge clamscan database load.
 const MAX_LOCAL_YARA_FILES: usize = 1000;
@@ -1024,8 +1028,13 @@ fn scan_target(
             // what the user selected.
             match host_count::collect(&path, recursive, exclusions, &job.cancelled) {
                 Ok(collected) => {
+                    let files = (collected.file_paths.len() + collected.stream_paths.len()) as u64;
+                    let directories = collected
+                        .directories
+                        .saturating_add(u64::from(collected.root_is_directory));
                     let mut count = TargetCount {
-                        files: (collected.file_paths.len() + collected.stream_paths.len()) as u64,
+                        files,
+                        directories,
                         file_paths: collected.file_paths,
                         stream_paths: collected.stream_paths,
                         ..TargetCount::default()
@@ -1435,6 +1444,12 @@ fn scan_daemon_target(
         let finished = shared_progress
             .lock()
             .unwrap_or_else(|poison| poison.into_inner());
+        // `core::mem::take` moved the target context into the shared state;
+        // restore it so a follow-up stream phase keeps the same target index,
+        // target count and cumulative overall baseline.
+        progress.files_scanned_before = files_scanned_before;
+        progress.target_index = Some(target_index);
+        progress.target_count = Some(target_count);
         progress.files_scanned = finished.files_scanned;
         progress.infected_count = finished.infected_count;
         progress.infected_paths = finished.infected_paths.clone();
@@ -2016,6 +2031,7 @@ fn run_daemon_file_lists(
                         let shared_before = shared.files_scanned;
                         let overall_before = shared.files_scanned_before;
                         let local_before = local.files_scanned;
+                        let shared_infected = shared.infected_count;
                         update_progress(
                             bytes,
                             "daemon",
@@ -2024,11 +2040,23 @@ fn run_daemon_file_lists(
                             Some(total),
                             |mut event| {
                                 let delta = event.files_scanned.saturating_sub(local_before);
-                                event.files_scanned_total = Some(
-                                    overall_before
-                                        .saturating_add(shared_before)
-                                        .saturating_add(delta),
-                                );
+                                let target_scanned = shared_before.saturating_add(delta);
+                                let threats_seen =
+                                    event.infected_count.saturating_sub(seen_threats);
+                                // Shards see only their own lines; report the
+                                // target-wide cumulative count/percentage so the
+                                // bar and counters stay monotonic across workers
+                                // and match the sequential daemon path.
+                                event.files_scanned = target_scanned;
+                                event.percentage = (total > 0).then(|| {
+                                    ((target_scanned as f64 / total as f64) * 100.0)
+                                        .clamp(0.0, 100.0)
+                                });
+                                event.estimate_exceeded = target_scanned > total;
+                                event.files_scanned_total =
+                                    Some(overall_before.saturating_add(target_scanned));
+                                event.total_estimate = Some(overall_before.saturating_add(total));
+                                event.infected_count = shared_infected.saturating_add(threats_seen);
                                 emit_scan_progress(&ctx, job, &raw_path, "daemon", event);
                             },
                         );
@@ -3403,14 +3431,22 @@ fn count_targets(
     }
     let mut count = TargetCount::default();
     walk_targets(
-        path, exclusions, cancelled, &mut count, mode, true, recursive,
+        path,
+        exclusions,
+        cancelled,
+        &mut count,
+        mode,
+        true,
+        recursive,
+        CLAMSCAN_DEFAULT_DIRECTORY_DEPTH,
     )?;
-    if count.files > 0 || count.directories > 0 {
-        count.directories += 1;
-    }
+    // ClamAV counts the target directory itself, even when it is empty and
+    // even for non-recursive scans; excluded roots returned above stay at 0.
+    count.directories = count.directories.saturating_add(1);
     Ok(count)
 }
 
+#[allow(clippy::too_many_arguments)]
 fn walk_targets(
     path: &Path,
     exclusions: &Exclusions,
@@ -3419,8 +3455,9 @@ fn walk_targets(
     mode: TraversalMode,
     root: bool,
     recursive: bool,
+    remaining_depth: usize,
 ) -> AppResult<()> {
-    if cancelled.load(Ordering::Acquire) {
+    if remaining_depth == 0 || cancelled.load(Ordering::Acquire) {
         return Ok(());
     }
     let entries = match fs::read_dir(path) {
@@ -3458,8 +3495,13 @@ fn walk_targets(
                 count.skips.record_exclusion(rule, "directory");
                 continue;
             }
-            count.directories += 1;
-            if recursive {
+            // ClamAV scans directories at depths 0..14 for its default
+            // --max-dir-recursion=15, and does not even count a directory at
+            // depth 15 as scanned. Only enter/recurse when a further level is
+            // actually scanned, so the directory total matches clamscan's
+            // "Scanned directories" summary.
+            if recursive && remaining_depth > 1 {
+                count.directories += 1;
                 let _ = walk_targets(
                     &entry_path,
                     exclusions,
@@ -3468,6 +3510,7 @@ fn walk_targets(
                     mode,
                     false,
                     recursive,
+                    remaining_depth - 1,
                 );
             }
         } else if kind.is_file() {
@@ -4779,6 +4822,36 @@ mod tests {
     }
 
     #[test]
+    fn count_targets_stops_at_clamscan_default_directory_depth() {
+        let fixture = tempfile::tempdir().expect("scan workspace");
+        let mut dir = fixture.path().to_path_buf();
+        for depth in 1..=15 {
+            dir.push("d");
+            fs::create_dir(&dir).expect("nested directory");
+            if depth == 14 || depth == 15 {
+                fs::write(dir.join("file"), "clean").expect("nested file");
+            }
+        }
+        let count = count_targets(
+            fixture.path(),
+            &Exclusions::default(),
+            &AtomicBool::new(false),
+            TraversalMode::CollectPaths,
+            true,
+        )
+        .expect("count targets");
+        assert_eq!(
+            count.files, 1,
+            "ClamAV scans files through directory depth 14; d14's file is counted, d15's is not"
+        );
+        assert_eq!(count.file_paths.len(), 1);
+        assert_eq!(
+            count.directories, 15,
+            "root plus d1..d14 match clamscan's 15 scanned directories"
+        );
+    }
+
+    #[test]
     fn count_targets_respects_non_recursive_mode() {
         let root = tempfile::tempdir().expect("scan workspace");
         fs::write(root.path().join("top.txt"), "clean").expect("top-level file");
@@ -4795,6 +4868,28 @@ mod tests {
         assert_eq!(
             count.files, 1,
             "non-recursive scans must not descend into subdirectories"
+        );
+        assert_eq!(
+            count.directories, 1,
+            "non-recursive scan counts only the root directory"
+        );
+    }
+
+    #[test]
+    fn count_targets_counts_empty_root_directory_like_clamscan() {
+        let fixture = tempfile::tempdir().expect("scan workspace");
+        let count = count_targets(
+            fixture.path(),
+            &Exclusions::default(),
+            &AtomicBool::new(false),
+            TraversalMode::CollectPaths,
+            true,
+        )
+        .expect("count targets");
+        assert_eq!(count.files, 0);
+        assert_eq!(
+            count.directories, 1,
+            "clamscan reports one scanned directory for an empty target"
         );
     }
 

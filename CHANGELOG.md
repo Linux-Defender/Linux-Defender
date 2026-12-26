@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **Scan progress stays monotonic across targets and shards, matches between native and Flatpak, and animates smoothly in WebKitGTK.** `crates/linux-defender-core/src/scanner.rs` now caps native directory traversal at ClamAV's default 15-level `--max-dir-recursion` (scanned directories root plus 14 nested levels, files through depth 14, matching real `clamscan` output including empty roots and non-recursive scans), matches Flatpak host `find` and directory counts, preserves target metadata across daemon phases, and rewrites sharded daemon `files_scanned`, `percentage`, `estimate_exceeded`, `infected_count`, `files_scanned_total` and `total_estimate` to target-wide cumulative values before emitting each event. `desktop/src/ScanProgressPanel.tsx` combines target position with the current target's percentage for a bar that never jumps backwards at target boundaries, uses cumulative overall counts, and renders a compositor-driven `.progress-fill`/`.progress-segment` custom progress bar exposed with `role="progressbar"` and `aria-valuenow`; `desktop/src/styles.css` replaces the native `<progress>` snap with a transform transition for determinate progress and a transform-driven indeterminate segment with a reduced-motion static fallback. Guarded by new Rust depth/parity/shard tests, Bun monotonic-progress tests, the updated Playwright flow, and stronger `scripts/check-scan-layout.py` mutation checks. `v0.8.2` remains the latest published release; this fix is on `main` for the next patch release. Boundary unchanged: no live privileged/Polkit action, package install, service change, desktop pointer/tray click, external submission, store upload or real malware sample was run.
+
 ## [0.8.2] - 2026-12-25
 
 ### Changed

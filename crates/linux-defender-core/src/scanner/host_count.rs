@@ -11,7 +11,9 @@ use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
-use super::{directory_regex, glob_regex, terminate_group, Exclusions};
+use super::{
+    directory_regex, glob_regex, terminate_group, Exclusions, CLAMSCAN_DEFAULT_DIRECTORY_DEPTH,
+};
 use crate::common::watched_host_command;
 use crate::AppResult;
 
@@ -101,7 +103,11 @@ fn skip_expression(path: &Path, recursive: bool, exclusions: &Exclusions) -> Vec
         "-regextype".into(),
         "posix-extended".into(),
         "-maxdepth".into(),
-        if recursive { "15" } else { "1" }.into(),
+        if recursive {
+            CLAMSCAN_DEFAULT_DIRECTORY_DEPTH.to_string()
+        } else {
+            "1".into()
+        },
     ];
     let mut first = true;
     if !exclusions.directories.is_empty() {
@@ -210,6 +216,11 @@ pub(super) struct CollectedPaths {
     /// Files on FUSE mounts. clamd cannot inspect these through a passed
     /// descriptor, so the caller scans them in a separate stream phase.
     pub stream_paths: Vec<PathBuf>,
+    /// Non-excluded directories below the root, within the ClamAV depth limit.
+    pub directories: u64,
+    /// Whether the starting path itself is a directory, so the caller can count
+    /// the root the same way `count_targets` does.
+    pub root_is_directory: bool,
 }
 
 /// Enumerates regular host files for clamd, which must receive paths it can
@@ -222,35 +233,101 @@ pub(super) fn collect(
 ) -> AppResult<CollectedPaths> {
     let path = host_path(path)?;
     let mut command = find_command(&path)?;
-    command.args(find_expression(&path, recursive, exclusions, "%F\\0%p\\0"));
+    command.args(collect_expression(&path, recursive, exclusions));
     let mut pending = Vec::new();
     let mut collected = CollectedPaths::default();
-    let mut records = Vec::with_capacity(2);
+    let mut pending_type: Option<OsString> = None;
+    let max_directory_depth = if recursive {
+        CLAMSCAN_DEFAULT_DIRECTORY_DEPTH - 1
+    } else {
+        0
+    };
     run_stream(&mut command, cancelled, COLLECT_TIMEOUT, &mut |bytes| {
         pending.extend_from_slice(bytes);
         while let Some(index) = pending.iter().position(|byte| *byte == 0) {
             let record: Vec<u8> = pending.drain(..=index).collect();
             let value = &record[..record.len() - 1];
-            if !value.is_empty() {
-                records.push(OsString::from_vec(value.to_vec()));
-            }
-            if records.len() == 2 {
-                let fstype = records[0].clone();
-                let path = PathBuf::from(records.pop().unwrap_or_default());
-                records.clear();
+            if let Some(fstype) = pending_type.take() {
+                let file = PathBuf::from(OsString::from_vec(value.to_vec()));
                 if fstype.as_bytes().starts_with(b"fuse") {
-                    collected.stream_paths.push(path);
+                    collected.stream_paths.push(file);
                 } else {
-                    collected.file_paths.push(path);
+                    collected.file_paths.push(file);
+                }
+                continue;
+            }
+            if let Some(digits) = value.strip_prefix(b"D") {
+                if !digits.is_empty() && digits.iter().all(u8::is_ascii_digit) {
+                    let depth = std::str::from_utf8(digits)
+                        .ok()
+                        .and_then(|value| value.parse::<usize>().ok())
+                        .ok_or_else(|| "Malformed host target list output".to_owned())?;
+                    if depth == 0 {
+                        collected.root_is_directory = true;
+                    } else if depth <= max_directory_depth {
+                        collected.directories = collected.directories.saturating_add(1);
+                    }
+                    continue;
                 }
             }
+            pending_type = Some(OsString::from_vec(value.to_vec()));
         }
         Ok(())
     })?;
-    if !pending.is_empty() || !records.is_empty() {
+    if !pending.is_empty() || pending_type.is_some() {
         return Err("Malformed host target list output".into());
     }
     Ok(collected)
+}
+
+fn collect_expression(path: &Path, recursive: bool, exclusions: &Exclusions) -> Vec<String> {
+    let mut args = vec![
+        "-regextype".into(),
+        "posix-extended".into(),
+        "-maxdepth".into(),
+        if recursive {
+            CLAMSCAN_DEFAULT_DIRECTORY_DEPTH.to_string()
+        } else {
+            "1".into()
+        },
+    ];
+    if !exclusions.directories.is_empty() {
+        args.extend(["(".into(), "-type".into(), "d".into(), "(".into()]);
+        for (index, directory) in exclusions.directories.iter().enumerate() {
+            if index != 0 {
+                args.push("-o".into());
+            }
+            args.extend([
+                "-regex".into(),
+                format!(
+                    ".*({}).*",
+                    directory_regex(directory, path).to_string_lossy()
+                ),
+            ]);
+        }
+        args.extend([")".into(), "-prune".into(), ")".into(), "-o".into()]);
+    }
+    args.extend([
+        "(".into(),
+        "-type".into(),
+        "d".into(),
+        "-printf".into(),
+        "D%d\\0".into(),
+        ")".into(),
+        "-o".into(),
+        "(".into(),
+        "-type".into(),
+        "f".into(),
+    ]);
+    for pattern in &exclusions.patterns {
+        args.extend([
+            "!".into(),
+            "-regex".into(),
+            format!(".*({}).*", file_pattern_regex(pattern)),
+        ]);
+    }
+    args.extend(["-printf".into(), "%F\\0%p\\0".into(), ")".into()]);
+    args
 }
 
 pub(crate) fn host_path(path: &Path) -> AppResult<PathBuf> {
@@ -283,7 +360,11 @@ fn find_expression(
         "-regextype".into(),
         "posix-extended".into(),
         "-maxdepth".into(),
-        if recursive { "15" } else { "1" }.into(),
+        if recursive {
+            CLAMSCAN_DEFAULT_DIRECTORY_DEPTH.to_string()
+        } else {
+            "1".into()
+        },
     ];
     if !exclusions.directories.is_empty() {
         args.extend(["(".into(), "-type".into(), "d".into(), "(".into()]);
@@ -641,6 +722,19 @@ mod tests {
             .unwrap(),
             1
         );
+        let collected = collect(
+            fixture.path(),
+            true,
+            &Exclusions::default(),
+            &AtomicBool::new(false),
+        )
+        .unwrap();
+        assert_eq!(collected.file_paths.len(), 1);
+        assert_eq!(
+            collected.directories, 14,
+            "d1..d14 are scanned; a depth-15 directory is not counted by clamscan"
+        );
+        assert!(collected.root_is_directory);
     }
 
     #[test]
@@ -692,6 +786,7 @@ mod tests {
         fs::write(root.join("plain"), b"").unwrap();
         fs::create_dir(root.join("skipdir")).unwrap();
         fs::write(root.join("skipdir/ignored"), b"").unwrap();
+        fs::create_dir(root.join("keepdir")).unwrap();
         let exclusions = Exclusions {
             directories: vec!["skipdir".into()],
             patterns: Vec::new(),
@@ -700,6 +795,8 @@ mod tests {
         let paths = collect(&root, true, &exclusions, &AtomicBool::new(false)).unwrap();
         assert_eq!(paths.file_paths.len(), 2);
         assert!(paths.stream_paths.is_empty());
+        assert_eq!(paths.directories, 1, "keepdir is counted, skipdir is not");
+        assert!(paths.root_is_directory);
         assert!(paths.file_paths.contains(&odd));
         assert!(paths.file_paths.contains(&root.join("plain")));
     }

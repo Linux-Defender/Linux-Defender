@@ -987,6 +987,24 @@ ClamUI head pin advanced to `99984e98`, and the 32 open issues were unchanged
 | [#674](https://github.com/linx-systems/clamui/issues/674) Scanner Daemon (clamd) on Fedora | Support question, no upstream code fix or open PR. Linux Defender detects Fedora's `clamd@scan` unit and `/etc/clamd.d/scan.conf`, calls host ClamAV under Flatpak via `flatpak-spawn --host`, and keeps **Auto**/`clamscan` and scheduled scans working when the daemon is unavailable; troubleshooting and FAQ now cover `start-limit-hit`, `systemctl reset-failed clamd@scan`, the `clamd -c /etc/clamd.d/scan.conf --foreground` diagnostic, journal/SELinux-denial checks and optional-daemon guidance. Live host systemd/SELinux repair remains a human boundary. |
 | [PR #672](https://github.com/linx-systems/clamui/pull/672) daemon refresh countdown | **Implemented additively from the PR; merged upstream as `99984e98`:** Logs live refresh displays a localized one-second **Refresh in N s** countdown next to daemon status while a refresh is scheduled, with countdown unit tests and Playwright coverage. Reviewed PR head `e495050fc6cd1a080d15e43e8308a233f5ef97a3` (`fix(logs): hide the refresh countdown when no refresh is scheduled`) and the merged squash commit; ported its `daemonLiveAvailable` (`running`/`stopped`) guard to `desktop/src/pages/Logs.tsx` and added a Bun source-contract regression test in `desktop/tests/logsSelection.test.ts`. The PR tracker is now empty (count 0) at the refreshed pin. |
 
+## Post-0.8.2 scan-progress parity and fluidity (2026-12-26)
+
+The released 0.8.2 progress bar still reset between daemon shards, counted fewer directories in
+Flatpak than native, and snapped or looked blank with the native `<progress>` element in
+WebKitGTK. Native traversal now stops at ClamAV's default 15-level directory depth (root plus
+14 nested scanned directories; files through depth 14; non-recursive scans count only the root;
+empty roots count one directory), matching real `clamscan` output and `host_count` collection;
+sharded daemon workers rewrite `files_scanned`, `percentage`, `estimate_exceeded`,
+`infected_count`, `files_scanned_total` and `total_estimate` to target-cumulative values and
+the phase handoff preserves target metadata; and the UI combines target position with target
+percentage while using cumulative counts. The custom
+`.progress-fill` transforms with a 180 ms transition and `.progress-segment` slides with a
+transform keyframe (static under reduced motion), exposed as `role="progressbar"` with
+`aria-valuenow`. Guarded by Rust depth/parity/shard tests, Bun monotonic-progress tests,
+Playwright flow updates and `check-scan-layout.py` mutation tests; scanning guide and MDX
+mirror synced. No ClamUI source changed; `v0.8.2` remains the latest published release and
+this fix awaits the next patch release.
+
 ## Scan progress truthfulness and automatic hash throughput (2026-12-25, `99984e98`)
 
 Scan progress now reports cumulative `files_scanned_total` and `total_estimate` across all

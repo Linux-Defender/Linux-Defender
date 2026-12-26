@@ -93,10 +93,10 @@ accessibility work while adopting safe upstream ideas additively.
   **Files & Folders** / **Website URL** tabs, before any notice, profile, or target
   controls; the tabs sit beneath the overview, then profile select, drag-and-drop targets,
   progress panel (which shows cumulative overall files scanned across multi-target scans,
-  keeps a valid approximate estimate as a moving determinate bar with an adjustment note,
-  switches to a visible animated indeterminate bar for unknown/exceeded estimates, and names
-  the automatic hash-check phase with live checked-of-total progress when an opted-in pass is
-  running), EICAR self-test, VirusTotal file/folder dialogs, system-check callout.
+  combines target position with current-target percentage for a monotonic bar, eases a
+  transform-driven determinate fill, switches to a transform-animated indeterminate segment
+  with a reduced-motion fallback for unknown/exceeded estimates, and names the automatic
+  hash-check phase with live checked-of-total progress when an opted-in pass is running), EICAR self-test, VirusTotal file/folder dialogs, system-check callout.
   Keep the Latest scan summary directly below the action row and above the post-scan cards;
   the **Automatic VirusTotal hash check** card sits full-width directly below Latest scan and
   Details and directly above `.scan-after-grid` with the Shut Down When Done and Full System

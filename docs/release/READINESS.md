@@ -6,6 +6,43 @@ Date: 2026-12-26. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-26, for the next model)
 
+### Update 2026-12-26 (Post-0.8.2 progress parity, monotonic bar and WebKitGTK fluidity)
+
+- Post-release verification of installed 0.8.2 Flatpak and AppImage found the scan progress bar
+  could jump/reset with daemon shards, show different directory totals between native and
+  Flatpak, and snap or appear blank with the native `<progress>` control in WebKitGTK. Native
+  traversal now caps at ClamAV's default 15-level `--max-dir-recursion` and Flatpak host
+  `find`/collection reports matching directories and root counts; sharded daemon events rewrite
+  shard-local `files_scanned`, `percentage`, `estimate_exceeded`, `infected_count`,
+  `files_scanned_total` and `total_estimate` to target-cumulative values before emitting.
+  `ScanProgressPanel.tsx` combines target position with target percentage for a monotonic bar
+  and uses cumulative counts; `styles.css` renders a transform-transition `.progress-fill` for
+  determinate progress and a transform-driven `.progress-segment` for indeterminate progress
+  with a reduced-motion static fallback; both expose `role="progressbar"` and
+  `aria-valuenow` appropriately.
+- Guarded by new Rust tests for the 15-level depth limit, Flatpak host directory/root counts
+  and cumulative sharded events; Bun monotonic target-boundary/shard progress tests; updated
+  Playwright accessibility flow assertions; and stronger `check-scan-layout.py` mutation checks
+  for the custom bar structure, transform transition, transform keyframe and reduced-motion
+  fallback. A real isolated native debug app captured the bar advancing 420→824 → … files of
+  3000 with matching overall counts, and the indeterminate segment rendered in WebKitGTK.
+- Proof: Rust core `cargo test -p linux-defender-core --lib` (392 passed, 1 ignored),
+  scanner integration suite (28 passed), `cargo clippy -p linux-defender-core --all-targets --
+  -D warnings`, Bun desktop tests (217 passed / 751 expects across 43 files), Playwright flows
+  (75 passed, run locally through Bun's `node:test` compatibility with a 120 s timeout because
+  this host has no Node binary; CI uses Node 22), desktop axe (56 page runs, zero violations),
+  `check-scan-layout.py` plus 23 mutation tests, nested empty-root/non-recursive/real
+  `clamscan` depth-boundary checks, and 14/14 visual-harness captures matching the shipped
+  screenshots with refreshed `screenshots/verified.json`. Full `check-all.sh`,
+  `audit-consistency.sh` and `deep-audit.sh --no-report` are recorded in
+  `docs/ledger/HISTORY.md` and `docs/ledger/REQUESTS.md`: `update-all.sh --check` OK,
+  `check-all.sh` CHECK OK, `audit-consistency.sh` AUDIT OK with `SKIP_GIT_SYNC=1`, and
+  `deep-audit.sh --no-report` passed every gate except `check-cloud-actions.py`, which
+  requires the commit to be pushed and workflows to run first. `v0.8.2` remains published and
+  immutable; this fix is on `main` for the next patch release. Boundary unchanged: no live
+  privileged/Polkit action, package install, service change, desktop pointer/tray click,
+  external submission, store upload or real malware sample was run.
+
 ### Update 2026-12-26 (0.8.2 published, 20 assets verified, AUR re-pinned and website deployed)
 
 - `sign-release-tag.yml` run
