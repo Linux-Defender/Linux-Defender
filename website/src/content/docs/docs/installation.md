@@ -8,13 +8,13 @@ badge:
 
 ## Release status
 
-Linux Defender **0.8.1 is the latest published release**. The `v0.8.1` GitHub release attaches signed DEB app/helper, RPM helper, and x86_64/aarch64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` (20 assets). AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR, and there is no Snap Store publication yet. The source checkout and those recipes remain the way to test unreleased changes. An upstream app package is a different product build.
+Linux Defender **0.8.2 is the latest published release**. The `v0.8.2` GitHub release attaches signed DEB app/helper, RPM helper, and x86_64/aarch64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` (20 assets). AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR, and there is no Snap Store publication yet. The source checkout and those recipes remain the way to test unreleased changes. An upstream app package is a different product build.
 
 Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pre-rename `clamui*` names and old XDG directories are tested compatibility aliases. Native builds use XDG paths and Flatpak uses `~/.var/app/io.github.linuxdefender.linuxdefender/`; legacy ClamUI directories are merged on first launch. ClamTk preferences, history, schedules, and quarantine are not imported automatically, so keep a ClamTk backup and reconfigure them manually before testing.
 
 ## Which format?
 
-You do not have to choose from a matrix. All seven formats share one version, app id and host-ClamAV boundary; the Fedora/RHEL RPM ships only the matching privileged helper and AUR builds from source. Run `./scripts/recommend-format.sh` from a source checkout for a read-only recommendation for this host: native DEB or AUR where they exist, the helper RPM plus AppImage on Fedora/RHEL, and AppImage as the universal fallback. Flatpak adds sandboxing and can use a Flathub listing once published; Snap uses classic confinement to reach host ClamAV; `v0.8.1` attaches both amd64 and arm64 classic Snap packages, with no Snap Store listing yet.
+You do not have to choose from a matrix. All seven formats share one version, app id and host-ClamAV boundary; the Fedora/RHEL RPM ships only the matching privileged helper and AUR builds from source. Run `./scripts/recommend-format.sh` from a source checkout for a read-only recommendation for this host: native DEB or AUR where they exist, the helper RPM plus AppImage on Fedora/RHEL, and AppImage as the universal fallback. Flatpak adds sandboxing and can use a Flathub listing once published; Snap uses classic confinement to reach host ClamAV; `v0.8.2` attaches both amd64 and arm64 classic Snap packages, with no Snap Store listing yet.
 
 ## Host ClamAV
 
@@ -108,21 +108,21 @@ The **Database** page shows the same host database version and update-service st
 
 ClamAV signature updates and Linux Defender software updates use separate channels. FreshClam updates signatures through the service or timer supplied by the Linux distribution. Linux Defender updates through its installation source: a configured system package repository for native packages, the Flatpak remote for a Flatpak installation, or the external AppImageUpdate tool with the release `.zsync` metadata for an AppImage.
 
-Linux Defender does not ship a universal in-app self-updater. The `v0.8.1` release provides signed x86_64/arm64 DEB app and helper packages, signed RPM helper packages, signed x86_64/aarch64 AppImages, x86_64/aarch64 Flatpak bundles, and classic amd64/arm64 Snap packages. Update through the source you installed from. CachyOS/Arch has local AUR source recipes but no published AUR package or update channel. The project is not yet validated across all distributions.
+Linux Defender does not ship a universal in-app self-updater. The `v0.8.2` release provides signed x86_64/arm64 DEB app and helper packages, signed RPM helper packages, signed x86_64/aarch64 AppImages, x86_64/aarch64 Flatpak bundles, and classic amd64/arm64 Snap packages. Update through the source you installed from. CachyOS/Arch has local AUR source recipes but no published AUR package or update channel. The project is not yet validated across all distributions.
 
 ## Compatibility status
 
 | Target | Current project status |
 | --- | --- |
 | CachyOS / Arch | AUR `PKGBUILD` recipes for the app and the matching helper exist in `aur/`, but are not published to the AUR. An initial Sway/window validation pass is recorded in the tray guide; interactive menu and dialog checks remain open. A tray watcher such as `waybar` is expected. |
-| Debian / Ubuntu | Signed amd64 and arm64 DEB app and helper packages are attached to the `v0.8.1` release. |
+| Debian / Ubuntu | Signed amd64 and arm64 DEB app and helper packages are attached to the `v0.8.2` release. |
 | Fedora | The signed RPM package is the matching privileged helper only, not the full desktop app; use the AppImage for the desktop. |
 | Fedora Atomic | Helper-only RPM delivered by verified `rpm-ostree` layering plus reboot; no immutable-host source installer. |
 | openSUSE Tumbleweed/Leap | Host ClamAV install guidance only (`sudo zypper install clamav`); use the AppImage or Flatpak for the desktop app. |
 | AUR (Arch derivatives) | Local source recipes for app and helper in `aur/`; not submitted to the AUR and no update channel. |
-| Snap | Classic-confinement amd64 and arm64 builds produced by CI; the `v0.8.1` release attaches both snaps, and there is no Snap Store publication yet. Build one locally with `snapcraft pack`. |
-| Flatpak | CI builds x86_64 and aarch64; the `v0.8.1` release publishes both bundles. No Flathub listing is published. |
-| AppImage | The `v0.8.1` release attaches signed x86_64 and aarch64 AppImages, each with detached signature and zsync metadata. |
+| Snap | Classic-confinement amd64 and arm64 builds produced by CI; the `v0.8.2` release attaches both snaps, and there is no Snap Store publication yet. Build one locally with `snapcraft pack`. |
+| Flatpak | CI builds x86_64 and aarch64; the `v0.8.2` release publishes both bundles. No Flathub listing is published. |
+| AppImage | The `v0.8.2` release attaches signed x86_64 and aarch64 AppImages, each with detached signature and zsync metadata. |
 | Other distributions | No compatibility claim until build, install, update, desktop, and scanner behavior are tested there. |
 
 The Rust/Tauri UI is shared, but GTK/WebKitGTK versions, helper packages, ClamAV paths, services, desktop menus, and release channels differ. A successful source build alone does not establish distribution support.
@@ -194,7 +194,7 @@ Tauri's native desktop build needs Rust, Bun, GTK 3, WebKitGTK 4.1, and the dist
 
 CI builds `linux-defender_<version>_<arch>.deb` and the version-matched
 `linux-defender-privileged-helper_<version>_<arch>.deb` for amd64 and arm64; the
-`v0.8.1` release attaches all four signed packages. Install the pair together
+`v0.8.2` release attaches all four signed packages. Install the pair together
 and do not mix versions or architectures:
 
 ```bash
@@ -230,14 +230,14 @@ Never run the source helper installer against immutable `/usr`.
 ## AppImage (any distro)
 
 Native x86_64 and aarch64 builds, produced on an Ubuntu 22.04-compatible
-baseline so bundled GTK 3 / WebKitGTK 4.1 keeps its glibc floor. The `v0.8.1`
+baseline so bundled GTK 3 / WebKitGTK 4.1 keeps its glibc floor. The `v0.8.2`
 release attaches both the x86_64 and aarch64 images. Host ClamAV is still required; no engine or signature database is
 bundled.
 
 ```bash
 # Use the AppImage matching your machine architecture (x86_64 or aarch64).
-chmod +x Linux-Defender-0.8.1-x86_64.AppImage
-./Linux-Defender-0.8.1-x86_64.AppImage
+chmod +x Linux-Defender-0.8.2-x86_64.AppImage
+./Linux-Defender-0.8.2-x86_64.AppImage
 ```
 
 Verify the detached `.sig` against the pinned release key first. The release
@@ -248,7 +248,7 @@ Build with `./appimage/build-appimage.sh` on the matching architecture.
 
 ## Flatpak (sandboxed)
 
-CI builds x86_64 and aarch64 on GNOME Platform 51. The `v0.8.1` release attaches
+CI builds x86_64 and aarch64 on GNOME Platform 51. The `v0.8.2` release attaches
 `linux-defender-x86_64.flatpak` and `linux-defender-aarch64.flatpak` plus
 `SHA256SUMS`; the bundles are not GPG-signed, so verify the checksum. No
 Flathub listing or other update remote is published. Host ClamAV is reached through
@@ -268,7 +268,7 @@ locally with the `.local.yml` recipe in `flathub/`.
 ## Snap (classic confinement)
 
 `snap/snapcraft.yaml` builds amd64 and arm64 snaps on the core22 base; the
-`v0.8.1` release attaches both snaps and no Snap Store publication exists. Download the matching
+`v0.8.2` release attaches both snaps and no Snap Store publication exists. Download the matching
 release `.snap` and verify it against `SHA256SUMS`, or build one locally with
 `snapcraft pack`. Classic confinement is required because the app runs host
 ClamAV, edits host configuration through Polkit, and manages user systemd

@@ -1,3 +1,36 @@
+## 2026-12-25 0.8.2 release preparation (no tag or publication)
+
+Prepared 0.8.2 on top of the signed `v0.8.1` release without creating a tag,
+publishing a release, or moving `v0.8.1`. Bumped every live version surface to
+0.8.2: `Cargo.toml`, `desktop/src-tauri/Cargo.toml`, `Cargo.lock`,
+`fuzz/Cargo.lock`, `desktop/src-tauri/tauri.conf.json`, `desktop/package.json`,
+`ai/mcp/linux-defender-assist/package.json`,
+`ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json`,
+`website/src/content/latest-release.ts`, `website/src/layouts/Base.astro`,
+both AUR `PKGBUILD` files and regenerated `.SRCINFO` files. Added the live
+0.8.2 release notes, Flatpak notes, `docs/release/NOTES-0.8.2.md` draft,
+AppStream 0.8.2 release entry, the closed `[0.8.2] - 2026-12-25` changelog
+section with an empty `[Unreleased]`, and a template-compliant featured release
+post with a local SVG cover listed first on the release-notes page. Updated
+current documentation, website guides and MDX mirrors to 0.8.2 while keeping
+historical 0.8.1/0.8.0 release records intact.
+
+Release guards and generated artifacts were synced: stale-phrase current-release
+guidance names 0.8.2, the release-copy and root-release-doc tests derive the
+current notes filename from `Cargo.toml` while retaining historical fixtures,
+and the website axe/Lighthouse checks target the 0.8.2 blog post. Regenerated
+the POT with the 0.8.2 header (2,136 messages, Japanese draft 1,402/2,136),
+catalogs, translation review and doc map (232 documents). AUR recipes carry
+`pkgver=0.8.2` while their source pin remains at signed `v0.8.1` until the
+post-release `scripts/pin-aur-release.py v0.8.2` step. Proof before the
+release-prep commit: `cargo fmt --check --all`, clippy `-D warnings`, workspace
+tests, desktop typecheck/build and 216 Bun tests, 75 desktop Playwright flows,
+56 desktop axe runs, website check/build (52 pages), built-link validation,
+34 website axe runs, 4-URL Lighthouse, headless CLI version/status/history/yara,
+release/static guards and upstream freshness. No 0.8.2 tag, release or publication exists yet; live
+Polkit, installs, service changes, desktop clicks, external submissions and
+malware samples remain human boundaries.
+
 ## 2026-12-25 Stale private scan list cleanup
 
 A killed daemon scan can leave hidden `.linux-defender-clamdscan-*.list` bridge files in the data directory; two stale local files (264 MB and 42 B) from November were found and removed after confirming no `clamdscan` or app process/open handle used them. `crates/linux-defender-core/src/scanner.rs` adds `cleanup_stale_private_scan_files` and `STALE_PRIVATE_SCAN_FILE_AGE` (7 days), called at the start of `scan`, removing only regular files with the private prefix whose mtime is at least seven days old and logging the count; symlinks, directories, fresh files and unrelated names are untouched. The new unit test `stale_private_scan_files_are_removed_without_touching_special_entries` covers expired, fresh, unrelated, directory and symlink entries. `website/src/content/docs/docs/troubleshooting.md` and its MDX mirror now document the automatic seven-day cleanup. GitHub Actions cleanup is tracked separately in the request ledger with protected assets, secrets, branch protection and current-HEAD artifacts preserved. Proof: targeted Rust scanner test, full `cargo fmt --check`, relevant static gates, and post-push CI; `v0.8.1` remains latest and no tag or release was created. Boundary unchanged.

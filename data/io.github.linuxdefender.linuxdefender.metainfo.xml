@@ -121,6 +121,17 @@
     </keywords>
 
     <releases>
+        <release version="0.8.2" date="2026-12-25">
+            <description>
+                <p>Linux Defender 0.8.2 makes scan progress cumulative and automatic VirusTotal hash checks faster and more visible, unifies VirusTotal and urlscan.io inspection, merges YARA Rules and YARA-X, and improves audit and deep-scan results.</p>
+                <ul>
+                    <li>Multi-target and daemon-shard scan progress is cumulative, and opted-in automatic VirusTotal hash checks show live progress before the scan finishes.</li>
+                    <li>Website URL inspection runs both VirusTotal and urlscan.io automatically when available, with combined and per-service result cards, hash evidence and partial-service guidance.</li>
+                    <li>YARA Rules and YARA-X share one Preferences page with YARA-X first, while the automatic hash-check setting stays synchronized between Scan and Preferences.</li>
+                    <li>Audit classifies routine rkhunter warnings correctly, keeps both rootkit tools in saved deep-scan results, and syncs the limited audit scan across Audit, Overview and Preferences.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.8.1" date="2026-12-22">
             <description>
                 <p>Linux Defender 0.8.1 is a patch release that fixes Flatpak launch-at-login, cleans up development shutdown and vendored glib warnings, restores and guards the release blog story, and hardens release signing and dependency pins.</p>

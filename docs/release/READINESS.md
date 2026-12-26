@@ -6,6 +6,51 @@ Date: 2026-12-25. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-25, for the next model)
 
+### Update 2026-12-25 (0.8.2 release preparation — no tag created)
+
+- Prepared the 0.8.2 quality, parity and online-check release on top of the
+  signed `v0.8.1` release without creating a tag, publishing a release, or
+  modifying `v0.8.1`
+  (`4a78a388efd872336adc3f7595d2200785bfd3d3`, tag object
+  `c08dbcf9...`).
+- Bumped every live version surface to 0.8.2: workspace and Tauri Cargo
+  manifests, `Cargo.lock`, `fuzz/Cargo.lock`, `tauri.conf.json`,
+  `desktop/package.json`, MCP assist package, enforcement plugin, website
+  `latest-release.ts` and `Base.astro`, both AUR `PKGBUILD` files with
+  regenerated `.SRCINFO` files. Added `docs/release/NOTES-0.8.2.md`, rewrote
+  `RELEASE_NOTES.md` and Flatpak notes for 0.8.2, prepended the 0.8.2 AppStream
+  entry, closed `[0.8.2] - 2026-12-25` in `CHANGELOG.md` with an empty
+  `[Unreleased]`, added the template-compliant featured release post
+  `website/src/content/docs/blog/2026-12-25-linux-defender-0-8-2.md` with local
+  SVG cover, and listed it first on the release-notes page. Synced current
+  README/SECURITY/docs/website guides and MDX mirrors; historical 0.8.1 records
+  remain intact.
+- Updated `scripts/check-stale-phrases.py` current-release guidance to 0.8.2,
+  derived the current release-notes filename from `Cargo.toml` in
+  `scripts/tests/test_root_release_docs.py` and
+  `scripts/tests/test_release_copy.py` while retaining historical 0.8.1/0.8.0
+  fixtures, and pointed `website/scripts/axe.mjs` and
+  `website/lighthouserc.cjs` at the 0.8.2 blog post. Regenerated the POT with
+  the 0.8.2 project header (2,136 messages, Japanese draft 1,402/2,136),
+  catalogs, `TRANSLATION-REVIEW.md` and the doc map (232 documents).
+- AUR recipes carry `pkgver=0.8.2` during preparation; their source commit and
+  checksum remain at signed `v0.8.1` until the post-release
+  `scripts/pin-aur-release.py v0.8.2` step. Store channels remain unsubmitted.
+- Proof on the preparation tree: `cargo fmt --check --all`, clippy
+  `--workspace --all-targets --locked -- -D warnings`, and workspace
+  `cargo test --workspace --locked` pass; desktop typecheck/build and Bun tests
+  pass (216 tests, 730 expects, 43 files); 75 desktop Playwright flows pass;
+  desktop axe passes 56 page runs; website check/build passes (52 pages),
+  built-link validation passes, website axe passes 34 page runs, and 4-URL
+  Lighthouse assertions pass; headless CLI
+  reports `linux-defender 0.8.2` with working `status`, `history` and
+  `yara status`; release-blog, version, copy, format-coverage, root-release-doc,
+  stale-phrase, packaging-consistency and upstream-freshness guards pass.
+  Full `check-all.sh`, `audit-consistency.sh`, deep audit, commit, push,
+  post-push workflows, `release-readiness.py --check-ci` and the website deploy
+  remain for the pushed release-prep commit; no 0.8.2 tag or release exists
+  yet.
+
 ### Update 2026-12-25 (Scan progress truthfulness and faster automatic VirusTotal hash checks)
 
 - The Scan progress panel previously looked blank during real scans: the core marked

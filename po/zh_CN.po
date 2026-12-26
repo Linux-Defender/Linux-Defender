@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-25 17:39-0500\n"
+"POT-Creation-Date: 2026-12-25 22:34-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -1280,7 +1280,7 @@ msgstr[0] "已扫描 {count} 个文件，用时 {duration:.1f} 秒"
 
 #: crates/linux-defender-core/src/cli.rs:937
 #: crates/linux-defender-core/src/cli.rs:2355
-#: crates/linux-defender-core/src/scanner.rs:4211
+#: crates/linux-defender-core/src/scanner.rs:4266
 msgid "Scan cancelled by user"
 msgstr "用户已取消扫描"
 
@@ -2322,7 +2322,7 @@ msgstr "文件哈希值不匹配 — 文件可能已损坏"
 msgid "No ClamAV database files were found in standard host locations"
 msgstr "未在宿主机的标准位置找到 ClamAV 数据库文件"
 
-#: crates/linux-defender-core/src/scanner.rs:787
+#: crates/linux-defender-core/src/scanner.rs:788
 msgid ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
@@ -2331,7 +2331,7 @@ msgstr ""
 "the scan backend preference to automatic or clamscan."
 
 #. Translators: Keep the Linux group name 'clamav' unchanged.
-#: crates/linux-defender-core/src/scanner.rs:4218
+#: crates/linux-defender-core/src/scanner.rs:4273
 msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
@@ -2340,33 +2340,33 @@ msgstr ""
 "ClamAV 无法读取病毒数据库。请检查数据库文件是否存在以及您是否有读取权限（例如"
 "通过 'clamav' 组），或改用 ClamAV 守护进程后端。"
 
-#: crates/linux-defender-core/src/scanner.rs:4231
+#: crates/linux-defender-core/src/scanner.rs:4286
 msgid "No files could be scanned"
 msgstr "未能扫描任何文件"
 
-#: crates/linux-defender-core/src/scanner.rs:4237
+#: crates/linux-defender-core/src/scanner.rs:4292
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "扫描目标不存在或包含无效的 NUL 字节"
 
-#: crates/linux-defender-core/src/scanner.rs:4244
+#: crates/linux-defender-core/src/scanner.rs:4299
 msgid "Scan target is not a regular file or directory"
 msgstr "扫描目标不是普通文件或目录"
 
-#: crates/linux-defender-core/src/scanner.rs:4253
+#: crates/linux-defender-core/src/scanner.rs:4308
 msgid "Threats were detected, but details are unavailable."
 msgstr "检测到威胁，但无法提供详细信息。"
 
-#: crates/linux-defender-core/src/scanner.rs:4265
+#: crates/linux-defender-core/src/scanner.rs:4320
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "无法访问 {count} 个文件"
 
-#: crates/linux-defender-core/src/scanner.rs:4278
+#: crates/linux-defender-core/src/scanner.rs:4333
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "无法读取 {count} 个文件"
 
-#: crates/linux-defender-core/src/scanner.rs:4297
+#: crates/linux-defender-core/src/scanner.rs:4352
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -10111,8 +10111,8 @@ msgid ""
 "By default, VirusTotal allows 4 hash lookups per minute and 500 per day; "
 "raise Request Limits in Preferences → VirusTotal if your key allows more."
 msgstr ""
-"默认情况下，VirusTotal 每分钟允许 4 次哈希查询，每天允许 500 次；如果您的密钥允许更多，请在首选项 →"
-"VirusTotal 中提高请求限制。"
+"默认情况下，VirusTotal 每分钟允许 4 次哈希查询，每天允许 500 次；如果您的密钥"
+"允许更多，请在首选项 →VirusTotal 中提高请求限制。"
 
 #: desktop/src/virusTotalAuto.ts:361
 msgid "When enabled, every scan waits for the hash check before finishing."

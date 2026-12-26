@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 import shutil
 import tempfile
 import unittest
@@ -16,6 +17,11 @@ assert spec and spec.loader
 checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)
 
+CURRENT_VERSION = re.search(
+    r'^version = "([^"]+)"', (ROOT / "Cargo.toml").read_text(encoding="utf-8"), re.M
+).group(1)  # type: ignore[union-attr]
+CURRENT_NOTES = f"docs/release/NOTES-{CURRENT_VERSION}.md"
+
 COPY = (
     "README.md",
     "RELEASING.md",
@@ -25,6 +31,7 @@ COPY = (
     "docs/release/READINESS.md",
     "Cargo.toml",
     "RELEASE_NOTES.md",
+    CURRENT_NOTES,
     "docs/release/NOTES-0.8.1.md",
     "docs/release/NOTES-0.8.0.md",
     "ai/skills/linux-defender-release/SKILL.md",
@@ -165,16 +172,16 @@ class RootReleaseDocsTests(unittest.TestCase):
 
     def test_missing_current_release_notes_draft_fails(self) -> None:
         root = self.fixture()
-        (root / "docs/release/NOTES-0.8.1.md").unlink()
+        (root / CURRENT_NOTES).unlink()
         failures = checker.check(root)
         self.assertTrue(
-            any("current release notes draft is missing: docs/release/NOTES-0.8.1.md" in f for f in failures),
+            any(f"current release notes draft is missing: {CURRENT_NOTES}" in f for f in failures),
             failures,
         )
 
     def test_current_release_notes_draft_must_keep_20_asset_record(self) -> None:
         root = self.fixture()
-        path = root / "docs/release/NOTES-0.8.1.md"
+        path = root / CURRENT_NOTES
         text = path.read_text(encoding="utf-8").replace("20-asset", "release")
         path.write_text(text, encoding="utf-8")
         failures = checker.check(root)
@@ -185,7 +192,7 @@ class RootReleaseDocsTests(unittest.TestCase):
 
     def test_current_release_notes_draft_must_keep_helper_guidance(self) -> None:
         root = self.fixture()
-        path = root / "docs/release/NOTES-0.8.1.md"
+        path = root / CURRENT_NOTES
         text = path.read_text(encoding="utf-8")
         path.write_text(text.replace("privileged helper", "helper", 1), encoding="utf-8")
         failures = checker.check(root)

@@ -4,6 +4,7 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -131,9 +132,12 @@ class ReleaseCopyTests(TestCase):
             self.assertNotIn("NOTES-0.8.0.md", err)
 
     def test_production_release_copy_includes_all_surfaces(self) -> None:
+        version = re.search(
+            r'^version = "([^"]+)"', (ROOT / "Cargo.toml").read_text(encoding="utf-8"), re.M
+        ).group(1)  # type: ignore[union-attr]
         for surface in ("SECURITY.md", "CHANGELOG.md", "RELEASE_NOTES.md", "CONTRIBUTING.md"):
             self.assertIn(checker.ROOT / surface, checker.SEARCH)
-        for draft in ("NOTES-0.8.1.md", "NOTES-0.8.0.md"):
+        for draft in (f"NOTES-{version}.md", "NOTES-0.8.1.md", "NOTES-0.8.0.md"):
             self.assertTrue((checker.ROOT / "docs/release" / draft).is_file())
 
 

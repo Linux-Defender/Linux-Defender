@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-25 17:39-0500\n"
+"POT-Creation-Date: 2026-12-25 22:34-0500\n"
 "PO-Revision-Date: 2026-06-30 13:00+0200\n"
 "Last-Translator: Robin GUY <contact@robinguy.fr>\n"
 "Language-Team: French\n"
@@ -1367,7 +1367,7 @@ msgstr[1] "Analyse de {count} fichiers en {duration:.1f}s"
 
 #: crates/linux-defender-core/src/cli.rs:937
 #: crates/linux-defender-core/src/cli.rs:2355
-#: crates/linux-defender-core/src/scanner.rs:4211
+#: crates/linux-defender-core/src/scanner.rs:4266
 msgid "Scan cancelled by user"
 msgstr "Analyse interrompue par l'utilisateur"
 
@@ -2474,7 +2474,7 @@ msgstr ""
 "Aucun fichier de base de données ClamAV n’a été trouvé dans les emplacements "
 "standard de l’hôte"
 
-#: crates/linux-defender-core/src/scanner.rs:787
+#: crates/linux-defender-core/src/scanner.rs:788
 msgid ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
@@ -2483,7 +2483,7 @@ msgstr ""
 "the scan backend preference to automatic or clamscan."
 
 #. Translators: Keep the Linux group name 'clamav' unchanged.
-#: crates/linux-defender-core/src/scanner.rs:4218
+#: crates/linux-defender-core/src/scanner.rs:4273
 msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
@@ -2493,35 +2493,35 @@ msgstr ""
 "de données existent et que vous disposez d'un accès en lecture (par exemple "
 "via le groupe « clamav »), ou utilisez le backend du démon ClamAV."
 
-#: crates/linux-defender-core/src/scanner.rs:4231
+#: crates/linux-defender-core/src/scanner.rs:4286
 msgid "No files could be scanned"
 msgstr "Aucun fichier n’a pu être analysé"
 
-#: crates/linux-defender-core/src/scanner.rs:4237
+#: crates/linux-defender-core/src/scanner.rs:4292
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "La cible d’analyse n’existe pas ou contient un octet NUL non valide"
 
-#: crates/linux-defender-core/src/scanner.rs:4244
+#: crates/linux-defender-core/src/scanner.rs:4299
 msgid "Scan target is not a regular file or directory"
 msgstr "La cible d’analyse n’est ni un fichier ordinaire ni un dossier"
 
-#: crates/linux-defender-core/src/scanner.rs:4253
+#: crates/linux-defender-core/src/scanner.rs:4308
 msgid "Threats were detected, but details are unavailable."
 msgstr "Des menaces ont été détectées, mais aucun détail n’est disponible."
 
-#: crates/linux-defender-core/src/scanner.rs:4265
+#: crates/linux-defender-core/src/scanner.rs:4320
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "Impossible d’accéder à {count} fichier"
 msgstr[1] "Impossible d’accéder à {count} fichiers"
 
-#: crates/linux-defender-core/src/scanner.rs:4278
+#: crates/linux-defender-core/src/scanner.rs:4333
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "Impossible de lire {count} fichier"
 msgstr[1] "Impossible de lire {count} fichiers"
 
-#: crates/linux-defender-core/src/scanner.rs:4297
+#: crates/linux-defender-core/src/scanner.rs:4352
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -3926,8 +3926,8 @@ msgstr ""
 msgid ""
 "File estimate is approximate; progress may adjust as scanning continues."
 msgstr ""
-"L'estimation des fichiers est approximative ; la progression peut"
-"s'ajuster à mesure que l'analyse continue."
+"L'estimation des fichiers est approximative ; la progression peuts'ajuster à "
+"mesure que l'analyse continue."
 
 #: desktop/src/ScanProgressPanel.tsx:40 desktop/src/pages/Results.tsx:285
 msgid "Rule match (YARA)"
@@ -10520,8 +10520,7 @@ msgstr "Beyond the per-scan total size limit"
 #: desktop/src/virusTotalAuto.ts:258
 msgid "Checking file hashes with VirusTotal: {checked} of {total}…"
 msgstr ""
-"Vérification des hachages de fichiers avec VirusTotal : {checked} sur"
-"{total}…"
+"Vérification des hachages de fichiers avec VirusTotal : {checked} sur{total}…"
 
 #: desktop/src/virusTotalAuto.ts:263
 msgid "Checking {count} file hash with VirusTotal…"
@@ -10620,9 +10619,9 @@ msgid ""
 "By default, VirusTotal allows 4 hash lookups per minute and 500 per day; "
 "raise Request Limits in Preferences → VirusTotal if your key allows more."
 msgstr ""
-"Par défaut, VirusTotal autorise 4 recherches de hachage par minute et"
-"500 par jour ; augmentez Limites de requêtes dans Préférences →"
-"VirusTotal si votre clé le permet."
+"Par défaut, VirusTotal autorise 4 recherches de hachage par minute et500 par "
+"jour ; augmentez Limites de requêtes dans Préférences →VirusTotal si votre "
+"clé le permet."
 
 #: desktop/src/virusTotalAuto.ts:361
 msgid "When enabled, every scan waits for the hash check before finishing."

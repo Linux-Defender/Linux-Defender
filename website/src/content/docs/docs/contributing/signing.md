@@ -5,7 +5,7 @@ description: Current Linux Defender release status and the verification rules fo
 
 ## Linux Defender artifacts
 
-The `v0.8.1` release is the latest published GitHub release. It provides signed Debian app and helper packages, signed RPM helper packages, signed x86_64 and aarch64 AppImages with detached signatures and zsync metadata, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` — 20 assets total. The tag points at the reviewed release commit. Do not treat an arbitrary tag, a development build, or a source checkout as a signed release.
+The `v0.8.2` release is the latest published GitHub release. It provides signed Debian app and helper packages, signed RPM helper packages, signed x86_64 and aarch64 AppImages with detached signatures and zsync metadata, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` — 20 assets total. The tag points at the reviewed release commit. Do not treat an arbitrary tag, a development build, or a source checkout as a signed release.
 
 The Linux Defender release key is published in `signing-key.asc`. Its fingerprint is `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. Verify that a package is linked from the [Linux Defender releases page](https://github.com/Linux-Defender/Linux-Defender/releases) and signed by this key before installation.
 
@@ -47,7 +47,7 @@ The release key and its passphrase live in the `GPG_PRIVATE_KEY` and
 commit without importing the secret key locally:
 
 1. Open **Actions → Sign Release Tag → Run workflow** on `main`.
-2. Enter the exact version (for example `0.8.1`) and the full 40-character
+2. Enter the exact version (for example `0.8.2`) and the full 40-character
    commit SHA that is currently the head of `main`.
 3. Run it. The workflow fails unless the version, the `RELEASE_NOTES.md`
    headline and latest-published sentence, `origin/main`, and the checked-out
@@ -72,7 +72,7 @@ an arbitrary tree. Never create or push the tag locally.
 
 The reusable build workflows sign artifacts when invoked with `sign: true`; `Release` (`.github/workflows/release.yml`) assembles the release assets. It starts when a tag matching `v*` is **pushed to GitHub** by credentials that can trigger workflows, or when a maintainer dispatches it manually (the canonical signer path requires that explicit dispatch). It builds signed Debian app/helper packages, the signed RPM helper, signed native x86_64 and aarch64 AppImages, x86_64/aarch64 Flatpak bundles, and unsigned classic Snap packages for amd64 and arm64. Before creating the draft it asserts all 20 expected versioned assets are present and non-zero, writes `SHA256SUMS`, and generates GitHub build provenance attestations for the staged assets. It attaches all artifacts plus a CycloneDX SBOM and `SHA256SUMS` to a **draft** GitHub release whose notes come from `RELEASE_NOTES.md`. Each AppImage architecture has its own detached signature and zsync metadata, verified against the exact final file; Flatpak bundles and Snap packages are checksummed, not GPG-signed. The draft is not published automatically: a human reviews the assets, signatures, checksums, and provenance first.
 
-Starting a release remains a human decision. The `v0.8.1` tag is published; the next version becomes a release only when the maintainer creates and pushes its reviewed tag. Historical annotated version tags are allowed when they point into the current branch history; malformed or unreachable tags fail the release guards. Do not create or push another `v*` tag until the next version, changelog, release notes, CI state, and signing procedure have been reviewed. Read this page before dispatching `Release`, and never publish a draft that failed signature verification.
+Starting a release remains a human decision. The `v0.8.2` tag is published; the next version becomes a release only when the maintainer creates and pushes its reviewed tag. Historical annotated version tags are allowed when they point into the current branch history; malformed or unreachable tags fail the release guards. Do not create or push another `v*` tag until the next version, changelog, release notes, CI state, and signing procedure have been reviewed. Read this page before dispatching `Release`, and never publish a draft that failed signature verification.
 
 ## Quick check: build provenance
 

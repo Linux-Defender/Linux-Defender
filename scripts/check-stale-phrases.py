@@ -198,10 +198,10 @@ STALE = {
         "signed releases include both AppImage architectures and their .sig/.zsync files"
     ),
     "Linux Defender is a fork at 0.7.6": (
-        "the current release line is 0.8.1; compare current release status"
+        "the current release line is 0.8.2; compare current release status"
     ),
     "`v0.7.6` release is the latest published release": (
-        "the 0.8.1 release line is current; v0.7.6 is historical"
+        "the 0.8.2 release line is current; v0.7.6 is historical"
     ),
     "**Both services** is the default": (
         "Website URL inspection now runs automatically with the best available configured services; provider choice is only in Advanced"

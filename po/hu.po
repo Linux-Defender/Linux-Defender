@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-25 17:39-0500\n"
+"POT-Creation-Date: 2026-12-25 22:34-0500\n"
 "PO-Revision-Date: 2026-09-13 09:59+0200\n"
 "Last-Translator: Kálmán „KAMI” Szalai <kami911@gmail.com>\n"
 "Language-Team: Hungarian\n"
@@ -1344,7 +1344,7 @@ msgstr[1] "Megvizsgálva {count} fájl {duration:.1f} mp alatt"
 
 #: crates/linux-defender-core/src/cli.rs:937
 #: crates/linux-defender-core/src/cli.rs:2355
-#: crates/linux-defender-core/src/scanner.rs:4211
+#: crates/linux-defender-core/src/scanner.rs:4266
 msgid "Scan cancelled by user"
 msgstr "A felhasználó megszakította a vizsgálatot"
 
@@ -2445,7 +2445,7 @@ msgid "No ClamAV database files were found in standard host locations"
 msgstr ""
 "Nem találhatók ClamAV-adatbázisfájlok a szokásos gazdarendszerbeli helyeken"
 
-#: crates/linux-defender-core/src/scanner.rs:787
+#: crates/linux-defender-core/src/scanner.rs:788
 msgid ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
@@ -2454,7 +2454,7 @@ msgstr ""
 "the scan backend preference to automatic or clamscan."
 
 #. Translators: Keep the Linux group name 'clamav' unchanged.
-#: crates/linux-defender-core/src/scanner.rs:4218
+#: crates/linux-defender-core/src/scanner.rs:4273
 msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
@@ -2464,35 +2464,35 @@ msgstr ""
 "adatbázisfájlok léteznek-e, és van-e olvasási hozzáférése (például a(z) "
 "'clamav' csoporton keresztül), vagy használja a ClamAV démon hátterét."
 
-#: crates/linux-defender-core/src/scanner.rs:4231
+#: crates/linux-defender-core/src/scanner.rs:4286
 msgid "No files could be scanned"
 msgstr "Egyetlen fájl sem volt megvizsgálható"
 
-#: crates/linux-defender-core/src/scanner.rs:4237
+#: crates/linux-defender-core/src/scanner.rs:4292
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "A vizsgálati cél nem létezik, vagy érvénytelen NUL bájtot tartalmaz"
 
-#: crates/linux-defender-core/src/scanner.rs:4244
+#: crates/linux-defender-core/src/scanner.rs:4299
 msgid "Scan target is not a regular file or directory"
 msgstr "A vizsgálati cél nem szabályos fájl vagy könyvtár"
 
-#: crates/linux-defender-core/src/scanner.rs:4253
+#: crates/linux-defender-core/src/scanner.rs:4308
 msgid "Threats were detected, but details are unavailable."
 msgstr "Fenyegetéseket észleltünk, de a részletek nem érhetők el."
 
-#: crates/linux-defender-core/src/scanner.rs:4265
+#: crates/linux-defender-core/src/scanner.rs:4320
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "{count} fájl nem volt elérhető"
 msgstr[1] "{count} fájl nem volt elérhető"
 
-#: crates/linux-defender-core/src/scanner.rs:4278
+#: crates/linux-defender-core/src/scanner.rs:4333
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "{count} fájl nem volt olvasható"
 msgstr[1] "{count} fájl nem volt olvasható"
 
-#: crates/linux-defender-core/src/scanner.rs:4297
+#: crates/linux-defender-core/src/scanner.rs:4352
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -3892,8 +3892,8 @@ msgstr "A fájlbecslés csak közelítő; a haladás nem határozható meg."
 msgid ""
 "File estimate is approximate; progress may adjust as scanning continues."
 msgstr ""
-"A fájlszám becslése hozzávetőleges; a folyamat a vizsgálat"
-"folytatásával módosulhat."
+"A fájlszám becslése hozzávetőleges; a folyamat a vizsgálatfolytatásával "
+"módosulhat."
 
 #: desktop/src/ScanProgressPanel.tsx:40 desktop/src/pages/Results.tsx:285
 msgid "Rule match (YARA)"
@@ -10520,9 +10520,9 @@ msgid ""
 "By default, VirusTotal allows 4 hash lookups per minute and 500 per day; "
 "raise Request Limits in Preferences → VirusTotal if your key allows more."
 msgstr ""
-"Alapértelmezés szerint a VirusTotal percenként 4 hash-keresést és"
-"naponta 500-at engedélyez; növelje a Kéréskorlátok értéket a"
-"Beállítások → VirusTotal alatt, ha a kulcsa többet enged."
+"Alapértelmezés szerint a VirusTotal percenként 4 hash-keresést ésnaponta 500-"
+"at engedélyez; növelje a Kéréskorlátok értéket aBeállítások → VirusTotal "
+"alatt, ha a kulcsa többet enged."
 
 #: desktop/src/virusTotalAuto.ts:361
 msgid "When enabled, every scan waits for the hash check before finishing."
