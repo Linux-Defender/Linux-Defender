@@ -12,6 +12,28 @@
 
 - **Scan progress stays monotonic across targets and shards, matches between native and Flatpak, and animates smoothly in WebKitGTK.** `crates/linux-defender-core/src/scanner.rs` now caps native directory traversal at ClamAV's default 15-level `--max-dir-recursion` (scanned directories root plus 14 nested levels, files through depth 14, matching real `clamscan` output including empty roots and non-recursive scans), matches Flatpak host `find` and directory counts, preserves target metadata across daemon phases, and rewrites sharded daemon `files_scanned`, `percentage`, `estimate_exceeded`, `infected_count`, `files_scanned_total` and `total_estimate` to target-wide cumulative values before emitting each event. `desktop/src/ScanProgressPanel.tsx` combines target position with the current target's percentage for a bar that never jumps backwards at target boundaries, uses cumulative overall counts, and renders a compositor-driven `.progress-fill`/`.progress-segment` custom progress bar exposed with `role="progressbar"` and `aria-valuenow`; `desktop/src/styles.css` replaces the native `<progress>` snap with a transform transition for determinate progress and a transform-driven indeterminate segment with a reduced-motion static fallback. Guarded by new Rust depth/parity/shard tests, Bun monotonic-progress tests, the updated Playwright flow, and stronger `scripts/check-scan-layout.py` mutation checks. `v0.8.2` remains the latest published release; this fix is on `main` for the next patch release. Boundary unchanged: no live privileged/Polkit action, package install, service change, desktop pointer/tray click, external submission, store upload or real malware sample was run.
 
+- Published `v0.8.3` as the latest GitHub release: `sign-release-tag.yml` run
+  `52006987967` signed annotated tag object `a3a313206f93c5d6dfd3616954c28473a91d8f5a`
+  at commit `3eba17ab98df95d568d04d497a39afdf28e9c62a`, and the explicitly
+  dispatched `release.yml` run `52007046580` built the 20-asset set and published
+  it at `2026-12-26T21:11:34Z`. Verification passed exact asset names/sizes,
+  `SHA256SUMS` all OK, detached GPG signatures for both AppImages and both RPM
+  helper packages, embedded DEB signatures and metadata/payloads, Flatpak
+  import/metadata for both architectures, Snap metadata and ELF architecture,
+  AppImage zsync SHA-1/length, RPM metadata/payloads, the CycloneDX 1.7 SBOM
+  (758 components), build-provenance attestations for all 20 assets, and the
+  release body against `RELEASE_NOTES.md`. The AUR recipes were re-pinned in
+  commit `a7377950` to archive SHA-256
+  `09ba15bcb50d7ab34f151ad0e6f6276a49d7e7a649a7edf7d12e720079ed21e3`
+  (`python3 scripts/check-packaging-consistency.py` OK across seven formats), and
+  `deploy-website.yml` run `52010955819` deployed the site with verified live
+  `v0.8.3` home, docs, installation, download, FAQ, signing, release-notes, blog
+  and RSS surfaces. All push workflows on `3eba17ab` and `a7377950` completed
+  green. External store channels remain unsubmitted, and no live
+  privileged/Polkit action, real package install, service change, desktop
+  pointer/tray click, external submission, store upload or real malware sample
+  was run.
+
 ## [0.8.2] - 2026-12-25
 
 ### Changed

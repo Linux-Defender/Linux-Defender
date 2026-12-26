@@ -1,3 +1,54 @@
+## 2026-12-26 Publish 0.8.3, verify 20 assets, re-pin AUR and deploy website
+
+The signed tag `v0.8.3` was created by successful `sign-release-tag.yml` run
+[52006987967](https://github.com/Linux-Defender/Linux-Defender/actions/runs/52006987967):
+annotated tag object `a3a313206f93c5d6dfd3616954c28473a91d8f5a` peels to commit
+`3eba17ab98df95d568d04d497a39afdf28e9c62a`, and `git tag -v v0.8.3` reports a
+good signature from `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. The explicitly
+dispatched `release.yml` run
+[52007046580](https://github.com/Linux-Defender/Linux-Defender/actions/runs/52007046580)
+completed successfully and published
+[v0.8.3](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.3)
+at `2026-12-26T21:11:34Z`. `gh release view v0.8.3` and the GitHub API
+`/releases/latest` report `v0.8.3`, draft false, prerelease false and exactly
+20 non-zero assets. `v0.8.2` remains immutable at tag object
+`cce0ead84bc5485c0d0bbd7cbcdc27bd6b533f8c` / commit
+`b204e5efaf78171f9c8b7b649567526f5dd7b177`.
+
+Asset verification passed the exact names and sizes, `sha256sum -c
+SHA256SUMS` 19/19, detached GPG signatures for both AppImages and both RPM
+helper `.asc` files against the release fingerprint, embedded `_gpgbuilder`
+signatures plus member MD5/SHA-1/size checks and control metadata for all four
+DEBs, DEB/RPM metadata and payloads, Flatpak bundle import and metadata for
+x86_64 and aarch64 (both commits built from `3eba17ab`), both Snap bundles
+(`0.8.3`, matching ELF architecture), AppImage zsync SHA-1/length match, RPM
+helper metadata (`0.8.3`), CycloneDX 1.7 SBOM JSON (758 components),
+`gh attestation verify` for all 20 assets, and release body equality with
+`RELEASE_NOTES.md` minus the title; no nonexistent store listing is claimed.
+AUR recipes were then re-pinned with `scripts/pin-aur-release.py v0.8.3` in
+commit
+[a7377950](https://github.com/Linux-Defender/Linux-Defender/commit/a7377950d8a90d99c99c50f67c046f462f48bab4)
+(`chore(aur): pin 0.8.3 source archive`) to tag commit `3eba17ab` and archive
+SHA-256 `09ba15bcb50d7ab34f151ad0e6f6276a49d7e7a649a7edf7d12e720079ed21e3`;
+`python3 scripts/check-packaging-consistency.py` reports seven formats
+version-matched, rebranded and wired. All 15 push workflows on the release-prep
+commit `3eba17ab` completed green, all push workflows on `a7377950` completed
+green, and the manual post-publish `deploy-website.yml` dispatch
+[52010955819](https://github.com/Linux-Defender/Linux-Defender/actions/runs/52010955819)
+succeeded. Live checks at `2026-12-26T21:31:48Z` returned HTTP 200 for the
+home, docs, installation, download, FAQ, signing, release-notes, release blog
+post, blog index and RSS surfaces; the home header links `v0.8.3`, the pages
+say 0.8.3 is the latest published release with 20 assets, and the 0.8.3
+release post is first in the blog index, release-notes page and RSS feed. The
+README `Release` badge reports `Release - passing` from the `workflow_dispatch`
+release run.
+
+Boundary unchanged: no live privileged/Polkit action, real package install,
+service change, desktop pointer/tray click, external submission, store upload
+or real malware sample was run; aarch64 packages were inspected rather than
+executed on this x86_64 host; external store submissions remain unsubmitted
+human actions.
+
 ## 2026-12-26 0.8.3 release preparation (no tag or publication)
 
 Prepared the 0.8.3 scan-progress hotfix release on top of the immutable signed
