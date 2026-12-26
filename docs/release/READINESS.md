@@ -6,6 +6,33 @@ Date: 2026-12-26. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-26, for the next model)
 
+### Update 2026-12-26 (Post-publish ClamUI freshness review — no product change)
+
+- The post-push `deep-audit.sh --no-report` failed only at
+  `check-upstream-freshness.py`: ClamUI `master` moved `99984e98` →
+  `b0844db86c36e5060db21f04f9e2263df3749767` (squash merge of PR #679, whose
+  CodeQL `v4.39.7`, `upload-pages-artifact` `v5.0.1`, `taiki-e/install-action`
+  `v2.91.3` and `action-gh-release` `v3.0.6` pins are already exactly current
+  here) and the open pull tracker moved 5 → 6 PRs. The 33 open issues, release
+  `v0.6.2` and site fingerprints were unchanged.
+- Reviewed all six open PRs: #680's website `domutils` 4.1.2 / `es-toolkit`
+  1.53.2 protections and website TypeScript 7 ignore are already present
+  (`bun audit` zero vulnerabilities across 822 packages); #682's push-triggered
+  Dependabot refresh is open/unmerged, so this repository keeps its explicit
+  `workflow_dispatch` path with the earlier startup-failure reason documented;
+  #681 desktop TypeScript 7.1.2 is already resolved and its `@babel/parser`
+  8.1.9 dev patch stays on cadence; #678 website TypeScript 7 stays deferred
+  for Astro 7; #676/#677 dev patch bumps stay on cadence.
+- `parity-lock.json` now pins `b0844db8` (reviewed 2026-12-26) and the six-PR
+  tracker digest `9f4e9fbd...` (count 6, reviewed 2026-12-26); parity matrix,
+  fork status, signing guide/MDX current-pin reference, ledger and changelog
+  were synced. `check-upstream-freshness.py` reports zero drift and zero
+  errors. No application, catalog, packaging, screenshot or tool pin changed,
+  and the release/tag/AUR/site state above is unchanged. Boundary unchanged:
+  no live privileged/Polkit action, real package install, service change,
+  desktop pointer/tray click, external submission, store upload or real
+  malware sample was run.
+
 ### Update 2026-12-26 (0.8.3 published, 20 assets verified, AUR re-pinned and website deployed)
 
 - `sign-release-tag.yml` run

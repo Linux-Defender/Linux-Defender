@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Reviewed the post-publish ClamUI freshness drift: `master` advanced `99984e98` → `b0844db8` (merged Dependabot action bumps already pinned at those exact SHAs here) and the open pull tracker refreshed to #676/#677/#678/#680/#681/#682. #680's website `domutils`/`es-toolkit` protections and TypeScript 7 ignore are already covered (`bun audit` zero vulnerabilities), #681 desktop TypeScript 7.1.2 is already resolved, #682 remains open/unmerged so the explicit Dependabot refresh workflow stays deliberate, and #676/#677/#678 dev/toolchain bumps stay on cadence. `parity-lock.json` now pins `b0844db8` and tracker digest `9f4e9fbd...` (reviewed 2026-12-26), with parity matrix/status, signing guide and MDX mirror, readiness and ledgers synced; `check-upstream-freshness.py` reports zero drift and zero errors. No application, catalog, packaging, screenshot or tool pin change; boundary unchanged.
+
 ## [0.8.3] - 2026-12-26
 
 ### Changed

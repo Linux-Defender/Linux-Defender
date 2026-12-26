@@ -3,8 +3,8 @@
   "sources": {
     "clamui": {
       "source": "linx-systems/clamui",
-      "commit": "99984e98eccf59c74d1cb88587b87651ca6118ab",
-      "reviewedAt": "2026-12-23",
+      "commit": "b0844db86c36e5060db21f04f9e2263df3749767",
+      "reviewedAt": "2026-12-26",
       "release": {
         "tag": "v0.6.2",
         "digest": "9550d97f0cee2a6f992d6f54936a4738eb404f58bc3cba803344689d90dadee4",
@@ -202,10 +202,10 @@
       "id": "clamui-pulls",
       "source": "linx-systems/clamui",
       "kind": "pulls",
-      "count": 5,
-      "sha256": "b47947215176564ede6bf696cc59a81ed0054c4afc3e2d729f6e9ee05b0c9c4f",
-      "reviewedAt": "2026-12-25",
-      "note": "Open pull requests including body and head commit. The five 2026-12-25 Dependabot PRs are dispositioned in docs/clamui-fork/PARITY-MATRIX.md: #679's action bumps are already current except taiki-e/install-action (now v2.91.3); #675 is already covered by desktop TypeScript 7.1.2; #678 website TypeScript 7 is intentionally deferred because Astro 7 check requires TypeScript 6; #676/#677 dev-only patch updates stay with this repository's Dependabot/toolchain cadence. PR #672 from the previous snapshot remains ported."
+      "count": 6,
+      "sha256": "9f4e9fbd14658253192704a0ee2653c16f3d12f94cdc313ea8dee62648580c7e",
+      "reviewedAt": "2026-12-26",
+      "note": "Open pull requests including body and head commit. The six 2026-12-26 open PRs are dispositioned in docs/clamui-fork/PARITY-MATRIX.md: #680's domutils 4.1.2 and es-toolkit 1.53.2 overrides are already resolved here and website bun audit reports zero vulnerabilities; #682's Dependabot-push source refresh is an open unmerged CI change and our explicit-dispatch workflow remains deliberate; #681's desktop TypeScript 7.1.2 is already resolved while its @babel/parser 8.1.9 dev patch stays with Dependabot cadence; #676/#677 dev patch bumps stay with cadence; #678 website TypeScript 7 is intentionally deferred because Astro 7 check requires TypeScript 6. Merged #679 action bumps were already current here, and PR #672 from the previous snapshot remains ported."
     }
   ]
 }

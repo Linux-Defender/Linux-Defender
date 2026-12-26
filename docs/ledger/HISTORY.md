@@ -1,3 +1,41 @@
+## 2026-12-26 Post-publish ClamUI freshness review and pin refresh (no product change)
+
+The post-push deep audit's `check-upstream-freshness.py` reported two drifts:
+ClamUI `master` had moved from `99984e98eccf59c74d1cb88587b87651ca6118ab`
+to `b0844db86c36e5060db21f04f9e2263df3749767`, and `clamui-pulls` moved from
+5 to 6 open PRs. The new commit is the squash merge of PR #679 (`chore(deps):
+bump the github-actions-minor-patch group with 6 updates`), bringing CodeQL
+`v4.39.7` (`536ab0cf`), `actions/upload-pages-artifact` `v5.0.1` (`184611a9`),
+`taiki-e/install-action` `v2.91.3` (`501bf359`) and
+`softprops/action-gh-release` `v3.0.6` (`76df9a0d`); all four are already
+pinned at those exact SHAs in this repository, so no workflow change was
+needed. The 33 open issues, `v0.6.2` release and pinned site surfaces were
+unchanged.
+
+All six open PRs were reviewed through the GitHub API. #680's website
+`domutils` 4.1.2 / `es-toolkit` 1.53.2 protections and TypeScript 7 ignore are
+already present here (`bun audit` reports zero vulnerabilities across 822
+packages and `.github/dependabot.yml` already ignores website TypeScript 7.x).
+#682's Dependabot-push refresh trigger is open and unmerged; this repository
+keeps its documented explicit `workflow_dispatch` path after the prior
+`pull_request_target` startup failures, so it is not copied back without an
+upstream-proven permission path. #681's desktop TypeScript 7.1.2 is already
+resolved and its `@babel/parser` 8.1.9 dev patch stays on the repository's
+Dependabot cadence; #678 website TypeScript 7 stays deferred for Astro 7;
+#676/#677 dev patch bumps stay with cadence.
+
+`parity-lock.json` now pins commit
+`b0844db86c36e5060db21f04f9e2263df3749767` (reviewed 2026-12-26) and the
+six-PR tracker digest
+`9f4e9fbd14658253192704a0ee2653c16f3d12f94cdc313ea8dee62648580c7e`
+(reviewed 2026-12-26). The parity matrix, fork status, current-pin signing
+guide and MDX mirror, release readiness and request ledger were synced, and
+`check-upstream-freshness.py` now reports zero drift and zero errors. No
+application, catalog, packaging, screenshot or tool pin changed. Boundary
+unchanged: no live privileged/Polkit action, package install, service change,
+desktop pointer/tray click, external submission, store upload or real malware
+sample was run.
+
 ## 2026-12-26 Publish 0.8.3, verify 20 assets, re-pin AUR and deploy website
 
 The signed tag `v0.8.3` was created by successful `sign-release-tag.yml` run
