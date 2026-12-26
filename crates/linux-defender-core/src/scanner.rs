@@ -709,6 +709,7 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
     if request.paths.is_empty() {
         return Err("scanner.scan requires at least one path".into());
     }
+    let _ = cleanup_stale_private_scan_files(ctx);
     let (mut exclusions, options) = merged_scan_plan(ctx, &request)?;
     exclusions.yara_rules = yara_database_paths(ctx)?;
     let database_directory = clamscan_database_directory(ctx);
@@ -1712,6 +1713,60 @@ fn write_private_scan_file(
         return Err("Unable to write private clamd file".to_string());
     }
     Ok(path)
+}
+
+const STALE_PRIVATE_SCAN_FILE_AGE: Duration = Duration::from_secs(7 * 24 * 60 * 60);
+
+/// Removes stale clamdscan bridge files left behind by a crashed or killed
+/// scan. Only regular files with the private prefix and an mtime older than
+/// seven days are removed; active scans use fresh names, and symlinks or
+/// directories are never followed or removed.
+fn cleanup_stale_private_scan_files(ctx: &Context) -> u64 {
+    let Ok(entries) = fs::read_dir(&ctx.paths.data_dir) else {
+        return 0;
+    };
+    let now = SystemTime::now();
+    let mut removed = 0_u64;
+    for entry in entries.flatten() {
+        let file_name = entry.file_name();
+        let Some(name) = file_name.to_str() else {
+            continue;
+        };
+        if !name.starts_with(".linux-defender-clamdscan-") {
+            continue;
+        }
+        let path = entry.path();
+        let Ok(metadata) = fs::symlink_metadata(&path) else {
+            continue;
+        };
+        if !metadata.file_type().is_file() {
+            continue;
+        }
+        let Ok(modified) = metadata.modified() else {
+            continue;
+        };
+        let Ok(age) = now.duration_since(modified) else {
+            continue;
+        };
+        if age < STALE_PRIVATE_SCAN_FILE_AGE {
+            continue;
+        }
+        if fs::remove_file(&path).is_ok() {
+            removed = removed.saturating_add(1);
+        }
+    }
+    if removed > 0 {
+        let _ = crate::logs::write_debug(
+            ctx,
+            "INFO",
+            "scanner",
+            &format!(
+                "removed {removed} stale private scan file(s) older than {} days",
+                STALE_PRIVATE_SCAN_FILE_AGE.as_secs() / 86_400
+            ),
+        );
+    }
+    removed
 }
 
 /// Creates a new 0600 file for clamdscan. Every process in a sandbox reports
@@ -4544,6 +4599,53 @@ mod tests {
             file_exclusion_regex("*.tmp").to_string_lossy(),
             glob_regex("*.tmp")
         );
+    }
+
+    #[test]
+    fn stale_private_scan_files_are_removed_without_touching_special_entries() {
+        use std::fs::FileTimes;
+        let root = tempfile::tempdir().expect("data dir");
+        let ctx = Context::with_paths(crate::common::Paths {
+            home: root.path().join("home"),
+            config_dir: root.path().join("config"),
+            data_dir: root.path().join("data"),
+        })
+        .expect("context");
+        fs::create_dir_all(&ctx.paths.data_dir).expect("data dir");
+        let old = ctx
+            .paths
+            .data_dir
+            .join(".linux-defender-clamdscan-123-1.list");
+        let fresh = ctx
+            .paths
+            .data_dir
+            .join(".linux-defender-clamdscan-456-2.list");
+        let unrelated = ctx.paths.data_dir.join("scan.list");
+        let old_dir = ctx.paths.data_dir.join(".linux-defender-clamdscan-dir");
+        let old_link = ctx.paths.data_dir.join(".linux-defender-clamdscan-link");
+        for path in [&old, &fresh, &unrelated] {
+            fs::write(path, b"data").expect("write temp file");
+        }
+        let expired = SystemTime::now() - Duration::from_secs(8 * 24 * 60 * 60);
+        for path in [&old, &unrelated] {
+            let file = OpenOptions::new()
+                .write(true)
+                .open(path)
+                .expect("open temp file");
+            file.set_times(FileTimes::new().set_modified(expired))
+                .expect("set old mtime");
+        }
+        fs::create_dir(&old_dir).expect("old directory");
+        std::os::unix::fs::symlink(&unrelated, &old_link).expect("old symlink");
+
+        let removed = cleanup_stale_private_scan_files(&ctx);
+
+        assert_eq!(removed, 1);
+        assert!(!old.exists());
+        assert!(fresh.exists());
+        assert!(unrelated.exists());
+        assert!(old_dir.exists());
+        assert!(fs::symlink_metadata(&old_link).is_ok());
     }
 
     #[test]

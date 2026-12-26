@@ -33,7 +33,7 @@ After startup, compare `settings.json` and `profiles.json` with the backups if t
 
 ## The data directory is unexpectedly large
 
-A killed or crashed daemon scan can leave a private `.linux-defender-clamdscan-<pid>-<sequence>.list` file in the data directory (`~/.local/share/linux-defender`). Normal scans remove it; after a crash, delete it once no scan is running. It only contains target paths that scan was about to read.
+A killed or crashed daemon scan can leave a private `.linux-defender-clamdscan-<pid>-<sequence>.list` file in the data directory (`~/.local/share/linux-defender`). Normal scans remove their own file immediately, and the next scan removes any leftover older than seven days. You can also delete an older leftover once no scan is running. It only contains target paths that scan was about to read.
 
 ## The desktop does not start on Wayland
 
