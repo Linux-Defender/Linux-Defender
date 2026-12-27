@@ -5,7 +5,7 @@ description: Maintain Linux Defender's gettext catalogs for the Rust core and Ta
 
 import { Aside } from '@astrojs/starlight/components';
 
-Linux Defender keeps GNU gettext catalogs in `po/`. `po/linux-defender.pot` is the source template, `po/LINGUAS` lists every tracked catalog (shipped plus drafts; the source language `en` is not listed), `po/DRAFT_LINGUAS` names the tracked catalogs that are not shipped yet, and each translation is `po/<LANG>.po`. The application ships **German (`de`)**, **English (`en`)**, **Spanish (`es`)**, **Estonian (`et`)**, **French (`fr`)**, **Hungarian (`hu`)**, **Italian (`it`)**, **Norwegian Bokmål (`nb`)**, **Brazilian Portuguese (`pt_BR`)**, **Swedish (`sv`)**, **Vietnamese (`vi`)**, and **Simplified Chinese (`zh_CN`)**. Rust build tooling and packaging export every catalog in `LINGUAS` except the drafts named in `DRAFT_LINGUAS` for the headless core and React UI; generated runtime files are not committed.
+Linux Defender keeps GNU gettext catalogs in `po/`. `po/linux-defender.pot` is the source template, `po/LINGUAS` lists every tracked catalog (shipped plus drafts; the source language `en` is not listed), `po/DRAFT_LINGUAS` names the tracked catalogs that are not shipped yet, and each translation is `po/<LANG>.po`. The application ships **German (`de`)**, **English (`en`)**, **Spanish (`es`)**, **Estonian (`et`)**, **French (`fr`)**, **Hungarian (`hu`)**, **Italian (`it`)**, **Norwegian Bokmål (`nb`)**, **Brazilian Portuguese (`pt_BR`)**, **Swedish (`sv`)**, **Turkish (`tr`)**, **Vietnamese (`vi`)**, and **Simplified Chinese (`zh_CN`)**. Rust build tooling and packaging export every catalog in `LINGUAS` except the drafts named in `DRAFT_LINGUAS` for the headless core and React UI; generated runtime files are not committed.
 
 Localized historical scan-summary recognition is retained as bounded embedded Rust data, not as inactive full catalogs. It does not make a locale selectable, packaged, or synchronized to the current template. Catalog extraction, loading, and packaging have no Python runtime dependency.
 
@@ -55,7 +55,7 @@ The locked desktop dependencies include the maintained Babel parser used to extr
 Then merge and complete **every active catalog**, then run the canonical freshness and catalog checks:
 
 ```bash
-for language in de en es et fr hu it nb pt_BR sv vi zh_CN; do
+for language in de en es et fr hu it nb pt_BR sv tr vi zh_CN; do
   msgmerge --update --no-fuzzy-matching "po/${language}.po" po/linux-defender.pot
 done
 ./scripts/update-pot.sh --check
@@ -72,7 +72,7 @@ Render-time Rust and frontend gettext calls must use static literal message IDs,
 
 ## Plural-form headers
 
-Each catalog's `Plural-Forms` header is runtime data and must match its language. `de`, `en`, `es`, `et`, `hu`, `it`, `nb`, and `sv` use two forms with `n != 1`. `fr` and `pt_BR` use two forms with `n > 1`, so both `0` and `1` select the singular form. `vi` and `zh_CN` have one form and always select form `0`. Preserve the header and every required `msgstr[N]` when translating.
+Each catalog's `Plural-Forms` header is runtime data and must match its language. `de`, `en`, `es`, `et`, `hu`, `it`, `nb`, and `sv` use two forms with `n != 1`. `fr`, `pt_BR`, and `tr` use two forms with `n > 1`, so both `0` and `1` select the singular form. `vi` and `zh_CN` have one form and always select form `0`. Preserve the header and every required `msgstr[N]` when translating.
 
 ## About and translator credits
 
@@ -92,4 +92,4 @@ Read each entry's `#.` translator note: it identifies the special handling requi
 
 When adding a source message that needs this context, put a `// Translators:` comment immediately above the string literal argument, not above a standalone call or macro opener. State the expected translation treatment precisely. The Rust and TypeScript extraction path projects static literals to gettext; recognized `Translators:` comments are emitted beside the entry as `#.` catalog notes.
 
-The **Preferences → Behavior → Language** override stores `language` as `auto` or an active catalog code. The core applies the active catalog to headless CLI and tray strings; the frontend receives the catalog and plural-rule data from the same i18n domain. Regional system-locale aliases normalize to the supported catalog, including Brazilian Portuguese (`pt_BR`) and Simplified Chinese (`zh_CN`). Restart Linux Defender after changing the language to ensure every native and frontend string reloads — use **Restart Now** in **Preferences → Behavior → Language** to restart in place (refused while a scan is running), or restart manually.
+The **Preferences → Behavior → Language** override stores `language` as `auto` or an active catalog code. The core applies the active catalog to headless CLI and tray strings; the frontend receives the catalog and plural-rule data from the same i18n domain. Regional system-locale aliases normalize to the supported catalog, including Brazilian Portuguese (`pt_BR`), Turkish (`tr`), and Simplified Chinese (`zh_CN`). Restart Linux Defender after changing the language to ensure every native and frontend string reloads — use **Restart Now** in **Preferences → Behavior → Language** to restart in place (refused while a scan is running), or restart manually.

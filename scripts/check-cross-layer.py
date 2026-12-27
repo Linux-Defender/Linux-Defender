@@ -27,8 +27,10 @@ LOCALE_ENUMERATIONS = [
     "docs/clamui-fork/README.md",
     "ai/skills/linux-defender-parity/SKILL.md",
     "website/src/content/docs/docs/contributing/architecture.md",
+    "website/src/content/docs/docs/contributing/translating.md",
     "website/src/content/docs/docs/contributing/development.md",
     "website/src/content/docs/docs/reference/configuration.md",
+    "website/src/content/docs/docs/guides/settings.md",
 ]
 
 

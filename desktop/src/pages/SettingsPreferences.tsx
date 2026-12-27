@@ -63,6 +63,7 @@ const LANGUAGE_FALLBACK = [
   { code: "nb", name: "Norsk bokmål" },
   { code: "pt_BR", name: "Português (Brasil)" },
   { code: "sv", name: "Svenska" },
+  { code: "tr", name: "Türkçe" },
   { code: "vi", name: "Tiếng Việt" },
   { code: "zh_CN", name: "简体中文" },
 ];

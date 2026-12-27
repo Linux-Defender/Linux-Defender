@@ -7,7 +7,7 @@ description: Maintain Linux Defender gettext messages, catalogs, plural forms, t
 
 Use this skill when changing user-visible gettext source messages, `po/` catalogs, plural behavior, translator comments, or an extraction failure. Production extraction covers Rust in `crates/` and `desktop/src-tauri/`, plus TypeScript/TSX in `desktop/src/`; it has no Python runtime or build dependency. Extend this existing gettext path rather than adding a translation framework.
 
-Read the repository-root `website/src/content/docs/docs/contributing/translating.md` for catalog-editing guidance. Treat `po/LINGUAS` as the active-locale authority: `de`, `en`, `es`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `vi`, and `zh_CN`.
+Read the repository-root `website/src/content/docs/docs/contributing/translating.md` for catalog-editing guidance. Treat `po/LINGUAS` as the active-locale authority: `de`, `en`, `es`, `et`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `tr`, `vi`, and `zh_CN`.
 
 ## Source-message rules
 

@@ -26,6 +26,7 @@ expected state, not a gap in a shipped language.
 | vi | 2136 translated messages. | 185 |
 | zh_CN | 2136 translated messages. | 178 |
 | sv | 2136 translated messages. | 85 |
+| tr | 2136 translated messages. | 1 |
 
 ## de
 
@@ -510,6 +511,10 @@ expected state, not a gap in a shipped language.
 - `One starting point for every Linux desktop and package format.`
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
 - … 45 more
+
+## tr
+
+- `linux-defender {name} — {summary}\n`
 
 ## Draft catalogs
 

@@ -6,6 +6,45 @@ Date: 2026-12-27. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-26, for the next model)
 
+### Update 2026-12-27 (ClamUI pin 7d64cfb3: Turkish catalog, dependency and action refresh)
+
+- Re-read ClamUI `master` through
+  `7d64cfb31515e05b046d8af8b2f4bc4e0e7a0f7a` (release `v0.6.2`, 33 open issues,
+  3 open PRs #692/#689/#682) and ported the reviewed merged work since
+  `20cba0c9`: #686 Turkish translation (`5ca99d9a`) as the complete
+  2,136/2,136-message fork catalog (`po/tr.po`, 0 fuzzy, 0 untranslated;
+  `tr` in `po/LINGUAS`, picker name/date format, config/MCP, docs/MDX mirrors,
+  skills, guards and tests); #680 website overrides (`es-toolkit` plus
+  strengthened TypeScript 7 ignore, keeping `domutils` 4.1.2); #676 website
+  `@lhci/cli` 0.18.0 and Playwright 1.66.1; #681 desktop `@babel/parser` 8.1.9
+  with TypeScript 7.1.2 already current and Flatpak bun sources refreshed; #677
+  a11y Playwright 1.66.1 with tracked `desktop/a11y/bun.lock`; #690 zbus audit
+  ignore superseded by the patched vendored zbus 5.19.0, direct zbus 6.9.0 and
+  aligned `.cargo/audit.toml`; and #691 action pins (`taiki-e/install-action`
+  v2.91.5, `softprops/action-gh-release` v3.1.0; harden-runner is not used in
+  this fork).
+- Reviewed the three open PRs: #692 is an untranslated 0/1,537 Weblate skeleton
+  and was not imported; #689's proposed libc 0.2.192 and zip 9.10.0 dependency updates
+  were ported ahead of merge as libc 0.2.192 and the resolved newer patch zip 9.10.1
+  with minimal `Cargo.lock`/`fuzz/Cargo.lock` updates,
+  regenerated `flathub/cargo-sources.json` and refreshed `dependencies.txt`
+  while the PR remains open upstream; #682's push-trigger Dependabot refresh is
+  open/unmerged, so the deliberate tested explicit `workflow_dispatch` flow
+  remains. Refreshed `parity-lock.json` to `7d64cfb3`, `clamui-changelog`
+  `395cfe28...`, issues count 33 / `36fc827a...`, pulls count 3 /
+  `63fc056e...` (reviewed 2026-12-27) and synced parity matrix/status, release
+  notes, changelog, script/skill docs and ledgers.
+- Proof: `python3 scripts/check-upstream-freshness.py` zero drift/errors;
+  `python3 scripts/check-dependencies-inventory.py --check`; translation guards
+  (`update-pot.sh --check`, `check-potfiles.sh`, `check-gettext-sources.py`,
+  `check-translations.sh`, `check-cross-layer.py`, `check-nothing-lost.py`,
+  `generate-translation-review.py --check`), dependency/action/workflow guards,
+  `git diff --check`, full `check-all.sh` and exact-HEAD workflows/readiness/deep
+  audit after push. No `v0.8.4` tag or release was created and `v0.8.3` remains
+  the latest published release. Boundary unchanged: no live privileged/Polkit
+  action, package install, service change, desktop/tray click, external
+  submission, store upload or malware sample.
+
 ### Update 2026-12-27 (RUSTSEC-2026-0724 fixed in vendored zbus 5.19.0, zbus 6.9.0, repaired red audits)
 
 - Exact-SHA push workflows on `69a44bbc` failed `Dependency Audit` and `OSV Scan`

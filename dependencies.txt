@@ -30,7 +30,7 @@ Direct Rust dependencies - declared requirement -> Cargo.lock version
   hex 0.4 -> 0.4.3
   icu_casemap =2.4.0 -> 2.4.0
   icu_locale_core =2.4.0 -> 2.4.0
-  libc 0.2 -> 0.2.191
+  libc 0.2 -> 0.2.192
   log 0.4 -> 0.4.35
   regex 1 -> 1.13.2
   reqwest 0.12 -> 0.13.5
@@ -45,7 +45,7 @@ Direct Rust dependencies - declared requirement -> Cargo.lock version
   url 2 -> 2.5.9
   uuid 1 -> 1.29.3
   walkdir 3 -> 3.1.1
-  zip 9.0.0 -> 9.9.0
+  zip 9.0.0 -> 9.10.1
   yara-x 1.25 -> 1.25.0
 
 Direct desktop frontend dependencies - declared in desktop/package.json
@@ -53,7 +53,7 @@ Direct desktop frontend dependencies - declared in desktop/package.json
   @tauri-apps/api ^2.12.5 (dependencies)
   react ^19.0.0 (dependencies)
   react-dom ^19.0.0 (dependencies)
-  @babel/parser 8.1.8 (devDependencies)
+  @babel/parser 8.1.9 (devDependencies)
   @happy-dom/global-registrator ^21.0.4 (devDependencies)
   @tauri-apps/cli ^2.13.1 (devDependencies)
   @types/react ^19.3.4 (devDependencies)

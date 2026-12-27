@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 GENERATOR = ROOT / "scripts" / "generate-translation-review.py"
 REPORT = ROOT / "po" / "TRANSLATION-REVIEW.md"
 
-SHIPPED = ("de", "es", "et", "fr", "hu", "it", "nb", "pt_BR", "sv", "vi", "zh_CN")
+SHIPPED = ("de", "es", "et", "fr", "hu", "it", "nb", "pt_BR", "sv", "tr", "vi", "zh_CN")
 
 
 def load_generator():

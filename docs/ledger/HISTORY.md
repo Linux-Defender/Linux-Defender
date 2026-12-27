@@ -1,3 +1,72 @@
+## 2026-12-27 ClamUI Turkish catalog, dependency and action refresh (pin 7d64cfb3)
+
+The post-push freshness pass on the 0.8.4 prep work reported ClamUI `master`
+moving from `20cba0c9aa6c9d0aeea227861daaeff66af808fc` to
+`7d64cfb31515e05b046d8af8b2f4bc4e0e7a0f7a` (`v0.6.2`), the
+`clamui-changelog` fingerprint moving for the Turkish translation credit and
+#544 guidance, `clamui-issues` moving 34 → 33 after #685 closed with merged
+#686, and `clamui-pulls` moving 8 → 3. All seven merged commits were reviewed
+in full:
+
+- `5ca99d9a` (#686) adds the Turkish catalog and language wiring. The fork
+  ported it as a complete reviewed catalog: `po/tr.po` has 2,136/2,136 messages
+  translated, 0 fuzzy and 0 untranslated (`msgfmt -c --statistics`), preserving
+  the upstream `umitsolmz` credit and completing every Linux Defender-specific
+  string including plural forms. Wired `tr` into `po/LINGUAS`,
+  `crates/linux-defender-core/build.rs` (`Türkçe`), `src/i18n.rs` date format,
+  `desktop/src/pages/SettingsPreferences.tsx` picker, MCP assistant mapping,
+  translation/cross-layer/nothing-lost/stale-phrase guards,
+  `po/TRANSLATION-REVIEW.md`, AGENTS and skill docs, UI inventory and the
+  website docs/MDX mirrors; `po/DRAFT_LINGUAS` stays `ja`.
+- `9ab33d72` (#680) pins website `domutils` 4.1.2 and `es-toolkit` 1.53.2 and
+  ignores TypeScript 7 Dependabot updates. The fork kept the existing
+  `domutils` override, added `es-toolkit: "^1.53.1"`, regenerated
+  `website/bun.lock`, and strengthened the existing TS7 ignore with
+  `update-types: ["version-update:semver-major"]` beside `versions: ["7.x"]`.
+- `6c563e5f` (#676) bumps website `@lhci/cli` to 0.18.0 and Playwright to
+  1.66.1; `website/package.json` and `website/bun.lock` were refreshed.
+- `407204b2` (#681) bumps desktop `@babel/parser` to 8.1.9 and TypeScript to
+  7.1.2 and refreshes Flatpak bun sources. TypeScript was already 7.1.2; the
+  parser bump was applied to `desktop/package.json`, `desktop/bun.lock` and
+  `desktop/yarn.lock`, with `flathub/bun-sources.json` and `dependencies.txt`
+  regenerated.
+- `b37e7fb5` (#677) bumps a11y Playwright to 1.66.1. The package bump was
+  applied and the generated `desktop/a11y/bun.lock` is now tracked, matching
+  upstream's lockfile.
+- `31dadc9c` (#690) accepts the zbus advisory in CI until the zbus 6 move. The
+  fork already carries the stronger fix (patched vendored zbus 5.19.0, direct
+  zbus 6.9.0 and a reviewed `.cargo/audit.toml` exception aligned with deny/OSV
+  policy), so no blind ignore was copied.
+- `7d64cfb3` (#691) bumps action pins. The fork applied
+  `taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112`
+  (`v2.91.5`) in `consistency.yml` and
+  `softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3`
+  (`v3.1.0`) in `release.yml`; harden-runner is not referenced here.
+
+The three open PRs were reviewed and dispositioned: #692 is a 0/1,537-message
+Weblate skeleton and was not imported; #689 proposes libc 0.2.192 and zip
+9.10.0, and the dependency update was ported ahead of merge as libc 0.2.192 and
+the resolved newer patch zip 9.10.1 with minimal `Cargo.lock`/`fuzz/Cargo.lock`
+changes, regenerated `flathub/cargo-sources.json` and refreshed
+`dependencies.txt`; #682's push-triggered Dependabot refresh remains open and
+unmerged, so the explicit tested `workflow_dispatch` workflow stays.
+
+`parity-lock.json` now pins ClamUI at
+`7d64cfb31515e05b046d8af8b2f4bc4e0e7a0f7a`, `clamui-changelog`
+`395cfe28a5d0ffb1370bad65d9e545bc085e2a739a0dcc44272e19562042f69c`,
+`clamui-issues` count 33 /
+`36fc827adbef6beba0440b633563789aa4a5a2f6330988f4bb5d7e20c727e0bc`,
+and `clamui-pulls` count 3 /
+`63fc056e47921cebfd63c6fbd882dad86fb295e31be239e27e23a217f7ce30d0`
+(all reviewed 2026-12-27); the parity matrix, status, release notes/readiness,
+changelog and ledgers are synced. Verification covers freshness zero drift,
+translation/POT/cross-layer/nothing-lost/review guards, dependency/action/
+workflow guards, full `check-all.sh`, exact-SHA workflows, readiness and deep
+audit after push. No `v0.8.4` tag or release was created and `v0.8.3` remains
+the latest published release. Boundary unchanged: no live privileged/Polkit
+action, package install, service change, desktop/tray click, external
+submission, store upload or malware sample was run.
+
 ## 2026-12-27 cargo-audit reviewed exception for patched vendored zbus 5
 
 After the CodeQL exclusion push `560ee764` went green on CodeQL and closed all

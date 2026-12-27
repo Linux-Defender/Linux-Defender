@@ -389,7 +389,7 @@ bun run --cwd website check
 bun run --cwd website build
 ```
 
-Do not edit generated `website/public/` or `website/dist/`. Keep the active `de`, `es`, `et`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `vi`, and `zh_CN` gettext catalogs in `po/` and listed in `po/LINGUAS` (the source language `en` is not listed); `po/DRAFT_LINGUAS` names tracked catalogs that are not ready to ship (currently `ja`). Rust build tooling and packaging export each catalog in `LINGUAS` except drafts for the core and UI. Localized historical scan-summary recognition is embedded build data, not an archived catalog source, and catalog extraction, loading, and packaging have no Python runtime dependency. See [translation](/Linux-Defender/docs/contributing/translating/) for the catalog workflow.
+Do not edit generated `website/public/` or `website/dist/`. Keep the active `de`, `es`, `et`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `tr`, `vi`, and `zh_CN` gettext catalogs in `po/` and listed in `po/LINGUAS` (the source language `en` is not listed); `po/DRAFT_LINGUAS` names tracked catalogs that are not ready to ship (currently `ja`). Rust build tooling and packaging export each catalog in `LINGUAS` except drafts for the core and UI. Localized historical scan-summary recognition is embedded build data, not an archived catalog source, and catalog extraction, loading, and packaging have no Python runtime dependency. See [translation](/Linux-Defender/docs/contributing/translating/) for the catalog workflow.
 
 ## Update the application icon
 

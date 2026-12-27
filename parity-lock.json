@@ -3,7 +3,7 @@
   "sources": {
     "clamui": {
       "source": "linx-systems/clamui",
-      "commit": "20cba0c9aa6c9d0aeea227861daaeff66af808fc",
+      "commit": "7d64cfb31515e05b046d8af8b2f4bc4e0e7a0f7a",
       "reviewedAt": "2026-12-27",
       "release": {
         "tag": "v0.6.2",
@@ -131,9 +131,9 @@
       "id": "clamui-changelog",
       "kind": "page",
       "url": "https://clamui.com/docs/reference/changelog/",
-      "sha256": "b91b5e3dcd3f31278db5c452ededff4537f179c10d922e043b6693d8566fc9ec",
-      "reviewedAt": "2026-12-21",
-      "note": "Upstream changelog."
+      "sha256": "395cfe28a5d0ffb1370bad65d9e545bc085e2a739a0dcc44272e19562042f69c",
+      "reviewedAt": "2026-12-27",
+      "note": "Upstream changelog. Refreshed 2026-12-27 after merged PR #686 added the Turkish (tr) translation credit (umitsolmz) and the #544 missing-ClamAV guidance; Linux Defender already carries #544 and now ships the reviewed 2,136-message Turkish catalog."
     },
     {
       "id": "clamui-quarantine",
@@ -193,19 +193,19 @@
       "id": "clamui-issues",
       "source": "linx-systems/clamui",
       "kind": "issues",
-      "count": 34,
-      "sha256": "61054f33faa43a6a8eba6213b10aa06d1a95b514ef4b2446ab6b0cb32c1a0ac7",
+      "count": 33,
+      "sha256": "36fc827adbef6beba0440b633563789aa4a5a2f6330988f4bb5d7e20c727e0bc",
       "reviewedAt": "2026-12-27",
-      "note": "Open issue titles, bodies, labels and activity. Every reviewed issue is dispositioned in docs/clamui-fork/PARITY-MATRIX.md. 2026-12-27 refresh at the same 34-issue count: only issue #685 (Turkish translate) advanced its updatedAt while its body is unchanged (attachment clamui-tr.zip), and upstream PR #686 now links \"Closes #685\" with the complete 1,537-message Poedit tr.po from that issue. Linux Defender still does not import it while the PR is open and because msgmerge against this fork 2,136-message catalog leaves 1,282 translated, 440 fuzzy and 414 untranslated entries; it ships only complete reviewed catalogs plus the tracked Japanese draft. Revisit when upstream merges a Turkish catalog and it is complete for this fork. The earlier #685 attachment review and 2026-12-25 #543 comment disposition remain applicable."
+      "note": "Open issue titles, bodies, labels and activity. Every reviewed issue is dispositioned in docs/clamui-fork/PARITY-MATRIX.md. 2026-12-27 refresh after upstream merged PR #686 (5ca99d9a, Turkish translation) and closed issue #685 (Turkish translate): count 34 to 33. Linux Defender ported and completed the merged Turkish work as a reviewed 2,136/2,136-message fork catalog (po/tr.po, 100% translated, 0 fuzzy, 0 untranslated), added tr to po/LINGUAS, and wired the picker, date format, config, MCP assistant, docs/MDX mirrors, skills, guards and tests. The remaining 33 open issues stay dispositioned in the parity matrix, including #416 (zbus 5 advisory-ignore cleanup, now covered by patched vendor/zbus-5.19.0, direct zbus 6.9.0 and the aligned .cargo/audit.toml) and #600 (Polish translation request, still no reviewed upstream catalog to port). The earlier #685 attachment review remains historical."
     },
     {
       "id": "clamui-pulls",
       "source": "linx-systems/clamui",
       "kind": "pulls",
-      "count": 8,
-      "sha256": "75081967f3543a1223591d7a57a9a17b534d01f3da1037883ba861e7ccee0bbb",
+      "count": 3,
+      "sha256": "63fc056e47921cebfd63c6fbd882dad86fb295e31be239e27e23a217f7ce30d0",
       "reviewedAt": "2026-12-27",
-      "note": "Open pull requests including body and head commit. The eight 2026-12-27 open PRs are dispositioned in docs/clamui-fork/PARITY-MATRIX.md: #676/#677/#681 dev patch bumps stay on cadence; #678 website TypeScript 7 stays deferred because Astro 7 check requires TypeScript 6; #680 domutils 4.1.2 and es-toolkit 1.53.2 overrides and #681 desktop TypeScript 7.1.2 are already resolved here; #682 Dependabot-push source refresh is open/unmerged so the explicit dispatch workflow remains deliberate; #684 Weblate Turkish catalog advanced to head 285888aa and still remains an untranslated skeleton (0 of 1,537 messages), now adding po/tr.po plus tr in LINGUAS after merging master; #686 (feat(i18n): add Turkish translation, head af85db99) adds upstream po/tr.po from issue #685 with 1,537 translated messages and links Closes #685, but is open/unmerged and msgmerge against this fork 2,136-message catalog leaves 1,282 translated, 440 fuzzy and 414 untranslated entries; not imported while open and not complete for this fork, revisit after merge. PR #688 (feat(ui): group secondary views under More and add a documentation button, head 34d90012) merged upstream as 20cba0c9; reviewed and not imported because Linux Defender already has its own primary/More sidebar layout and documentation URL, and collapsing more views would hide entries this fork deliberately keeps directly reachable; the upstream sidebarNavigation module, axe flow and getting-started wording were not copied. PR #687 (docs: add an accessibility statement) merged upstream as 862ede28; its upstream ACCESSIBILITY.md was adapted to this fork as root ACCESSIBILITY.md with accurate local desktop/website axe commands, CI triggers, exemptions, limitations and reporting, plus website/README.md accessibility details. PR #683 merged earlier as f5d34844 and its notification/audit label corrections were already ported; #680/#681/#682 heads remain 2f8006a2/6242f818/53b6bb38; merged #679 and ported #672 remain current."
+      "note": "Open pull requests including body and head commit. The 2026-12-27 refresh at pin 7d64cfb3 leaves three open PRs (#692, #689, #682), all dispositioned in docs/clamui-fork/PARITY-MATRIX.md: #692 (chore(l10n): update translations, head 6786641f) is a Weblate skeleton with 0 of 1,537 messages translated and no catalog to port; #689 (chore(deps): bump the cargo-minor-patch group with 2 updates, head 7784174c) proposes libc 0.2.192 and zip 9.10.0, and the reviewed dependency update was ported ahead of merge as libc 0.2.192 and zip 9.10.1 (the resolved newer patch) with minimal Cargo.lock/fuzz/Cargo.lock updates, regenerated flathub/cargo-sources.json and refreshed dependencies.txt while the PR remains open upstream; #682 (ci: run the Dependabot source refresh on Dependabot pushes, head f4a53adc) remains open/unmerged, so the fork keeps its explicit workflow_dispatch refresh flow after GitHub pull_request_target startup failures were already replaced with the tested manual trigger. Merged commits since the prior pin reviewed and applied: #686 Turkish translation (5ca99d9a) ported as the complete 2,136-message fork catalog plus locale wiring/docs/guards; #680 website overrides (9ab33d72) applied with the es-toolkit override and strengthened TypeScript 7 ignore while preserving domutils 4.1.2; #676 website dev bumps (6c563e5f) @lhci/cli 0.18.0 and playwright 1.66.1; #681 desktop dev bumps (407204b2) @babel/parser 8.1.9 with TypeScript 7.1.2 already current and Flatpak bun sources refreshed; #677 a11y Playwright 1.66.1 (b37e7fb5) with tracked desktop/a11y/bun.lock; #690 zbus CI advisory ignore (31dadc9c) superseded by the patched vendored zbus 5.19.0, direct zbus 6.9.0 and aligned .cargo/audit.toml; and #691 action pins (7d64cfb3) applied where used (taiki-e/install-action v2.91.5 in consistency.yml and softprops/action-gh-release v3.1.0 in release.yml; harden-runner is not referenced in this fork). Closed-unmerged PRs #675/#678/#684 remain documented intentional non-imports, and earlier #683/#685/#687/#688 reviews remain in the parity matrix."
     }
   ]
 }

@@ -8,7 +8,7 @@ Status and instructions for the **Linux Defender** gettext catalogs.
 
 - Catalogs: `po/linux-defender.pot` (template), the source-language
   `po/en.po`, and the shipped translated catalogs
-  `de es et fr hu it nb pt_BR sv vi zh_CN` — eleven translations beside the
+  `de es et fr hu it nb pt_BR sv tr vi zh_CN` — twelve translations beside the
   English source. `po/LINGUAS` names every one of them, plus the Japanese
   draft `ja` in `po/DRAFT_LINGUAS`: 1,402 of 2,136 messages (66%), tracked but
   never shipped until complete.
@@ -23,6 +23,9 @@ Status and instructions for the **Linux Defender** gettext catalogs.
   protected literals; a translator must still decide each case.
 - `po/MISSING_TRANSLATIONS.txt` is a historical snapshot from the audit refactor,
   not a current gap list.
+- `po/tr.po` ports the complete ClamUI 0.6.2 Turkish translation by
+  `umitsolmz` and completes every Linux Defender-specific message
+  (2,136/2,136, including plural forms); it ships in the picker and packages.
 - `po/et.po` came from upstream ClamUI's own Estonian catalog. It used to be a
   draft with 87 of the then-1,696 entries translated; it is now complete, leaves
   `po/DRAFT_LINGUAS`, and ships in the picker and the packages.
