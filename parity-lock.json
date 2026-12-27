@@ -202,10 +202,10 @@
       "id": "clamui-pulls",
       "source": "linx-systems/clamui",
       "kind": "pulls",
-      "count": 6,
-      "sha256": "9f4e9fbd14658253192704a0ee2653c16f3d12f94cdc313ea8dee62648580c7e",
-      "reviewedAt": "2026-12-26",
-      "note": "Open pull requests including body and head commit. The six 2026-12-26 open PRs are dispositioned in docs/clamui-fork/PARITY-MATRIX.md: #680's domutils 4.1.2 and es-toolkit 1.53.2 overrides are already resolved here and website bun audit reports zero vulnerabilities; #682's Dependabot-push source refresh is an open unmerged CI change and our explicit-dispatch workflow remains deliberate; #681's desktop TypeScript 7.1.2 is already resolved while its @babel/parser 8.1.9 dev patch stays with Dependabot cadence; #676/#677 dev patch bumps stay with cadence; #678 website TypeScript 7 is intentionally deferred because Astro 7 check requires TypeScript 6. Merged #679 action bumps were already current here, and PR #672 from the previous snapshot remains ported."
+      "count": 7,
+      "sha256": "841016d1575dd0119e85ca10f7a7d7aa1dfc972e6f7c03d251340fcfb16b66bc",
+      "reviewedAt": "2026-12-27",
+      "note": "Open pull requests including body and head commit. The seven 2026-12-27 open PRs are dispositioned in docs/clamui-fork/PARITY-MATRIX.md: #680's domutils 4.1.2 and es-toolkit 1.53.2 overrides are already resolved here and website bun audit reports zero vulnerabilities; #682's Dependabot-push source refresh is an open unmerged CI change and our explicit-dispatch workflow remains deliberate; #681's desktop TypeScript 7.1.2 is already resolved while its @babel/parser 8.1.9 dev patch stays with Dependabot cadence; #676/#677 dev patch bumps stay with cadence; #678 website TypeScript 7 is intentionally deferred because Astro 7 check requires TypeScript 6; #683's notification and audit button label corrections are ported to the scanning and security-audit guides plus MDX mirrors. Merged #679 action bumps were already current here, and PR #672 from the previous snapshot remains ported."
     }
   ]
 }

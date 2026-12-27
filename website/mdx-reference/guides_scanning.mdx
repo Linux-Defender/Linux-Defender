@@ -45,7 +45,7 @@ Open **Fullscreen** for an expanded result view. In the **Scan details** dialog,
 
 The **Scan details** dialog keeps focus inside it: use `Tab` and `Shift+Tab` to move between **Copy** and **Close**. `Escape` closes it and returns focus to its **Fullscreen** opener.
 
-When notifications are enabled and permitted by the desktop, a completed scan sends a native notification. Use its **Open** action to return to the scan results.
+When notifications are enabled and permitted by the desktop, a completed scan sends a native notification. Click the notification or use its **Open** action to return to the scan results.
 
 ## Shut down when an unattended scan finishes
 

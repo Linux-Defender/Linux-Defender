@@ -1,3 +1,45 @@
+## 2026-12-27 0.8.4 pre-release ClamUI PR #683 docs labels and tracker refresh (no tag or publication)
+
+After the pushed Tauri-identifier follow-up
+`7580d3339820d38d6d2823030a33540afcf55e12` turned all 14 triggered push
+workflows green and `release-readiness.py --check-ci` printed
+`READY: no tag created.`, `bash scripts/deep-audit.sh --no-report` reported one
+failure only: `check-upstream-freshness.py` saw `clamui-pulls` drift from six to
+seven open PRs. ClamUI `master` stayed
+`b0844db86c36e5060db21f04f9e2263df3749767`, release `v0.6.2`, 33 open issues,
+and every repository, release, site and skill pin were unchanged.
+
+Reviewed the new upstream PR
+[#683](https://github.com/linx-systems/clamui/pull/683)
+(`322a3fdf3ac1d315fa75e2a46b3f162abd00140a`, docs: match the notification and
+audit button labels) and its one-file diff per guide. **Ported** both
+documentation corrections: `website/src/content/docs/docs/guides/scanning.md`
+and `website/mdx-reference/guides_scanning.mdx` now say a completed scan
+notification can be clicked directly or through its **Open** action;
+`website/src/content/docs/docs/guides/security-audit.md` and
+`website/mdx-reference/guides_security-audit.mdx` now use **Refresh audit** with
+the app's capitalization. The runtime already handled notification tap and
+**Open**, and the audit button already used the corrected label, so no
+application, catalog, packaging, screenshot or tool pin changed.
+
+Refreshed `parity-lock.json` `clamui-pulls` to count 7, reviewed 2026-12-27,
+digest `841016d1575dd0119e85ca10f7a7d7aa1dfc972e6f7c03d251340fcfb16b66bc`, and
+updated its disposition note plus `docs/clamui-fork/{PARITY-MATRIX,STATUS}.md`,
+`docs/release/{READINESS,NOTES-0.8.4}.md`, `RELEASE_NOTES.md`, `CHANGELOG.md`
+and `docs/ledger/{HISTORY,REQUESTS}.md` additively.
+
+Proof on this tree before commit: `python3 scripts/check-upstream-freshness.py`
+reports zero drift and zero errors; `check-doc-indexes.py`,
+`check-doc-links.py`, `check-doc-ownership.py`, `check-repo-consistency.py`,
+`check-root-release-docs.py`, `check-stale-phrases.py`,
+`check-website-version.py`, `check-release-copy.py`, `check-release-blog.py`
+and `git diff --check` pass. Full `check-all.sh`, push, post-push workflows,
+`release-readiness.py --check-ci` and `deep-audit.sh --no-report` rerun on this
+commit; no `v0.8.4` tag, release or store upload exists and `v0.8.3` remains the
+latest published release. Boundary unchanged: no live privileged/Polkit action,
+package install, service change, desktop pointer/tray click, external
+submission, store upload or real malware sample was run.
+
 ## 2026-12-26 0.8.4 Tauri-valid bundle identifier follow-up after Test/Packages failures (no tag or publication)
 
 The pushed 0.8.4 preparation commit `e852b03681c34502cf56f951a605c50667ec6e73`

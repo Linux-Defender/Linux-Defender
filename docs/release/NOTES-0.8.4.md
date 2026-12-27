@@ -39,8 +39,10 @@ from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
   to both keyring services, isolated Flatpak user install/run/uninstall, live
   SNI/DBusMenu tray click, EICAR scan/quarantine/restore/delete and
   `qemu-aarch64-static` execution of aarch64 AppImage/DEB/Snap binaries. The
-  post-publish ClamUI review pinned `b0844db8` and the six-PR tracker digest
-  with zero drift; no unreviewed upstream code was pulled.
+  post-publish ClamUI review pinned `b0844db8` and the then-six-PR tracker digest
+  with zero drift; a pre-release tracker refresh reviewed new PR #683 and ported
+  its notification/audit label corrections (seven-PR digest, zero drift), and no
+  unreviewed upstream code was pulled.
 - **Release set:** 0.8.4 keeps the 20-asset release set: four DEB app/helper
   packages, four RPM/`.asc` helper packages, six AppImage/`.sig`/`.zsync`
   files, two Flatpak bundles, two classic Snap packages, the CycloneDX SBOM
