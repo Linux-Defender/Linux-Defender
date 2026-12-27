@@ -17,6 +17,7 @@ forgotten or orphaned.
 - [.gitar/config/risk](../.gitar/config/risk.md)
 - [.github/PULL_REQUEST_TEMPLATE](../.github/PULL_REQUEST_TEMPLATE.md)
 - [.github/actions/README](../.github/actions/README.md)
+- [ACCESSIBILITY](../ACCESSIBILITY.md)
 - [AGENTS](../AGENTS.md)
 - [CHANGELOG](../CHANGELOG.md)
 - [CLAUDE](../CLAUDE.md)

@@ -203,6 +203,7 @@ notice with no personal data, and `.gitkeep` is intentionally empty.
 - [Revival decisions](docs/revival/README.md) and the [request ledger](docs/ledger/REQUESTS.md) — every ask, the file that carries it, the check that proves it, and what is still open.
 - [Final revival and release-readiness report](docs/release/READINESS.md), [0.8.4 release notes](docs/release/NOTES-0.8.4.md), and [store submission guide](docs/release/STORES.md).
 - [Security policy](SECURITY.md) — private reporting and the retained upstream notices.
+- [Accessibility](ACCESSIBILITY.md) — WCAG 2.2 AA goal, automated desktop and website axe checks, known limitations and how to report a barrier.
 
 ## One product, one choice made for you
 

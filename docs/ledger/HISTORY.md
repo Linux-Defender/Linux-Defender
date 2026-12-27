@@ -1,3 +1,62 @@
+## 2026-12-27 0.8.4 pre-release ClamUI PR #686 Turkish catalog and merged PR #687 accessibility statement, tracker refresh (no tag or publication)
+
+The post-push freshness check on `295fc761` saw `clamui-pulls` move from seven to
+nine open PRs and `clamui-issues` change digest at the same count 34, while the
+ClamUI default-branch head was still
+`f5d348446a4be6b0c023588a077affeffac5e8d0`, release `v0.6.2`, and every
+repository, release, site and skill pin was unchanged. The issue digest move is
+issue [#685](https://github.com/linx-systems/clamui/issues/685)'s `updatedAt`
+advancing while its body (`Turkish translate` plus `clamui-tr.zip`) stayed
+unchanged and no comments were added; PR #686 links `Closes #685`.
+
+Reviewed the new upstream
+[PR #686](https://github.com/linx-systems/clamui/pull/686)
+(`feat(i18n): add Turkish translation`, head
+`af85db995d243e9e4b39e73e19d9a292a2d2262d`): it adds upstream `po/tr.po` from
+issue #685 (`msgfmt --statistics` reports 1,537 translated messages), `tr` in
+`po/LINGUAS`, the `Türkçe` name/date wiring, picker entries and docs/changelog.
+**Reviewed, not imported:** the PR is open/unmerged, and `msgmerge` against Linux
+Defender's 2,136-message `po/linux-defender.pot` reports 1,282 translated, 440
+fuzzy and 414 untranslated entries, so it is not complete for this fork. This
+tree has no hosted Weblate or reviewed Turkish catalog and ships only complete
+reviewed catalogs plus the tracked Japanese draft; revisit after upstream merges
+a Turkish catalog and any port is complete and tested here.
+
+While this review ran, upstream merged
+[PR #687](https://github.com/linx-systems/clamui/pull/687)
+(`docs: add an accessibility statement`, head
+`60f85b09e4b2e2cba0f0243fee3c5fe9606969c7`) as default-branch commit
+`862ede2881d59148a7a2d6ecf85c99eb07f9abcf`, leaving eight open PRs, and PR #684's
+head advanced to `db9854209241512f03b2ef0c5deb2e06d0eb93a2` (still 0 of 1,537
+messages translated). **Ported and adapted:** added root `ACCESSIBILITY.md` for
+Linux Defender with its real desktop/website axe commands, CI triggers and
+exemptions, WebKitGTK/Chromium boundary, local known limitations and GitHub
+bug-report path, without upstream Weblate/ownership/contact details; added a
+website README accessibility section, linked it from README and docs README, and
+regenerated `docs/DOC-MAP.md` (237 documents).
+
+Open PR #684 remains the untranslated Weblate skeleton (`db985420`, 0 of 1,537
+messages) and stays not imported; PRs #680/#681/#682 heads remain
+`2f8006a2`/`6242f818`/`53b6bb38` with reviewed diffs otherwise unchanged.
+Pinned `parity-lock.json` ClamUI to `862ede28`, reviewed 2026-12-27; refreshed
+`clamui-pulls` to count 8, reviewed 2026-12-27, digest
+`ce0843795b34fc8c15145ad7d0d7f2623203061c54295d101a292c14c3906720`, and
+`clamui-issues` to count 34, reviewed 2026-12-27, digest
+`61054f33faa43a6a8eba6213b10aa06d1a95b514ef4b2446ab6b0cb32c1a0ac7`, and updated
+both tracker notes plus `docs/clamui-fork/{PARITY-MATRIX,STATUS}.md`,
+`docs/release/{READINESS,NOTES-0.8.4}.md`, `RELEASE_NOTES.md`, `CHANGELOG.md`
+and `docs/ledger/{HISTORY,REQUESTS}.md` additively.
+
+Proof on this tree before commit: `python3 scripts/check-upstream-freshness.py`
+reports zero drift and zero errors; `check-doc-indexes.py`,
+`check-doc-links.py`, `check-doc-ownership.py`, `check-repo-consistency.py`,
+`check-root-release-docs.py`, `check-stale-phrases.py`,
+`check-website-version.py`, `check-release-copy.py`, `check-release-blog.py`
+and `git diff --check` pass. Full `check-all.sh`, push, post-push workflows,
+`release-readiness.py --check-ci` and `deep-audit.sh --no-report` are rerun on
+this commit; no `v0.8.4` tag, release or store upload exists and `v0.8.3`
+remains the latest published release.
+
 ## 2026-12-27 0.8.4 pre-release ClamUI PR #683 merge, PR #684 and issue #685 Turkish catalog review, tracker refresh (no tag or publication)
 
 After the pushed chkrootkit-evidence commit

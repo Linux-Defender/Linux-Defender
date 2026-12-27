@@ -50,11 +50,16 @@ from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
   with zero drift; pre-release tracker refreshes reviewed PR #683 (merged
   upstream as `f5d34844`, with its notification/audit label corrections already
   ported), PR #684 (an untranslated Weblate Turkish skeleton, 0/1,537 messages)
-  and issue #685 (a complete Poedit Turkish attachment), neither Turkish catalog
-  imported because this fork has no hosted Weblate or reviewed Turkish catalog
-  and ships only reviewed catalogs, with the pin at `f5d34844`, seven open PRs
-  (`352b300a…`) and 34 open issues (`be55d4f0…`) with zero drift. No unreviewed
-  upstream code was pulled.
+  issue #685 (a complete Poedit Turkish attachment), and later PR #686
+  (upstream `po/tr.po` with `tr` wiring, 1,537 upstream messages; open/unmerged
+  and incomplete here after `msgmerge`: 1,282 translated, 440 fuzzy and 414
+  untranslated of 2,136) plus PR #687 (merged as `862ede28`, accessibility
+  statement). #686 was not imported; #687's upstream `ACCESSIBILITY.md` was
+  adapted and ported as Linux Defender's root `ACCESSIBILITY.md` with its real
+  desktop/website axe commands, CI triggers, exemptions, boundary, limitations
+  and reporting, plus a website README accessibility section. The pin is
+  `862ede28`, with eight open PRs (`ce084379…`) and 34 open issues
+  (`61054f33…`) and zero drift. No unreviewed upstream code was pulled.
 - **Release set:** 0.8.4 keeps the 20-asset release set: four DEB app/helper
   packages, four RPM/`.asc` helper packages, six AppImage/`.sig`/`.zsync`
   files, two Flatpak bundles, two classic Snap packages, the CycloneDX SBOM

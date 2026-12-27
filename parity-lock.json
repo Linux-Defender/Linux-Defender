@@ -3,7 +3,7 @@
   "sources": {
     "clamui": {
       "source": "linx-systems/clamui",
-      "commit": "f5d348446a4be6b0c023588a077affeffac5e8d0",
+      "commit": "862ede2881d59148a7a2d6ecf85c99eb07f9abcf",
       "reviewedAt": "2026-12-27",
       "release": {
         "tag": "v0.6.2",
@@ -194,18 +194,18 @@
       "source": "linx-systems/clamui",
       "kind": "issues",
       "count": 34,
-      "sha256": "be55d4f09b5a5db7af9ed824724508cff83e16c507bd5e19513255a7e3c8619d",
+      "sha256": "61054f33faa43a6a8eba6213b10aa06d1a95b514ef4b2446ab6b0cb32c1a0ac7",
       "reviewedAt": "2026-12-27",
-      "note": "Open issue titles, bodies, labels and activity. Every reviewed issue is dispositioned in docs/clamui-fork/PARITY-MATRIX.md. 2026-12-27 refresh reviewed new issue #685 (Turkish translate) from umitsolmz: it attaches clamui-tr.zip containing a Poedit Turkish tr.po with 1,537 translated messages, a tr.tbx glossary, a compiled tr.mo and a clamui.pot. It is not imported: Linux Defender has no hosted Weblate or reviewed Turkish catalog, does not merge unreviewed issue attachments (unverified translation quality and licensing), and ships only complete reviewed catalogs plus the tracked Japanese draft; revisit when upstream accepts and reviews a Turkish catalog. The count moved 33 to 34 and the 2026-12-25 #543 comment disposition remains applicable."
+      "note": "Open issue titles, bodies, labels and activity. Every reviewed issue is dispositioned in docs/clamui-fork/PARITY-MATRIX.md. 2026-12-27 refresh at the same 34-issue count: only issue #685 (Turkish translate) advanced its updatedAt while its body is unchanged (attachment clamui-tr.zip), and upstream PR #686 now links \"Closes #685\" with the complete 1,537-message Poedit tr.po from that issue. Linux Defender still does not import it while the PR is open and because msgmerge against this fork 2,136-message catalog leaves 1,282 translated, 440 fuzzy and 414 untranslated entries; it ships only complete reviewed catalogs plus the tracked Japanese draft. Revisit when upstream merges a Turkish catalog and it is complete for this fork. The earlier #685 attachment review and 2026-12-25 #543 comment disposition remain applicable."
     },
     {
       "id": "clamui-pulls",
       "source": "linx-systems/clamui",
       "kind": "pulls",
-      "count": 7,
-      "sha256": "352b300abc924b1c44366ff1c5eb3185c1d1d7a4eeeb651e0c69c163bc3a0318",
+      "count": 8,
+      "sha256": "ce0843795b34fc8c15145ad7d0d7f2623203061c54295d101a292c14c3906720",
       "reviewedAt": "2026-12-27",
-      "note": "Open pull requests including body and head commit. The seven 2026-12-27 open PRs are dispositioned in docs/clamui-fork/PARITY-MATRIX.md: #680's domutils 4.1.2 and es-toolkit 1.53.2 overrides are already resolved here and website bun audit reports zero vulnerabilities; #682's Dependabot-push source refresh is an open unmerged CI change and our explicit-dispatch workflow remains deliberate; #681's desktop TypeScript 7.1.2 is already resolved while its @babel/parser 8.1.9 dev patch stays with Dependabot cadence; #676/#677 dev patch bumps stay with cadence; #678 website TypeScript 7 is intentionally deferred because Astro 7 check requires TypeScript 6; #684's Weblate-created Turkish catalog is an untranslated skeleton at head 900c2a76 (0 of 1,537 messages) and is not imported because this fork has no hosted Weblate and ships only reviewed catalogs (Japanese is the single tracked draft), to be revisited if Turkish gains real translations. PR #683 merged upstream as f5d34844 and its notification and audit button label corrections were already ported to the scanning and security-audit guides plus MDX mirrors; PRs #680/#681/#682 merged master into their branches at heads 2f8006a2, 6242f818 and 53b6bb38 with their reviewed diffs otherwise unchanged; merged #679 action bumps were already current here, and PR #672 from the previous snapshot remains ported."
+      "note": "Open pull requests including body and head commit. The eight 2026-12-27 open PRs are dispositioned in docs/clamui-fork/PARITY-MATRIX.md: #676/#677/#681 dev patch bumps stay on cadence; #678 website TypeScript 7 stays deferred because Astro 7 check requires TypeScript 6; #680 domutils 4.1.2 and es-toolkit 1.53.2 overrides and #681 desktop TypeScript 7.1.2 are already resolved here; #682 Dependabot-push source refresh is open/unmerged so the explicit dispatch workflow remains deliberate; #684 Weblate Turkish catalog remains an untranslated skeleton at advanced head db985420 (0 of 1,537 messages); new #686 (feat(i18n): add Turkish translation, head af85db99) adds upstream po/tr.po from issue #685 with 1,537 translated messages and links Closes #685, but is open/unmerged and msgmerge against this fork 2,136-message catalog leaves 1,282 translated, 440 fuzzy and 414 untranslated entries; not imported while open and not complete for this fork, revisit after merge. PR #687 (docs: add an accessibility statement) merged upstream as 862ede28; its upstream ACCESSIBILITY.md was adapted to this fork as root ACCESSIBILITY.md with accurate local desktop/website axe commands, CI triggers, exemptions, limitations and reporting, plus website/README.md accessibility details. PR #683 merged earlier as f5d34844 and its notification/audit label corrections were already ported; #680/#681/#682 heads remain 2f8006a2/6242f818/53b6bb38; merged #679 and ported #672 remain current."
     }
   ]
 }
