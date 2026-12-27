@@ -284,6 +284,20 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         finally:
             target.write_text(original, encoding="utf-8")
 
+    def test_codeql_config_must_ignore_vendored_third_party_crates(self) -> None:
+        target = ROOT / ".github/codeql/codeql-config.yml"
+        original = target.read_text(encoding="utf-8")
+        try:
+            target.write_text(
+                original.replace('  - "vendor/**"\n', ""),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("ignore vendor/**", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
     def test_codeql_config_must_ignore_cargo_target_output(self) -> None:
         target = ROOT / ".github/codeql/codeql-config.yml"
         original = target.read_text(encoding="utf-8")

@@ -32,6 +32,15 @@ Date: 2026-12-27. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `check-all.sh`. Updated `SECURITY.md`, the website security page, parity
   matrix issue #416, changelog, release notes, Flatpak notes, status/ledger and
   scripts index.
+- The first deep audit on `98572ec8` exposed 12 CodeQL alerts in the newly
+  vendored `vendor/zbus-5.19.0` (one FFI pointer false positive in
+  `src/connection/socket/unix.rs:411`, eleven unused-variable quality findings in
+  upstream source/tests). `.github/codeql/codeql-config.yml` now ignores
+  `vendor/**` (third-party crates are guarded by hash, patch wiring and
+  regression tests rather than reported as first-party source), and
+  `scripts/check-repo-consistency.py` + `scripts/tests/test_repo_consistency.py`
+  guard that exclusion. CodeQL rerun on the follow-up commit closes those
+  12 alerts and `check-code-scanning.py` is green again.
 - Proof: `cargo test -p linux-defender-core --test zbus_security` 3/3; `cargo
   audit` and `cargo audit --file fuzz/Cargo.lock` exit 0; pinned OSV-Scanner
   2.7.1 reports `No issues found`; `check-build-wiring.py`, `check-advisory-

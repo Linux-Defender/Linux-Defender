@@ -1,3 +1,25 @@
+## 2026-12-27 CodeQL ignores vendored third-party crates
+
+The post-push deep audit on `98572ec8` failed `check-code-scanning.py`: CodeQL
+had opened 12 alerts on the newly vendored `vendor/zbus-5.19.0` tree — one
+`rust/access-invalid-pointer` at `src/connection/socket/unix.rs:411` (a raw
+FFI `getpwuid_r` result pointer pattern) and eleven
+`rust/unused-variable` quality findings in vendored source and tests. These are
+third-party source reviewed through the pinned tree hash, patch wiring,
+advisory policy and Rust regression tests, not first-party project code, so
+treating them as project alerts would bury real findings in the Security tab.
+
+`.github/codeql/codeql-config.yml` now ignores `vendor/**` alongside build
+output. `scripts/check-repo-consistency.py` fails if that exclusion or the
+config-file wiring is dropped, and the new
+`test_codeql_config_must_ignore_vendored_third_party_crates` mutation test
+proves the guard can fail. No first-party path is excluded. The follow-up push
+re-runs CodeQL, which closes those 12 vendored alerts; `check-code-scanning.py`
+then reports no open alert on the tip. Boundary unchanged: no live
+privileged/Polkit action, package install, service change, desktop/tray click,
+external submission, store upload or malware sample was run, and no `v0.8.4`
+tag or release was created.
+
 ## 2026-12-27 RUSTSEC-2026-0724 zbus 5 security backport and zbus 6.9.0 upgrade (pre-release, no tag)
 
 Exact-SHA workflows on `69a44bbc` failed `Dependency Audit` and `OSV Scan` on

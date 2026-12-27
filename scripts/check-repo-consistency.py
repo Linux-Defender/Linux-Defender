@@ -227,6 +227,10 @@ def main() -> int:
             failures.append(
                 f"{codeql_config_path} must ignore target/** so CodeQL does not scan generated Cargo output"
             )
+        if '"vendor/**"' not in codeql_config:
+            failures.append(
+                f"{codeql_config_path} must ignore vendor/** so CodeQL does not report third-party crate findings as project alerts"
+            )
     matrix = re.search(r"^\s*languages:\s*(\S[^\n]*)$", codeql, re.M)
     if not matrix:
         failures.append("codeql.yml declares no languages matrix")
