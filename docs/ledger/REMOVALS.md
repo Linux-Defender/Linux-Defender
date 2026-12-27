@@ -16,6 +16,7 @@ deleting it; adding the new thing beside the old one is preferred to replacing.
 | `docs/revival/FINAL-REPORT.md` | moved | The release record became [`docs/release/READINESS.md`](../release/READINESS.md); the dated history lives in [`HISTORY.md`](HISTORY.md). |
 | `docs/DESIGN.md` | moved | The visual design guide now lives at the repository root as [`DESIGN.md`](../../DESIGN.md), beside `RELEASING.md` and `README.md`. |
 | `docs/revival/CHAT-AND-PROJECT-AUDIT.md` | moved | The dated history was renamed to [`docs/ledger/HISTORY.md`](HISTORY.md); record it explicitly so later growth of the history cannot hide the move when rename detection stops pairing the two paths. |
+| `docs/revival/RELATED-PROJECT-REVIEW.md` | moved | The related-project and upstream review record was renamed into [`docs/clamui-fork/PARITY-MATRIX.md`](../clamui-fork/PARITY-MATRIX.md) in `e749a6e1` ("Put each document in the folder that owns its fact"); record the move explicitly because later growth of the parity matrix can drop git's rename similarity below the detection threshold and surface the old path as a deletion. |
 | `sys` | sanitized | The original 5.4 MB personal screenshot (0.7.6 preparation) was restored at the maintainer's request, then replaced with a 562-byte PostScript notice so the path survives without personal data. It is Keep-protected; the original exists only in old history (`93bad2e4`). |
 
 `.github/workflows/.gitkeep` was removed in the same cleanup and has been

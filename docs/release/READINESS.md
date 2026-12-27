@@ -6,6 +6,42 @@ Date: 2026-12-26. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-26, for the next model)
 
+### Update 2026-12-27 (ClamUI PR #688 merged as 20cba0c9, PR #684 head advance, tracker refresh — no tag created)
+
+- The post-push freshness check on `74bea54e` reported ClamUI `master` moving
+  `862ede28` → `20cba0c9aa6c9d0aeea227861daaeff66af808fc` (the squash merge
+  of PR #688, `feat(ui): group secondary views under More and add a
+  documentation button`) and `clamui-pulls` moving 9 → 8, while release
+  `v0.6.2`, 34 open issues and all other repo/release/site/skill pins were
+  unchanged.
+- Reviewed the merged #688 patch (sidebar More grouping, ClamUI documentation
+  button, `sidebarNavigation` module/tests, axe and getting-started updates).
+  **Reviewed, not imported:** Linux Defender already has its own primary/More
+  sidebar layout (nine main destinations plus Results, Profiles, Guide index
+  and Preferences in the More footer) and its own docs URL; collapsing more
+  entries would hide views this fork deliberately keeps directly reachable.
+- PR #684 advanced to `285888aacb5b60d5068715ed4a85a0232b1a39c0`; after
+  merging master it adds a 0/1,537-message `po/tr.po` skeleton and `tr` in
+  `LINGUAS`. Verified with `msgfmt --statistics`: still 0 translated, 1,537
+  untranslated; not imported.
+- Pinned `parity-lock.json` ClamUI at
+  `20cba0c9aa6c9d0aeea227861daaeff66af808fc`, reviewed 2026-12-27;
+  `clamui-pulls` refreshed to count 8, reviewed 2026-12-27, digest
+  `75081967f3543a1223591d7a57a9a17b534d01f3da1037883ba861e7ccee0bbb`;
+  `clamui-issues` stays at count 34, reviewed 2026-12-27, digest
+  `61054f33faa43a6a8eba6213b10aa06d1a95b514ef4b2446ab6b0cb32c1a0ac7`.
+  Updated both tracker notes, `docs/clamui-fork/{PARITY-MATRIX,STATUS}.md`,
+  `docs/release/NOTES-0.8.4.md`, `RELEASE_NOTES.md`, `CHANGELOG.md`,
+  `docs/ledger/{HISTORY,REQUESTS}.md` and this readiness record additively.
+- Proof on this tree before commit: `python3 scripts/check-upstream-freshness.py`
+  reports zero drift and zero errors; doc index/link/ownership, repo
+  consistency, root-release-docs, stale-phrase, website-version, release-copy,
+  release-blog and `git diff --check` pass. Full `check-all.sh`, push, post-push
+  workflows, `release-readiness.py --check-ci` and `deep-audit.sh --no-report`
+  rerun on this refresh commit.
+- No `v0.8.4` tag, release or store upload exists and `v0.8.3` remains the
+  latest published release.
+
 ### Update 2026-12-27 (pre-release ClamUI PR #688 More sidebar grouping and documentation button, tracker refresh — no tag created)
 
 - The post-push freshness check on `0d68a187` reported one tracker move at the

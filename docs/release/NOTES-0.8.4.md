@@ -59,9 +59,13 @@ from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
   desktop/website axe commands, CI triggers, exemptions, boundary, limitations
   and reporting, plus a website README accessibility section. A later tracker
   refresh recorded PR #688 (upstream More sidebar grouping and Documentation
-  button, head `34d90012`), reviewed open/unmerged and not imported because
-  Linux Defender has its own tab layout and docs URL. The pin is
-  `862ede28`, with nine open PRs (`79c2af16…`) and 34 open issues
+  button, head `34d90012`), reviewed open/unmerged; upstream then merged it as
+  `20cba0c9`, and after reviewing the merged patch it was **not imported**
+  because Linux Defender already has its own primary/More sidebar layout and
+  docs URL and collapsing more entries would hide views this fork deliberately
+  keeps directly reachable. PR #684 advanced to `285888aa`, still a 0/1,537
+  skeleton and not imported. The pin is
+  `20cba0c9`, with eight open PRs (`75081967…`) and 34 open issues
   (`61054f33…`) and zero drift. No unreviewed upstream code was pulled.
 - **Release set:** 0.8.4 keeps the 20-asset release set: four DEB app/helper
   packages, four RPM/`.asc` helper packages, six AppImage/`.sig`/`.zsync`
