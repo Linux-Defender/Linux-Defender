@@ -917,6 +917,27 @@ fn is_persistent_appimage(path: &Path) -> bool {
         .all(|dir| !path.starts_with(dir) && !resolved.starts_with(dir))
 }
 
+/// Pick the persistent AppImage launcher from the runtime environment.
+///
+/// The AppImage runtime normally sets APPIMAGE to the image path, but an older
+/// AppRun wrapper overwrote it with the mounted `/tmp/.mount_*` AppRun. ARGV0
+/// still names the persistent image in that case, so use it as a fallback
+/// instead of ever binding a schedule to the transient mount.
+fn appimage_launcher_from(appimage: Option<PathBuf>, argv0: Option<PathBuf>) -> Option<PathBuf> {
+    let appimage = appimage?;
+    if is_persistent_appimage(&appimage) {
+        return Some(appimage);
+    }
+    argv0.filter(|path| is_persistent_appimage(path))
+}
+
+fn appimage_launcher() -> Option<PathBuf> {
+    appimage_launcher_from(
+        env::var_os("APPIMAGE").map(PathBuf::from),
+        env::var_os("ARGV0").map(PathBuf::from),
+    )
+}
+
 /// Rebind a systemd schedule whose installed AppImage launcher no longer works.
 ///
 /// An AppImage update installs a new file and removes the old one, so the
@@ -925,9 +946,7 @@ fn is_persistent_appimage(path: &Path) -> bool {
 /// the unit at the running AppImage without touching the timer or the scan
 /// arguments, and reload the user manager.
 pub fn rebind_appimage_schedule(ctx: &Context) -> AppResult<()> {
-    let Some(appimage) = env::var("APPIMAGE")
-        .ok()
-        .filter(|path| is_persistent_appimage(Path::new(path)))
+    let Some(appimage) = appimage_launcher().and_then(|path| path.to_str().map(str::to_owned))
     else {
         return Ok(());
     };
@@ -1199,10 +1218,7 @@ fn launcher_command() -> Option<Vec<String>> {
     if let Some(command) = snap_launcher_command() {
         return Some(command);
     }
-    if let Some(appimage) = env::var_os("APPIMAGE")
-        .map(PathBuf::from)
-        .filter(|path| path.is_file())
-    {
+    if let Some(appimage) = appimage_launcher() {
         // The helper inside an AppImage lives below a transient /tmp/.mount*
         // path. Persist the original image and enter its root CLI dispatcher.
         return Some(vec![
@@ -1958,7 +1974,14 @@ mod tests {
     }
 
     fn scratch_context() -> (Context, std::path::PathBuf) {
-        let root = std::env::temp_dir().join(format!(
+        // Keep scratch launchers outside /tmp so is_persistent_appimage tests
+        // the real persistent-path branch instead of rejecting the test root.
+        let base = std::env::current_exe()
+            .expect("current exe")
+            .parent()
+            .expect("exe parent")
+            .to_path_buf();
+        let root = base.join(format!(
             "linux-defender-rebind-{}-{}",
             std::process::id(),
             SystemTime::now()
@@ -2006,6 +2029,44 @@ mod tests {
         );
 
         drop(context);
+        fs::remove_dir_all(root).expect("cleanup");
+    }
+
+    #[test]
+    fn old_apprun_mount_path_falls_back_to_persistent_argv0_image() {
+        let (_, root) = scratch_context();
+        let persistent = root.join("Linux-Defender-0.8.3-x86_64.AppImage");
+        fs::write(&persistent, b"launcher").expect("launcher");
+        fs::set_permissions(&persistent, fs::Permissions::from_mode(0o755)).expect("mode");
+        let transient = std::env::temp_dir().join(format!(
+            "linux-defender-mount-{}-AppRun",
+            std::process::id()
+        ));
+        fs::write(&transient, b"mounted").expect("transient");
+        fs::set_permissions(&transient, fs::Permissions::from_mode(0o755)).expect("mode");
+        assert!(!super::is_persistent_appimage(&transient));
+        assert_eq!(
+            super::appimage_launcher_from(Some(transient.clone()), Some(persistent.clone())),
+            Some(persistent.clone()),
+            "a transient /tmp/.mount* path must never win over the persistent image"
+        );
+        assert_eq!(
+            super::appimage_launcher_from(Some(transient.clone()), None),
+            None,
+            "without a persistent fallback the transient launcher must not be bound"
+        );
+        assert_eq!(
+            super::appimage_launcher_from(Some(persistent.clone()), Some(transient.clone())),
+            Some(persistent),
+            "the persistent APPIMAGE path is preferred when it is valid"
+        );
+
+        drop(transient);
+        fs::remove_file(std::env::temp_dir().join(format!(
+            "linux-defender-mount-{}-AppRun",
+            std::process::id()
+        )))
+        .expect("transient cleanup");
         fs::remove_dir_all(root).expect("cleanup");
     }
 

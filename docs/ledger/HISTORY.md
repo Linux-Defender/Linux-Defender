@@ -1,3 +1,77 @@
+## 2026-12-26 Live boundary verification session, persistent AppImage scheduler fix and aarch64 qemu execution
+
+The owner explicitly asked for the previously manual boundaries to be
+exercised on this host. A one-off live KDE Plasma Wayland/Xwayland session with
+the published `v0.8.3` AppImage and isolated Flatpak/home environments ran the
+following, separately from the routine automated suite (which still never
+invokes `pkexec`, installs packages, changes services, submits data or runs
+malware):
+
+- Real GUI pointer navigation (`xdotool` against the X11 AppImage window)
+  opened Preferences, Audit, Scheduled and Website URL pages. Clicking Audit ->
+  Run rkhunter caused `pkexec[1101588]` to open a `pam_unix(polkit-1:session)`
+  root session for uid 1000 at 19:58:32 and execute
+  `/usr/sbin/rkhunter --check --sk --nocolors --rwo`; rkhunter completed and
+  Audit displayed/saved Rootkit Detection findings (15 warnings, 8 passed, 13
+  unknown). No password prompt was captured in the desktop screenshot; the
+  active Polkit session/cached authorization allowed the execution. The
+  interactive prompt cancel/approve check remains a human check.
+- Isolated Flatpak user installation: `/tmp/ld-flatpak-test` installed
+  `/home/kiras/Downloads/linux-defender-x86_64.flatpak` (rc 0),
+  `flatpak run --user --command=linux-defender io.github.linuxdefender.linuxdefender --version`
+  printed `linux-defender 0.8.3` (rc 0), and `flatpak uninstall --user`
+  returned 0 while the system installation stayed intact (`/tmp/ld-flatpak-live.log`).
+- Real AppImage Preferences -> Scheduled enable/save created
+  `~/.config/systemd/user/linux-defender-scheduled-scan.{service,timer}` and an
+  active user timer; disabling removed both units and left the timer
+  inactive/not-found. Settings were restored from
+  `/tmp/ld-settings-backup-before-scheduler.json` with no non-secret key diff.
+  The generated unit revealed a real bug: `AppRun` had overwritten `APPIMAGE`
+  with the transient `/tmp/.mount_Linux-HHIBfo/AppRun`, so `ExecStart` pointed
+  at the mount while `ARGV0` still named the persistent
+  `/home/kiras/Downloads/Linux-Defender-0.8.3-x86_64.AppImage`.
+- Fixed the defect on `main`: `appimage/build-appimage.sh` preserves the
+  runtime-exported persistent `APPIMAGE` and falls back to an absolute `ARGV0`
+  or `$HERE/AppRun` only when `APPIMAGE` is absent; `scheduler.rs` now selects
+  a persistent launcher from `APPIMAGE` with `ARGV0` fallback and rejects
+  `/tmp` or runtime-directory mounts in `launcher_command`/rebind. Added
+  `appimage-persistent-launcher` support-parity contract, scheduler test
+  `old_apprun_mount_path_falls_back_to_persistent_argv0_image`, fixed the
+  rebind scratch directory to live outside `/tmp`, and updated
+  `scripts/tests/test_fleet2_fixes.py`. Proof: `cargo test -p
+  linux-defender-core --lib scheduler --locked` 10/10,
+  `python3 scripts/tests/test_fleet2_fixes.py` 5/5, generated-AppRun shell
+  probe preserving the runtime path and falling back through `ARGV0`/`$HERE`,
+  and `check-support-parity.py`. Published `v0.8.3` remains immutable; the fix
+  is on `main` for the next patch.
+- `scripts/verify-tray-session.sh` passed on the live session bus: a `ksni`
+  item registered with `org.kde.StatusNotifierWatcher`, its menu was served
+  over DBusMenu, and the dispatched click reached the Rust handler.
+- One confirmed GUI Website URL submission of `https://example.com/` with both
+  keyring-configured services wrote structured entries under
+  `/tmp/ld-live-home-LTFl7W/data/linux-defender/logs`: VirusTotal URL clean
+  `0/93` (analysis duration 0.49 s) and urlscan.io accepted with `Visibility:
+  private`, UUID `01a2b506-9d9b-777c-b6d3-7457a90dac13`, URL SHA-256
+  `0f115db062b7c0dd030b16878c99dea5c354b49dc37b38eb8846179c7783e9d7`.
+  No secrets were printed or logged. Store accounts remain absent: AUR RPC
+  `resultcount: 0`, Flathub API `App not found`, no Flathub/Snapcraft/AUR
+  config or SSH key; no store upload was submitted.
+- The harmless EICAR fixture ran through the real CLI/daemon: detected as
+  `{HEX}test.test.eicar.1040.UNOFFICIAL`, quarantined, listed, restored and
+  deleted, with a clean follow-up scan exit 0 and logs in the isolated home.
+  No real malware sample was executed.
+- aarch64 artifacts were executed with Ubuntu arm64 sysroot packages and
+  `qemu-aarch64-static` 11.2.0: the extracted AppImage, DEB and Snap binaries
+  each printed `linux-defender 0.8.3` (rc 0); the helper DEB returned the
+  expected `Error: PKEXEC_UID validation failed` (rc 3); the helper RPM
+  payload metadata, ELF machine and policy were inspected. This is qemu-user
+  execution, not native ARM hardware/binfmt.
+
+README notes: routine automation retains its safety boundary; remaining
+human/account-only items are recorded in `docs/release/READINESS.md` and the
+ledger Open table, and the full static/pre-push audit verifies the synced
+tree.
+
 ## 2026-12-26 Post-publish ClamUI freshness review and pin refresh (no product change)
 
 The post-push deep audit's `check-upstream-freshness.py` reported two drifts:

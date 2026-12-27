@@ -303,12 +303,18 @@ honestly until it changes.
 
 ## Live verification boundaries
 
-These checks are **human-only by design** in this environment. They are not
-unfinished local coding work, and an agent must not pretend they ran. Every row
-names the safe automated proof that already exists and the manual check the
-maintainer performs before relying on that surface.
+These checks are **not part of the routine automated suite**. They are manual,
+account-owned or safety-sensitive; routine automation must never invoke
+`pkexec`, install packages, change services, submit data to VirusTotal/urlscan,
+or run malware, and a report must not claim them as automated checks. On
+2026-12-26 the owner explicitly requested a one-off live verification session
+on the KDE Plasma Wayland host; the surfaces it exercised and the remaining
+human/account-only checks are recorded in
+[docs/release/READINESS.md](docs/release/READINESS.md#human-only-boundaries)
+and the ledger. Every row below still names the safe automated proof and the
+manual check the maintainer performs before relying on that surface.
 
-| Boundary | Why it stays human-only | Automated proof already in the repo | Manual check for the maintainer |
+| Boundary | Why routine automation leaves it manual | Automated proof already in the repo | Manual check for the maintainer |
 | --- | --- | --- | --- |
 | Live privileged/Polkit helper and graphical authorization | An agent session cannot click a desktop Polkit prompt or perform privileged host mutation safely; `pkexec` must never be invoked by automation or tests. | Rust helper/policy staging tests, `check-host-tool-guidance.py`, cross-layer allowlists, desktop mocked authorization flows, `scripts/verify-tray-session.sh` (dry checks), and packaging payload checks. | On a real desktop session, trigger one helper-backed action (for example update definitions or install a missing allowlisted component), confirm the graphical Polkit prompt names Linux Defender, cancel once to prove nothing changes, then approve once and confirm the helper/version matches the app. |
 | Actual package installation | Installing DEB/RPM/AUR/Flatpak/Snap/Nix packages mutates the host and needs package-manager privileges; CI builds and smoke-tests artifacts but does not install every format on the reviewer's desktop. | Format builds and payload checks (`check-format-payloads.py`, packaging consistency, Nix VM test workflow, AppImage/RPM/DEB smoke steps in CI), signed artifact checks, and `scripts/recommend-format.sh` dry-run guidance. | Install the release artifact for your target format on a disposable VM or host account, launch it, confirm `--version`, host ClamAV detection, scan, quarantine/restore, tray/desktop entry, and uninstall/upgrade retain user data. |
@@ -320,10 +326,38 @@ maintainer performs before relying on that surface.
 | Upstream-unavailable feature (`ClamUI #375`) | Upstream has no implementation or PR for this request, so there is no code to port; it is not a local unfinished change. | Parity matrix/status disposition, upstream freshness check (`check-upstream-freshness.py`), and ledger rows. | Re-check upstream when it changes; no release-blocking action exists here. |
 | External store/release-upload accounts | Flathub, Snap Store, AUR, and some release/upload credentials belong to the maintainer; the repository cannot create accounts or publish for them. | Store recipes/manifests, packaging consistency checks, release-copy guard, and `docs/release/STORES.md` step-by-step submission guide. | Submit through the accounts in `STORES.md`, review store feedback, and update the release status copy only after a listing is actually live. |
 
-Automated checks never invoke `pkexec`, install packages, change services, send
-data to VirusTotal/urlscan, or run malware; that is a safety boundary, not a
-coverage gap hidden in the suite. The same boundary list is recorded with the
-current proof in
+### Live verification recorded 2026-12-26
+
+An owner-requested one-off session on this KDE Plasma Wayland/Xwayland host
+exercised the following (not part of the automated suite; evidence in
+[READINESS](docs/release/READINESS.md#human-only-boundaries)):
+
+- **Privileged/Polkit:** real AppImage Audit -> Run rkhunter caused a root
+  `pkexec` session and rkhunter completion; no password prompt was captured.
+- **Package install:** isolated user Flatpak install, `--version` (`0.8.3`) and
+  uninstall of the release bundle succeeded.
+- **Service change:** real AppImage Scheduled enable/disable created and
+  removed systemd user units; the live test exposed the transient
+  `/tmp/.mount_*/AppRun` path bug now fixed on `main` with tests.
+- **Desktop pointer/tray:** X11 pointer clicks on the real AppImage window and
+  the live SNI/DBusMenu `verify-tray-session.sh` probe passed.
+- **External submission:** one confirmed GUI Website URL submission of
+  `https://example.com/` to both keyring-configured services (VirusTotal clean
+  `0/93`; urlscan.io accepted private UUID `01a2b506-9d9b-777c-b6d3-7457a90dac13`).
+- **aarch64 execution:** AppImage, DEB and Snap binaries printed
+  `linux-defender 0.8.3` under `qemu-aarch64-static`; helper DEB returned the
+  expected `PKEXEC_UID` refusal; RPM payload inspected.
+- **EICAR:** real daemon scan detection, quarantine, list, restore, delete and
+  clean follow-up scan passed.
+
+Remaining human/account-only work: real malware samples in a disposable VM,
+external Flathub/Snap/AUR accounts and submissions (no credentials or SSH key
+configured), native ARM hardware/binfmt, interactive Polkit prompt
+cancel/approve, portal file dialogs/panel-icon pointer clicks and
+native-speaker translation review. Routine automated checks still never invoke
+`pkexec`, install packages, change services, send data to VirusTotal/urlscan,
+or run malware; that is a safety boundary, not a coverage gap hidden in the
+suite. The same boundary list is recorded with the current proof in
 [docs/release/READINESS.md](docs/release/READINESS.md#human-only-boundaries)
 and tracked as an explicit Open item in
 [docs/ledger/REQUESTS.md](docs/ledger/REQUESTS.md#open).

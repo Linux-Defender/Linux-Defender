@@ -46,12 +46,10 @@ class SubscriptionRouteTests(unittest.TestCase):
                 encoding="utf-8",
             )
             feed.FEED = site / "blog" / "rss.xml"
-            original_feed = feed.FEED
-            feed.FEED = site / "missing.xml"
-            try:
-                problems = feed.check_subscription_routes()
-            finally:
-                feed.FEED = original_feed
+            # A directory whose name ends in .html must be skipped, not read:
+            # temp trees can contain extracted docs with such directory names.
+            (site / "docs" / "not-a-page.html").mkdir(parents=True)
+            problems = feed.check_subscription_routes()
             self.assertTrue(any("docs/index.html" in p for p in problems), problems)
 
 

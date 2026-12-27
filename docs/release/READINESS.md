@@ -6,6 +6,82 @@ Date: 2026-12-26. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-26, for the next model)
 
+### Update 2026-12-26 (live boundary verification session and persistent AppImage scheduler fix)
+
+- The owner explicitly requested a one-off live verification session on this
+  KDE Plasma Wayland/Xwayland host to exercise the previously manual
+  boundaries. This was a live desktop session, not an automated check; the
+  routine suite still never invokes `pkexec`, installs packages, changes
+  services, submits data, or runs malware.
+- **Privileged/Polkit action:** clicking Audit -> Run rkhunter in the real
+  v0.8.3 AppImage caused `pkexec` to execute
+  `/usr/sbin/rkhunter --check --sk --nocolors --rwo` as root (journal
+  `pkexec[1101588]: pam_unix(polkit-1:session): session opened for user
+  root(uid=0) by (uid=1000)` at 19:58:32). rkhunter completed; Audit rendered
+  and saved its Rootkit Detection findings (15 warnings, 8 passed, 13
+  unknown). No password prompt was captured in the desktop screenshot; the
+  active Polkit session/cached authorization allowed the action. Interactive
+  prompt cancel/approve remains a human check.
+- **Real package install:** in an isolated user Flatpak environment
+  (`/tmp/ld-flatpak-test`) `flatpak install --user ... linux-defender-x86_64.flatpak`
+  returned 0, `flatpak run --user --command=linux-defender ... --version`
+  printed `linux-defender 0.8.3` (rc 0), and `flatpak uninstall --user`
+  returned 0 while leaving the system installation untouched
+  (`/tmp/ld-flatpak-live.log`).
+- **Service change and AppImage fix:** in the real v0.8.3 AppImage,
+  Preferences -> Scheduled enabled/saved created an active user timer and
+  units; disabling/removing the schedule left
+  `linux-defender-scheduled-scan.timer` inactive/not-found and settings were
+  restored from the pre-test backup. The generated unit exposed a real defect:
+  AppRun overwrote `APPIMAGE` with the transient `/tmp/.mount_*/AppRun`, so
+  ExecStart pointed at the mount. Fixed on `main`:
+  `appimage/build-appimage.sh` preserves the runtime `APPIMAGE` (falling back
+  to an absolute `ARGV0` or the AppRun only when absent), and
+  `crates/linux-defender-core/src/scheduler.rs` resolves a persistent
+  APPIMAGE/ARGV0 candidate, rejects `/tmp`/runtime-dir mounts, and never binds
+  a stale transient path. Guarded by scheduler unit tests (10/10), the
+  `appimage-persistent-launcher` support-parity contract,
+  `scripts/tests/test_fleet2_fixes.py` (5/5), and a shell probe of the
+  generated AppRun preserving/falling back correctly. The published immutable
+  v0.8.3 binary still contains the old behavior; the fix is on `main` for the
+  next patch.
+- **Desktop pointer/tray:** xdotool pointer clicks on the real AppImage X11
+  window exercised Preferences, Audit, Scheduled and Website URL pages;
+  `scripts/verify-tray-session.sh` passed against the live KDE session bus
+  (SNI registration, DBusMenu tree, click delivered to Rust). Portal file
+  dialogs and pointer clicks on the panel/tray icon itself remain manual.
+- **External submission:** one confirmed GUI Website URL submission of
+  `https://example.com/` with both keyring-configured services wrote
+  structured logs under `/tmp/ld-live-home-LTFl7W/data/linux-defender/logs`:
+  VirusTotal URL clean `0/93` and urlscan.io accepted with `Visibility:
+  private`, UUID `01a2b506-9d9b-777c-b6d3-7457a90dac13`, URL SHA-256
+  `0f115db062b7c0dd030b16878c99dea5c354b49dc37b38eb8846179c7783e9d7`.
+  No secrets were printed or logged. Real store uploads were not submitted
+  because no Flathub/Snap/AUR account or SSH key is configured; AUR RPC
+  `resultcount: 0` and Flathub API `App not found` confirm no listing exists.
+- **EICAR/real-malware boundary:** the harmless EICAR fixture was scanned by
+  the real CLI/daemon, detected as `{HEX}test.test.eicar.1040.UNOFFICIAL`,
+  quarantined, listed, restored and deleted, with a clean follow-up scan exit
+  0 and logs under `/tmp/ld-live-home-LTFl7W/data/linux-defender/logs`. No
+  real malware sample was executed; that stays a human-only disposable-VM
+  check.
+- **aarch64 execution:** with Ubuntu arm64 sysroot and
+  `qemu-aarch64-static` 11.2.0, the extracted aarch64 AppImage, DEB and Snap
+  binaries all printed `linux-defender 0.8.3` (rc 0); the helper DEB returned
+  the expected `Error: PKEXEC_UID validation failed` (rc 3); the helper RPM
+  payload metadata/ELF/policy was inspected. This is qemu-user execution, not
+  native ARM hardware or ARM kernel/binfmt integration.
+- **Still human/account-only:** external store submissions (Flathub PR
+  validation/review, Snapcraft upload with store account, AUR SSH push), real
+  malware samples in an isolated VM, native ARM hardware, interactive Polkit
+  prompt cancel/approve, portal dialogs and panel-tray pointer clicks, and
+  native-speaker translation review. `v0.8.1` remains immutable at
+  `4a78a388...`; `v0.8.3` remains the latest published release.
+- Local proof: `cargo fmt --check`, scheduler lib tests 10/10,
+  `python3 scripts/tests/test_fleet2_fixes.py` 5/5,
+  `python3 scripts/check-support-parity.py`, generated-AppRun shell probe,
+  and the full static/pre-push deep audit after syncing this record.
+
 ### Update 2026-12-26 (Post-publish ClamUI freshness review — no product change)
 
 - The post-push `deep-audit.sh --no-report` failed only at
@@ -2088,19 +2164,24 @@ Local verification includes fmt, workspace tests, clippy `-D warnings`, desktop/
 
 The canonical boundary checklist, the exact maintainer checks, and the safe
 automated substitute for each row live in
-[RELEASING.md](../../RELEASING.md#live-verification-boundaries). No live
-privileged/Polkit action, package installation, service change, desktop
-pointer/tray/portal interaction, live VirusTotal/urlscan submission, real
-malware sample, or external store/upload was performed by automation; the
-dated evidence below records what the automated substitutes proved.
+[RELEASING.md](../../RELEASING.md#live-verification-boundaries). Routine
+automated checks still never perform a live privileged/Polkit action, package
+installation, service change, desktop pointer/tray/portal interaction, live
+VirusTotal/urlscan submission, real malware sample, or external store/upload.
+The owner-requested one-off live session on 2026-12-26 exercised the surfaces
+recorded in the update at the top of this file; the remaining human/account
+checks are listed there and below.
 
-- No `pkexec` and no real VirusTotal/urlscan submissions were performed.
+- Routine automated checks do not invoke `pkexec` or submit to
+  VirusTotal/urlscan; the 2026-12-26 owner-requested live session used the real
+  app GUI for the rkhunter Polkit action and one `https://example.com/` URL
+  submission to both configured services.
 - Release publishing is the maintainer's decision, not automation's. On 2026-12-06 the maintainer's standing direction covered the in-session fix release, so `v0.7.3` was tagged and published after the AppImage signature and checksums verified; without that direction `scripts/check-push-ref.py` still refuses the tag unless `ALLOW_RELEASE_TAG` names it.
-- Real WebKit clicks on Wayland cannot be driven from this automation context; the close dialog was verified with window-targeted input in a real X11 window via `scripts/test-close-dialog.sh`.
-- Tray behaviour is proven in two halves. The menu model and event mapping are unit-tested in `desktop/src-tauri/src/tray.rs` against idle/busy states, every menu action, the profile submenu, and every scan/update verdict (21 tests). `scripts/verify-tray-session.sh` then proves the live half on a desktop: a `ksni` item registers with the real `org.kde.StatusNotifierWatcher`, its menu is served over DBusMenu, and a dispatched click reaches the Rust handler — run end to end on this KDE session. Only the pointer-driven click on the panel icon and the host application's own rendering stay with the user.
-- The installed-package helper trust chain is proven up to authorization: `ld_helper_probe` reports the canonical helper as root-owned and executable with the policy installed on this host, `policy_staged` proves the packaged policy declares the shipped action id, and `policy_gate` proves that action requires `auth_admin` for every session class. The interactive polkit prompt is the one step the project's rules keep with the user.
+- Real WebKit clicks on Wayland cannot be driven from this automation context; the close dialog was verified with window-targeted input in a real X11 window via `scripts/test-close-dialog.sh`, and the 2026-12-26 live session used X11 pointer clicks on the real AppImage window for Preferences/Audit/Scheduled/URL pages.
+- Tray behaviour is proven in two halves. The menu model and event mapping are unit-tested in `desktop/src-tauri/src/tray.rs` against idle/busy states, every menu action, the profile submenu, and every scan/update verdict (21 tests). `scripts/verify-tray-session.sh` then proves the live half on a desktop: a `ksni` item registers with the real `org.kde.StatusNotifierWatcher`, its menu is served over DBusMenu, and a dispatched click reaches the Rust handler — run end to end on this KDE session on 2026-12-26. Only the pointer-driven click on the panel icon and the host application's own rendering stay with the user.
+- The installed-package helper trust chain is proven up to authorization free of a captured prompt: `ld_helper_probe` reports the canonical helper as root-owned and executable with the policy installed on this host, `policy_staged` proves the packaged policy declares the shipped action id, and `policy_gate` proves that action requires `auth_admin` for every session class. The 2026-12-26 live Audit rkhunter click exercised the real `pkexec` root session; the interactive prompt cancel/approve check stays with the user because no prompt was captured.
 - MCP tools are exercised over the real protocol (stdio `initialize`/`tools/list`/`tools/call`) rather than by reading code: `ai/mcp/linux-defender-assist/scripts/probe.ts` calls all nine tools with no extra dependency and passes, and `ld_translation_candidates` accepts every code in `po/LINGUAS`, including `sv`.
-- Live VirusTotal and urlscan answers cannot be proven without sending real hashes and URLs, which this project refuses on principle; the online integration is proven up to the request it would send (`ld_online_preflight`), and no data is submitted.
+- Live VirusTotal and urlscan answers are proven without routine automated submissions: `ld_online_preflight` checks the request shape, and the 2026-12-26 owner-requested GUI session submitted one harmless `https://example.com/` URL to both configured services with structured logs (VirusTotal clean `0/93`; urlscan.io accepted private UUID `01a2b506-9d9b-777c-b6d3-7457a90dac13`). Routine automation still submits nothing.
 - Translator wording is a review by native speakers, so it stays with humans; what automation owns is that no catalog drifts unnoticed (`po/LINGUAS`-derived guards, `TRANSLATION-REVIEW.md`, the MCP review tools with per-locale output) and that the review report has no unreviewed long English strings left.
 
 ## Explicitly dispositioned upstream and manual work

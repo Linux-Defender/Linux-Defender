@@ -28,7 +28,7 @@ def check_subscription_routes() -> list[str]:
     """
     site = FEED.parent.parent
     problems: list[str] = []
-    pages = sorted(site.rglob("*.html"))
+    pages = sorted(page for page in site.rglob("*.html") if page.is_file())
     if not pages:
         return problems
     raw = BASE + "/blog/rss.xml"
