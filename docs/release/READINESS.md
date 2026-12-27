@@ -6,6 +6,89 @@ Date: 2026-12-26. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-26, for the next model)
 
+### Update 2026-12-26 (0.8.4 release preparation and Flathub-compliant app ID rename — no tag created)
+
+- Prepared **0.8.4** on top of the immutable signed `v0.8.3` release (`v0.8.3`
+  tag object `a3a313206f93c5d6dfd3616954c28473a91d8f5a` peeled to commit
+  `3eba17ab98df95d568d04d497a39afdf28e9c62a`) without creating a tag, publishing
+  a release, uploading to a store, or modifying `v0.8.3`; `v0.8.3` remains the
+  latest published release until the maintainer says the word and signs
+  `v0.8.4`.
+- The owner chose Flathub and approved the app ID rename to
+  `io.github.linux_defender.linux-defender` because the retired
+  `io.github.linuxdefender.linuxdefender` ID does not map to this GitHub
+  repository. Rename commit
+  [`de8e22e6`](https://github.com/Linux-Defender/Linux-Defender/commit/de8e22e642564f180aeb5947a404e412b8409c94)
+  moved 24 tracked asset/manifest/icon paths (`git mv`) and updated every live
+  app, package, Polkit policy/action, integration, script, doc and site surface;
+  legacy `clamui` aliases, the protocol-v4 staging directory,
+  `/usr/bin/linux-defender-apply-preferences` and native
+  `~/.config/linux-defender` / `~/.local/share/linux-defender` data are
+  unchanged. The old Flatpak sandbox path
+  `~/.var/app/io.github.linuxdefender.linuxdefender` cannot be seen from the
+  new sandbox, so migration guidance tells users to copy `config/` and `data/`
+  into `~/.var/app/io.github.linux_defender.linux-defender/` before launch.
+  Both Flatpak manifests install the required
+  `/app/share/licenses/io.github.linux_defender.linux-defender/LICENSE`.
+- Bumped every live version surface to 0.8.4: `Cargo.toml`,
+  `desktop/src-tauri/Cargo.toml`, `Cargo.lock`, `fuzz/Cargo.lock`,
+  `desktop/src-tauri/tauri.conf.json`, `desktop/package.json`,
+  `ai/mcp/linux-defender-assist/package.json`,
+  `ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json`, website
+  `latest-release.ts` and `Base.astro`, and both AUR `PKGBUILD` files with
+  regenerated `.SRCINFO` files. AUR keeps `pkgver=0.8.4` with the source
+  commit/checksum still pinned to immutable `v0.8.3` until the post-release
+  `scripts/pin-aur-release.py v0.8.4` step. Added
+  `docs/release/NOTES-0.8.4.md`, rewrote `RELEASE_NOTES.md` and
+  `flathub/RELEASE_NOTES.md`, prepended the 0.8.4 AppStream entry, closed
+  `[0.8.4] - 2026-12-26` in `CHANGELOG.md` under an empty `[Unreleased]`, added
+  the local SVG cover `website/src/assets/blog/linux-defender-0-8-4.svg` and
+  template-compliant featured post
+  `website/src/content/docs/blog/2026-12-26-linux-defender-0-8-4.md`, and
+  listed the post first on the release-notes page.
+- Synced current README/SECURITY/docs/website guides and MDX mirrors to 0.8.4
+  while retaining historical 0.8.3/0.8.2/0.8.1/0.8.0 records; added Flatpak
+  sandbox-copy migration guidance to install/download/FAQ guides and their MDX
+  mirrors; updated the policy action wording to the new ID; retained the
+  0.8.3 live-verification evidence and honest boundaries. Updated
+  `docs/release/STORES.md` with the official human-owned `new-pr` Flathub flow
+  (fork, `new-pr` branch, manifest plus `cargo-sources.json` and
+  `bun-sources.json` at fork root, PR against `new-pr`, title
+  `Add io.github.linux_defender.linux-defender`, disclose AI assistance, review
+  and policy prohibition on AI-agent submission automation/comments/review
+  requests). The staged mirror at
+  `/home/kiras/Downloads/linux-defender-store-submissions/flathub/` is not an
+  upload and still needs syncing after the release; no Flathub PR was opened
+  by automation and the human maintainer owns the submission.
+- Updated `scripts/check-repo-consistency.py` (`LEGACY_APP_ID_ALLOWED_FILES` for
+  active migration explanations plus the Flathub GitHub mapping pin),
+  `scripts/check-stale-phrases.py` current-release guidance, release-blog
+  template/index records and website axe/Lighthouse targets. Regenerated POT
+  with the 0.8.4 header (2,136 messages, Japanese draft 1,402/2,136) and all
+  catalogs, `po/TRANSLATION-REVIEW.md` and `docs/DOC-MAP.md` (236 documents).
+- Proof on the preparation tree before commit: `cargo fmt --check --all`,
+  `cargo clippy --workspace --all-targets --locked -- -D warnings` and
+  `cargo test --workspace --locked` passed (core library 410 passed, 1 ignored;
+  all workspace crates/suites green); desktop typecheck/build and 217 Bun tests
+  passed (751 expects, 43 files); 75 desktop Playwright flows passed through
+  Bun's `node:test` compatibility with a 120 s timeout; desktop axe passed 56
+  page runs; website check/build passed (54 pages) with built-link validation,
+  website axe passed 34 page runs, and 4-URL Lighthouse assertions passed with
+  Playwright Chromium `CHROME_PATH`; targeted guards passed (repo consistency
+  14, release-copy 8, root-release-docs 17, stale-phrases 4, MDX reference 3,
+  update-all 5), `appstreamcli validate --no-net` succeeded, translation
+  catalogs validated at 2,136 messages with Japanese draft 1,402/2,136,
+  translation-review `--check`, update-pot `--check` and doc-map `--check`
+  clean; headless CLI reported `linux-defender 0.8.4` with `status`, `history`,
+  `yara status` and an isolated EICAR scan (exit 1, detected
+  `{HEX}test.test.eicar.1040.UNOFFICIAL`). Full `check-all.sh`,
+  `audit-consistency.sh`, push, post-push workflows,
+  `release-readiness.py --check-ci` and deep audit are recorded after the
+  release-prep commit; no `v0.8.4` tag or release exists yet.
+- Boundary unchanged: no live privileged/Polkit action, real package install,
+  service change, desktop pointer/tray click, external submission, store upload
+  or real malware sample was run.
+
 ### Update 2026-12-26 (live boundary verification session and persistent AppImage scheduler fix)
 
 - The owner explicitly requested a one-off live verification session on this

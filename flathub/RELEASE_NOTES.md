@@ -1,16 +1,18 @@
-# Linux Defender 0.8.3 release description
+# Linux Defender 0.8.4 release description
 
 ![Linux Defender icon](https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/main/icons/io.github.linux_defender.linux-defender.png)
 
 <p align="center">
-  <strong>Linux Defender 0.8.3 is released for the Linux desktop security scanner.</strong><br>
+  <strong>Linux Defender 0.8.4 is released for the Linux desktop security scanner.</strong><br>
   Host ClamAV, quarantine, and a native GTK experience in one sandboxed app.
 </p>
 
-This scan-progress hotfix makes progress cumulative and monotonic across multiple targets and daemon shards, aligns native and Flatpak directory counts with ClamAV's default 15-level recursion, and replaces the snapping native progress control with a smooth, accessible custom bar in native, AppImage and Flatpak builds. Linux Defender 0.8.3 keeps the same host-ClamAV boundary and the full 20-asset release set, including x86_64/aarch64 AppImages, Flatpak bundles and classic amd64/arm64 Snap packages alongside the DEB, RPM helper, SBOM and checksum assets. Flatpak continues to install `flatpak run` launchers for Nemo, Nautilus, Dolphin and Thunar.
+This release moves Linux Defender to the Flathub-compliant `io.github.linux_defender.linux-defender` application ID, matching the GitHub repository under Flathub's code-hosting rule. It also fixes AppImage scheduled scans so generated systemd user units keep the persistent image path instead of a transient mount, and records a live boundary verification session across the real app, Flatpak and qemu-user aarch64 binaries. Linux Defender 0.8.4 keeps the same host-ClamAV boundary and the full 20-asset release set, including x86_64/aarch64 AppImages, Flatpak bundles and classic amd64/arm64 Snap packages alongside the DEB, RPM helper, SBOM and checksum assets. Flatpak continues to install `flatpak run` launchers for Nemo, Nautilus, Dolphin and Thunar, and both manifests install the license under `/app/share/licenses/io.github.linux_defender.linux-defender/LICENSE`.
+
+**Upgrading from the earlier Flatpak bundle:** releases through 0.8.3 used the sandbox `~/.var/app/io.github.linuxdefender.linuxdefender`. Flatpak sandboxes cannot read each other's data, so after installing this release copy the old `config/` and `data/` directories into `~/.var/app/io.github.linux_defender.linux-defender/` on the host before launching, or re-enter settings. Native settings and data under `~/.config/linux-defender` and `~/.local/share/linux-defender` are unaffected. Upgrading the host helper replaces the old Polkit policy with `io.github.linux_defender.linux-defender.policy`.
 
 For current releases, Flatpak and AppImage release assets do not include a separately packaged privileged helper. Protected host ClamAV settings need the version- and architecture-matched helper with explicit graphical Polkit authorization; Flatpak stays sandboxed and can install that signed helper package only through an explicit authorized host action on supported Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Every other feature works without the helper, and nothing installs or starts when the app opens or exits.
 
 Release automation does not run live privileged/Polkit actions, install packages, change host services, click desktop pointer/tray UI, submit externally, upload to stores, or run real malware samples; those remain documented manual verification steps.
 
-This description is prepared for store review. The `v0.8.3` GitHub release is published; a Flathub listing would be created only by a maintainer's reviewed submission, and none is currently published.
+This description is prepared for store review. The `v0.8.4` GitHub release is published; a Flathub listing would be created only by a maintainer's reviewed human submission, and none is currently published.

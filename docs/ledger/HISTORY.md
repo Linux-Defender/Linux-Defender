@@ -1,3 +1,50 @@
+## 2026-12-26 0.8.4 release preparation after Flathub app ID rename (no tag or publication)
+
+The owner chose Flathub and approved the app ID rename to
+`io.github.linux_defender.linux-defender` before the next release. Rename
+commit `de8e22e642564f180aeb5947a404e412b8409c94` moved 24 tracked
+asset/manifest/icon paths and updated all live identity surfaces; compatibility
+boundaries (`clamui` aliases, protocol-v4 staging, helper binary path, native
+user data) and historical records remain accurate. Prepared 0.8.4 on top of the
+immutable signed `v0.8.3` release (`a3a31320` / `3eba17ab`) without creating a
+tag, publishing a release, uploading to a store, or moving `v0.8.3`. Bumped
+`Cargo.toml`, `desktop/src-tauri/Cargo.toml`, `Cargo.lock`, `fuzz/Cargo.lock`,
+`desktop/src-tauri/tauri.conf.json`, `desktop/package.json`, MCP assist package,
+enforcement plugin, website `latest-release.ts`/`Base.astro`, and both AUR
+`PKGBUILD` files with regenerated `.SRCINFO` files. Added the 0.8.4 release
+notes, Flatpak notes, `docs/release/NOTES-0.8.4.md` draft, AppStream 0.8.4
+entry, closed `[0.8.4] - 2026-12-26` changelog with empty `[Unreleased]`, local
+SVG cover and template-compliant featured post
+`website/src/content/docs/blog/2026-12-26-linux-defender-0-8-4.md` listed first
+on the release-notes page. Synced README/SECURITY/docs/website guides and MDX
+mirrors to 0.8.4 with Flatpak sandbox-copy migration guidance, kept historical
+0.8.3 and earlier records intact, updated Flathub human-owner process guidance
+in `STORES.md` (no submission automation; staged mirror is not an upload), and
+kept AUR source commit/checksum at immutable `v0.8.3` until post-release
+`pin-aur-release.py v0.8.4`. Updated repo-consistency legacy-ID allowlist and
+Flathub mapping pin, stale-phrase guidance, release-blog/index/template records,
+axe/Lighthouse targets, and regenerated POT/catalogs (2,136 messages, Japanese
+draft 1,402/2,136), translation review and doc map (236 documents).
+
+Proof on 2026-12-26 before commit: `cargo fmt --check --all`, clippy
+`-D warnings` and `cargo test --workspace --locked` passed (core library 410
+passed, 1 ignored; all suites green); desktop typecheck/build and 217 Bun tests
+(751 expects/43 files); 75 desktop Playwright flows through Bun's `node:test`
+compatibility with a 120 s timeout; desktop axe 56 page runs; website
+check/build (54 pages) and built-link validation; website axe 34 page runs and
+4-URL Lighthouse assertions with Playwright Chromium `CHROME_PATH`; targeted
+guards (repo consistency 14, release-copy 8, root-release-docs 17,
+stale-phrases 4, MDX reference 3, update-all 5); `appstreamcli validate
+--no-net`; translation checks and pot/review/doc-map `--check`; headless CLI
+`linux-defender 0.8.4` with `status`, `history`, `yara status` and an isolated
+EICAR scan (exit 1, detected `{HEX}test.test.eicar.1040.UNOFFICIAL`). Full
+`check-all.sh`, `audit-consistency.sh`, deep audit, push, post-push workflows
+and `release-readiness.py --check-ci` are recorded after the release-prep
+commit; no `v0.8.4` tag or release exists yet. Boundary unchanged: no live
+privileged/Polkit action, package install, service change, desktop
+pointer/tray click, external submission, store upload or real malware sample
+was run.
+
 ## 2026-12-26 Flathub-compliant app ID rename before 0.8.4
 
 The owner chose the Flathub submission path and approved renaming the app ID

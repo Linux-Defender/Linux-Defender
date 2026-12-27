@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-26 06:42-0500\n"
+"POT-Creation-Date: 2026-12-26 23:33-0500\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: WhiteRaven777 <WhiteRaven777@users.noreply.github.com>\n"
 "Language-Team: Japanese\n"
@@ -2082,43 +2082,43 @@ msgstr ""
 "ソケット一覧を取得できません。システムのソケットツールがインストール済みか確"
 "認し、再試行してください。"
 
-#: crates/linux-defender-core/src/platform.rs:732
+#: crates/linux-defender-core/src/platform.rs:733
 msgid "Unknown"
 msgstr "不明"
 
-#: crates/linux-defender-core/src/platform.rs:754
+#: crates/linux-defender-core/src/platform.rs:755
 msgid "Rust compiler unavailable at runtime"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:824
+#: crates/linux-defender-core/src/platform.rs:825
 msgid "Invalid integration destination: {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:828
+#: crates/linux-defender-core/src/platform.rs:829
 msgid "Integration destination escapes {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:832
+#: crates/linux-defender-core/src/platform.rs:833
 msgid "Integration destination contains a symlink: {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:849
+#: crates/linux-defender-core/src/platform.rs:850
 msgid "Failed to create {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:852
+#: crates/linux-defender-core/src/platform.rs:853
 msgid "Failed to write {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:855
+#: crates/linux-defender-core/src/platform.rs:856
 msgid "Failed to inspect {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:858
+#: crates/linux-defender-core/src/platform.rs:859
 msgid "Failed to set permissions on {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:861
+#: crates/linux-defender-core/src/platform.rs:862
 msgid "Failed to remove {path}: {error}"
 msgstr ""
 
@@ -2405,12 +2405,12 @@ msgstr[0] ""
 msgid "The AppImage for scheduled scans is missing or cannot be executed."
 msgstr "スケジュールスキャン用の AppImage が見つからないか、実行できません。"
 
-#: crates/linux-defender-core/src/scheduler.rs:1288
+#: crates/linux-defender-core/src/scheduler.rs:1304
 msgid "Scheduled scan cancelled"
 msgstr "スケジュールスキャンをキャンセルしました"
 
 #. Translators: Keep `linux-defender-scheduled-scan`, flags, `PATH`, and command syntax unchanged; translate the `Usage:` label.
-#: crates/linux-defender-core/src/scheduler.rs:1307
+#: crates/linux-defender-core/src/scheduler.rs:1323
 msgid ""
 "Usage: linux-defender-scheduled-scan [--skip-on-battery] [--auto-quarantine] "
 "[--target PATH] [--dry-run] [--verbose|-v]"
@@ -2419,58 +2419,58 @@ msgstr ""
 "quarantine] [--target PATH] [--dry-run] [--verbose|-v]"
 
 #. Translators: The ellipsis indicates that the scheduled scan is starting.
-#: crates/linux-defender-core/src/scheduler.rs:1348
+#: crates/linux-defender-core/src/scheduler.rs:1364
 msgid "Linux Defender scheduled scan starting…"
 msgstr "Linux Defender のスケジュールスキャンを開始中…"
 
-#: crates/linux-defender-core/src/scheduler.rs:1357
+#: crates/linux-defender-core/src/scheduler.rs:1373
 msgid "Scheduled scan skipped (on battery power)"
 msgstr "バッテリー駆動のためスケジュールスキャンをスキップしました"
 
-#: crates/linux-defender-core/src/scheduler.rs:1374
+#: crates/linux-defender-core/src/scheduler.rs:1390
 msgid "Warning: Target does not exist: {target}"
 msgstr "警告: 対象が存在しません: {target}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1386
+#: crates/linux-defender-core/src/scheduler.rs:1402
 msgid "Error: No valid scan targets found"
 msgstr "エラー: 有効なスキャン対象がありません"
 
 #. Translators: The em dash separates the dry-run state from its consequence.
-#: crates/linux-defender-core/src/scheduler.rs:1390
+#: crates/linux-defender-core/src/scheduler.rs:1406
 msgid "Dry run mode — scan not executed"
 msgstr "試行モード — スキャンは実行していません"
 
-#: crates/linux-defender-core/src/scheduler.rs:1398
+#: crates/linux-defender-core/src/scheduler.rs:1414
 msgid "  Skip on battery: {value}"
 msgstr "  バッテリー駆動時はスキップ: {value}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1403
+#: crates/linux-defender-core/src/scheduler.rs:1419
 msgid "  Auto quarantine: {value}"
 msgstr "  自動隔離: {value}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1411
+#: crates/linux-defender-core/src/scheduler.rs:1427
 msgid "  {count} target: {targets:?}"
 msgid_plural "  {count} targets: {targets:?}"
 msgstr[0] "  対象 {count} 件: {targets:?}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1435
+#: crates/linux-defender-core/src/scheduler.rs:1451
 msgid "Scheduled scan failed: ClamAV not available"
 msgstr "スケジュールスキャン失敗: ClamAV を利用できません"
 
 #. Translators: The em dash separates the unavailable component from `{error}`; preserve the raw diagnostic placeholder.
-#: crates/linux-defender-core/src/scheduler.rs:1445
+#: crates/linux-defender-core/src/scheduler.rs:1461
 msgid "Error: ClamAV not available — {error}"
 msgstr "エラー: ClamAV を利用できません — {error}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1454
+#: crates/linux-defender-core/src/scheduler.rs:1470
 msgid "Scheduled Scan Failed"
 msgstr "スケジュールスキャン失敗"
 
-#: crates/linux-defender-core/src/scheduler.rs:1455
+#: crates/linux-defender-core/src/scheduler.rs:1471
 msgid "ClamAV is not available. Please install ClamAV."
 msgstr "ClamAV を利用できません。インストールしてください。"
 
-#: crates/linux-defender-core/src/scheduler.rs:1531
+#: crates/linux-defender-core/src/scheduler.rs:1547
 msgid "Scheduled scan found {infected} threat, {quarantined} quarantined"
 msgid_plural ""
 "Scheduled scan found {infected} threats, {quarantined} quarantined"
@@ -2478,68 +2478,68 @@ msgstr[0] ""
 "スケジュールスキャンで脅威を {infected} 件検出し、{quarantined} 件隔離しまし"
 "た"
 
-#: crates/linux-defender-core/src/scheduler.rs:1542
+#: crates/linux-defender-core/src/scheduler.rs:1558
 msgid "Scheduled scan found {count} threat"
 msgid_plural "Scheduled scan found {count} threats"
 msgstr[0] "スケジュールスキャンで脅威を {count} 件検出しました"
 
-#: crates/linux-defender-core/src/scheduler.rs:1551
+#: crates/linux-defender-core/src/scheduler.rs:1567
 msgid "Scheduled scan completed with errors"
 msgstr "スケジュールスキャン完了（エラーあり）"
 
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/scheduler.rs:1554
+#: crates/linux-defender-core/src/scheduler.rs:1570
 msgid "Scheduled scan completed — {count} file scanned, no threats"
 msgid_plural "Scheduled scan completed — {count} files scanned, no threats"
 msgstr[0] "スケジュールスキャン完了 — {count} ファイルをスキャン、脅威なし"
 
-#: crates/linux-defender-core/src/scheduler.rs:1569
+#: crates/linux-defender-core/src/scheduler.rs:1585
 msgid "Scan Duration: {duration:.1f} seconds"
 msgstr "スキャン時間: {duration:.1f} 秒"
 
-#: crates/linux-defender-core/src/scheduler.rs:1571
+#: crates/linux-defender-core/src/scheduler.rs:1587
 msgid "Files Scanned: {count}"
 msgstr "スキャン済みファイル: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1572
+#: crates/linux-defender-core/src/scheduler.rs:1588
 msgid "Threats Found: {count}"
 msgstr "検出した脅威: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1573
+#: crates/linux-defender-core/src/scheduler.rs:1589
 msgid "Targets: {targets}"
 msgstr "対象: {targets}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1577
+#: crates/linux-defender-core/src/scheduler.rs:1593
 msgid "Quarantined: {count}"
 msgstr "隔離済み: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1582
+#: crates/linux-defender-core/src/scheduler.rs:1598
 msgid "Quarantine Failed: {count}"
 msgstr "隔離失敗: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1610
+#: crates/linux-defender-core/src/scheduler.rs:1626
 msgid "Scheduled Scan: Threats Detected!"
 msgstr "スケジュールスキャンで脅威を検出"
 
-#: crates/linux-defender-core/src/scheduler.rs:1616
+#: crates/linux-defender-core/src/scheduler.rs:1632
 msgid "Scheduled Scan Completed"
 msgstr "スケジュールスキャンが完了しました"
 
-#: crates/linux-defender-core/src/scheduler.rs:1617
+#: crates/linux-defender-core/src/scheduler.rs:1633
 msgid "Scan completed with some errors. Check logs for details."
 msgstr "スキャン中にエラーが発生しました。詳細はログを確認してください。"
 
-#: crates/linux-defender-core/src/scheduler.rs:1625
+#: crates/linux-defender-core/src/scheduler.rs:1641
 msgid "Scheduled Scan Complete"
 msgstr "スケジュールスキャン完了"
 
-#: crates/linux-defender-core/src/scheduler.rs:1638
+#: crates/linux-defender-core/src/scheduler.rs:1654
 msgid "Failed to quarantine: {count} file"
 msgid_plural "Failed to quarantine: {count} files"
 msgstr[0] "隔離失敗: {count} ファイル"
 
-#: crates/linux-defender-core/src/scheduler.rs:1664
+#: crates/linux-defender-core/src/scheduler.rs:1680
 msgid ""
 "Battery level: {percent:.0f}%\n"
 "Scan skipped due to battery-aware settings."
@@ -2547,15 +2547,15 @@ msgstr ""
 "バッテリー残量: {percent:.0f}%\n"
 "バッテリー設定に従いスキャンをスキップしました。"
 
-#: crates/linux-defender-core/src/scheduler.rs:1669
+#: crates/linux-defender-core/src/scheduler.rs:1685
 msgid "Scan skipped due to battery-aware settings."
 msgstr "バッテリー設定に従いスキャンをスキップしました。"
 
-#: crates/linux-defender-core/src/scheduler.rs:1675
+#: crates/linux-defender-core/src/scheduler.rs:1691
 msgid "Skipping scan: running on battery power ({percent:.0f}%)"
 msgstr "バッテリー駆動のためスキャンをスキップします（残量 {percent:.0f}%）"
 
-#: crates/linux-defender-core/src/scheduler.rs:1680
+#: crates/linux-defender-core/src/scheduler.rs:1696
 msgid "Skipping scan: running on battery power"
 msgstr "バッテリー駆動のためスキャンをスキップします"
 

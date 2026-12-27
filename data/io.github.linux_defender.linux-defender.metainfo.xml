@@ -121,6 +121,17 @@
     </keywords>
 
     <releases>
+        <release version="0.8.4" date="2026-12-26">
+            <description>
+                <p>Linux Defender 0.8.4 moves the app to the Flathub-compliant <code>io.github.linux_defender.linux-defender</code> application ID, fixes AppImage scheduled scans to use the persistent image path instead of a transient mount, and keeps the host-ClamAV boundary and 20-asset release set intact.</p>
+                <ul>
+                    <li>The app ID, Polkit action and icon, integrations, packaging, docs and website now use the Flathub GitHub-mapped <code>io.github.linux_defender.linux-defender</code> identity, with Flatpak sandbox data migration guidance and license installation under the Flathub license directory.</li>
+                    <li>AppImage scheduled scans preserve the persistent <code>APPIMAGE</code> path and reject transient <code>/tmp</code> runtime mounts, so generated systemd user units keep working after the mount disappears.</li>
+                    <li>The release was validated with a live boundary session covering pointer navigation, a real Polkit/rkhunter action, Flatpak user install, scheduled user units, URL submission, tray SNI click, EICAR and qemu-user aarch64 execution.</li>
+                    <li>Both Flatpak manifests stay in parity and the release keeps signed DEB/RPM/AppImage assets, x86_64/aarch64 Flatpak bundles, classic Snap packages, the SBOM and <code>SHA256SUMS</code>.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.8.3" date="2026-12-26">
             <description>
                 <p>Linux Defender 0.8.3 is a scan-progress hotfix that keeps progress cumulative and monotonic across targets and daemon shards, aligns native and Flatpak directory counts with ClamAV's 15-level default, and replaces the snapping native progress control with a smooth accessible bar.</p>

@@ -1,0 +1,85 @@
+# Linux Defender 0.8.4 — release notes source
+
+Source notes for the 0.8.4 Flathub-identity and AppImage scheduler release. The
+canonical release body is [RELEASE_NOTES.md](../../RELEASE_NOTES.md), prepared
+from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
+[READINESS.md](READINESS.md).
+
+## Release scope
+
+- **Flathub-compliant application ID:** all live identity surfaces now use
+  `io.github.linux_defender.linux-defender`, derived from
+  `https://github.com/linux-defender/linux-defender` under Flathub's GitHub
+  code-hosting rule. The desktop entries, AppStream metadata, icons, Polkit
+  policy and action (`.apply-preferences`), file-manager integrations,
+  Tauri/window identity, AppImage/DEB/RPM/Snap/Flatpak/AUR/Nix recipes, MCP
+  paths, scripts, active docs and website moved from the retired
+  `io.github.linuxdefender.linuxdefender` ID. Both Flatpak manifests install
+  `LICENSE` under `/app/share/licenses/io.github.linux_defender.linux-defender/`.
+  `clamui` aliases, the protocol-v4 staging path, the helper binary path and
+  native `~/.config/linux-defender` / `~/.local/share/linux-defender` data are
+  unchanged. The old Flatpak sandbox used
+  `~/.var/app/io.github.linuxdefender.linuxdefender`; because sandboxes cannot
+  see each other's data, the release notes and website guide tell upgraders to
+  copy its `config/` and `data/` into the new sandbox before launch. Historical
+  records retain the old ID only where it describes prior releases.
+- **Persistent AppImage scheduled scans:** `appimage/build-appimage.sh`
+  preserves the runtime `APPIMAGE` and falls back to absolute
+  `ARGV0`/`$HERE/AppRun` only when absent; `scheduler.rs` selects a persistent
+  launcher and rejects `/tmp`/runtime-directory mounts in scheduling and rebind.
+  Guarded by scheduler tests, `scripts/tests/test_fleet2_fixes.py`, the
+  `appimage-persistent-launcher` support-parity contract and a generated-AppRun
+  shell probe.
+- **Live verification and freshness:** the owner-requested 2026-12-26 session
+  exercised real AppImage pointer navigation, Audit -> rkhunter through root
+  `pkexec`, Scheduled systemd user units, one confirmed Website URL submission
+  to both keyring services, isolated Flatpak user install/run/uninstall, live
+  SNI/DBusMenu tray click, EICAR scan/quarantine/restore/delete and
+  `qemu-aarch64-static` execution of aarch64 AppImage/DEB/Snap binaries. The
+  post-publish ClamUI review pinned `b0844db8` and the six-PR tracker digest
+  with zero drift; no unreviewed upstream code was pulled.
+- **Release set:** 0.8.4 keeps the 20-asset release set: four DEB app/helper
+  packages, four RPM/`.asc` helper packages, six AppImage/`.sig`/`.zsync`
+  files, two Flatpak bundles, two classic Snap packages, the CycloneDX SBOM
+  and `SHA256SUMS`.
+
+## Store channels
+
+Flatpak has no Flathub listing yet; the app ID is now ready for the
+maintainer-owned Flathub submission described in [STORES.md](STORES.md). Snap
+has no Snap Store publication, and the AUR recipes remain source recipes
+awaiting a maintainer account and submission. The AUR recipes carry the 0.8.4
+package version during preparation while their source commit and checksum
+remain pinned to immutable `v0.8.3` until `scripts/pin-aur-release.py v0.8.4`
+runs after the release exists. Nix continues to build from the flake at the
+repository root rather than a signed release asset. Flatpak bundles and classic
+Snap packages are built and verified by CI and checksummed but not GPG-signed by
+the release key.
+
+## Format and helper guidance
+
+For current releases, Flatpak and AppImage release assets do not include a
+separately packaged privileged helper. Protected host ClamAV settings need the
+version- and architecture-matched helper with explicit graphical Polkit
+authorization; Flatpak stays sandboxed and can install that signed helper
+package only through an explicit authorized host action on supported
+Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching
+helper executable for explicit host installation. Every other feature works
+without the helper, and nothing installs or starts when the app opens or exits.
+
+## Release boundary
+
+Preparing the 0.8.4 release commit does not create or move a tag, publish a
+release, or modify `v0.8.3`; `v0.8.3` remains the latest published release
+until the maintainer sends the release word, signs `v0.8.4` through the
+signer workflow, verifies the draft and publishes it. Live Polkit prompts,
+package installation, host service changes, desktop/tray pointer clicks,
+external submissions and real malware samples remain manual boundaries
+documented in [RELEASING.md](../../RELEASING.md#live-verification-boundaries).
+Flathub submission is a human-owned external action under Flathub's AI policy;
+no listing exists yet.
+
+Release automation does not run live privileged/Polkit actions, install
+packages, change host services, click desktop pointer/tray UI, submit
+externally, upload to stores, or run real malware samples; those remain
+documented manual verification steps.

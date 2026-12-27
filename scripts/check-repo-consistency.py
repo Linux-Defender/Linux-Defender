@@ -36,8 +36,18 @@ LEGACY_APP_ID_ALLOWED_FILES = {
     "docs/ledger/HISTORY.md",
     "docs/ledger/REQUESTS.md",
     "docs/release/READINESS.md",
+    "docs/release/NOTES-0.8.4.md",
+    "docs/release/STORES.md",
     "CHANGELOG.md",
+    "RELEASE_NOTES.md",
+    "flathub/RELEASE_NOTES.md",
     "website/src/content/docs/blog/2026-12-22-linux-defender-0-8-1.md",
+    "website/src/content/docs/blog/2026-12-26-linux-defender-0-8-4.md",
+    "website/src/content/docs/docs/installation.md",
+    "website/src/content/docs/docs/download.md",
+    "website/src/content/docs/docs/guides/faq.md",
+    "website/mdx-reference/installation.mdx",
+    "website/mdx-reference/guides_faq.mdx",
 }
 EXPECTED_WORKFLOWS = {
     "a11y-desktop.yml", "auto-assign.yml", "build-all.yml", "build-appimage.yml", "build-aur.yml", "build-deb.yml",

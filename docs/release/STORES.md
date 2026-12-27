@@ -8,7 +8,7 @@ a person rather than a forgotten chore.
 | Channel | What exists in the repo | What is missing | Proof it is ready |
 | --- | --- | --- | --- |
 | AUR | `aur/PKGBUILD` + `.SRCINFO`, helper package, pinned source commit and SHA-256 | An AUR account and the `ssh://aur@aur.archlinux.org/linux-defender.git` push | `Build AUR` green; after the release exists, `pin-aur-release.py vX.Y.Z` pins both recipes to the released tag commit and `check-packaging-consistency.py` verifies the source tarball SHA-256 |
-| Flathub | `flathub/` manifest, `bun-sources.json`, `cargo-sources.json`, metainfo, screenshots | A Flathub submission PR and the app-id grant | `Build Flatpak` green; `appstreamcli validate --no-net` passes; sources regenerated from the locks |
+| Flathub | `flathub/io.github.linux_defender.linux-defender.yml` (plus `.local.yml`), `bun-sources.json`, `cargo-sources.json`, metainfo, screenshots | A human-maintainer Flathub submission PR and the app-id grant | `Build Flatpak` green; `appstreamcli validate --no-net` passes; sources regenerated from the locks; the app ID maps to `https://github.com/linux-defender/linux-defender` under Flathub's GitHub rule |
 | Snap | `snap/snapcraft.yaml` | A Snap Store account, name registration and upload | `Build Snap` green on amd64 and arm64; the release workflow attaches both snap assets (`v0.8.3` includes both classic Snaps) |
 
 ## AUR
@@ -17,7 +17,7 @@ a person rather than a forgotten chore.
 # once, after the release tag exists and the recipe is re-pinned to it
 git clone ssh://aur@aur.archlinux.org/linux-defender.git /tmp/aur-app
 cp aur/PKGBUILD aur/.SRCINFO /tmp/aur-app/
-cd /tmp/aur-app && makepkg --printsrcinfo > .SRCINFO && git add -A && git commit -m "0.8.3" && git push
+cd /tmp/aur-app && makepkg --printsrcinfo > .SRCINFO && git add -A && git commit -m "0.8.4" && git push
 ```
 
 The privileged-helper package follows the same steps with
@@ -27,14 +27,37 @@ build fails on a mismatch by design.
 
 ## Flathub
 
-1. `appstreamcli validate --no-net data/io.github.linux_defender.linux-defender.metainfo.xml`
-2. build the manifest with `flatpak-builder` in a clean repo, then install and
-   launch the bundle once
-3. fork `flathub/flathub`, add the manifest under the app id, and open the
-   `new-pr` pull request with the screenshots and the verified release tag
+Flathub submissions are human-maintainer PRs on GitHub: follow Flathub's
+submission and AI-disclosure rules from your own account, and never automate or
+open the PR from assistant tooling. The current app ID is
+`io.github.linux_defender.linux-defender`, which maps to
+`https://github.com/linux-defender/linux-defender`; the earlier
+`io.github.linuxdefender.linuxdefender` ID did not map to this repository.
 
-Nothing is uploaded to Flathub before that PR merges, so the GitHub release
-bundles remain the supported Flatpak channel until then.
+1. Confirm `appstreamcli validate --no-net data/io.github.linux_defender.linux-defender.metainfo.xml`
+   and `bash scripts/check-packaging-license.py` pass, then check that
+   `flathub/io.github.linux_defender.linux-defender.yml`,
+   `flathub/cargo-sources.json` and `flathub/bun-sources.json` are current for
+   the release tag.
+2. Build and lint locally with `flatpak-builder` / `flatpak-builder-lint`, then
+   install and launch the bundle once (or rely on `Build Flatpak` CI results).
+3. Sign in to GitHub as the maintainer, fork `flathub/flathub` with **Copy the
+   master branch only** unchecked, and check out the `new-pr` branch (for
+   example `gh repo fork --clone flathub/flathub && cd flathub && git checkout
+   --track origin/new-pr`).
+4. Create a branch, copy `io.github.linux_defender.linux-defender.yml`,
+   `cargo-sources.json` and `bun-sources.json` to the repository root, commit
+   and push.
+5. Open the PR against `flathub/flathub`'s `new-pr` base branch (not `master`)
+   titled `Add io.github.linux_defender.linux-defender`, include the screenshots
+   and release link requested by the template, and disclose AI-assisted code,
+   docs or packaging as Flathub requires. Resolve review comments in the same
+   PR; reviewers run the test build before merge.
+
+Nothing is uploaded to Flathub before that human PR merges, so the GitHub
+release bundles remain the supported Flatpak channel until then. The staged
+local copies under `/home/kiras/Downloads/linux-defender-store-submissions/flathub/`
+are a convenience mirror, not an upload.
 
 ## Snap
 
@@ -42,7 +65,7 @@ bundles remain the supported Flatpak channel until then.
 snap login
 snapcraft register linux-defender   # first time only
 snapcraft pack
-snapcraft upload --release=stable linux-defender_0.8.3_amd64.snap
+snapcraft upload --release=stable linux-defender_0.8.4_amd64.snap
 ```
 
 The snap uses classic confinement because it executes host ClamAV and host

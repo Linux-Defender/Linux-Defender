@@ -1,0 +1,52 @@
+---
+title: "Linux Defender 0.8.4 released"
+description: "The Flathub-compliant application ID, persistent AppImage scheduled scans, a recorded live boundary verification session and the same 20-asset release set."
+# The local release-preparation date for 0.8.4.
+date: 2026-12-26T23:30:00-05:00
+authors:
+  - linuxdefender
+featured: true
+
+cover:
+  alt: "Linux Defender 0.8.4 shield beside the Flathub-mapped app ID, persistent AppImage scheduler and live boundary verification cards"
+  image: ../../../assets/blog/linux-defender-0-8-4.svg
+excerpt: "0.8.4 moves Linux Defender to the Flathub-compliant io.github.linux_defender.linux-defender application ID, fixes AppImage scheduled scans to keep the persistent image path, and keeps the host-ClamAV boundary and 20-asset release set intact."
+tags:
+  - release
+  - security
+  - desktop
+---
+
+Linux Defender 0.8.4 is available from the [GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.4). Every artifact is built from the signed tag by GitHub Actions and carries the release signing key's detached signatures where the format supports them.
+
+The full release notes, including every asset and the checksum, are on the [release notes page](/Linux-Defender/docs/reference/release-notes/). Download and verify from the [release page](/Linux-Defender/docs/download/).
+
+## What changed
+
+### The app ID is now Flathub-compliant
+
+Every live identity surface moved from `io.github.linuxdefender.linuxdefender` to `io.github.linux_defender.linux-defender`. The new ID follows Flathub's GitHub code-hosting rule for `https://github.com/linux-defender/linux-defender`; the retired ID did not map to this repository. The desktop entries, AppStream metadata, icons, Polkit policy and action (`io.github.linux_defender.linux-defender.apply-preferences`), file-manager integrations, Tauri/window identity, AppImage/DEB/RPM/Snap/Flatpak/AUR/Nix recipes, MCP paths, scripts, active docs and website all use the new identity. Both Flatpak manifests now also install `LICENSE` under `/app/share/licenses/io.github.linux_defender.linux-defender/LICENSE`.
+
+Native settings and data under `~/.config/linux-defender` and `~/.local/share/linux-defender` are unchanged, as are the `clamui` compatibility aliases, the protocol-v4 staging path and the helper binary path. The old Flatpak sandbox lived at `~/.var/app/io.github.linuxdefender.linuxdefender`; because Flatpak sandboxes cannot see each other's data, copy the old `config/` and `data/` directories into `~/.var/app/io.github.linux_defender.linux-defender/` on the host before launching the renamed bundle, or re-enter settings. Upgrading the host helper replaces the old policy file with the new action.
+
+### AppImage scheduled scans keep the persistent image path
+
+A live test of the v0.8.3 AppImage found that `AppRun` overwrote `APPIMAGE` with the transient `/tmp/.mount_*/AppRun`, so a saved schedule's generated systemd user unit pointed at a mount that vanished. The AppImage builder now preserves the runtime `APPIMAGE` and falls back to absolute `ARGV0` or `$HERE/AppRun` only when absent. The Rust scheduler selects a persistent launcher and rejects `/tmp` or runtime-directory mounts when creating or rebinding a schedule. Scheduler tests, fleet regression tests, a support-parity contract and a generated-AppRun shell probe guard the fix.
+
+### Live boundary verification and upstream freshness
+
+An owner-requested one-off live session exercised real AppImage pointer navigation, Audit -> Run rkhunter through a real root `pkexec` session, Scheduled enable/disable systemd user units, one confirmed Website URL submission to both keyring-configured services, an isolated user Flatpak install/run/uninstall, a live SNI/DBusMenu tray click, the EICAR scan/quarantine/restore/delete cycle and aarch64 AppImage/DEB/Snap binaries under `qemu-aarch64-static`. Remaining human/account-only checks stay documented in the release procedure. The post-publish ClamUI freshness review also refreshed the reviewed pin to `b0844db8` with zero drift.
+
+## Upgrading
+
+Signed DEB and RPM helper packages, the AppImage, the Flatpak bundles and the classic Snap packages are attached to the release. Native settings, scan history, quarantine and schedules upgrade in place. Upgrading the host privileged helper replaces the old Polkit policy file with the new `io.github.linux_defender.linux-defender.policy` action. For a Flatpak installation from 0.8.3 or earlier, copy the old sandbox's `config/` and `data/` into `~/.var/app/io.github.linux_defender.linux-defender/` on the host before launch. Linux Defender still does not bundle ClamAV or its virus database; install and update the host engine separately.
+
+Flatpak has no Flathub listing yet, Snap has no Snap Store publication, and the AUR source recipes remain unsubmitted. The Flatpak bundles and classic Snap packages are checksummed but not GPG-signed by the release key; the detached signatures cover both AppImages and the RPM helper packages, and DEB packages carry their package signatures.
+
+For current releases, Flatpak and AppImage release assets do not include a separately packaged privileged helper. Protected host ClamAV settings need the version- and architecture-matched helper with explicit graphical Polkit authorization; Flatpak stays sandboxed and can install that signed helper package only through an explicit authorized host action on supported Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Every other feature works without the helper, and nothing installs or starts when the app opens or exits.
+
+## Verify before you install
+
+Check every download with `sha256sum --ignore-missing -c SHA256SUMS` and verify the detached signatures against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. If you find a problem, open an issue with the version, distribution and relevant log lines. Security reports belong in the private advisory flow described in [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).
+
+Release automation does not run live privileged/Polkit actions, install packages, change host services, click desktop pointer/tray UI, submit externally, upload to stores, or run real malware samples; those remain documented manual verification steps.

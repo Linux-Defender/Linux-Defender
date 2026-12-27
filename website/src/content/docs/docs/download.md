@@ -10,7 +10,7 @@ Linux Defender is **one product**. Seven formats ship — DEB, AppImage, Flatpak
 
 ## One path that works everywhere
 
-Linux Defender 0.8.3 is the latest published release. Signed DEB app/helper, RPM helper, and x86_64/aarch64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` are attached to the [`v0.8.3` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases). The reproducible route for every distro remains a source build from the repository:
+Linux Defender 0.8.4 is the latest published release. Signed DEB app/helper, RPM helper, and x86_64/aarch64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` are attached to the [`v0.8.4` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases). The reproducible route for every distro remains a source build from the repository:
 
 ```bash
 git clone https://github.com/Linux-Defender/Linux-Defender.git
@@ -20,6 +20,8 @@ cd Linux-Defender
 
 The development guide has the [full source-build and validation workflow](/Linux-Defender/docs/contributing/development/).
 
+**Upgrading a Flatpak bundle from 0.8.3 or earlier?** Releases through 0.8.3 used the old `io.github.linuxdefender.linuxdefender` sandbox; copy its `config/` and `data/` directories into `~/.var/app/io.github.linux_defender.linux-defender/` on the host before first launch, or re-enter settings. Native settings and data under `~/.config/linux-defender` and `~/.local/share/linux-defender` are unchanged; upgrading the host helper replaces the old Polkit policy. See [installation](/Linux-Defender/docs/installation/) for the full upgrade notes.
+
 ## Which packaged format
 
 You do not have to compare feature lists. Run `./scripts/recommend-format.sh` from a source checkout for a read-only recommendation for this host — it makes no changes, downloads nothing, and requires no root. It detects the distribution and prints one answer plus a universal alternative.
@@ -28,7 +30,7 @@ You do not have to compare feature lists. Run `./scripts/recommend-format.sh` fr
 - **RPM helper + AppImage** (Fedora/RHEL): signed privileged helper, portable app.
 - **AppImage**: universal single file on any distro; bundles GTK 3 and WebKitGTK 4.1, uses host ClamAV.
 - **Flatpak**: sandboxed release bundles for x86_64 and aarch64; no Flathub listing is published yet. Host tools via `flatpak-spawn --host`.
-- **Snap**: classic confinement for hosts managed by snapd; the `v0.8.3` release attaches both amd64 and arm64 snaps, with no Snap Store publication yet. Build one locally with `snapcraft pack`.
+- **Snap**: classic confinement for hosts managed by snapd; the `v0.8.4` release attaches both amd64 and arm64 snaps, with no Snap Store publication yet. Build one locally with `snapcraft pack`.
 - **Nix**: `nix run github:Linux-Defender/Linux-Defender` for the app alone, or the flake's NixOS module to install it, its privileged helper and policy, and `services.clamav` declaratively.
 
 Every format keeps host ClamAV outside the package — the engine and signature database are never bundled.

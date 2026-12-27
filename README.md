@@ -83,8 +83,8 @@ fails if one changes without review.
 
 ## Development status
 
-**0.8.3 is the latest published release** (Rust core, Tauri desktop runtime,
-React/TypeScript UI). The [`v0.8.3` release](https://github.com/Linux-Defender/Linux-Defender/releases)
+**0.8.4 is the latest published release** (Rust core, Tauri desktop runtime,
+React/TypeScript UI). The [`v0.8.4` release](https://github.com/Linux-Defender/Linux-Defender/releases)
 attaches:
 
 - signed amd64 and arm64 Debian app and helper packages, and signed x86_64/aarch64 RPM helper packages
@@ -96,12 +96,13 @@ attaches:
 Release and distribution boundaries:
 
 - The AppImage matrix builds native x86_64 and aarch64 images; both are
-  attached to `v0.8.3`.
-- Snap bundles build for amd64 and arm64 and are attached to `v0.8.3`, with no
+  attached to `v0.8.4`.
+- Snap bundles build for amd64 and arm64 and are attached to `v0.8.4`, with no
   Snap Store listing. AUR
   recipes remain unsubmitted, and no Flathub listing exists yet. The
   [release checklist](RELEASING.md#live-verification-boundaries) names these
   external-account steps.
+- **0.8.4 uses the Flathub-compliant `io.github.linux_defender.linux-defender` app ID.** Existing native/AppImage settings stay under `~/.config/linux-defender` and `~/.local/share/linux-defender`; when upgrading a Flatpak bundle from 0.8.3 or earlier, copy the old sandbox's `config/` and `data/` into the new sandbox before launch — see the [installation guide](website/src/content/docs/docs/installation.md#flatpak-sandboxed).
 - ClamTk preferences, history, schedules, and quarantine are **not imported
   automatically**; keep a ClamTk backup and reconfigure them manually. The
   ClamUI data migration is separate and automatic. See the
@@ -200,7 +201,7 @@ notice with no personal data, and `.gitkeep` is intentionally empty.
 - [Upstream research](docs/upstream/README.md) — [repository inventory](docs/upstream/REPOSITORIES.md), [ClamUI changelog](docs/upstream/CHANGELOG.md), [freshness pin policy](docs/upstream/FRESHNESS.md), and [Lenspect review](docs/upstream/LENSPECT.md).
 - [Fork status](docs/clamui-fork/STATUS.md), [parity matrix](docs/clamui-fork/PARITY-MATRIX.md), and [rebrand audit](docs/clamui-fork/REBRAND.md) — what was ported, deferred, or superseded.
 - [Revival decisions](docs/revival/README.md) and the [request ledger](docs/ledger/REQUESTS.md) — every ask, the file that carries it, the check that proves it, and what is still open.
-- [Final revival and release-readiness report](docs/release/READINESS.md), [0.8.3 release notes](docs/release/NOTES-0.8.3.md), and [store submission guide](docs/release/STORES.md).
+- [Final revival and release-readiness report](docs/release/READINESS.md), [0.8.4 release notes](docs/release/NOTES-0.8.4.md), and [store submission guide](docs/release/STORES.md).
 - [Security policy](SECURITY.md) — private reporting and the retained upstream notices.
 
 ## One product, one choice made for you

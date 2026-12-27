@@ -55,15 +55,15 @@ Status: the new-app form has not been submitted yet, so the app page
 
 The manifest in `flathub/` matches the layout Flathub now prefers (full manifest, generated
 `cargo-sources.json` and `bun-sources.json` in the same directory, `finish-args` documented
-inline). To publish it:
-
-1. Sign in to https://flathub.org with the GitHub account that owns `Linux-Defender`.
-2. Open the new-app form: app id `io.github.linux_defender.linux-defender`, then follow the
-   instructions to fork `flathub/io.github.linux_defender.linux-defender`.
-3. Put the contents of `flathub/` at the repository root and open a pull request against
-   `new-pr`.
-4. Flathub builds the manifest in its own CI. A reviewer checks the sandbox and the licence,
-   which are already documented in the file's comments.
+inline). The app ID `io.github.linux_defender.linux-defender` maps to
+`https://github.com/linux-defender/linux-defender` under Flathub's GitHub code-hosting rule.
+The submission is a human-maintainer PR on GitHub (Flathub's AI policy forbids assistant-opened
+or automated submissions). The current exact steps live in
+[docs/release/STORES.md](../release/STORES.md#flathub): fork `flathub/flathub`, check out
+`new-pr`, add the manifest and both generated source files at the fork root, and open the PR
+against `new-pr` titled `Add io.github.linux_defender.linux-defender`; include the template's
+screenshots/link fields and AI-disclosure. Flathub builds the manifest in its own CI; a
+reviewer checks the sandbox and license, which are documented in the file's comments.
 
 ## Fork draft action failure (resolved 2026-12-09)
 
