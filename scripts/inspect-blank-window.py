@@ -4,7 +4,7 @@
 Use it when the Linux Defender window opens but stays blank or gray. Start Linux Defender with the
 WebKit remote inspector enabled, then run this script from a second terminal:
 
-    flatpak run --env=WEBKIT_INSPECTOR_HTTP_SERVER=127.0.0.1:9222 io.github.linuxdefender.linuxdefender
+    flatpak run --env=WEBKIT_INSPECTOR_HTTP_SERVER=127.0.0.1:9222 io.github.linux_defender.linux-defender
     python3 inspect-blank-window.py            # default 127.0.0.1:9222
 
 It prints the page state, the console messages WebKit kept, uncaught errors, whether
@@ -17,7 +17,7 @@ Caution: WEBKIT_INSPECTOR_HTTP_SERVER can itself freeze Linux Defender's start o
 Zorin OS 17.3 with the GNOME 51 runtime). A hang with the inspector enabled is therefore
 no evidence for a blank-window bug. Compare with a start without the inspector:
 
-    flatpak run --env=LINUX_DEFENDER_STARTUP_TRACE=1 io.github.linuxdefender.linuxdefender
+    flatpak run --env=LINUX_DEFENDER_STARTUP_TRACE=1 io.github.linux_defender.linux-defender
 
 If that start reaches "frontend mounted", the inspector was the cause of the hang.
 """

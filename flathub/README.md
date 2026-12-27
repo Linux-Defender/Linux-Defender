@@ -1,9 +1,9 @@
 # Flatpak / Flathub
 
-`io.github.linuxdefender.linuxdefender.yml` is the Flatpak build recipe; the
+`io.github.linux_defender.linux-defender.yml` is the Flatpak build recipe; the
 `.local.yml` variant is for local development. Both use GNOME Platform/SDK 51,
 the Rust stable and Node 24 extensions, and the rebranded
-`io.github.linuxdefender.linuxdefender` app id. `cargo-sources.json` and
+`io.github.linux_defender.linux-defender` app id. `cargo-sources.json` and
 `bun-sources.json` are generated locked source manifests — do not hand-edit them.
 
 `crates/linux-defender-core/assets/integrations/` is the source of the packaged file-manager actions and service menus (native formats use `assets/integrations-native/`).

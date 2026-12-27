@@ -57,7 +57,7 @@ fn protocol_and_policy_identity_are_stable() {
     assert_eq!(MAX_CONFIG_READ_BYTES, 1024 * 1024);
     assert_eq!(
         POLICY_ACTION,
-        "io.github.linux_defender.linuxdefender.apply-preferences"
+        "io.github.linux_defender.linux-defender.apply-preferences"
     );
     assert_eq!(
         linux_defender_core::privileged::helper_candidates(),

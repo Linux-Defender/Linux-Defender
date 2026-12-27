@@ -72,7 +72,7 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   Guardian green and becomes a visible static caret under reduced motion.
 - **Brand mark:** shield glyph in `--accent` on an `--accent-soft` tile with an
   `--accent-line` border. The sidebar brand renders it from `Icon name="shield"`; the
-  site and packages use `icons/io.github.linuxdefender.linuxdefender.svg`.
+  site and packages use `icons/io.github.linux_defender.linux-defender.svg`.
 - **Navigation:** active item uses `--accent-soft` background, an inset 3px accent
   rule, and an accent-tinted icon.
 - **Primary button:** accent fill with `--accent-fg` text; app `:focus-visible` ring in `--focus` (mirroring `--color-guard-sage` on the site), keyboard-only on buttons/links/summaries, a tighter `-1px` offset for controls, a `+2px` outset for checkboxes/radios/ranges, and no outline on programmatic-only `-1` targets.
@@ -242,10 +242,10 @@ The tokens and the pairing are not maintained by reading them carefully:
 
 ## Brand assets
 
-- `icons/io.github.linuxdefender.linuxdefender.svg` — canonical app icon (ink tile,
+- `icons/io.github.linux_defender.linux-defender.svg` — canonical app icon (ink tile,
   green shield, ink check). `..png` is rendered from it with
   `rsvg-convert -w 128 -h 128 …`.
-- `desktop/src-tauri/icons/io.github.linuxdefender.linuxdefender.svg` — copy for the
+- `desktop/src-tauri/icons/io.github.linux_defender.linux-defender.svg` — copy for the
   Tauri bundle.
 - `website/src/assets/logo.svg` — copied to `website/public/favicon.svg` by
   `website/scripts/copy-assets.mjs`.

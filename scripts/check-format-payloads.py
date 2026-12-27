@@ -24,13 +24,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-APP_ID = "io.github.linuxdefender.linuxdefender"
+APP_ID = "io.github.linux_defender.linux-defender"
 
 GUI_FORMATS = {
     "AUR": "aur/PKGBUILD",
     "DEB": "debian/build-deb.sh",
     "AppImage": "appimage/build-appimage.sh",
-    "Flatpak": "flathub/io.github.linuxdefender.linuxdefender.yml",
+    "Flatpak": "flathub/io.github.linux_defender.linux-defender.yml",
     "Nix": "nix/package.nix",
     "Snap": "snap/snapcraft.yaml",
 }
@@ -50,7 +50,7 @@ GUI_PAYLOAD = {
 }
 HELPER_PAYLOAD = {
     "helper binary": "linux-defender-apply-preferences",
-    "polkit policy": "io.github.linuxdefender.linuxdefender.policy",
+    "polkit policy": "io.github.linux_defender.linux-defender.policy",
     "license": "LICENSE",
 }
 INTEGRATIONS = {

@@ -219,12 +219,12 @@ server.registerTool(
   async () => {
     const helper = "/usr/bin/linux-defender-apply-preferences";
     const legacy = "/usr/bin/clamui-apply-preferences";
-    const policy = "/usr/share/polkit-1/actions/io.github.linuxdefender.linuxdefender.policy";
+    const policy = "/usr/share/polkit-1/actions/io.github.linux_defender.linux-defender.policy";
     const stat = await command("stat", ["-c", "%u %a %F", helper]);
     const fields = stat.out.trim().split(/\s+/);
     const mode = fields[1] ? Number.parseInt(fields[1], 8) : Number.NaN;
     const modeValid = Number.isFinite(mode);
-    const actionId = "io.github.linux_defender.linuxdefender.apply-preferences";
+    const actionId = "io.github.linux_defender.linux-defender.apply-preferences";
     const policyDeclares = (text: string): { action: boolean; auth_admin: boolean } => {
       const action = new RegExp(`<action\\s+id="${actionId.replaceAll(".", "\\.")}"`).test(text);
       const defaults = text.match(/<defaults>([\s\S]*?)<\/defaults>/)?.[1] ?? "";
@@ -236,7 +236,7 @@ server.registerTool(
     const installedPolicy = (await command("test", ["-f", policy])).code === 0
       ? await readRepoFile(policy)
       : "";
-    const packagedPolicy = await readRepoFile("data/io.github.linuxdefender.linuxdefender.policy");
+    const packagedPolicy = await readRepoFile("data/io.github.linux_defender.linux-defender.policy");
     const installed = policyDeclares(installedPolicy);
     const packaged = policyDeclares(packagedPolicy);
     const result = {

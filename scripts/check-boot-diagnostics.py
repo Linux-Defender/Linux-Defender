@@ -93,7 +93,7 @@ def check(root: Path = ROOT) -> list[str]:
     else:
         text = probe.read_text(encoding="utf-8")
         for marker in (
-            "io.github.linuxdefender.linuxdefender",
+            "io.github.linux_defender.linux-defender",
             "WEBKIT_INSPECTOR_HTTP_SERVER",
             "LINUX_DEFENDER_STARTUP_TRACE",
         ):

@@ -12,10 +12,10 @@ use linux_defender_core::platform::{
 #[test]
 fn bundled_integrations_show_linux_defender_brand_and_valid_dolphin_action() {
     let dolphin = include_str!(
-        "../assets/integrations/io.github.linuxdefender.linuxdefender.service.desktop"
+        "../assets/integrations/io.github.linux_defender.linux-defender.service.desktop"
     );
     let nemo =
-        include_str!("../assets/integrations/io.github.linuxdefender.linuxdefender.nemo_action");
+        include_str!("../assets/integrations/io.github.linux_defender.linux-defender.nemo_action");
     assert!(dolphin.contains("Name=Linux Defender Scanner"));
     assert!(dolphin.contains("Actions=ScanWithLinuxDefender;"));
     assert!(dolphin.contains("[Desktop Action ScanWithLinuxDefender]"));
@@ -28,13 +28,13 @@ fn bundled_integrations_show_linux_defender_brand_and_valid_dolphin_action() {
 #[test]
 fn bundled_integrations_expose_all_file_types_and_required_desktop_keys() {
     let dolphin = include_str!(
-        "../assets/integrations/io.github.linuxdefender.linuxdefender.service.desktop"
+        "../assets/integrations/io.github.linux_defender.linux-defender.service.desktop"
     );
     let virustotal = include_str!(
-        "../assets/integrations/io.github.linuxdefender.linuxdefender-virustotal.desktop"
+        "../assets/integrations/io.github.linux_defender.linux-defender-virustotal.desktop"
     );
     let nemo =
-        include_str!("../assets/integrations/io.github.linuxdefender.linuxdefender.nemo_action");
+        include_str!("../assets/integrations/io.github.linux_defender.linux-defender.nemo_action");
 
     assert!(dolphin.contains("MimeType=all/allfiles;inode/directory;"));
     assert!(virustotal.contains("MimeType=all/allfiles;"));
@@ -45,7 +45,7 @@ fn bundled_integrations_expose_all_file_types_and_required_desktop_keys() {
         assert!(entry.contains("%F"));
     }
     assert!(nemo.contains("Selection=any"));
-    assert!(nemo.contains("Exec=flatpak run io.github.linuxdefender.linuxdefender %F"));
+    assert!(nemo.contains("Exec=flatpak run io.github.linux_defender.linux-defender %F"));
 }
 
 fn temporary_share(name: &str) -> PathBuf {
@@ -122,11 +122,11 @@ fn nemo_install_repair_and_remove_are_stateful_and_idempotent() {
     install_integration_at(&paths, "nemo", false).expect("install nemo integration");
     assert_eq!(status(&paths, "nemo"), "installed");
     assert!(root
-        .join("nemo/actions/io.github.linuxdefender.linuxdefender.nemo_action")
+        .join("nemo/actions/io.github.linux_defender.linux-defender.nemo_action")
         .is_file());
 
     fs::remove_file(
-        root.join("nemo/actions/io.github.linuxdefender.linuxdefender-virustotal.nemo_action"),
+        root.join("nemo/actions/io.github.linux_defender.linux-defender-virustotal.nemo_action"),
     )
     .expect("make partial installation");
     assert_eq!(status(&paths, "nemo"), "partial");
@@ -145,15 +145,17 @@ fn nemo_repair_restores_modified_managed_asset_bytes() {
     let paths = paths(root.clone(), None);
     install_integration_at(&paths, "nemo", false).expect("install nemo integration");
 
-    let action = root.join("nemo/actions/io.github.linuxdefender.linuxdefender.nemo_action");
+    let action = root.join("nemo/actions/io.github.linux_defender.linux-defender.nemo_action");
     fs::write(&action, b"[Nemo Action]\nName=Stale\n").expect("simulate a stale managed asset");
     assert_eq!(status(&paths, "nemo"), "installed");
 
     install_integration_at(&paths, "nemo", true).expect("repair stale asset bytes");
     assert_eq!(
         fs::read(&action).expect("read repaired asset"),
-        include_bytes!("../assets/integrations/io.github.linuxdefender.linuxdefender.nemo_action")
-            .to_vec()
+        include_bytes!(
+            "../assets/integrations/io.github.linux_defender.linux-defender.nemo_action"
+        )
+        .to_vec()
     );
     fs::remove_dir_all(root).expect("remove temporary integration root");
 }
@@ -169,10 +171,10 @@ fn dolphin_repair_migrates_stale_legacy_service_menu() {
     install_integration_at(&modern, "dolphin", true).expect("repair dolphin into modern directory");
     assert_eq!(status(&modern, "dolphin"), "installed");
     assert!(root
-        .join("kio/servicemenus/io.github.linuxdefender.linuxdefender.service.desktop")
+        .join("kio/servicemenus/io.github.linux_defender.linux-defender.service.desktop")
         .is_file());
     assert!(!root
-        .join("kservices5/ServiceMenus/io.github.linuxdefender.linuxdefender.service.desktop")
+        .join("kservices5/ServiceMenus/io.github.linux_defender.linux-defender.service.desktop")
         .exists());
     fs::remove_dir_all(root).expect("remove temporary integration root");
 }
@@ -204,15 +206,16 @@ fn thunar_sendto_installs_multi_file_scan_and_explicit_virustotal_actions() {
     assert_eq!(status(&paths, "thunar"), "installed");
 
     let scan = fs::read_to_string(
-        root.join("Thunar/sendto/io.github.linuxdefender.linuxdefender.thunar-scan.desktop"),
+        root.join("Thunar/sendto/io.github.linux_defender.linux-defender.thunar-scan.desktop"),
     )
     .expect("read Thunar scanner action");
-    assert!(scan.contains("Exec=flatpak run io.github.linuxdefender.linuxdefender %F"));
+    assert!(scan.contains("Exec=flatpak run io.github.linux_defender.linux-defender %F"));
 
-    let virustotal = fs::read_to_string(
-        root.join("Thunar/sendto/io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop"),
-    )
-    .expect("read Thunar VirusTotal action");
+    let virustotal =
+        fs::read_to_string(root.join(
+            "Thunar/sendto/io.github.linux_defender.linux-defender.thunar-virustotal.desktop",
+        ))
+        .expect("read Thunar VirusTotal action");
     assert!(virustotal.contains("--virustotal %F"));
 
     remove_integration_at(&paths, "thunar").expect("remove Thunar actions");
@@ -266,7 +269,7 @@ fn removal_rejects_symlinked_managed_parent_without_touching_target() {
     let outside = temporary_share("remove-outside");
     let actions = outside.join("actions");
     fs::create_dir_all(&actions).expect("create external actions");
-    let protected = actions.join("io.github.linuxdefender.linuxdefender.nemo_action");
+    let protected = actions.join("io.github.linux_defender.linux-defender.nemo_action");
     fs::write(&protected, b"external integration").expect("create protected external file");
     symlink(&outside, root.join("nemo")).expect("create unsafe managed parent");
 
@@ -299,11 +302,11 @@ fn installation_follows_symlinks_above_the_integration_root() {
     for (manager, installed) in [
         (
             "dolphin",
-            "kio/servicemenus/io.github.linuxdefender.linuxdefender.service.desktop",
+            "kio/servicemenus/io.github.linux_defender.linux-defender.service.desktop",
         ),
         (
             "nemo",
-            "nemo/actions/io.github.linuxdefender.linuxdefender.nemo_action",
+            "nemo/actions/io.github.linux_defender.linux-defender.nemo_action",
         ),
         ("nautilus", "nautilus/scripts/Scan with Linux Defender"),
     ] {
@@ -348,7 +351,7 @@ fn native_builds_install_format_correct_launchers() {
     }
 
     let action = fs::read_to_string(
-        root.join("nemo/actions/io.github.linuxdefender.linuxdefender.nemo_action"),
+        root.join("nemo/actions/io.github.linux_defender.linux-defender.nemo_action"),
     )
     .expect("read native Nemo action");
     assert!(action.contains("Exec=linux-defender %F"));

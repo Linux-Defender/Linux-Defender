@@ -10,5 +10,5 @@ X-KDE-Priority=TopLevel
 
 [Desktop Action ScanWithVirusTotal]
 Name=Scan with VirusTotal
-Icon=io.github.linuxdefender.linuxdefender
-Exec=flatpak run io.github.linuxdefender.linuxdefender --virustotal %F
+Icon=io.github.linux_defender.linux-defender
+Exec=linux-defender --virustotal %F

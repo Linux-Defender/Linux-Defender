@@ -29,11 +29,11 @@ in the app with the reason, and nothing under `/etc/clamav` changes.
 
 ## The policy action
 
-The package installs `io.github.linuxdefender.linuxdefender.policy`, which
+The package installs `io.github.linux_defender.linux-defender.policy`, which
 declares one action:
 
 ```xml
-<action id="io.github.linux_defender.linuxdefender.apply-preferences">
+<action id="io.github.linux_defender.linux-defender.apply-preferences">
   <defaults>
     <allow_any>auth_admin</allow_any>
     <allow_inactive>auth_admin</allow_inactive>
@@ -102,7 +102,7 @@ The policy and the helper can be inspected without starting the app:
 
 ```bash
 # The installed action and its defaults
-pkaction --action-id io.github.linux_defender.linuxdefender.apply-preferences --verbose
+pkaction --action-id io.github.linux_defender.linux-defender.apply-preferences --verbose
 
 # Root-owned and executable
 ls -l /usr/bin/linux-defender-apply-preferences

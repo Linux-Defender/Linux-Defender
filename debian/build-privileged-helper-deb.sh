@@ -153,8 +153,8 @@ stage_package() {
     # names the same canonical helper path and action ID as the native binary.
     install -m 0755 "$ARTIFACT_DIR/linux-defender-apply-preferences" \
         "$BUILD_DIR/usr/bin/linux-defender-apply-preferences"
-    stage_required_file "$PROJECT_ROOT/data/io.github.linuxdefender.linuxdefender.policy" \
-        "$BUILD_DIR/usr/share/polkit-1/actions/io.github.linuxdefender.linuxdefender.policy" 0644
+    stage_required_file "$PROJECT_ROOT/data/io.github.linux_defender.linux-defender.policy" \
+        "$BUILD_DIR/usr/share/polkit-1/actions/io.github.linux_defender.linux-defender.policy" 0644
 
     stage_required_file "$PROJECT_ROOT/LICENSE" \
         "$BUILD_DIR/usr/share/doc/linux-defender-privileged-helper/copyright" 0644

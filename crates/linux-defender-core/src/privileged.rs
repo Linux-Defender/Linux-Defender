@@ -37,8 +37,8 @@ pub const HELPER_PATH: &str = "/usr/bin/linux-defender-apply-preferences";
 /// checks until the new helper package replaces it.
 pub const LEGACY_HELPER_PATH: &str = "/usr/bin/clamui-apply-preferences";
 pub const POLICY_PATH: &str =
-    "/usr/share/polkit-1/actions/io.github.linuxdefender.linuxdefender.policy";
-pub const POLICY_ACTION: &str = "io.github.linux_defender.linuxdefender.apply-preferences";
+    "/usr/share/polkit-1/actions/io.github.linux_defender.linux-defender.policy";
+pub const POLICY_ACTION: &str = "io.github.linux_defender.linux-defender.apply-preferences";
 pub const HELPER_PACKAGE: &str = "linux-defender-privileged-helper";
 
 const ALLOWED_DEST_DIRS: [&str; 3] = ["/etc/clamav", "/etc/clamd.d", "/etc/clamav-unofficial-sigs"];
@@ -250,7 +250,7 @@ case "$backend" in
     status=$?
     [ "$status" -eq 0 ] || exit "$status"
     /usr/bin/timeout 30 /usr/bin/systemctl try-restart polkit.service || exit 9
-    /usr/bin/timeout 30 /usr/bin/pkaction --action-id io.github.linux_defender.linuxdefender.apply-preferences >/dev/null || exit 9
+    /usr/bin/timeout 30 /usr/bin/pkaction --action-id io.github.linux_defender.linux-defender.apply-preferences >/dev/null || exit 9
     status=0
     ;;
 esac

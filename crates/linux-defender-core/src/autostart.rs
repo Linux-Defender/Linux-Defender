@@ -15,7 +15,7 @@ use crate::AppResult;
 
 pub(crate) const SETTING_KEY: &str = "launch_at_login";
 pub(crate) const FILE_NAME: &str = "linux-defender.desktop";
-const FLATPAK_APP_ID: &str = "io.github.linuxdefender.linuxdefender";
+const FLATPAK_APP_ID: &str = "io.github.linux_defender.linux-defender";
 const COMMENT: &str = "Start Linux Defender when you sign in";
 
 fn home_dir() -> AppResult<PathBuf> {
@@ -230,17 +230,16 @@ mod tests {
         let arguments = launch_args_for(true, None, None).expect("flatpak arguments");
         assert_eq!(
             arguments,
-            vec!["flatpak", "run", "io.github.linuxdefender.linuxdefender"]
+            vec!["flatpak", "run", "io.github.linux_defender.linux-defender"]
         );
         let exec = format_exec(&arguments).expect("format");
         assert_eq!(
             exec,
-            "\"flatpak\" \"run\" \"io.github.linuxdefender.linuxdefender\""
+            "\"flatpak\" \"run\" \"io.github.linux_defender.linux-defender\""
         );
         let entry = desktop_entry(&exec);
-        assert!(
-            entry.contains("Exec=\"flatpak\" \"run\" \"io.github.linuxdefender.linuxdefender\"\n")
-        );
+        assert!(entry
+            .contains("Exec=\"flatpak\" \"run\" \"io.github.linux_defender.linux-defender\"\n"));
         assert!(!entry.contains("Exec=\"flatpak run "));
     }
 

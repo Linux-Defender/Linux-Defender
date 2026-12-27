@@ -19,7 +19,7 @@ The rules live in the data folder:
 
 | Native | Flatpak |
 | --- | --- |
-| `~/.local/share/linux-defender/yara/` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/yara/` |
+| `~/.local/share/linux-defender/yara/` | `~/.var/app/io.github.linux_defender.linux-defender/data/linux-defender/yara/` |
 
 No YARA-X rules are bundled in any package; they are downloaded from YARA Forge only after you enable the engine or run `linux-defender yara update`. Downloads are limited to 32 MiB for the package and 64 MiB for the rule source, and the compiled rule file and source are stored owner-only.
 

@@ -23,7 +23,7 @@ build() {
 
 package() {
   cd "$srcdir/Linux-Defender-$_commit"
-  local _id=io.github.linuxdefender.linuxdefender
+  local _id=io.github.linux_defender.linux-defender
 
   install -Dm755 target/release/linux-defender-apply-preferences \
     "$pkgdir/usr/bin/linux-defender-apply-preferences"

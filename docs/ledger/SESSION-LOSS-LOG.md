@@ -49,7 +49,7 @@ and the AUR are deliberately not submitted, so their recipes stay in the reposit
 buildable artifacts and nothing here asks for an account or a token.
 
 Status: the new-app form has not been submitted yet, so the app page
-`https://flathub.org/apps/io.github.linuxdefender.linuxdefender` answers 404.
+`https://flathub.org/apps/io.github.linux_defender.linux-defender` answers 404.
 
 ### Flathub
 
@@ -58,8 +58,8 @@ The manifest in `flathub/` matches the layout Flathub now prefers (full manifest
 inline). To publish it:
 
 1. Sign in to https://flathub.org with the GitHub account that owns `Linux-Defender`.
-2. Open the new-app form: app id `io.github.linuxdefender.linuxdefender`, then follow the
-   instructions to fork `flathub/io.github.linuxdefender.linuxdefender`.
+2. Open the new-app form: app id `io.github.linux_defender.linux-defender`, then follow the
+   instructions to fork `flathub/io.github.linux_defender.linux-defender`.
 3. Put the contents of `flathub/` at the repository root and open a pull request against
    `new-pr`.
 4. Flathub builds the manifest in its own CI. A reviewer checks the sandbox and the licence,

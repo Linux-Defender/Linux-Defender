@@ -1,6 +1,6 @@
 # Linux Defender 0.8.3 release description
 
-![Linux Defender icon](https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/main/icons/io.github.linuxdefender.linuxdefender.png)
+![Linux Defender icon](https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/main/icons/io.github.linux_defender.linux-defender.png)
 
 <p align="center">
   <strong>Linux Defender 0.8.3 is released for the Linux desktop security scanner.</strong><br>

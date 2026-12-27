@@ -46,8 +46,8 @@ class AdaptiveChecksTest(unittest.TestCase):
         recipes = (
             "debian/build-deb.sh",
             "aur/PKGBUILD",
-            "flathub/io.github.linuxdefender.linuxdefender.yml",
-            "flathub/io.github.linuxdefender.linuxdefender.local.yml",
+            "flathub/io.github.linux_defender.linux-defender.yml",
+            "flathub/io.github.linux_defender.linux-defender.local.yml",
             "snap/snapcraft.yaml",
             "appimage/build-appimage.sh",
         )

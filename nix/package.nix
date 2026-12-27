@@ -126,15 +126,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   doCheck = false;
 
   postInstall = ''
-    install -Dm644 data/io.github.linuxdefender.linuxdefender.desktop \
+    install -Dm644 data/io.github.linux_defender.linux-defender.desktop \
       -t $out/share/applications
-    install -Dm644 data/io.github.linuxdefender.linuxdefender.metainfo.xml \
+    install -Dm644 data/io.github.linux_defender.linux-defender.metainfo.xml \
       -t $out/share/metainfo
-    install -Dm644 data/io.github.linuxdefender.linuxdefender.policy \
+    install -Dm644 data/io.github.linux_defender.linux-defender.policy \
       -t $out/share/polkit-1/actions
-    install -Dm644 icons/io.github.linuxdefender.linuxdefender.svg \
+    install -Dm644 icons/io.github.linux_defender.linux-defender.svg \
       -t $out/share/icons/hicolor/scalable/apps
-    install -Dm644 icons/io.github.linuxdefender.linuxdefender.png \
+    install -Dm644 icons/io.github.linux_defender.linux-defender.png \
       -t $out/share/icons/hicolor/128x128/apps
     install -Dm644 LICENSE -t $out/share/doc/linux-defender
   '';

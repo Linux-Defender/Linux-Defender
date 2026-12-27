@@ -10,5 +10,5 @@ X-KDE-Priority=TopLevel
 
 [Desktop Action ScanWithLinuxDefender]
 Name=Scan with Linux Defender
-Icon=io.github.linuxdefender.linuxdefender
+Icon=io.github.linux_defender.linux-defender
 Exec=linux-defender %F

@@ -32,7 +32,7 @@
       # can reach the helper through pkexec and the shipped policy.
       security.polkit.extraConfig = ''
         polkit.addRule(function(action, subject) {
-          if (action.id == "io.github.linux_defender.linuxdefender.apply-preferences"
+          if (action.id == "io.github.linux_defender.linux-defender.apply-preferences"
               && subject.user == "alice") {
             return polkit.Result.YES;
           }
@@ -45,7 +45,7 @@
     let
       package = nodes.machine.programs.linux-defender.package;
       helper = "${package}/bin/linux-defender-apply-preferences";
-      policy = "io.github.linuxdefender.linuxdefender.policy";
+      policy = "io.github.linux_defender.linux-defender.policy";
     in
     ''
       machine.wait_for_unit("multi-user.target")
@@ -53,8 +53,8 @@
       with subtest("package, desktop entry and polkit policy are installed"):
           machine.succeed("test -x ${package}/bin/linux-defender")
           machine.succeed("test -x ${helper}")
-          machine.succeed("test -f ${package}/share/applications/io.github.linuxdefender.linuxdefender.desktop")
-          machine.succeed("test -f ${package}/share/metainfo/io.github.linuxdefender.linuxdefender.metainfo.xml")
+          machine.succeed("test -f ${package}/share/applications/io.github.linux_defender.linux-defender.desktop")
+          machine.succeed("test -f ${package}/share/metainfo/io.github.linux_defender.linux-defender.metainfo.xml")
 
       with subtest("the fixed runtime paths link into the store"):
           machine.succeed("test -L /usr/bin/linux-defender-apply-preferences")

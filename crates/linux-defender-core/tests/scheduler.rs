@@ -236,7 +236,7 @@ fn cron_cleanup_removes_only_a_marker_with_a_recognized_scan_command() {
         "0 2 * * * /usr/bin/linux-defender-scheduled-scan --target /home"
     ));
     assert!(is_scheduled_scan_command(
-        "0 2 * * * flatpak run --command=linux-defender-scheduled-scan io.github.linuxdefender.linuxdefender"
+        "0 2 * * * flatpak run --command=linux-defender-scheduled-scan io.github.linux_defender.linux-defender"
     ));
     assert!(is_scheduled_scan_command(
         "0 2 * * * python3 -m src.cli.scheduled_scan"
@@ -262,7 +262,7 @@ fn cron_cleanup_still_removes_a_pre_rename_entry() {
     // An upgrade must replace the old entry, not schedule a second scan.
     for line in [
         "0 2 * * * /usr/bin/clamui-scheduled-scan --target /home",
-        "0 2 * * * flatpak run --command=clamui-scheduled-scan io.github.linuxdefender.linuxdefender",
+        "0 2 * * * flatpak run --command=clamui-scheduled-scan io.github.linux_defender.linux-defender",
         "0 2 * * * /home/alice/ClamUI.AppImage --scheduled-scan --target /home",
     ] {
         assert!(is_scheduled_scan_command(line), "{line}");

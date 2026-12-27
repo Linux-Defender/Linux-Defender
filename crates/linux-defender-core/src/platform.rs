@@ -32,9 +32,9 @@ const RECENTLY_SCANNED_TTL: Duration = Duration::from_secs(60);
 const RETRY_DELAY: Duration = Duration::from_secs(10);
 
 const NEMO_SCAN: &[u8] =
-    include_bytes!("../assets/integrations/io.github.linuxdefender.linuxdefender.nemo_action");
+    include_bytes!("../assets/integrations/io.github.linux_defender.linux-defender.nemo_action");
 const NEMO_VIRUSTOTAL: &[u8] = include_bytes!(
-    "../assets/integrations/io.github.linuxdefender.linuxdefender-virustotal.nemo_action"
+    "../assets/integrations/io.github.linux_defender.linux-defender-virustotal.nemo_action"
 );
 const NAUTILUS_SCAN: &[u8] =
     include_bytes!("../assets/integrations/linux-defender-scan-nautilus.sh");
@@ -46,42 +46,43 @@ const LEGACY_NAUTILUS_SCAN: &[IntegrationAsset] = &[IntegrationAsset {
     bytes: Cow::Borrowed(b""),
     executable: true,
 }];
-const DOLPHIN_SCAN: &[u8] =
-    include_bytes!("../assets/integrations/io.github.linuxdefender.linuxdefender.service.desktop");
+const DOLPHIN_SCAN: &[u8] = include_bytes!(
+    "../assets/integrations/io.github.linux_defender.linux-defender.service.desktop"
+);
 const DOLPHIN_VIRUSTOTAL: &[u8] = include_bytes!(
-    "../assets/integrations/io.github.linuxdefender.linuxdefender-virustotal.desktop"
+    "../assets/integrations/io.github.linux_defender.linux-defender-virustotal.desktop"
 );
 const THUNAR_SCAN: &[u8] = include_bytes!(
-    "../assets/integrations/io.github.linuxdefender.linuxdefender.thunar-scan.desktop"
+    "../assets/integrations/io.github.linux_defender.linux-defender.thunar-scan.desktop"
 );
 const THUNAR_VIRUSTOTAL: &[u8] = include_bytes!(
-    "../assets/integrations/io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop"
+    "../assets/integrations/io.github.linux_defender.linux-defender.thunar-virustotal.desktop"
 );
 
 // Native formats stage these format-correct launchers from the repository
 // root. The in-app manager uses the same set so a packaged AppImage can add
 // working context-menu actions without a system-wide `linux-defender` command.
 const NATIVE_NEMO_SCAN: &[u8] = include_bytes!(
-    "../../../assets/integrations-native/io.github.linuxdefender.linuxdefender.nemo_action"
+    "../../../assets/integrations-native/io.github.linux_defender.linux-defender.nemo_action"
 );
 const NATIVE_NEMO_VIRUSTOTAL: &[u8] = include_bytes!(
-    "../../../assets/integrations-native/io.github.linuxdefender.linuxdefender-virustotal.nemo_action"
+    "../../../assets/integrations-native/io.github.linux_defender.linux-defender-virustotal.nemo_action"
 );
 const NATIVE_NAUTILUS_SCAN: &[u8] =
     include_bytes!("../../../assets/integrations-native/linux-defender-scan-nautilus.sh");
 const NATIVE_NAUTILUS_VIRUSTOTAL: &[u8] =
     include_bytes!("../../../assets/integrations-native/linux-defender-virustotal-nautilus.sh");
 const NATIVE_DOLPHIN_SCAN: &[u8] = include_bytes!(
-    "../../../assets/integrations-native/io.github.linuxdefender.linuxdefender.service.desktop"
+    "../../../assets/integrations-native/io.github.linux_defender.linux-defender.service.desktop"
 );
 const NATIVE_DOLPHIN_VIRUSTOTAL: &[u8] = include_bytes!(
-    "../../../assets/integrations-native/io.github.linuxdefender.linuxdefender-virustotal.desktop"
+    "../../../assets/integrations-native/io.github.linux_defender.linux-defender-virustotal.desktop"
 );
 const NATIVE_THUNAR_SCAN: &[u8] = include_bytes!(
-    "../../../assets/integrations-native/io.github.linuxdefender.linuxdefender.thunar-scan.desktop"
+    "../../../assets/integrations-native/io.github.linux_defender.linux-defender.thunar-scan.desktop"
 );
 const NATIVE_THUNAR_VIRUSTOTAL: &[u8] = include_bytes!(
-    "../../../assets/integrations-native/io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop"
+    "../../../assets/integrations-native/io.github.linux_defender.linux-defender.thunar-virustotal.desktop"
 );
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
@@ -241,14 +242,14 @@ struct IntegrationAsset {
 
 const NEMO_ASSETS: &[IntegrationAsset] = &[
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender.nemo_action",
-        destination: "nemo/actions/io.github.linuxdefender.linuxdefender.nemo_action",
+        source: "io.github.linux_defender.linux-defender.nemo_action",
+        destination: "nemo/actions/io.github.linux_defender.linux-defender.nemo_action",
         bytes: Cow::Borrowed(NEMO_SCAN),
         executable: false,
     },
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender-virustotal.nemo_action",
-        destination: "nemo/actions/io.github.linuxdefender.linuxdefender-virustotal.nemo_action",
+        source: "io.github.linux_defender.linux-defender-virustotal.nemo_action",
+        destination: "nemo/actions/io.github.linux_defender.linux-defender-virustotal.nemo_action",
         bytes: Cow::Borrowed(NEMO_VIRUSTOTAL),
         executable: false,
     },
@@ -269,45 +270,45 @@ const NAUTILUS_ASSETS: &[IntegrationAsset] = &[
 ];
 const DOLPHIN_MODERN_ASSETS: &[IntegrationAsset] = &[
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender.service.desktop",
-        destination: "kio/servicemenus/io.github.linuxdefender.linuxdefender.service.desktop",
+        source: "io.github.linux_defender.linux-defender.service.desktop",
+        destination: "kio/servicemenus/io.github.linux_defender.linux-defender.service.desktop",
         bytes: Cow::Borrowed(DOLPHIN_SCAN),
         executable: true,
     },
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender-virustotal.desktop",
-        destination: "kio/servicemenus/io.github.linuxdefender.linuxdefender-virustotal.desktop",
+        source: "io.github.linux_defender.linux-defender-virustotal.desktop",
+        destination: "kio/servicemenus/io.github.linux_defender.linux-defender-virustotal.desktop",
         bytes: Cow::Borrowed(DOLPHIN_VIRUSTOTAL),
         executable: true,
     },
 ];
 const DOLPHIN_LEGACY_ASSETS: &[IntegrationAsset] = &[
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender.service.desktop",
+        source: "io.github.linux_defender.linux-defender.service.desktop",
         destination:
-            "kservices5/ServiceMenus/io.github.linuxdefender.linuxdefender.service.desktop",
+            "kservices5/ServiceMenus/io.github.linux_defender.linux-defender.service.desktop",
         bytes: Cow::Borrowed(DOLPHIN_SCAN),
         executable: true,
     },
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender-virustotal.desktop",
+        source: "io.github.linux_defender.linux-defender-virustotal.desktop",
         destination:
-            "kservices5/ServiceMenus/io.github.linuxdefender.linuxdefender-virustotal.desktop",
+            "kservices5/ServiceMenus/io.github.linux_defender.linux-defender-virustotal.desktop",
         bytes: Cow::Borrowed(DOLPHIN_VIRUSTOTAL),
         executable: true,
     },
 ];
 const THUNAR_ASSETS: &[IntegrationAsset] = &[
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender.thunar-scan.desktop",
-        destination: "Thunar/sendto/io.github.linuxdefender.linuxdefender.thunar-scan.desktop",
+        source: "io.github.linux_defender.linux-defender.thunar-scan.desktop",
+        destination: "Thunar/sendto/io.github.linux_defender.linux-defender.thunar-scan.desktop",
         bytes: Cow::Borrowed(THUNAR_SCAN),
         executable: false,
     },
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop",
+        source: "io.github.linux_defender.linux-defender.thunar-virustotal.desktop",
         destination:
-            "Thunar/sendto/io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop",
+            "Thunar/sendto/io.github.linux_defender.linux-defender.thunar-virustotal.desktop",
         bytes: Cow::Borrowed(THUNAR_VIRUSTOTAL),
         executable: false,
     },
@@ -315,14 +316,14 @@ const THUNAR_ASSETS: &[IntegrationAsset] = &[
 
 const NATIVE_NEMO_ASSETS: &[IntegrationAsset] = &[
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender.nemo_action",
-        destination: "nemo/actions/io.github.linuxdefender.linuxdefender.nemo_action",
+        source: "io.github.linux_defender.linux-defender.nemo_action",
+        destination: "nemo/actions/io.github.linux_defender.linux-defender.nemo_action",
         bytes: Cow::Borrowed(NATIVE_NEMO_SCAN),
         executable: false,
     },
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender-virustotal.nemo_action",
-        destination: "nemo/actions/io.github.linuxdefender.linuxdefender-virustotal.nemo_action",
+        source: "io.github.linux_defender.linux-defender-virustotal.nemo_action",
+        destination: "nemo/actions/io.github.linux_defender.linux-defender-virustotal.nemo_action",
         bytes: Cow::Borrowed(NATIVE_NEMO_VIRUSTOTAL),
         executable: false,
     },
@@ -343,45 +344,45 @@ const NATIVE_NAUTILUS_ASSETS: &[IntegrationAsset] = &[
 ];
 const NATIVE_DOLPHIN_MODERN_ASSETS: &[IntegrationAsset] = &[
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender.service.desktop",
-        destination: "kio/servicemenus/io.github.linuxdefender.linuxdefender.service.desktop",
+        source: "io.github.linux_defender.linux-defender.service.desktop",
+        destination: "kio/servicemenus/io.github.linux_defender.linux-defender.service.desktop",
         bytes: Cow::Borrowed(NATIVE_DOLPHIN_SCAN),
         executable: true,
     },
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender-virustotal.desktop",
-        destination: "kio/servicemenus/io.github.linuxdefender.linuxdefender-virustotal.desktop",
+        source: "io.github.linux_defender.linux-defender-virustotal.desktop",
+        destination: "kio/servicemenus/io.github.linux_defender.linux-defender-virustotal.desktop",
         bytes: Cow::Borrowed(NATIVE_DOLPHIN_VIRUSTOTAL),
         executable: true,
     },
 ];
 const NATIVE_DOLPHIN_LEGACY_ASSETS: &[IntegrationAsset] = &[
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender.service.desktop",
+        source: "io.github.linux_defender.linux-defender.service.desktop",
         destination:
-            "kservices5/ServiceMenus/io.github.linuxdefender.linuxdefender.service.desktop",
+            "kservices5/ServiceMenus/io.github.linux_defender.linux-defender.service.desktop",
         bytes: Cow::Borrowed(NATIVE_DOLPHIN_SCAN),
         executable: true,
     },
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender-virustotal.desktop",
+        source: "io.github.linux_defender.linux-defender-virustotal.desktop",
         destination:
-            "kservices5/ServiceMenus/io.github.linuxdefender.linuxdefender-virustotal.desktop",
+            "kservices5/ServiceMenus/io.github.linux_defender.linux-defender-virustotal.desktop",
         bytes: Cow::Borrowed(NATIVE_DOLPHIN_VIRUSTOTAL),
         executable: true,
     },
 ];
 const NATIVE_THUNAR_ASSETS: &[IntegrationAsset] = &[
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender.thunar-scan.desktop",
-        destination: "Thunar/sendto/io.github.linuxdefender.linuxdefender.thunar-scan.desktop",
+        source: "io.github.linux_defender.linux-defender.thunar-scan.desktop",
+        destination: "Thunar/sendto/io.github.linux_defender.linux-defender.thunar-scan.desktop",
         bytes: Cow::Borrowed(NATIVE_THUNAR_SCAN),
         executable: false,
     },
     IntegrationAsset {
-        source: "io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop",
+        source: "io.github.linux_defender.linux-defender.thunar-virustotal.desktop",
         destination:
-            "Thunar/sendto/io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop",
+            "Thunar/sendto/io.github.linux_defender.linux-defender.thunar-virustotal.desktop",
         bytes: Cow::Borrowed(NATIVE_THUNAR_VIRUSTOTAL),
         executable: false,
     },

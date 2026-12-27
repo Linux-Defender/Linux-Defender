@@ -32,7 +32,7 @@ use tauri::{
 use tauri_plugin_clipboard_manager::ClipboardExt;
 use tauri_plugin_notification::{Action, ActionType, NotificationExt};
 
-const CANONICAL_LINUX_APPLICATION_ID: &str = "io.github.linuxdefender.linuxdefender";
+const CANONICAL_LINUX_APPLICATION_ID: &str = "io.github.linux_defender.linux-defender";
 const MAX_EXPORT_BYTES: usize = 64 * 1024 * 1024;
 
 /// The complete set of operations the webview may request through the generic

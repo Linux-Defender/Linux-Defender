@@ -20,9 +20,9 @@ let
 
   # The paths the core resolves at runtime; keep them in sync with
   # `crates/linux-defender-core/src/privileged.rs` (HELPER_PATH) and
-  # `data/io.github.linuxdefender.linuxdefender.policy`.
+  # `data/io.github.linux_defender.linux-defender.policy`.
   helperName = "linux-defender-apply-preferences";
-  policyName = "io.github.linuxdefender.linuxdefender.policy";
+  policyName = "io.github.linux_defender.linux-defender.policy";
 in
 {
   options.programs.linux-defender = {

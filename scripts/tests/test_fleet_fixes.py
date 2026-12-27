@@ -69,8 +69,8 @@ class FleetFixTests(unittest.TestCase):
         self.assertIn("<glob>*.woff2</glob>", conf)
         install = "install -Dm644 flathub/fontconfig-local.conf /app/etc/fonts/local.conf"
         for rel in (
-            "flathub/io.github.linuxdefender.linuxdefender.yml",
-            "flathub/io.github.linuxdefender.linuxdefender.local.yml",
+            "flathub/io.github.linux_defender.linux-defender.yml",
+            "flathub/io.github.linux_defender.linux-defender.local.yml",
         ):
             self.assertIn(install, read(rel))
 

@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CORE = ROOT / "crates/linux-defender-core/src/privileged.rs"
-POLICY = ROOT / "data/io.github.linuxdefender.linuxdefender.policy"
+POLICY = ROOT / "data/io.github.linux_defender.linux-defender.policy"
 FILES = [
     "flake.nix",
     "flake.lock",

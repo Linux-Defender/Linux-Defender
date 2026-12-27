@@ -35,12 +35,12 @@ def main() -> int:
         if not native.exists():
             continue
         if name.endswith(".sh"):
-            if "flatpak run io.github.linuxdefender.linuxdefender" not in read(flatpak):
+            if "flatpak run io.github.linux_defender.linux-defender" not in read(flatpak):
                 failures.append(f"Flatpak {name} lost its host launcher")
             if '"$LAUNCHER"' not in read(native):
                 failures.append(f"native {name} lost its launcher variable")
             continue
-        for label, path, expected in (("Flatpak", flatpak, "flatpak run io.github.linuxdefender.linuxdefender"),
+        for label, path, expected in (("Flatpak", flatpak, "flatpak run io.github.linux_defender.linux-defender"),
                                       ("native", native, "linux-defender")):
             text = read(path)
             if f"Exec={expected}" not in text:
@@ -48,10 +48,10 @@ def main() -> int:
     for name in LAUNCHERS:
         if "flatpak run" in read(NATIVE / name):
             failures.append(f"native {name} still contains a Flatpak launcher")
-        if name in {"io.github.linuxdefender.linuxdefender.nemo_action",
-                    "io.github.linuxdefender.linuxdefender.service.desktop",
-                    "io.github.linuxdefender.linuxdefender-virustotal.nemo_action",
-                    "io.github.linuxdefender.linuxdefender-virustotal.desktop"}:
+        if name in {"io.github.linux_defender.linux-defender.nemo_action",
+                    "io.github.linux_defender.linux-defender.service.desktop",
+                    "io.github.linux_defender.linux-defender-virustotal.nemo_action",
+                    "io.github.linux_defender.linux-defender-virustotal.desktop"}:
             data_copy = ROOT / "data" / name
             if not data_copy.is_file() or data_copy.read_bytes() != (NATIVE / name).read_bytes():
                 failures.append(f"data/{name} is out of sync with the native integration set")
@@ -76,7 +76,7 @@ def main() -> int:
                 failures.append(f"{label} {name} is not executable")
 
     sources = {
-        "Flatpak": ("flathub/io.github.linuxdefender.linuxdefender.yml",
+        "Flatpak": ("flathub/io.github.linux_defender.linux-defender.yml",
                     "crates/linux-defender-core/assets/integrations"),
         "AppImage": ("appimage/build-appimage.sh", "assets/integrations-native"),
         "DEB": ("debian/build-deb.sh", "assets/integrations-native"),

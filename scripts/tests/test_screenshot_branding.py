@@ -80,7 +80,7 @@ class ScreenshotBrandingTests(unittest.TestCase):
             ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
         ).strip()
         (root / "data").mkdir()
-        (root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml").write_text(
+        (root / "data/io.github.linux_defender.linux-defender.metainfo.xml").write_text(
             "<component><image>https://raw.githubusercontent.com/Linux-Defender/"
             f"Linux-Defender/{pin}/screenshots/main_view.png</image></component>"
         )
@@ -127,7 +127,7 @@ class ScreenshotBrandingTests(unittest.TestCase):
             ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
         ).strip()
         (root / "data").mkdir()
-        (root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml").write_text(
+        (root / "data/io.github.linux_defender.linux-defender.metainfo.xml").write_text(
             "<component><image>https://raw.githubusercontent.com/Linux-Defender/"
             f"Linux-Defender/{pin}/screenshots/main_view.png</image></component>"
         )
@@ -173,7 +173,7 @@ class ScreenshotBrandingTests(unittest.TestCase):
             ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
         ).strip()
         (root / "data").mkdir()
-        (root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml").write_text(
+        (root / "data/io.github.linux_defender.linux-defender.metainfo.xml").write_text(
             "<component><image>https://raw.githubusercontent.com/Linux-Defender/"
             f"Linux-Defender/{pin}/screenshots/main_view.png</image></component>"
         )
@@ -221,7 +221,7 @@ class ScreenshotBrandingTests(unittest.TestCase):
             ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
         ).strip()
         (root / "data").mkdir()
-        (root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml").write_text(
+        (root / "data/io.github.linux_defender.linux-defender.metainfo.xml").write_text(
             "<component><image>https://raw.githubusercontent.com/Linux-Defender/"
             f"Linux-Defender/{pin}/screenshots/main_view.png</image></component>"
         )
@@ -249,7 +249,7 @@ class ScreenshotBrandingTests(unittest.TestCase):
              "commit-tree", tree, "-m", "unrelated"], text=True
         ).strip()
         (root / "data").mkdir()
-        (root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml").write_text(
+        (root / "data/io.github.linux_defender.linux-defender.metainfo.xml").write_text(
             "<component><image>https://raw.githubusercontent.com/Linux-Defender/"
             f"Linux-Defender/{other}/screenshots/main_view.png</image></component>"
         )
@@ -280,7 +280,7 @@ class ScreenshotBrandingTests(unittest.TestCase):
             ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
         ).strip()
         (root / "data").mkdir()
-        (root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml").write_text(
+        (root / "data/io.github.linux_defender.linux-defender.metainfo.xml").write_text(
             "<component><image>https://raw.githubusercontent.com/Linux-Defender/"
             f"Linux-Defender/{sha}/screenshots/main_view.png</image></component>"
         )

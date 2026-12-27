@@ -38,6 +38,21 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         result = self.run_checker()
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_legacy_app_id_fails_closed_in_active_file(self) -> None:
+        """A missed old app id in a live package/config surface must fail."""
+        target = ROOT / "desktop/src-tauri/tauri.conf.json"
+        original = target.read_text(encoding="utf-8")
+        current = "io.github.linux_defender.linux-defender"
+        legacy = "io.github.linuxdefender" + ".linuxdefender"
+        self.assertIn(current, original)
+        try:
+            target.write_text(original.replace(current, legacy, 1), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("legacy app id remains in active file", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
     def test_version_surface_mismatch_fails_closed(self) -> None:
         """Every bumped release surface is checked, not just the Cargo workspace."""
         manifest = (ROOT / "Cargo.toml").read_text(encoding="utf-8")

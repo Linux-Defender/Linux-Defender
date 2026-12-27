@@ -20,7 +20,7 @@ log "Script started (Flatpak version)"
 # Only counts and status are recorded.
 
 # Check if Linux Defender Flatpak is available
-if ! flatpak info io.github.linuxdefender.linuxdefender &>/dev/null; then
+if ! flatpak info io.github.linux_defender.linux-defender &>/dev/null; then
 	log "ERROR: Linux Defender Flatpak not installed"
 	# Try to notify user
 	if command -v notify-send &>/dev/null; then
@@ -42,7 +42,7 @@ if [[ -n "$NAUTILUS_SCRIPT_SELECTED_FILE_PATHS" ]]; then
 	# Launch Linux Defender with all selected files
 	if [[ ${#files[@]} -gt 0 ]]; then
 		log "Launching Linux Defender for ${#files[@]} selected path(s)"
-		flatpak run io.github.linuxdefender.linuxdefender "${files[@]}" >/dev/null 2>&1
+		flatpak run io.github.linux_defender.linux-defender "${files[@]}" >/dev/null 2>&1
 		log "Linux Defender exited with code: $?"
 	else
 		log "ERROR: No files in array"
@@ -59,7 +59,7 @@ else
 				*) files+=("$PWD/$file") ;;
 			esac
 		done
-		flatpak run io.github.linuxdefender.linuxdefender "${files[@]}" >/dev/null 2>&1
+		flatpak run io.github.linux_defender.linux-defender "${files[@]}" >/dev/null 2>&1
 		log "Linux Defender exited with code: $?"
 	else
 		log "ERROR: No files provided (neither env var nor arguments)"

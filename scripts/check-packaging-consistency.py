@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-APP_ID = "io.github.linuxdefender.linuxdefender"
+APP_ID = "io.github.linux_defender.linux-defender"
 AUR = ROOT / "aur"
 APP_PKG = AUR / "PKGBUILD"
 HELPER_PKG = AUR / "linux-defender-privileged-helper/PKGBUILD"

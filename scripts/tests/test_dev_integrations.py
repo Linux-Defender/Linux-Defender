@@ -37,7 +37,7 @@ class DevIntegrationsTest(unittest.TestCase):
 
     def test_dolphin_actions_are_executable_and_icons_resolve(self) -> None:
         self.assertIn("chmod 755", self.text)
-        self.assertIn("icons/io.github.linuxdefender.linuxdefender.svg", self.text)
+        self.assertIn("icons/io.github.linux_defender.linux-defender.svg", self.text)
         self.assertIn("Icon=$ICON_ESCAPED", self.text)
         self.assertIn("\"$dolphin_target\" yes", self.text)
 
@@ -45,7 +45,7 @@ class DevIntegrationsTest(unittest.TestCase):
         self.assertIn("ld-dev-", self.text)
         self.assertIn("(source checkout)", self.text)
         self.assertNotIn(
-            '"$dolphin_target/io.github.linuxdefender.linuxdefender.service.desktop"',
+            '"$dolphin_target/io.github.linux_defender.linux-defender.service.desktop"',
             self.text,
         )
 

@@ -11,11 +11,11 @@ readonly FLATHUB_DIR="$PROJECT_ROOT/flathub"
 readonly CARGO_LOCK="$PROJECT_ROOT/Cargo.lock"
 readonly BUN_LOCK="$PROJECT_ROOT/desktop/bun.lock"
 readonly YARN_LOCK="$PROJECT_ROOT/desktop/yarn.lock"
-readonly CHECKOUT_MANIFEST="$FLATHUB_DIR/io.github.linuxdefender.linuxdefender.yml"
+readonly CHECKOUT_MANIFEST="$FLATHUB_DIR/io.github.linux_defender.linux-defender.yml"
 
 release_url=""
 release_commit=""
-release_output="$FLATHUB_DIR/io.github.linuxdefender.linuxdefender.release.yml"
+release_output="$FLATHUB_DIR/io.github.linux_defender.linux-defender.release.yml"
 
 usage() {
     cat <<'EOF'
@@ -84,7 +84,7 @@ while [ "$#" -gt 0 ]; do
     esac
 done
 
-if [ "$release_output" != "$FLATHUB_DIR/io.github.linuxdefender.linuxdefender.release.yml" ] \
+if [ "$release_output" != "$FLATHUB_DIR/io.github.linux_defender.linux-defender.release.yml" ] \
     && { [ -z "$release_url" ] || [ -z "$release_commit" ]; }; then
     die "a custom --release-output requires both --release-url and --release-commit"
 fi

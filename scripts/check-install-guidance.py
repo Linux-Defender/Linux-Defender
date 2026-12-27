@@ -68,7 +68,7 @@ def main() -> int:
         "clamdscan --ping", "dpkg --print-architecture", "do not mix versions",
         "no Linux Defender GUI RPM", "rpm-ostree install", "sudo reboot",
         "chmod +x Linux-Defender-", ".zsync", "AppImageUpdate",
-        "flatpak run io.github.linuxdefender.linuxdefender",
+        "flatpak run io.github.linux_defender.linux-defender",
         "--filesystem=/path/to/directory", "flatpak-spawn --host",
         "snap install --dangerous --classic", "/snap/bin/linux-defender.scheduled-scan",
         "dpkg-sig --verify", "rpm --checksig", "gpgv --keyring",
@@ -144,7 +144,7 @@ def main() -> int:
     install = read("website/src/content/docs/docs/installation.md")
     for needle in (
         "## Remove Linux Defender",
-        "flatpak uninstall io.github.linuxdefender.linuxdefender",
+        "flatpak uninstall io.github.linux_defender.linux-defender",
         "snap remove linux-defender",
         "sudo apt remove linux-defender",
         "./uninstall.sh",

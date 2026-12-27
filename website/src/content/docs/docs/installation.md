@@ -10,7 +10,7 @@ badge:
 
 Linux Defender **0.8.3 is the latest published release**. The `v0.8.3` GitHub release attaches signed DEB app/helper, RPM helper, and x86_64/aarch64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` (20 assets). AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR, and there is no Snap Store publication yet. The source checkout and those recipes remain the way to test unreleased changes. An upstream app package is a different product build.
 
-Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pre-rename `clamui*` names and old XDG directories are tested compatibility aliases. Native builds use XDG paths and Flatpak uses `~/.var/app/io.github.linuxdefender.linuxdefender/`; legacy ClamUI directories are merged on first launch. ClamTk preferences, history, schedules, and quarantine are not imported automatically, so keep a ClamTk backup and reconfigure them manually before testing.
+Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pre-rename `clamui*` names and old XDG directories are tested compatibility aliases. Native builds use XDG paths and Flatpak uses `~/.var/app/io.github.linux_defender.linux-defender/`; legacy ClamUI directories are merged on first launch. ClamTk preferences, history, schedules, and quarantine are not imported automatically, so keep a ClamTk backup and reconfigure them manually before testing.
 
 ## Which format?
 
@@ -127,7 +127,7 @@ Linux Defender does not ship a universal in-app self-updater. The `v0.8.3` relea
 
 The Rust/Tauri UI is shared, but GTK/WebKitGTK versions, helper packages, ClamAV paths, services, desktop menus, and release channels differ. A successful source build alone does not establish distribution support.
 
-File-manager integrations ship in two format-correct variants: native packages use `linux-defender ...` launchers, while Flatpak uses `flatpak run io.github.linuxdefender.linuxdefender ...`. Both sets contain the same eight Nautilus, Nemo, Dolphin, and Thunar actions, checked by `scripts/check-integration-parity.py` on every commit. Dolphin and Konqueror service menus cover all file types and directories, so text files, images, and archives also offer the scan actions. Every action passes all selected paths to the scanner; the exception is the Nautilus VirusTotal script, which submits only the first selected file. VirusTotal folder analysis submits up to 100 files individually.
+File-manager integrations ship in two format-correct variants: native packages use `linux-defender ...` launchers, while Flatpak uses `flatpak run io.github.linux_defender.linux-defender ...`. Both sets contain the same eight Nautilus, Nemo, Dolphin, and Thunar actions, checked by `scripts/check-integration-parity.py` on every commit. Dolphin and Konqueror service menus cover all file types and directories, so text files, images, and archives also offer the scan actions. Every action passes all selected paths to the scanner; the exception is the Nautilus VirusTotal script, which submits only the first selected file. VirusTotal folder analysis submits up to 100 files individually.
 
 ## First-run checklist
 
@@ -258,11 +258,11 @@ Home is available for scanning and quarantine. Grant extra directories outside h
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS
 flatpak install --user ./linux-defender-x86_64.flatpak
-flatpak run io.github.linuxdefender.linuxdefender
-flatpak override --user --filesystem=/path/to/directory io.github.linuxdefender.linuxdefender
+flatpak run io.github.linux_defender.linux-defender
+flatpak override --user --filesystem=/path/to/directory io.github.linux_defender.linux-defender
 ```
 
-App data lives under `~/.var/app/io.github.linuxdefender.linuxdefender/`. Build
+App data lives under `~/.var/app/io.github.linux_defender.linux-defender/`. Build
 locally with the `.local.yml` recipe in `flathub/`.
 
 ## Snap (classic confinement)
@@ -362,7 +362,7 @@ profiles, logs, quarantine, or scan history:
 ```bash
 sudo apt remove linux-defender            # native DEB (remove the matching helper package too)
 sudo dnf remove linux-defender-privileged-helper  # Fedora/RHEL helper RPM
-flatpak uninstall io.github.linuxdefender.linuxdefender  # Flatpak
+flatpak uninstall io.github.linux_defender.linux-defender  # Flatpak
 sudo snap remove linux-defender           # Snap
 cargo uninstall linux-defender            # only if you installed the CLI with cargo
 ```
@@ -387,7 +387,7 @@ sudo ./uninstall.sh --system  # /usr/local
 It prints every file it removes, keeps all user data, and deliberately leaves the
 system privileged helper to the package manager that installed it. Purge the
 configuration only when you mean it — `sudo apt purge linux-defender`,
-`rm -rf ~/.config/linux-defender`, or `~/.var/app/io.github.linuxdefender.linuxdefender`
+`rm -rf ~/.config/linux-defender`, or `~/.var/app/io.github.linux_defender.linux-defender`
 for Flatpak.
 
 ## Safe testing

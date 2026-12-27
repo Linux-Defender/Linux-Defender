@@ -168,12 +168,12 @@ stage_sources() {
     install -d -m 0755 "$SOURCES_DIR"
     install -m 0755 "$HELPER" "$SOURCES_DIR/linux-defender-apply-preferences"
 
-    local policy="$PROJECT_ROOT/data/io.github.linuxdefender.linuxdefender.policy"
+    local policy="$PROJECT_ROOT/data/io.github.linux_defender.linux-defender.policy"
     if [ ! -f "$policy" ]; then
         log_error "Required package asset is missing: $policy"
         return 1
     fi
-    install -m 0644 "$policy" "$SOURCES_DIR/io.github.linuxdefender.linuxdefender.policy"
+    install -m 0644 "$policy" "$SOURCES_DIR/io.github.linux_defender.linux-defender.policy"
     install -m 0644 "$PROJECT_ROOT/LICENSE" "$SOURCES_DIR/LICENSE"
 }
 

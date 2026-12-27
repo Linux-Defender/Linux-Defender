@@ -5,9 +5,9 @@
 <policyconfig>
   <vendor>Linux Defender</vendor>
   <vendor_url>https://github.com/Linux-Defender/Linux-Defender</vendor_url>
-  <icon_name>io.github.linuxdefender.linuxdefender</icon_name>
+  <icon_name>io.github.linux_defender.linux-defender</icon_name>
 
-  <action id="io.github.linux_defender.linuxdefender.apply-preferences">
+  <action id="io.github.linux_defender.linux-defender.apply-preferences">
     <description>Apply Linux Defender system configuration changes</description>
     <message>Authentication is required to access ClamAV system settings from Linux Defender.</message>
     <defaults>

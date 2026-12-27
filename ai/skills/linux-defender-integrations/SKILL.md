@@ -40,7 +40,7 @@ They are security-sensitive: keep every crossing narrow, explicit, and tested.
 4. **Asset parity.** When adding/changing an integration, update every relevant
    location: `data/`, `assets/integrations-native/`, `crates/linux-defender-core/assets/integrations/`, `scripts/` Nautilus helpers, and
    the Rust `include_bytes!` in `platform.rs`. Keep the rebranded IDs:
-   `io.github.linuxdefender.linuxdefender`. Every `.sh` asset and every copy is
+   `io.github.linux_defender.linux-defender`. Every `.sh` asset and every copy is
    tracked `100755`; `check-integration-parity.py` compares the sets and exec
    bits, and `check-file-modes.py` catches a lost executable bit anywhere.
 5. **Test the integration.** Add tests beside `platform.rs`/`privileged.rs`

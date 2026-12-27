@@ -18,12 +18,12 @@ The behaviour is the launcher's, not the file manager's: `Exec=linux-defender %F
 
 | Desktop | Actions | Native formats | Flatpak |
 | --- | --- | --- | --- |
-| Nautilus / Files | Scan files, VirusTotal check | `linux-defender` scripts with a `clamui` compatibility fallback | `flatpak run io.github.linuxdefender.linuxdefender` scripts |
+| Nautilus / Files | Scan files, VirusTotal check | `linux-defender` scripts with a `clamui` compatibility fallback | `flatpak run io.github.linux_defender.linux-defender` scripts |
 | Nemo | Scan, VirusTotal `.nemo_action` entries | staged from `data/` and `assets/integrations-native/` | format-correct Flatpak launchers |
-| Dolphin / Konqueror | `.desktop` service menus for all file types and directories | `Exec=linux-defender ... %F` | `Exec=flatpak run io.github.linuxdefender.linuxdefender ... %F` |
+| Dolphin / Konqueror | `.desktop` service menus for all file types and directories | `Exec=linux-defender ... %F` | `Exec=flatpak run io.github.linux_defender.linux-defender ... %F` |
 | Thunar | Scan and VirusTotal "Send To" actions | staged by the native builder | Flatpak launchers |
 
-The in-app **Preferences → Behavior → Configure Integration** manager is available in every packaged build (DEB, AppImage, Flatpak, Snap, AUR and Nix), so formats that do not stage actions automatically can still add them with one click. It lists the four supported file managers in every packaged format: Flatpak actions call `flatpak run io.github.linuxdefender.linuxdefender`, while native and AppImage builds use the `linux-defender` launchers. An AppImage installs launchers that point at the exact running image, because a file manager does not inherit the AppImage's `PATH`. Source checkouts use the dedicated developer installer instead, so a running dev session never conflicts with packaged actions. Native packages and the AUR recipes stage their actions through package scripts and builders; the Nix package embeds the same launcher assets for the manager instead of running a post-install hook. The Fedora/RHEL RPM is helper-only; its desktop actions come from the AppImage.
+The in-app **Preferences → Behavior → Configure Integration** manager is available in every packaged build (DEB, AppImage, Flatpak, Snap, AUR and Nix), so formats that do not stage actions automatically can still add them with one click. It lists the four supported file managers in every packaged format: Flatpak actions call `flatpak run io.github.linux_defender.linux-defender`, while native and AppImage builds use the `linux-defender` launchers. An AppImage installs launchers that point at the exact running image, because a file manager does not inherit the AppImage's `PATH`. Source checkouts use the dedicated developer installer instead, so a running dev session never conflicts with packaged actions. Native packages and the AUR recipes stage their actions through package scripts and builders; the Nix package embeds the same launcher assets for the manager instead of running a post-install hook. The Fedora/RHEL RPM is helper-only; its desktop actions come from the AppImage.
 
 ### Running from a source checkout
 

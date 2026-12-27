@@ -291,9 +291,9 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         common = (
             "crates/linux-defender-core/src/lib.rs",
             "desktop/src/App.tsx",
-            "data/io.github.linuxdefender.linuxdefender.metainfo.xml",
-            "assets/integrations-native/io.github.linuxdefender.linuxdefender-virustotal.desktop",
-            "icons/io.github.linuxdefender.linuxdefender.png",
+            "data/io.github.linux_defender.linux-defender.metainfo.xml",
+            "assets/integrations-native/io.github.linux_defender.linux-defender-virustotal.desktop",
+            "icons/io.github.linux_defender.linux-defender.png",
             "po/en.po",
             "vendor/glib-0.18.5/src/lib.rs",
             "Cargo.toml",
@@ -316,7 +316,7 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
                 ".github/workflows/build-appimage.yml",
             ),
             "flatpak": (
-                "flathub/io.github.linuxdefender.linuxdefender.yml",
+                "flathub/io.github.linux_defender.linux-defender.yml",
                 "scripts/flatpak-release-source.awk",
                 "scripts/generate-flatpak-sources.sh",
                 "scripts/fix-yarn-lock-specs.py",

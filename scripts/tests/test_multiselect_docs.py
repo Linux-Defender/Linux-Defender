@@ -64,7 +64,7 @@ class MultiSelectDocs(unittest.TestCase):
 
     def test_a_scan_action_that_stops_accepting_folders_fails(self) -> None:
         self.edit(
-            "assets/integrations-native/io.github.linuxdefender.linuxdefender.nemo_action",
+            "assets/integrations-native/io.github.linux_defender.linux-defender.nemo_action",
             "Selection=any",
             "Selection=s",
         )
@@ -74,7 +74,7 @@ class MultiSelectDocs(unittest.TestCase):
 
     def test_a_scan_action_that_takes_only_one_path_fails(self) -> None:
         self.edit(
-            "assets/integrations-native/io.github.linuxdefender.linuxdefender.nemo_action",
+            "assets/integrations-native/io.github.linux_defender.linux-defender.nemo_action",
             "Exec=linux-defender %F",
             "Exec=linux-defender %f",
         )
@@ -84,7 +84,7 @@ class MultiSelectDocs(unittest.TestCase):
 
     def test_a_virustotal_action_that_takes_many_files_fails(self) -> None:
         self.edit(
-            "assets/integrations-native/io.github.linuxdefender.linuxdefender-virustotal.nemo_action",
+            "assets/integrations-native/io.github.linux_defender.linux-defender-virustotal.nemo_action",
             "Selection=s",
             "Selection=any",
         )

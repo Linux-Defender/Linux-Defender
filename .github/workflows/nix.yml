@@ -91,14 +91,14 @@ jobs:
             "$out/bin/linux-defender" \
             "$out/bin/linux-defender-apply-preferences" \
             "$out/bin/linux-defender-scheduled-scan" \
-            "$out/share/polkit-1/actions/io.github.linuxdefender.linuxdefender.policy" \
-            "$out/share/applications/io.github.linuxdefender.linuxdefender.desktop" \
-            "$out/share/metainfo/io.github.linuxdefender.linuxdefender.metainfo.xml"; do
+            "$out/share/polkit-1/actions/io.github.linux_defender.linux-defender.policy" \
+            "$out/share/applications/io.github.linux_defender.linux-defender.desktop" \
+            "$out/share/metainfo/io.github.linux_defender.linux-defender.metainfo.xml"; do
             test -e "$path" || { echo "missing from the Nix package: $path"; exit 1; }
           done
           # Privileges come from the package's own helper, never a copy.
           grep -q /usr/bin/linux-defender-apply-preferences \
-            "$out/share/polkit-1/actions/io.github.linuxdefender.linuxdefender.policy"
+            "$out/share/polkit-1/actions/io.github.linux_defender.linux-defender.policy"
 
       # Evaluating all three configurations catches a renamed option, a broken
       # assertion, or a missing services.clamav module without booting a VM.
@@ -117,7 +117,7 @@ jobs:
           echo "$enabled" | grep -q '"enable":true'
           echo "$enabled" | grep -q '"clamav":true'
           echo "$enabled" | grep -q 'linux-defender-apply-preferences'
-          echo "$enabled" | grep -q 'polkit-1/actions/io.github.linuxdefender.linuxdefender.policy'
+          echo "$enabled" | grep -q 'polkit-1/actions/io.github.linux_defender.linux-defender.policy'
           off=$(nix eval --json ".#checks.$system.modules.managed-clamav-off")
           echo "$off" | grep -q '"clamav":false'
 

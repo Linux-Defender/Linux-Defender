@@ -12,14 +12,14 @@ Linux Defender uses its own XDG data directory and Flatpak app ID. On first laun
 
 | Data | Native default | Flatpak default |
 | --- | --- | --- |
-| Settings | `~/.config/linux-defender/settings.json` | `~/.var/app/io.github.linuxdefender.linuxdefender/config/linux-defender/settings.json` |
-| Profiles | `~/.config/linux-defender/profiles.json` | `~/.var/app/io.github.linuxdefender.linuxdefender/config/linux-defender/profiles.json` |
-| Logs | `~/.local/share/linux-defender/logs/` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/logs/` |
-| Quarantine database and payloads | `~/.local/share/linux-defender/quarantine.db`, `quarantine/` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/` |
-| Debug logs | `~/.local/share/linux-defender/debug/` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/debug/` |
-| VirusTotal daily count | `~/.local/share/linux-defender/virustotal-quota.json` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/virustotal-quota.json` |
-| Theme stylesheets | `~/.config/linux-defender/themes/` | `~/.var/app/io.github.linuxdefender.linuxdefender/config/linux-defender/themes/` |
-| YARA-X rules, compiled rules, and state | `~/.local/share/linux-defender/yara/` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/yara/` |
+| Settings | `~/.config/linux-defender/settings.json` | `~/.var/app/io.github.linux_defender.linux-defender/config/linux-defender/settings.json` |
+| Profiles | `~/.config/linux-defender/profiles.json` | `~/.var/app/io.github.linux_defender.linux-defender/config/linux-defender/profiles.json` |
+| Logs | `~/.local/share/linux-defender/logs/` | `~/.var/app/io.github.linux_defender.linux-defender/data/linux-defender/logs/` |
+| Quarantine database and payloads | `~/.local/share/linux-defender/quarantine.db`, `quarantine/` | `~/.var/app/io.github.linux_defender.linux-defender/data/linux-defender/` |
+| Debug logs | `~/.local/share/linux-defender/debug/` | `~/.var/app/io.github.linux_defender.linux-defender/data/linux-defender/debug/` |
+| VirusTotal daily count | `~/.local/share/linux-defender/virustotal-quota.json` | `~/.var/app/io.github.linux_defender.linux-defender/data/linux-defender/virustotal-quota.json` |
+| Theme stylesheets | `~/.config/linux-defender/themes/` | `~/.var/app/io.github.linux_defender.linux-defender/config/linux-defender/themes/` |
+| YARA-X rules, compiled rules, and state | `~/.local/share/linux-defender/yara/` | `~/.var/app/io.github.linux_defender.linux-defender/data/linux-defender/yara/` |
 
 `XDG_CONFIG_HOME` and `XDG_DATA_HOME` change native base paths. In Flatpak they apply inside the sandbox. Back up both locations, not only `settings.json`:
 

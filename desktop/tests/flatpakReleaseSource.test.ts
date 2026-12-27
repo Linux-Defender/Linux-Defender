@@ -6,10 +6,10 @@ const renderer = fileURLToPath(
   new URL("../../scripts/flatpak-release-source.awk", import.meta.url),
 );
 const checkoutManifest = fileURLToPath(
-  new URL("../../flathub/io.github.linuxdefender.linuxdefender.yml", import.meta.url),
+  new URL("../../flathub/io.github.linux_defender.linux-defender.yml", import.meta.url),
 );
 const localBuildManifest = fileURLToPath(
-  new URL("../../flathub/io.github.linuxdefender.linuxdefender.local.yml", import.meta.url),
+  new URL("../../flathub/io.github.linux_defender.linux-defender.local.yml", import.meta.url),
 );
 const releaseUrl = "https://github.com/Linux-Defender/Linux-Defender.git";
 const releaseCommit = "0123456789abcdef0123456789abcdef01234567";

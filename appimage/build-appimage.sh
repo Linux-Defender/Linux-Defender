@@ -5,7 +5,7 @@
 set -euo pipefail
 
 
-readonly APP_ID="io.github.linuxdefender.linuxdefender"
+readonly APP_ID="io.github.linux_defender.linux-defender"
 readonly SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 readonly PROJECT_ROOT="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
 readonly HOST_ARCH="$(uname -m)"

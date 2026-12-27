@@ -22,10 +22,10 @@ assert spec and spec.loader
 checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)
 
-ID = "io.github.linuxdefender.linuxdefender"
+ID = "io.github.linux_defender.linux-defender"
 
 
-def gui_manifest(variable: str = "_id", declare: str = 'readonly _id="io.github.linuxdefender.linuxdefender"') -> str:
+def gui_manifest(variable: str = "_id", declare: str = 'readonly _id="io.github.linux_defender.linux-defender"') -> str:
     return f'''\
 {declare}
   install -Dm644 "data/${variable}.desktop" dest.desktop
@@ -41,7 +41,7 @@ HELPER = '''\
 BuildRequires: polkit
 %files
 /usr/bin/linux-defender-apply-preferences
-/usr/share/polkit-1/actions/io.github.linuxdefender.linuxdefender.policy
+/usr/share/polkit-1/actions/io.github.linux_defender.linux-defender.policy
 %license LICENSE
 '''
 
@@ -54,7 +54,7 @@ class PayloadTests(TestCase):
             "AUR": "aur/PKGBUILD",
             "DEB": "debian/build-deb.sh",
             "AppImage": "appimage/build-appimage.sh",
-            "Flatpak": "flathub/io.github.linuxdefender.linuxdefender.yml",
+            "Flatpak": "flathub/io.github.linux_defender.linux-defender.yml",
             "Nix": "nix/package.nix",
             "Snap": "snap/snapcraft.yaml",
         }
@@ -139,7 +139,7 @@ class PayloadTests(TestCase):
     def test_a_helper_missing_its_policy_is_caught(self) -> None:
         self.write(
             "rpm/linux-defender-privileged-helper.spec",
-            HELPER.replace("/usr/share/polkit-1/actions/io.github.linuxdefender.linuxdefender.policy", ""),
+            HELPER.replace("/usr/share/polkit-1/actions/io.github.linux_defender.linux-defender.policy", ""),
         )
         code, err = self.run_guard()
         self.assertEqual(code, 1)

@@ -35,8 +35,8 @@ Default native paths are:
 For Flatpak they are under:
 
 ```text
-~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/quarantine/
-~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/quarantine.db
+~/.var/app/io.github.linux_defender.linux-defender/data/linux-defender/quarantine/
+~/.var/app/io.github.linux_defender.linux-defender/data/linux-defender/quarantine.db
 ```
 
 `quarantine_directory` can move newly quarantined files, but the SQLite metadata database remains in the standard data directory. Changing it does not relocate existing items. Linux Defender records the trusted directory identity and keeps earlier configured roots manageable, so entries in the previous directory can still be listed, restored, or deleted; verify a moved directory's marker before copying or moving payloads manually. Manual changes bypass integrity and database checks; use them only for recovery after backing up the database.

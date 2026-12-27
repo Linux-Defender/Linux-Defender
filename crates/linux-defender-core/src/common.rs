@@ -1401,7 +1401,7 @@ mod tests {
         let temporary = tempfile::tempdir().expect("temp dir");
         let sandbox = temporary
             .path()
-            .join(".var/app/io.github.linuxdefender.linuxdefender");
+            .join(".var/app/io.github.linux_defender.linux-defender");
         let config_home = sandbox.join("config");
         let data_home = sandbox.join("data");
         fs::create_dir_all(config_home.join("clamui")).expect("config");

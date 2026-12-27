@@ -58,7 +58,7 @@ rather than assuming the draft is current.
    - `desktop/package.json`
    - `ai/mcp/linux-defender-assist/package.json`
    - `ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json`
-   - `data/io.github.linuxdefender.linuxdefender.metainfo.xml` (add the new
+   - `data/io.github.linux_defender.linux-defender.metainfo.xml` (add the new
      `<release version="X.Y.Z" date="YYYY-MM-DD">` entry and keep old entries)
    - `flathub/RELEASE_NOTES.md` (`# Linux Defender X.Y.Z release description`)
    - `aur/PKGBUILD` and `aur/linux-defender-privileged-helper/PKGBUILD`

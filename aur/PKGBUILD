@@ -49,7 +49,7 @@ build() {
 
 package() {
   cd "$srcdir/Linux-Defender-$_commit"
-  local _id=io.github.linuxdefender.linuxdefender
+  local _id=io.github.linux_defender.linux-defender
 
   install -Dm755 target/release/linux-defender "$pkgdir/usr/bin/linux-defender"
   install -Dm755 target/release/linux-defender-scheduled-scan \

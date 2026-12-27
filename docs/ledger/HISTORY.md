@@ -1,3 +1,34 @@
+## 2026-12-26 Flathub-compliant app ID rename before 0.8.4
+
+The owner chose the Flathub submission path and approved renaming the app ID
+before the next release because the legacy `io.github.linuxdefender.linuxdefender`
+ID does not map to the repository under Flathub's GitHub code-hosting rule.
+On `main`, all live identity surfaces moved to
+`io.github.linux_defender.linux-defender`: 24 tracked asset/manifest/icon paths
+were renamed with `git mv`, and content references across packages, scripts,
+desktop/AppStream metadata, Polkit policy/action, integrations, Rust/Tauri,
+MCP, active docs and the website were updated. The retired ID and old policy
+action remain only in the named historical records and migration notes;
+`scripts/check-repo-consistency.py` now pins the Flathub mapping, checks the
+policy action/icon, and fails closed when the old ID appears in an active file.
+Both Flatpak manifests gained the Flathub-required
+`/app/share/licenses/io.github.linux_defender.linux-defender/LICENSE` copy,
+guarded by `scripts/check-packaging-license.py`.
+
+Compatibility boundaries: `clamui` aliases, the protocol-v4 staging directory,
+`/usr/bin/linux-defender-apply-preferences` and native
+`~/.config/linux-defender` / `~/.local/share/linux-defender` data are unchanged.
+The old Flatpak bundle used `~/.var/app/io.github.linuxdefender.linuxdefender`;
+because sandboxes cannot see each other's data, `REBRAND.md` and the 0.8.4
+notes document copying `config/` and `data/` into the new sandbox before launch.
+Upgrading the host privileged helper replaces the old policy file with the new
+action. Historical release/ledger records and the 0.8.1 blog were intentionally
+left with the ID accurate for those releases. Proof: targeted identity/packaging
+checks OK, with full checks/tests/CI/audit recorded after the rename commit.
+Boundary unchanged: no live privileged/Polkit action, package install, service
+change, desktop/tray click, external submission, store upload or malware sample
+was run.
+
 ## 2026-12-26 Live boundary verification session, persistent AppImage scheduler fix and aarch64 qemu execution
 
 The owner explicitly asked for the previously manual boundaries to be

@@ -83,7 +83,7 @@ def check(root: Path = ROOT) -> list[str]:
                 if word in text:
                     failures.append(f"{path.name} still shows stale branding ({word})")
 
-    metainfo = root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml"
+    metainfo = root / "data/io.github.linux_defender.linux-defender.metainfo.xml"
     if metainfo.exists():
         images = re.findall(r"<image>([^<]+)</image>", metainfo.read_text(encoding="utf-8"))
         if not images:

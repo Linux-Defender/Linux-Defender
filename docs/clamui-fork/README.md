@@ -60,7 +60,7 @@ covers ClamUI, ClamTk, Lenspect, their plugin repos, and the ClamAV bytecode com
 ## Rebrand state
 
 - Product name: **Linux Defender** (Tauri, CLI `linux-defender`).
-- App ID: `io.github.linuxdefender.linuxdefender`.
+- App ID: `io.github.linux_defender.linux-defender`.
 - No `clamui`, `ClamUI`, `linx_systems`, or upstream URL is used as a **user-facing
   product name**. Compatibility identifiers (`clamui-apply-preferences`, the
   pre-rename config/data paths, `clamui.log*`, cron markers, Nautilus fallbacks)

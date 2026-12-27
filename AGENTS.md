@@ -2,7 +2,7 @@
 
 Linux Defender is a Linux desktop frontend for **host-installed ClamAV**. Its Rust/Tauri/React source incorporates an MIT-licensed upstream foundation. The Linux Defender product name is the only user-facing brand. Retain original contributor notices and historical upstream references where required, and retain old command, data, helper, and secret-service identifiers only as compatibility contracts until their migration has dedicated tests. The production application is Rust: a headless core, a Tauri 2 native runtime, and a React/TypeScript frontend.
 
-The public desktop, AppStream, and Flatpak identity and Tauri's private bundle identifier are the same string, `io.github.linuxdefender.linuxdefender`; `check-repo-consistency.py` enforces that agreement. Do not substitute another id in public identity assets.
+The public desktop, AppStream, and Flatpak identity and Tauri's private bundle identifier are the same string, `io.github.linux_defender.linux-defender`; `check-repo-consistency.py` enforces that agreement. Do not substitute another id in public identity assets.
 
 ## Mandatory enforcement (read first)
 

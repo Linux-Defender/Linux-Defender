@@ -1,4 +1,4 @@
-app-id: io.github.linuxdefender.linuxdefender
+app-id: io.github.linux_defender.linux-defender
 runtime: org.gnome.Platform
 runtime-version: "51"
 sdk: org.gnome.Sdk
@@ -12,7 +12,10 @@ add-build-extensions:
     directory: lib/sdk/rust-stable
     remove-after-build: true
 command: linux-defender
-# Local developer recipe: builds the checked-out Rust/Tauri source tree.
+# This checkout recipe is intentionally the source of truth for local builds.
+# Generate a release manifest with
+# scripts/generate-flatpak-sources.sh --release-url URL --release-commit SHA
+# only after a published source commit and its generated locked sources exist.
 finish-args:
   - --socket=fallback-x11
   - --socket=wayland
@@ -21,20 +24,31 @@ finish-args:
   # Work around upstream WebKitGTK Wayland dmabuf protocol errors (#282).
   - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
   - --share=network
+
+
   - --talk-name=org.freedesktop.Notifications
   - --talk-name=org.freedesktop.secrets
   # The optional shutdown after a finished scan asks logind on the system bus,
   # which the sandbox cannot reach without this (#216).
   - --system-talk-name=org.freedesktop.login1
+
+  # In Flatpak ksni registers its session-unique D-Bus name with the
+  # watcher; owning the StatusNotifierItem PID name is not permitted.
   - --talk-name=org.kde.StatusNotifierWatcher
   - --talk-name=org.x.StatusNotifierWatcher
   - --talk-name=org.freedesktop.StatusNotifierWatcher
+
   # Host ClamAV, systemd user scheduling, and file-manager integrations remain
   # host integrations. Linux Defender does not ship a scanner engine or virus database.
   #
   # Quarantine moves the user's own file into app data with fd-relative,
   # no-follow checks. Host scanning works without this permission through
   # flatpak-spawn, but quarantining a detected home file needs the file visible.
+  # Notes on the Linux Defender Sandbox
+  # The Network page lists sockets with `ss`, and a sandboxed host span keeps
+  # this app's private network namespace, so it would only ever see its own
+  # loopback. The grant below lets that one probe run on the host instead,
+  # which matches what the desktop package reports with no extra calls.
   - --filesystem=home
   - --filesystem=xdg-run/gvfsd
   - --talk-name=org.freedesktop.Flatpak
@@ -48,7 +62,12 @@ modules:
         CARGO_NET_OFFLINE: "true"
         YARN_ENABLE_NETWORK: "0"
     build-commands:
+      # Generated Cargo config and source records make all Cargo resolution
+      # locked and offline for this exact Cargo.lock.
       - install -Dm644 cargo/config .cargo/config.toml
+      # Yarn 1 only consults this file for its tarball mirror. `yarn config
+      # set` can write outside the module source tree, leaving --offline to
+      # query the registry despite flatpak-node-generator's fetched archives.
       - |
         cat > desktop/.yarnrc <<'EOF'
         yarn-offline-mirror "/run/build/linux-defender/flatpak-node/yarn-mirror"
@@ -60,11 +79,12 @@ modules:
       - cargo build --offline --locked --release -p linux-defender-core --bin linux-defender-scheduled-scan
       - install -Dm755 target/release/linux-defender /app/bin/linux-defender
       - install -Dm755 target/release/linux-defender-scheduled-scan /app/bin/linux-defender-scheduled-scan
-      - install -Dm644 data/io.github.linuxdefender.linuxdefender.desktop /app/share/applications/io.github.linuxdefender.linuxdefender.desktop
-      - install -Dm644 data/io.github.linuxdefender.linuxdefender.metainfo.xml /app/share/metainfo/io.github.linuxdefender.linuxdefender.metainfo.xml
+      - install -Dm644 data/io.github.linux_defender.linux-defender.desktop /app/share/applications/io.github.linux_defender.linux-defender.desktop
+      - install -Dm644 data/io.github.linux_defender.linux-defender.metainfo.xml /app/share/metainfo/io.github.linux_defender.linux-defender.metainfo.xml
       - install -Dm644 LICENSE /app/share/doc/linux-defender/copyright
-      - install -Dm644 icons/io.github.linuxdefender.linuxdefender.svg /app/share/icons/hicolor/scalable/apps/io.github.linuxdefender.linuxdefender.svg
-      - install -Dm644 icons/io.github.linuxdefender.linuxdefender.png /app/share/icons/hicolor/128x128/apps/io.github.linuxdefender.linuxdefender.png
+      - install -Dm644 LICENSE /app/share/licenses/io.github.linux_defender.linux-defender/LICENSE
+      - install -Dm644 icons/io.github.linux_defender.linux-defender.svg /app/share/icons/hicolor/scalable/apps/io.github.linux_defender.linux-defender.svg
+      - install -Dm644 icons/io.github.linux_defender.linux-defender.png /app/share/icons/hicolor/128x128/apps/io.github.linux_defender.linux-defender.png
       # Hide host WOFF/WOFF2 fonts that fontconfig 2.17 lists without a family
       # name; they hang WebKitGTK 2.54 (upstream #361, WebKit bug 325185).
       - install -Dm644 flathub/fontconfig-local.conf /app/etc/fonts/local.conf
@@ -84,5 +104,8 @@ modules:
           - build-appimage-tools
           - dist
         path: ..
+      # Generated only from an actual Cargo.lock; never hand-edit checksums.
       - cargo-sources.json
+      # Generated only from Bun's exported desktop/yarn.lock. It includes the
+      # x86_64 and aarch64 optional esbuild/Rollup packages used by Vite.
       - bun-sources.json

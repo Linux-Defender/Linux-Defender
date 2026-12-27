@@ -9,7 +9,7 @@ host environment is not leaked into wrapped commands.
 snapcraft
 ```
 
-The snap is named `linux-defender` and keeps `io.github.linuxdefender.linuxdefender`
+The snap is named `linux-defender` and keeps `io.github.linux_defender.linux-defender`
 as its desktop `common-id`/AppStream id; it does not bundle ClamAV, FreshClam, or a signature database. Protected host
 configuration still requires the version-matched privileged helper and Polkit;
 the classic Snap bundles the matching helper executable for explicit host

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icons/io.github.linuxdefender.linuxdefender.svg" alt="Linux Defender" width="120" height="120" />
+<img src="icons/io.github.linux_defender.linux-defender.svg" alt="Linux Defender" width="120" height="120" />
 
 # Linux Defender
 

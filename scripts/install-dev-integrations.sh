@@ -80,8 +80,8 @@ install_rewritten() {
     # All launchers call the wrapper, which guarantees Vite is up first, and
     # use the checkout icon because the hicolor icon is not installed.
     sed -e "s|^Exec=linux-defender|Exec=$WRAPPER_ESCAPED|" \
-        -e "s|^Icon=io.github.linuxdefender.linuxdefender|Icon=$ICON_ESCAPED|" \
-        -e "s|^Icon-Name=io.github.linuxdefender.linuxdefender|Icon-Name=$ICON_ESCAPED|" \
+        -e "s|^Icon=io.github.linux_defender.linux-defender|Icon=$ICON_ESCAPED|" \
+        -e "s|^Icon-Name=io.github.linux_defender.linux-defender|Icon-Name=$ICON_ESCAPED|" \
         -e "s|^Name=Linux Defender Scanner|Name=Linux Defender Scanner (source checkout)|" \
         -e "s|^Name=Linux Defender VirusTotal Scanner|Name=Linux Defender VirusTotal Scanner (source checkout)|" \
         -e "s|^Name=Scan with Linux Defender|Name=Scan with Linux Defender (source checkout)|" \
@@ -147,12 +147,12 @@ if [ "$REMOVE" -eq 1 ]; then
     for dir in "${dirs[@]}"; do
         [ -d "$dir" ] || continue
         for name in \
-            ld-dev-io.github.linuxdefender.linuxdefender.nemo_action \
-            ld-dev-io.github.linuxdefender.linuxdefender-virustotal.nemo_action \
-            ld-dev-io.github.linuxdefender.linuxdefender.service.desktop \
-            ld-dev-io.github.linuxdefender.linuxdefender-virustotal.desktop \
-            ld-dev-io.github.linuxdefender.linuxdefender.thunar-scan.desktop \
-            ld-dev-io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop \
+            ld-dev-io.github.linux_defender.linux-defender.nemo_action \
+            ld-dev-io.github.linux_defender.linux-defender-virustotal.nemo_action \
+            ld-dev-io.github.linux_defender.linux-defender.service.desktop \
+            ld-dev-io.github.linux_defender.linux-defender-virustotal.desktop \
+            ld-dev-io.github.linux_defender.linux-defender.thunar-scan.desktop \
+            ld-dev-io.github.linux_defender.linux-defender.thunar-virustotal.desktop \
             "Scan with Linux Defender (source checkout)" \
             "Scan with VirusTotal (source checkout)"; do
             if [ -f "$dir/$name" ]; then
@@ -176,17 +176,17 @@ if [ ! -x "$BIN" ]; then
 fi
 
 WRAPPER_ESCAPED="${WRAPPER// /\\ }"
-ICON="$ROOT/icons/io.github.linuxdefender.linuxdefender.svg"
+ICON="$ROOT/icons/io.github.linux_defender.linux-defender.svg"
 ICON_ESCAPED="${ICON// /\\ }"
 
 write_wrapper
 
 if wanted dolphin; then
     dolphin_target="$(dolphin_dir)"
-    install_rewritten "$SOURCE/io.github.linuxdefender.linuxdefender.service.desktop" \
-        "$dolphin_target/ld-dev-io.github.linuxdefender.linuxdefender.service.desktop" "$dolphin_target" yes
-    install_rewritten "$SOURCE/io.github.linuxdefender.linuxdefender-virustotal.desktop" \
-        "$dolphin_target/ld-dev-io.github.linuxdefender.linuxdefender-virustotal.desktop" "$dolphin_target" yes
+    install_rewritten "$SOURCE/io.github.linux_defender.linux-defender.service.desktop" \
+        "$dolphin_target/ld-dev-io.github.linux_defender.linux-defender.service.desktop" "$dolphin_target" yes
+    install_rewritten "$SOURCE/io.github.linux_defender.linux-defender-virustotal.desktop" \
+        "$dolphin_target/ld-dev-io.github.linux_defender.linux-defender-virustotal.desktop" "$dolphin_target" yes
 fi
 
 if wanted nemo; then
@@ -196,10 +196,10 @@ if wanted nemo; then
 fi
 
 if wanted thunar; then
-    install_rewritten "$SOURCE/io.github.linuxdefender.linuxdefender.thunar-scan.desktop" \
-        "$DATA/Thunar/sendto/ld-dev-io.github.linuxdefender.linuxdefender.thunar-scan.desktop" "$DATA/Thunar/sendto"
-    install_rewritten "$SOURCE/io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop" \
-        "$DATA/Thunar/sendto/ld-dev-io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop" "$DATA/Thunar/sendto"
+    install_rewritten "$SOURCE/io.github.linux_defender.linux-defender.thunar-scan.desktop" \
+        "$DATA/Thunar/sendto/ld-dev-io.github.linux_defender.linux-defender.thunar-scan.desktop" "$DATA/Thunar/sendto"
+    install_rewritten "$SOURCE/io.github.linux_defender.linux-defender.thunar-virustotal.desktop" \
+        "$DATA/Thunar/sendto/ld-dev-io.github.linux_defender.linux-defender.thunar-virustotal.desktop" "$DATA/Thunar/sendto"
 fi
 
 if wanted nautilus; then

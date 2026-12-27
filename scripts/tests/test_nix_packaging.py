@@ -30,7 +30,7 @@ SOURCES = [
     "nix/tests/nixos.nix",
     "Cargo.toml",
     "crates/linux-defender-core/src/privileged.rs",
-    "data/io.github.linuxdefender.linuxdefender.policy",
+    "data/io.github.linux_defender.linux-defender.policy",
 ]
 
 

@@ -15,7 +15,30 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-APP_ID = "io.github.linuxdefender.linuxdefender"
+APP_ID = "io.github.linux_defender.linux-defender"
+OLD_APP_ID = "io.github.linuxdefender.linuxdefender"
+# Flathub derives a GitHub app ID from the repository URL: lowercase owner and
+# repository, with hyphens in the owner replaced by underscores. Keep this
+# pinned to the repository so a future rename cannot silently pick an ID that
+# points at a different or nonexistent GitHub repository.
+REPOSITORY_OWNER = "Linux-Defender"
+REPOSITORY_NAME = "Linux-Defender"
+EXPECTED_APP_ID = (
+    f"io.github.{REPOSITORY_OWNER.lower().replace('-', '_')}.{REPOSITORY_NAME.lower()}"
+)
+# Historical records and the 0.8.4 migration notes may name the old ID as a
+# previous identity; no active code, package, site or guide may keep using it.
+LEGACY_APP_ID_ALLOWED_FILES = {
+    "scripts/check-repo-consistency.py",
+    "REBRAND.md",
+    "docs/clamui-fork/REBRAND.md",
+    "docs/clamui-fork/PARITY-MATRIX.md",
+    "docs/ledger/HISTORY.md",
+    "docs/ledger/REQUESTS.md",
+    "docs/release/READINESS.md",
+    "CHANGELOG.md",
+    "website/src/content/docs/blog/2026-12-22-linux-defender-0-8-1.md",
+}
 EXPECTED_WORKFLOWS = {
     "a11y-desktop.yml", "auto-assign.yml", "build-all.yml", "build-appimage.yml", "build-aur.yml", "build-deb.yml",
     "build-flatpak.yml", "build-rpm.yml", "build-sbom.yml", "build-snap.yml", "codeql.yml",
@@ -105,6 +128,10 @@ def main() -> int:
         failures.append("MCP bun.lock is not lockfileVersion 1 (CI pins Bun 1.3.14)")
 
     # Public app identity in every package format.
+    if APP_ID != EXPECTED_APP_ID:
+        failures.append(
+            f"public app id {APP_ID!r} does not match the Flathub GitHub mapping {EXPECTED_APP_ID!r}"
+        )
     identity_files = [
         f"data/{APP_ID}.desktop",
         f"data/{APP_ID}.metainfo.xml",
@@ -114,6 +141,11 @@ def main() -> int:
     for rel in identity_files:
         if APP_ID not in read(rel):
             failures.append(f"public app id missing or wrong in {rel}")
+    policy = read(f"data/{APP_ID}.policy")
+    if f'<action id="{APP_ID}.apply-preferences">' not in policy:
+        failures.append("Polkit action id does not match the public app id")
+    if f"<icon_name>{APP_ID}</icon_name>" not in policy:
+        failures.append("Polkit icon name does not match the public app id")
     tauri_conf = read("desktop/src-tauri/tauri.conf.json")
     if '"identifier"' not in tauri_conf or APP_ID not in tauri_conf:
         failures.append("Tauri bundle identifier does not match the public app id")
@@ -236,6 +268,16 @@ def main() -> int:
 
     texts = tracked_texts()
     corpus = "\n".join(texts.values())
+
+    # Retired identity guard: only named historical/migration records may
+    # mention the pre-0.8.4 app ID or policy action. This catches a missed
+    # desktop file, package recipe, website guide or script after the rename.
+    legacy_action = "io.github.linux_defender.linuxdefender"
+    for rel, text in texts.items():
+        if rel in LEGACY_APP_ID_ALLOWED_FILES:
+            continue
+        if OLD_APP_ID in text or legacy_action in text:
+            failures.append(f"legacy app id remains in active file: {rel}")
 
     # Every workflow must be discoverable by filename or by its `name:` value.
     for p in sorted((ROOT / ".github/workflows").glob("*.yml")):

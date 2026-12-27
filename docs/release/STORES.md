@@ -27,7 +27,7 @@ build fails on a mismatch by design.
 
 ## Flathub
 
-1. `appstreamcli validate --no-net data/io.github.linuxdefender.linuxdefender.metainfo.xml`
+1. `appstreamcli validate --no-net data/io.github.linux_defender.linux-defender.metainfo.xml`
 2. build the manifest with `flatpak-builder` in a clean repo, then install and
    launch the bundle once
 3. fork `flathub/flathub`, add the manifest under the app id, and open the

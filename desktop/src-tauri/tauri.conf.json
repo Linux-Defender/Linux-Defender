@@ -3,7 +3,7 @@
   "productName": "Linux Defender",
   "mainBinaryName": "linux-defender",
   "version": "0.8.3",
-  "identifier": "io.github.linuxdefender.linuxdefender",
+  "identifier": "io.github.linux_defender.linux-defender",
   "build": {
     "beforeDevCommand": { "script": "bun run --cwd desktop dev", "cwd": "../.." },
     "beforeBuildCommand": { "script": "bun run --cwd desktop build", "cwd": "../.." },
@@ -22,7 +22,7 @@
   "bundle": {
     "active": true,
     "targets": ["appimage"],
-    "icon": ["../../icons/io.github.linuxdefender.linuxdefender.png"],
+    "icon": ["../../icons/io.github.linux_defender.linux-defender.png"],
     "category": "Utility",
     "shortDescription": "Linux desktop security scanner",
     "longDescription": "Local ClamAV scanning with optional VirusTotal and urlscan reputation checks."

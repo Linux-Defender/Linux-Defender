@@ -18,7 +18,7 @@ website: https://linux-defender.github.io/Linux-Defender/
 source-code: https://github.com/Linux-Defender/Linux-Defender
 issues: https://github.com/Linux-Defender/Linux-Defender/issues
 contact: https://github.com/Linux-Defender/Linux-Defender/issues
-icon: icons/io.github.linuxdefender.linuxdefender.svg
+icon: icons/io.github.linux_defender.linux-defender.svg
 grade: stable
 compression: lzo
 
@@ -38,8 +38,8 @@ architectures:
 apps:
   linux-defender:
     command: bin/linux-defender-launch
-    desktop: usr/share/applications/io.github.linuxdefender.linuxdefender.desktop
-    common-id: io.github.linuxdefender.linuxdefender
+    desktop: usr/share/applications/io.github.linux_defender.linux-defender.desktop
+    common-id: io.github.linux_defender.linux-defender
   scheduled-scan:
     command: bin/linux-defender-scheduled-scan
 
@@ -176,22 +176,22 @@ parts:
       install -Dm755 target/release/linux-defender "$CRAFT_PART_INSTALL/bin/linux-defender"
       install -Dm755 target/release/linux-defender-scheduled-scan "$CRAFT_PART_INSTALL/bin/linux-defender-scheduled-scan"
 
-      install -Dm644 data/io.github.linuxdefender.linuxdefender.metainfo.xml \
-        "$CRAFT_PART_INSTALL/usr/share/metainfo/io.github.linuxdefender.linuxdefender.metainfo.xml"
+      install -Dm644 data/io.github.linux_defender.linux-defender.metainfo.xml \
+        "$CRAFT_PART_INSTALL/usr/share/metainfo/io.github.linux_defender.linux-defender.metainfo.xml"
       install -Dm644 LICENSE \
         "$CRAFT_PART_INSTALL/usr/share/doc/linux-defender/copyright"
       install -d "$CRAFT_PART_INSTALL/usr/share/linux-defender/integrations"
       cp -a assets/integrations-native/. \
         "$CRAFT_PART_INSTALL/usr/share/linux-defender/integrations/"
       find "$CRAFT_PART_INSTALL/usr/share/linux-defender/integrations" -type f -name '*.sh' -exec chmod 0755 '{}' +
-      install -Dm644 icons/io.github.linuxdefender.linuxdefender.svg \
-        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/scalable/apps/io.github.linuxdefender.linuxdefender.svg"
-      install -Dm644 icons/io.github.linuxdefender.linuxdefender.png \
-        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/128x128/apps/io.github.linuxdefender.linuxdefender.png"
+      install -Dm644 icons/io.github.linux_defender.linux-defender.svg \
+        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/scalable/apps/io.github.linux_defender.linux-defender.svg"
+      install -Dm644 icons/io.github.linux_defender.linux-defender.png \
+        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/128x128/apps/io.github.linux_defender.linux-defender.png"
       install -d "$CRAFT_PART_INSTALL/usr/share/applications"
-      sed 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/io.github.linuxdefender.linuxdefender.svg|' \
-        data/io.github.linuxdefender.linuxdefender.desktop \
-        > "$CRAFT_PART_INSTALL/usr/share/applications/io.github.linuxdefender.linuxdefender.desktop"
+      sed 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/io.github.linux_defender.linux-defender.svg|' \
+        data/io.github.linux_defender.linux-defender.desktop \
+        > "$CRAFT_PART_INSTALL/usr/share/applications/io.github.linux_defender.linux-defender.desktop"
 
       # Runtime fix-ups for the bundled GTK/WebKitGTK. They run here rather
       # than in override-prime, which would disable enable-patchelf.

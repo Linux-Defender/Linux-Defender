@@ -2,7 +2,7 @@
 Type=Application
 Name=Check with VirusTotal
 Comment=Review selected files with VirusTotal
-Exec=flatpak run io.github.linuxdefender.linuxdefender --virustotal %F
-Icon=io.github.linuxdefender.linuxdefender
+Exec=linux-defender --virustotal %F
+Icon=io.github.linux_defender.linux-defender
 Terminal=false
 NoDisplay=true

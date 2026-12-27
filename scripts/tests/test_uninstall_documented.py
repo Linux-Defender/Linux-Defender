@@ -29,7 +29,7 @@ class UninstallDocumentedTest(unittest.TestCase):
         self.assertIn("## Remove Linux Defender", self.guide)
         for command in (
             "apt remove linux-defender",
-            "flatpak uninstall io.github.linuxdefender.linuxdefender",
+            "flatpak uninstall io.github.linux_defender.linux-defender",
             "snap remove linux-defender",
             "./uninstall.sh",
             "sudo ./uninstall.sh --system",

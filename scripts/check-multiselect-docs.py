@@ -38,7 +38,7 @@ def main() -> int:
 
     # A Scan action must accept any selection, and must reach the launcher with
     # every selected path rather than a single one.
-    scan = action_text("io.github.linuxdefender.linuxdefender.nemo_action")
+    scan = action_text("io.github.linux_defender.linux-defender.nemo_action")
     if scan is None:
         failures.append("the Nemo Scan action is missing")
     else:
@@ -54,7 +54,7 @@ def main() -> int:
             )
 
     # VirusTotal stays single-file; the docs say so, so the action must agree.
-    vt = action_text("io.github.linuxdefender.linuxdefender-virustotal.nemo_action")
+    vt = action_text("io.github.linux_defender.linux-defender-virustotal.nemo_action")
     if vt is None:
         failures.append("the Nemo VirusTotal action is missing")
     elif not re.search(r"^Selection=s$", vt, re.M):
