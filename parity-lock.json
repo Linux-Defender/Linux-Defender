@@ -193,19 +193,19 @@
       "id": "clamui-issues",
       "source": "linx-systems/clamui",
       "kind": "issues",
-      "count": 33,
-      "sha256": "2f5cd53b1711a3594167d38348449e3db8766eded8fd1485a030c44377db887a",
-      "reviewedAt": "2026-12-25",
-      "note": "Open issue titles, bodies, labels and activity. Every reviewed issue is dispositioned in docs/clamui-fork/PARITY-MATRIX.md. 2026-12-25 refresh reviewed the #543 reporter screenshot/comment and maintainer Pdzly follow-up confirming EICAR self-tests should be excluded from statistics; #543 is already implemented and guarded in this fork, the count stays 33, and the comment adds no new code, issue or PR."
+      "count": 34,
+      "sha256": "be55d4f09b5a5db7af9ed824724508cff83e16c507bd5e19513255a7e3c8619d",
+      "reviewedAt": "2026-12-27",
+      "note": "Open issue titles, bodies, labels and activity. Every reviewed issue is dispositioned in docs/clamui-fork/PARITY-MATRIX.md. 2026-12-27 refresh reviewed new issue #685 (Turkish translate) from umitsolmz: it attaches clamui-tr.zip containing a Poedit Turkish tr.po with 1,537 translated messages, a tr.tbx glossary, a compiled tr.mo and a clamui.pot. It is not imported: Linux Defender has no hosted Weblate or reviewed Turkish catalog, does not merge unreviewed issue attachments (unverified translation quality and licensing), and ships only complete reviewed catalogs plus the tracked Japanese draft; revisit when upstream accepts and reviews a Turkish catalog. The count moved 33 to 34 and the 2026-12-25 #543 comment disposition remains applicable."
     },
     {
       "id": "clamui-pulls",
       "source": "linx-systems/clamui",
       "kind": "pulls",
       "count": 7,
-      "sha256": "a7f1f9cc9dbe399a88ab112465e13ba33f153908f6816e3422459983a5b2dd8b",
+      "sha256": "352b300abc924b1c44366ff1c5eb3185c1d1d7a4eeeb651e0c69c163bc3a0318",
       "reviewedAt": "2026-12-27",
-      "note": "Open pull requests including body and head commit. The seven 2026-12-27 open PRs are dispositioned in docs/clamui-fork/PARITY-MATRIX.md: #680's domutils 4.1.2 and es-toolkit 1.53.2 overrides are already resolved here and website bun audit reports zero vulnerabilities; #682's Dependabot-push source refresh is an open unmerged CI change and our explicit-dispatch workflow remains deliberate; #681's desktop TypeScript 7.1.2 is already resolved while its @babel/parser 8.1.9 dev patch stays with Dependabot cadence; #676/#677 dev patch bumps stay with cadence; #678 website TypeScript 7 is intentionally deferred because Astro 7 check requires TypeScript 6; #684's Weblate-created Turkish catalog is an untranslated skeleton at head 900c2a76 (0 of 1,537 messages) and is not imported because this fork has no hosted Weblate and ships only reviewed catalogs (Japanese is the single tracked draft), to be revisited if Turkish gains real translations. PR #683 merged upstream as f5d34844 and its notification and audit button label corrections were already ported to the scanning and security-audit guides plus MDX mirrors; merged #679 action bumps were already current here, and PR #672 from the previous snapshot remains ported."
+      "note": "Open pull requests including body and head commit. The seven 2026-12-27 open PRs are dispositioned in docs/clamui-fork/PARITY-MATRIX.md: #680's domutils 4.1.2 and es-toolkit 1.53.2 overrides are already resolved here and website bun audit reports zero vulnerabilities; #682's Dependabot-push source refresh is an open unmerged CI change and our explicit-dispatch workflow remains deliberate; #681's desktop TypeScript 7.1.2 is already resolved while its @babel/parser 8.1.9 dev patch stays with Dependabot cadence; #676/#677 dev patch bumps stay with cadence; #678 website TypeScript 7 is intentionally deferred because Astro 7 check requires TypeScript 6; #684's Weblate-created Turkish catalog is an untranslated skeleton at head 900c2a76 (0 of 1,537 messages) and is not imported because this fork has no hosted Weblate and ships only reviewed catalogs (Japanese is the single tracked draft), to be revisited if Turkish gains real translations. PR #683 merged upstream as f5d34844 and its notification and audit button label corrections were already ported to the scanning and security-audit guides plus MDX mirrors; PRs #680/#681/#682 merged master into their branches at heads 2f8006a2, 6242f818 and 53b6bb38 with their reviewed diffs otherwise unchanged; merged #679 action bumps were already current here, and PR #672 from the previous snapshot remains ported."
     }
   ]
 }

@@ -6,7 +6,7 @@ Date: 2026-12-26. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-26, for the next model)
 
-### Update 2026-12-27 (pre-release ClamUI PR #683 merge, PR #684 Turkish catalog review and tracker refresh — no tag created)
+### Update 2026-12-27 (pre-release ClamUI PR #683 merge, PR #684 and issue #685 Turkish catalog review, tracker refresh — no tag created)
 
 - The pushed chkrootkit-evidence commit
   `dba6f4425f8f9da202d761402d1d7d2a76cbe89b` had all 15 triggered push
@@ -32,10 +32,25 @@ Date: 2026-12-26. Scope: the whole Linux Defender workspace — Rust core, Tauri
   zero-translation Turkish skeleton would add dead catalog weight with no
   translated UI. Revisit when upstream Turkish has real translations. No
   application, catalog, packaging, screenshot or tool pin changed.
+- A later post-push freshness check at the same `f5d34844` head saw the open
+  issue tracker move 33 → 34 with new issue
+  [#685](https://github.com/linx-systems/clamui/issues/685) (`Turkish
+  translate`, author `umitsolmz`). Its `clamui-tr.zip` attachment was
+  downloaded to `/tmp` and inspected as untrusted text only (nothing executed):
+  it contains a Poedit `tr.po` with **1,537 translated messages**, `tr.tbx`
+  glossary, compiled `tr.mo` and `clamui.pot`. **Not imported:** this fork has
+  no hosted Weblate or reviewed Turkish catalog, does not merge unreviewed issue
+  attachments whose translation quality and licensing have not been accepted
+  upstream, and ships only complete reviewed catalogs plus the tracked Japanese
+  draft. The same check saw PRs #680/#681/#682 merge `master` into their
+  branches at heads `2f8006a2` / `6242f818` / `53b6bb38`; reviewed diffs and
+  dispositions are otherwise unchanged.
 - Advanced `parity-lock.json` ClamUI to `f5d34844`, reviewed 2026-12-27, and
   refreshed `clamui-pulls` to count 7, reviewed 2026-12-27, digest
-  `a7f1f9cc9dbe399a88ab112465e13ba33f153908f6816e3422459983a5b2dd8b`, updating
-  the tracker note, `docs/clamui-fork/{PARITY-MATRIX,STATUS}.md`,
+  `352b300abc924b1c44366ff1c5eb3185c1d1d7a4eeeb651e0c69c163bc3a0318`, and
+  `clamui-issues` to count 34, reviewed 2026-12-27, digest
+  `be55d4f09b5a5db7af9ed824724508cff83e16c507bd5e19513255a7e3c8619d`, updating
+  both tracker notes, `docs/clamui-fork/{PARITY-MATRIX,STATUS}.md`,
   `docs/release/NOTES-0.8.4.md`, `RELEASE_NOTES.md`, `CHANGELOG.md`,
   `docs/ledger/{HISTORY,REQUESTS}.md` and this readiness record additively.
 - Proof on this tree before commit: `python3 scripts/check-upstream-freshness.py`

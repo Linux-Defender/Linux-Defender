@@ -49,11 +49,12 @@ from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
   post-publish ClamUI review pinned `b0844db8` and the then-six-PR tracker digest
   with zero drift; pre-release tracker refreshes reviewed PR #683 (merged
   upstream as `f5d34844`, with its notification/audit label corrections already
-  ported) and PR #684 (an untranslated Weblate Turkish skeleton, 0/1,537
-  messages), which was not imported because this fork has no hosted Weblate and
-  ships only reviewed catalogs, with the pin at `f5d34844` and the tracker at
-  seven open PRs (`a7f1f9cc…`) with zero drift. No unreviewed upstream code was
-  pulled.
+  ported), PR #684 (an untranslated Weblate Turkish skeleton, 0/1,537 messages)
+  and issue #685 (a complete Poedit Turkish attachment), neither Turkish catalog
+  imported because this fork has no hosted Weblate or reviewed Turkish catalog
+  and ships only reviewed catalogs, with the pin at `f5d34844`, seven open PRs
+  (`352b300a…`) and 34 open issues (`be55d4f0…`) with zero drift. No unreviewed
+  upstream code was pulled.
 - **Release set:** 0.8.4 keeps the 20-asset release set: four DEB app/helper
   packages, four RPM/`.asc` helper packages, six AppImage/`.sig`/`.zsync`
   files, two Flatpak bundles, two classic Snap packages, the CycloneDX SBOM

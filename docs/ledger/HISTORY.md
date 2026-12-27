@@ -1,4 +1,4 @@
-## 2026-12-27 0.8.4 pre-release ClamUI PR #683 merge, PR #684 Turkish catalog review and tracker refresh (no tag or publication)
+## 2026-12-27 0.8.4 pre-release ClamUI PR #683 merge, PR #684 and issue #685 Turkish catalog review, tracker refresh (no tag or publication)
 
 After the pushed chkrootkit-evidence commit
 `dba6f4425f8f9da202d761402d1d7d2a76cbe89b` turned all 15 triggered push
@@ -28,10 +28,29 @@ weight with no translated UI; revisit when upstream Turkish has real
 translations. No application, catalog, packaging, screenshot or tool pin
 changed.
 
+The commit `e910ef5b` with that first refresh pushed cleanly; all 12 triggered
+push workflows were green and `release-readiness.py --check-ci` printed
+`READY: no tag created.`, while `deep-audit.sh --no-report` again failed only
+`check-upstream-freshness.py`: the open issue tracker moved 33 → 34 with new
+issue [#685](https://github.com/linx-systems/clamui/issues/685) (`Turkish
+translate`, author `umitsolmz`) and the open PR tracker digest changed at the
+same count 7. Downloaded issue #685's `clamui-tr.zip` to `/tmp` and inspected it
+as untrusted text only (nothing executed): it contains a Poedit `tr.po` with
+1,537 translated messages, `tr.tbx` glossary, compiled `tr.mo` and
+`clamui.pot`; `msgfmt --statistics` reports `1537 translated messages`.
+**Reviewed, not imported:** Linux Defender has no hosted Weblate or reviewed
+Turkish catalog, does not merge unreviewed issue attachments whose translation
+quality and licensing have not been accepted upstream, and ships only complete
+reviewed catalogs plus the tracked Japanese draft. PRs #680/#681/#682 now have
+heads `2f8006a2` / `6242f818` / `53b6bb38` that only merged `master` into their
+branches; reviewed diffs and dispositions are otherwise unchanged.
+
 Advanced `parity-lock.json` ClamUI to `f5d34844` (reviewed 2026-12-27) and
 refreshed `clamui-pulls` to count 7, reviewed 2026-12-27, digest
-`a7f1f9cc9dbe399a88ab112465e13ba33f153908f6816e3422459983a5b2dd8b`, and updated
-its disposition note plus `docs/clamui-fork/{PARITY-MATRIX,STATUS}.md`,
+`352b300abc924b1c44366ff1c5eb3185c1d1d7a4eeeb651e0c69c163bc3a0318`, and
+`clamui-issues` to count 34, reviewed 2026-12-27, digest
+`be55d4f09b5a5db7af9ed824724508cff83e16c507bd5e19513255a7e3c8619d`, and updated
+both disposition notes plus `docs/clamui-fork/{PARITY-MATRIX,STATUS}.md`,
 `docs/release/{READINESS,NOTES-0.8.4}.md`, `RELEASE_NOTES.md`, `CHANGELOG.md`
 and `docs/ledger/{HISTORY,REQUESTS}.md` additively.
 
