@@ -3,8 +3,8 @@
   "sources": {
     "clamui": {
       "source": "linx-systems/clamui",
-      "commit": "b0844db86c36e5060db21f04f9e2263df3749767",
-      "reviewedAt": "2026-12-26",
+      "commit": "f5d348446a4be6b0c023588a077affeffac5e8d0",
+      "reviewedAt": "2026-12-27",
       "release": {
         "tag": "v0.6.2",
         "digest": "9550d97f0cee2a6f992d6f54936a4738eb404f58bc3cba803344689d90dadee4",
@@ -203,9 +203,9 @@
       "source": "linx-systems/clamui",
       "kind": "pulls",
       "count": 7,
-      "sha256": "841016d1575dd0119e85ca10f7a7d7aa1dfc972e6f7c03d251340fcfb16b66bc",
+      "sha256": "a7f1f9cc9dbe399a88ab112465e13ba33f153908f6816e3422459983a5b2dd8b",
       "reviewedAt": "2026-12-27",
-      "note": "Open pull requests including body and head commit. The seven 2026-12-27 open PRs are dispositioned in docs/clamui-fork/PARITY-MATRIX.md: #680's domutils 4.1.2 and es-toolkit 1.53.2 overrides are already resolved here and website bun audit reports zero vulnerabilities; #682's Dependabot-push source refresh is an open unmerged CI change and our explicit-dispatch workflow remains deliberate; #681's desktop TypeScript 7.1.2 is already resolved while its @babel/parser 8.1.9 dev patch stays with Dependabot cadence; #676/#677 dev patch bumps stay with cadence; #678 website TypeScript 7 is intentionally deferred because Astro 7 check requires TypeScript 6; #683's notification and audit button label corrections are ported to the scanning and security-audit guides plus MDX mirrors. Merged #679 action bumps were already current here, and PR #672 from the previous snapshot remains ported."
+      "note": "Open pull requests including body and head commit. The seven 2026-12-27 open PRs are dispositioned in docs/clamui-fork/PARITY-MATRIX.md: #680's domutils 4.1.2 and es-toolkit 1.53.2 overrides are already resolved here and website bun audit reports zero vulnerabilities; #682's Dependabot-push source refresh is an open unmerged CI change and our explicit-dispatch workflow remains deliberate; #681's desktop TypeScript 7.1.2 is already resolved while its @babel/parser 8.1.9 dev patch stays with Dependabot cadence; #676/#677 dev patch bumps stay with cadence; #678 website TypeScript 7 is intentionally deferred because Astro 7 check requires TypeScript 6; #684's Weblate-created Turkish catalog is an untranslated skeleton at head 900c2a76 (0 of 1,537 messages) and is not imported because this fork has no hosted Weblate and ships only reviewed catalogs (Japanese is the single tracked draft), to be revisited if Turkish gains real translations. PR #683 merged upstream as f5d34844 and its notification and audit button label corrections were already ported to the scanning and security-audit guides plus MDX mirrors; merged #679 action bumps were already current here, and PR #672 from the previous snapshot remains ported."
     }
   ]
 }

@@ -1,3 +1,52 @@
+## 2026-12-27 0.8.4 pre-release ClamUI PR #683 merge, PR #684 Turkish catalog review and tracker refresh (no tag or publication)
+
+After the pushed chkrootkit-evidence commit
+`dba6f4425f8f9da202d761402d1d7d2a76cbe89b` turned all 15 triggered push
+workflows green and `release-readiness.py --check-ci` printed
+`READY: no tag created.`, `bash scripts/deep-audit.sh --no-report` reported one
+failure only: `check-upstream-freshness.py` first saw `clamui-pulls` drift from
+seven to eight open PRs while ClamUI `master` stayed
+`b0844db86c36e5060db21f04f9e2263df3749767`, release `v0.6.2`, 33 open issues,
+and every repository, release, site and skill pin were unchanged. While that
+review ran, upstream merged PR #683 as default-branch commit
+`f5d348446a4be6b0c023588a077affeffac5e8d0` (`docs: match the notification and
+audit button labels (#683)`) and PR #684's head advanced to
+`900c2a76a24d767bcda17ff5e48274abb9b66bdf`, leaving seven open PRs. Reviewed the
+merged #683 diff (two website files): its notification-click or **Open** wording
+and **Refresh audit** capitalization match the corrections already ported here,
+so no further code or doc change was needed.
+
+Reviewed the new upstream PR
+[#684](https://github.com/linx-systems/clamui/pull/684)
+(`chore(l10n): update translations`): it adds `tr` to `po/LINGUAS` and a
+Weblate-generated `po/tr.po` with 0 of 1,537 messages translated (`msgfmt
+--statistics` reports `0 translated messages, 1537 untranslated messages`),
+last-translator "Automatically generated". **Reviewed, not imported:** Linux
+Defender has no hosted Weblate project and ships only complete reviewed catalogs
+plus the tracked Japanese draft, so an empty Turkish catalog would add dead
+weight with no translated UI; revisit when upstream Turkish has real
+translations. No application, catalog, packaging, screenshot or tool pin
+changed.
+
+Advanced `parity-lock.json` ClamUI to `f5d34844` (reviewed 2026-12-27) and
+refreshed `clamui-pulls` to count 7, reviewed 2026-12-27, digest
+`a7f1f9cc9dbe399a88ab112465e13ba33f153908f6816e3422459983a5b2dd8b`, and updated
+its disposition note plus `docs/clamui-fork/{PARITY-MATRIX,STATUS}.md`,
+`docs/release/{READINESS,NOTES-0.8.4}.md`, `RELEASE_NOTES.md`, `CHANGELOG.md`
+and `docs/ledger/{HISTORY,REQUESTS}.md` additively.
+
+Proof on this tree before commit: `python3 scripts/check-upstream-freshness.py`
+reports zero drift and zero errors; `check-doc-indexes.py`,
+`check-doc-links.py`, `check-doc-ownership.py`, `check-repo-consistency.py`,
+`check-root-release-docs.py`, `check-stale-phrases.py`,
+`check-website-version.py`, `check-release-copy.py`, `check-release-blog.py`
+and `git diff --check` pass. Full `check-all.sh`, push, post-push workflows,
+`release-readiness.py --check-ci` and `deep-audit.sh --no-report` are rerun on
+this commit; no `v0.8.4` tag, release or store upload exists and `v0.8.3`
+remains the latest published release. Boundary unchanged: no live
+privileged/Polkit action, package install, service change, desktop pointer/tray
+click, external submission, store upload or real malware sample was run.
+
 ## 2026-12-27 0.8.4 pre-release ClamUI PR #683 docs labels and tracker refresh (no tag or publication)
 
 After the pushed Tauri-identifier follow-up
