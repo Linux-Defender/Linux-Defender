@@ -16,7 +16,18 @@ See the detailed [security guide](website/src/content/docs/docs/contributing/sec
 patched version available: `chrono` (RUSTSEC-2026-0543), `proc-macro-error`
 (RUSTSEC-2024-0370, via the EOL GTK 0.18 macro stack), `zvariant`, `zbus_names`
 and `zvariant_derive` (RUSTSEC-2026-0372; with RUSTSEC-2026-0370 and RUSTSEC-2026-0371 for `zvariant` and `zbus_names`, via the zbus 5 chain still
-used by `ksni` and notification plugins). The direct `zbus` dependency is
-already on 6.5.0. These are allowed warnings, not vulnerabilities; GitHub
-Dependabot has zero open alerts. Revisit when a patched release exists or when
-the GTK/zbus 5 stacks can be migrated with locked, tested changes.
+used by `ksni`, `secret-service` 5 and two Tauri plugins). The direct `zbus`
+dependency is on 6.9.0. These are allowed warnings, not vulnerabilities; GitHub
+Dependabot has zero open alerts. Revisit when a maintained release exists or
+when the GTK/zbus 5 stacks can be migrated with locked, tested changes.
+
+`RUSTSEC-2026-0724` (a peer can make zbus stop reading the connection by
+sending a header with an unknown field code or, on zbus 5, unknown flag bits)
+had no fixed 5.x release while four consumers still require zbus 5. The
+vendored `vendor/zbus-5.19.0` applies the upstream fix from PR #2251: unknown
+header field codes and flag bits are ignored instead of rejecting the message.
+Both `Cargo.lock` and `fuzz/Cargo.lock` resolve that path crate, the fixed
+zbus 6 chain is on 6.9.0, and `osv-scanner.toml` records the reviewed policy
+exception for the patched 5.x version. `scripts/check-build-wiring.py` pins
+the vendor tree hash, both patch entries, the security markers and the
+regression tests in `crates/linux-defender-core/tests/zbus_security.rs`.

@@ -33,6 +33,7 @@ from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
   Guarded by scheduler tests, `scripts/tests/test_fleet2_fixes.py`, the
   `appimage-persistent-launcher` support-parity contract and a generated-AppRun
   shell probe.
+- **Dependency security backport:** `RUSTSEC-2026-0724` affects zbus 5.19.0 and 6.7.0 with no fixed 5.x release. The vendored `vendor/zbus-5.19.0` applies upstream PR #2251 so unknown D-Bus header field codes and flag bits are ignored, the direct zbus 6 chain moves to 6.9.0, both lockfiles and `flathub/cargo-sources.json` are synced, and `crates/linux-defender-core/tests/zbus_security.rs`, `scripts/tests/test_zbus_backport.py` and `scripts/check-build-wiring.py` guard the backport.
 - **Rootkit finding evidence:** `crates/linux-defender-core/src/audit.rs`
   parses chkrootkit `INFECTED:` output with the absolute file paths printed on
   following lines (up to 20 findings and 8 paths each, sanitized). Heuristic

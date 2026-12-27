@@ -69,3 +69,10 @@ yara-x = { version = "1.25", default-features = false, features = [
 # gtk-rs 0.18 is EOL and no official 0.18.6 was released; this vendored copy is
 # crates.io glib 0.18.5 with the upstream fix (gtk-rs/gtk-rs-core#1343).
 glib = { path = "vendor/glib-0.18.5" }
+# RUSTSEC-2026-0724: zbus 5 is still required by ksni, secret-service 5 and two
+# Tauri plugins, and no patched 5.x release exists. This vendored copy is
+# crates.io zbus 5.19.0 with the upstream header parsing fix (PR #2251) and
+# tolerant flag decoding backported so unknown header fields and flags are
+# ignored instead of cutting the connection. Remove once the zbus 5 consumers
+# move to 6.9.0 or newer.
+zbus = { path = "vendor/zbus-5.19.0" }

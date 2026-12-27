@@ -11,6 +11,8 @@ This release moves Linux Defender to the Flathub-compliant `io.github.linux_defe
 
 Audit rootkit findings now append the chkrootkit paths that triggered them, making its `/tmp` heuristic easy to verify.
 
+The `RUSTSEC-2026-0724` D-Bus advisory is fixed: zbus 5.19.0 is vendored with upstream PR #2251's unknown-field/flag tolerance (no fixed 5.x release exists), the direct zbus 6 chain moves to 6.9.0, and the regenerated Flatpak cargo sources match the lockfile.
+
 **Upgrading from the earlier Flatpak bundle:** releases through 0.8.3 used the sandbox `~/.var/app/io.github.linuxdefender.linuxdefender`. Flatpak sandboxes cannot read each other's data, so after installing this release copy the old `config/` and `data/` directories into `~/.var/app/io.github.linux_defender.linux-defender/` on the host before launching, or re-enter settings. Native settings and data under `~/.config/linux-defender` and `~/.local/share/linux-defender` are unaffected. Upgrading the host helper replaces the old Polkit policy with `io.github.linux_defender.linux-defender.policy`.
 
 For current releases, Flatpak and AppImage release assets do not include a separately packaged privileged helper. Protected host ClamAV settings need the version- and architecture-matched helper with explicit graphical Polkit authorization; Flatpak stays sandboxed and can install that signed helper package only through an explicit authorized host action on supported Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Every other feature works without the helper, and nothing installs or starts when the app opens or exits.

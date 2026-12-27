@@ -1,3 +1,46 @@
+## 2026-12-27 RUSTSEC-2026-0724 zbus 5 security backport and zbus 6.9.0 upgrade (pre-release, no tag)
+
+Exact-SHA workflows on `69a44bbc` failed `Dependency Audit` and `OSV Scan` on
+the newly published `RUSTSEC-2026-0724` advisory affecting zbus 5.19.0 and
+6.7.0 (GHSA-pw6x-mf6v-82h4, fixed upstream in zbus 6.9.0). A D-Bus peer could
+make zbus stop reading the connection by sending a message header with an
+unknown field code, and zbus 5 also rejected unknown flag bits.
+
+Upstream's zbus 5 branch still ships 5.19.0 with no backport, while `ksni`,
+`secret-service` 5 and two Tauri plugins require zbus 5 (zbus 6 removed the
+`blocking` module and the Tauri plugins have no zbus 6 release). The zbus 5.19.0
+crate was copied to `vendor/zbus-5.19.0` and patched with the upstream PR #2251
+fix: unknown header field codes deserialize to `FieldCode::Unknown` via
+`#[serde(other)]` and are ignored, and unknown flag bits truncate through
+`from_bits_truncate` instead of failing the message. Both the workspace and
+`fuzz/Cargo.toml` patch to the vendored path; the direct zbus 6 chain moved to
+6.9.0, and `Cargo.lock` plus the stale `fuzz/Cargo.lock` were synced.
+
+`flathub/cargo-sources.json` was regenerated with the pinned
+`flatpak-builder-tools` generators, removing the external zbus 5.19.0 crate in
+favor of the copied vendor path and updating zbus/zbus_macros 6.9.0 and zoter
+0.3.0. `deny.toml`, `osv-scanner.toml` and `fuzz/osv-scanner.toml` record the
+reviewed exception for the patched 5.19.0 package with a written reason;
+`cargo audit` reports only the five pre-existing unmaintained warnings.
+
+Added `crates/linux-defender-core/tests/zbus_security.rs` (canonical D-Bus
+header regression tests for unknown field+flag tolerance, known-flag round trip
+and zero field-code rejection), `scripts/tests/test_zbus_backport.py` (3 guard
+tests), and vendor hash/marker/lockfile/policy checks in
+`scripts/check-build-wiring.py` wired into `check-all.sh`. Updated
+`SECURITY.md`, the website security guide, parity matrix issue #416, changelog,
+release notes, Flatpak notes, status/ledger and scripts index.
+
+Proof: `cargo test -p linux-defender-core --test zbus_security` 3/3; `cargo
+audit` and `cargo audit --file fuzz/Cargo.lock` exit 0; pinned OSV-Scanner
+2.7.1 reports `No issues found`; `check-build-wiring.py`,
+`check-advisory-policy.py`, `test_zbus_backport.py`, packaging consistency and
+the full static/push/deep audit on the committed tree. No `v0.8.4` tag,
+release or store upload was created; `v0.8.3` remains the latest published
+release. Boundary unchanged: no live privileged/Polkit action, package
+install, service change, desktop/tray click, external submission, store upload
+or malware sample was run.
+
 ## 2026-12-27 0.8.4 pre-release accessibility statement verification, guide links and fail-closed guard (no tag or publication)
 
 Re-verified upstream ClamUI rather than trusting the stored pin: the default

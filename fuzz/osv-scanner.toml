@@ -1,11 +1,12 @@
 # OSV-Scanner configuration, also read by the OpenSSF Scorecard
 # "Vulnerabilities" check. It sits next to Cargo.lock.
 #
-# Every entry below was reviewed against Cargo.lock on 2026-12-03. None is an
-# exploitable vulnerability with a patched release available for the locked
-# dependency graph. `cargo audit` in CI keeps reporting all of them as
-# warnings, so they stay visible. Remove an entry as soon as its dependency
-# chain moves on. This is adapted from the upstream ClamUI configuration.
+# Every entry below was reviewed against Cargo.lock on 2026-12-27. Informational
+# unmaintained notices stay visible to cargo audit; the one vulnerability,
+# RUSTSEC-2026-0724, is fixed in the vendored zbus 5.19.0 tree because no patched
+# 5.x release exists and four consumers still require zbus 5. Remove an entry as
+# soon as its dependency chain moves on. This is adapted from the upstream
+# ClamUI configuration.
 
 # chrono: flagged "unmaintained"; no patched release exists. linux-defender-core
 # no longer uses it (it moved to jiff), but serde_with 3.25 declares it as an
@@ -22,9 +23,9 @@ reason = "Informational unmaintained notice for chrono; no known vulnerability o
 id = "RUSTSEC-2024-0370"
 reason = "Informational unmaintained notice. Compile-time transitive dependency of glib-macros 0.18 via Tauri's GTK bindings; not shipped in the binary."
 
-# The zbus 5 chain is pulled in by ksni and two Tauri plugins. Our direct zbus,
-# secret-service and notify-rust are on zbus 6.5.0; no compatible patched
-# release exists inside the remaining consumers' semver ranges yet.
+# The zbus 5 chain is pulled in by ksni, secret-service 5 and two Tauri plugins.
+# Our direct zbus and notify-rust are on zbus 6.9.0; no compatible patched
+# 5.x release exists inside the remaining consumers' semver ranges yet.
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0370"
 reason = "Informational unmaintained notice for zvariant (merged into zbus 6). No vulnerability; waits on ksni/secret-service/Tauri plugins."
@@ -36,6 +37,15 @@ reason = "Informational unmaintained notice for zbus_names (merged into zbus 6).
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0372"
 reason = "Informational unmaintained notice for zvariant_derive (merged into zbus 6). Same dependency path as zvariant."
+
+# RUSTSEC-2026-0724: zbus 5.19.0 is still required by ksni, secret-service 5 and
+# two Tauri plugins, and upstream patched only zbus >= 6.9.0. The vendored copy
+# in vendor/zbus-5.19.0 applies the upstream fix (PR #2251) so unknown header
+# fields and flag bits are ignored; the guard in check-build-wiring.py keeps that
+# backport and its wiring in place. Cargo.lock and fuzz/Cargo.lock both use it.
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0724"
+reason = "No patched 5.x release exists and four zbus 5 consumers cannot move to 6.9.0 yet. Vendor/zbus-5.19.0 backports the upstream fix (PR #2251) for unknown header fields and flags; the lockfiles use the patched path crate and the build-wiring guard checks it."
 
 # RUSTSEC-2024-0429 / GHSA-wrw7-89jp-8q8g are intentionally NOT ignored:
 # Linux Defender patches vendored glib 0.18.5 with the upstream soundness fix.

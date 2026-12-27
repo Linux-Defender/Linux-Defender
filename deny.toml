@@ -8,6 +8,7 @@ ignore = [
     { id = "RUSTSEC-2026-0370", reason = "Informational unmaintained notice for zvariant (merged into zbus 6). No vulnerability. Pulled in by zbus 5.19 through ksni and two Tauri plugins; remove once those crates move to zbus 6." },
     { id = "RUSTSEC-2026-0371", reason = "Informational unmaintained notice for zbus_names (merged into zbus 6). No vulnerability. Same dependency path as RUSTSEC-2026-0370." },
     { id = "RUSTSEC-2026-0372", reason = "Informational unmaintained notice for zvariant_derive (merged into zbus 6). No vulnerability. Same dependency path as RUSTSEC-2026-0370." },
+    { id = "RUSTSEC-2026-0724", reason = "No patched 5.x release exists and four zbus 5 consumers cannot move to 6.9.0 yet. Vendor/zbus-5.19.0 backports the upstream fix (PR #2251) for unknown header fields and flags; the lockfiles use the patched path crate and the build-wiring guard checks it." },
 ]
 
 # RUSTSEC-2024-0429 / GHSA-wrw7-89jp-8q8g are intentionally absent: the
