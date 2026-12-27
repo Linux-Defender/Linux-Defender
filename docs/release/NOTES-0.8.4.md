@@ -57,8 +57,11 @@ from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
   statement). #686 was not imported; #687's upstream `ACCESSIBILITY.md` was
   adapted and ported as Linux Defender's root `ACCESSIBILITY.md` with its real
   desktop/website axe commands, CI triggers, exemptions, boundary, limitations
-  and reporting, plus a website README accessibility section. The pin is
-  `862ede28`, with eight open PRs (`ce084379…`) and 34 open issues
+  and reporting, plus a website README accessibility section. A later tracker
+  refresh recorded PR #688 (upstream More sidebar grouping and Documentation
+  button, head `34d90012`), reviewed open/unmerged and not imported because
+  Linux Defender has its own tab layout and docs URL. The pin is
+  `862ede28`, with nine open PRs (`79c2af16…`) and 34 open issues
   (`61054f33…`) and zero drift. No unreviewed upstream code was pulled.
 - **Release set:** 0.8.4 keeps the 20-asset release set: four DEB app/helper
   packages, four RPM/`.asc` helper packages, six AppImage/`.sig`/`.zsync`

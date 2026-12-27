@@ -1,3 +1,40 @@
+## 2026-12-27 0.8.4 pre-release ClamUI PR #688 More sidebar grouping and documentation button, tracker refresh (no tag or publication)
+
+The post-push freshness check on `0d68a187` reported one tracker move at the
+unchanged ClamUI default-branch head
+`862ede2881d59148a7a2d6ecf85c99eb07f9abcf`, release `v0.6.2`, 34 open issues
+and every repository, release, site and skill pin unchanged: `clamui-pulls`
+moved from eight to nine open pull requests. Reviewed the new upstream
+[PR #688](https://github.com/linx-systems/clamui/pull/688)
+(`feat(ui): group secondary views under More and add a documentation button`,
+head `34d900126671da3086411c2eae4f19b191e973cc`): it moves Logs, Components,
+Statistics, Audit, Network, Results and Profiles into a collapsed More group
+that auto-expands when one of those pages is reached by shortcut or link, adds
+a ClamUI documentation button at the bottom of the sidebar, adds a
+`sidebarNavigation` module and test, and updates the axe flows and
+getting-started guide. **Reviewed, not imported:** the PR is open/unmerged
+(merge state blocked), its interface is ClamUI's eleven-view sidebar instead of
+Linux Defender's tab layout, and its docs URL points at ClamUI's site; adopting
+the grouping needs a deliberate local design after any upstream merge.
+
+Refreshed `clamui-pulls` to count 9, reviewed 2026-12-27, digest
+`79c2af165233052038eedbf03e920bc1637fe7f00cbff30c103b41109136009c`;
+`clamui-issues` stays at count 34, reviewed 2026-12-27, digest
+`61054f33faa43a6a8eba6213b10aa06d1a95b514ef4b2446ab6b0cb32c1a0ac7`. ClamUI
+stays pinned at `862ede28` (reviewed 2026-12-27). Updated both tracker notes
+plus `docs/clamui-fork/{PARITY-MATRIX,STATUS}.md`,
+`docs/release/{READINESS,NOTES-0.8.4}.md`, `RELEASE_NOTES.md`, `CHANGELOG.md`
+and `docs/ledger/{HISTORY,REQUESTS}.md` additively. Proof: zero drift/errors
+from `check-upstream-freshness.py`, doc index/link/ownership, repo consistency,
+root-release-docs, stale-phrase, website-version, release-copy and release-blog
+checks pass; full `check-all.sh`, push, post-push workflows,
+`release-readiness.py --check-ci` and `deep-audit.sh --no-report` rerun on this
+refresh commit. No app, catalog, packaging, screenshot or tool pin changed; no
+`v0.8.4` tag, release or store upload exists; `v0.8.3` remains the latest
+published release; boundary unchanged (no live privileged/Polkit action,
+package install, service change, desktop/tray click, external submission, store
+upload or malware sample).
+
 ## 2026-12-27 0.8.4 pre-release ClamUI PR #686 Turkish catalog and merged PR #687 accessibility statement, tracker refresh (no tag or publication)
 
 The post-push freshness check on `295fc761` saw `clamui-pulls` move from seven to
