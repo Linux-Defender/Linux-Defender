@@ -57,7 +57,9 @@ from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
   statement). #686 was not imported; #687's upstream `ACCESSIBILITY.md` was
   adapted and ported as Linux Defender's root `ACCESSIBILITY.md` with its real
   desktop/website axe commands, CI triggers, exemptions, boundary, limitations
-  and reporting, plus a website README accessibility section. A later tracker
+  and reporting, plus a website README accessibility section, CONTRIBUTING and
+  website development-guide links, and a fail-closed `check-website-a11y.py`
+  guard over the statement's audited claims and links. A later tracker
   refresh recorded PR #688 (upstream More sidebar grouping and Documentation
   button, head `34d90012`), reviewed open/unmerged; upstream then merged it as
   `20cba0c9`, and after reviewing the merged patch it was **not imported**

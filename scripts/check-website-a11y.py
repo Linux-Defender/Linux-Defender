@@ -231,6 +231,43 @@ def check_accessibility_wiring(root: Path = ROOT) -> list[str]:
     if "a11y-desktop.yml" not in read(root, "docs/documentation/WATCHERS.md"):
         failures.append("docs/documentation/WATCHERS.md does not list a11y-desktop.yml")
 
+    statement = read(root, "ACCESSIBILITY.md")
+    if not statement:
+        failures.append("missing root ACCESSIBILITY.md accessibility statement")
+    else:
+        for needle in (
+            "Linux Defender",
+            "WCAG 2.2",
+            "desktop/a11y",
+            "website/",
+            ".github/workflows/a11y-desktop.yml",
+            ".github/workflows/website.yml",
+            "desktop/a11y/axe-exemptions.json",
+            "website/scripts/axe-exemptions.json",
+            "desktop/a11y/README.md",
+            "website/README.md",
+            "SECURITY.md",
+            "docs/translations/README.md",
+            "website/src/content/docs/docs/contributing/translating.md",
+            "issues/new?template=bug_report.yml",
+            "WebKitGTK",
+            "Chromium",
+        ):
+            if needle not in statement:
+                failures.append(f"ACCESSIBILITY.md lost its audited claim or link: {needle}")
+        for forbidden in ("ClamUI", "clamui" + ".com", "linx." + "systems"):
+            if forbidden in statement:
+                failures.append(f"ACCESSIBILITY.md contains upstream-only text: {forbidden}")
+    for rel in (
+        "README.md",
+        "docs/README.md",
+        "CONTRIBUTING.md",
+        "website/README.md",
+        "website/src/content/docs/docs/contributing/development.md",
+    ):
+        if "ACCESSIBILITY.md" not in read(root, rel):
+            failures.append(f"{rel} does not link the root ACCESSIBILITY.md statement")
+
     astro = read(root, "website/astro.config.mjs")
     # The site is served from the /Linux-Defender base. Matching the file name
     # alone let a root-relative "/scrollable-regions.js" ship, which 404s on

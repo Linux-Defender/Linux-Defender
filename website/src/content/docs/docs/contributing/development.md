@@ -268,6 +268,8 @@ bash scripts/audit-consistency.sh
 
 This is the same check the weekly Consistency Audit workflow runs. Fix every failure before pushing.
 
+Accessibility expectations, the automated axe suites, known limitations and the barrier-reporting flow are documented in Linux Defender's [accessibility statement](https://github.com/Linux-Defender/Linux-Defender/blob/main/ACCESSIBILITY.md). Run `bun run a11y` in `desktop/a11y/` for desktop changes and in `website/` for site changes; both suites check light and dark mode and fail on new violations unless an exemption records a narrow reason. Native WebKitGTK behavior still needs a manual keyboard and screen-reader check; Chromium results alone do not prove it.
+
 Exercise the real CLI and persisted compatibility fixtures in addition to unit tests. Test clean, EICAR, cancellation, scheduling dry-run, privileged-helper rejection, and compatible CLI output. For desktop work, manually verify Tauri startup, navigation, events, native dialogs, tray behavior, and file-argument forwarding.
 
 Recorded migration evidence includes Rust workspace tests and strict Clippy, real Tauri/AppImage/Flatpak EICAR scans through the host bridge, prior XDG JSON/SQLite/keyring compatibility, and desktop copy/ZIP-export coverage. It is not a zero-regression guarantee and does not claim exercised protected host writes, VirusTotal uploads, physical-device hardware, Wayland, or an interactive aarch64 desktop session.

@@ -1,3 +1,40 @@
+## 2026-12-27 0.8.4 pre-release accessibility statement verification, guide links and fail-closed guard (no tag or publication)
+
+Re-verified upstream ClamUI rather than trusting the stored pin: the default
+branch stayed `20cba0c9aa6c9d0aeea227861daaeff66af808fc`, release `v0.6.2`,
+the open pull tracker stayed at 8 entries (#676, #677, #678, #680, #681, #682,
+#684, #686 with unchanged heads and dispositions), the open issue tracker
+stayed at 34, and `check-upstream-freshness.py` reported zero drift and zero
+errors. The referenced Actions run
+[52096300244](https://github.com/linx-systems/clamui/actions/runs/52096300244)
+is the successful CodeQL check for PR #688 (`34d90012`), the default-branch
+runs at `20cba0c9` are green, Actions pages 2-3 and the closed-PR history add
+no unreviewed default-branch commit, and the published upstream advisories
+apply only to old 0.1.x versions.
+
+Root `ACCESSIBILITY.md`, ported and adapted from merged PR #687, was checked
+claim by claim against this tree: desktop `desktop/a11y` `bun run a11y` and
+`bun run flows`, website `bun run a11y` and Lighthouse, `.github/workflows/a11y-desktop.yml`
+and `.github/workflows/website.yml` triggers, both `axe-exemptions.json`
+files, the WebKitGTK/Chromium boundary, known limitations and the bug-report
+form all exist. Added the statement link to `CONTRIBUTING.md` and
+`website/src/content/docs/docs/contributing/development.md`, and extended
+`scripts/check-website-a11y.py` to fail closed if the statement disappears,
+loses an audited command/workflow/exemption/reporting link, gains upstream
+text, or is unlinked from README, docs README, CONTRIBUTING, website README or
+the website development guide; `scripts/tests/test_website_a11y.py` grew from
+8 to 12 negative tests. Updated `docs/documentation/SCRIPTS.md`, matrix,
+status, readiness, notes, release notes and changelog additively. No app,
+catalog, packaging, screenshot, tool or upstream pin changed; no `v0.8.4`
+tag, release or store upload exists and `v0.8.3` remains the latest published
+release.
+
+Proof on this tree before commit: `python3 scripts/tests/test_website_a11y.py`
+(12 passed), `python3 scripts/check-website-a11y.py`, `check-all.sh`,
+`check-upstream-freshness.py`, doc map/index/link/ownership, stale phrases,
+repo consistency, `release-readiness.py --check-ci` and `deep-audit.sh`
+rerun after push.
+
 ## 2026-12-27 0.8.4 pre-release ClamUI PR #688 merged as 20cba0c9, PR #684 head advance, tracker refresh (no tag or publication)
 
 The post-push freshness check on `74bea54e` reported ClamUI `master` moving

@@ -6,6 +6,28 @@ Date: 2026-12-26. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-26, for the next model)
 
+### Update 2026-12-27 (accessibility statement verification, repo/site links and fail-closed guard — no tag created)
+
+- Re-verified ClamUI at the existing pin
+  `20cba0c9aa6c9d0aeea227861daaeff66af808fc` (`v0.6.2`): 8 open PRs
+  (#676/#677/#678/#680/#681/#682/#684/#686, same heads/dispositions), 34 open
+  issues, zero freshness drift and zero errors. Actions run
+  [52096300244](https://github.com/linx-systems/clamui/actions/runs/52096300244)
+  is PR #688's successful CodeQL run; default-branch workflows are green,
+  Actions pages 2-3 and closed PRs add no unreviewed default-branch commit,
+  and the two published upstream advisories cover old 0.1.x versions only.
+- Checked root `ACCESSIBILITY.md` (adapted from merged PR #687) against its
+  claims: desktop/website axe commands, workflow triggers, both exemption
+  files, WebKitGTK/Chromium boundary, limitations and bug-report flow all
+  exist. Linked it from `CONTRIBUTING.md` and the website development guide.
+- Extended `scripts/check-website-a11y.py` to fail closed if the statement
+  disappears, loses an audited claim/link, gains upstream-only text or is
+  unlinked from README, docs README, CONTRIBUTING, website README or the
+  website development guide; `scripts/tests/test_website_a11y.py` now has 12
+  negative tests. No app, catalog, packaging, screenshot, tool or pin changed.
+- No `v0.8.4` tag, release or store upload exists and `v0.8.3` remains the
+  latest published release.
+
 ### Update 2026-12-27 (ClamUI PR #688 merged as 20cba0c9, PR #684 head advance, tracker refresh — no tag created)
 
 - The post-push freshness check on `74bea54e` reported ClamUI `master` moving

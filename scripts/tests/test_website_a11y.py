@@ -39,6 +39,11 @@ FILES = [
     ".github/workflows/website.yml",
     ".github/workflows/a11y-desktop.yml",
     "README.md",
+    "CONTRIBUTING.md",
+    "docs/README.md",
+    "ACCESSIBILITY.md",
+    "website/README.md",
+    "website/src/content/docs/docs/contributing/development.md",
     "docs/documentation/WATCHERS.md",
     "docs/documentation/SCRIPTS.md",
 ]
@@ -156,6 +161,58 @@ def test_workflow_step_drift_is_reported() -> None:
         assert "bun run lighthouse" in result.stderr
 
 
+def test_missing_accessibility_statement_is_rejected() -> None:
+    with tempfile.TemporaryDirectory() as raw:
+        tmp = Path(raw)
+        fixture(tmp)
+        (tmp / "ACCESSIBILITY.md").unlink()
+        result = run(tmp)
+        assert result.returncode == 1
+        assert "ACCESSIBILITY.md" in result.stderr
+
+
+def test_unlinked_accessibility_statement_is_rejected() -> None:
+    with tempfile.TemporaryDirectory() as raw:
+        tmp = Path(raw)
+        fixture(tmp)
+        contributing = tmp / "CONTRIBUTING.md"
+        contributing.write_text(
+            contributing.read_text(encoding="utf-8").replace("ACCESSIBILITY.md", "CONTRIBUTING.md"),
+            encoding="utf-8",
+        )
+        result = run(tmp)
+        assert result.returncode == 1
+        assert "CONTRIBUTING.md does not link" in result.stderr
+
+
+def test_accessibility_statement_claim_drift_is_rejected() -> None:
+    with tempfile.TemporaryDirectory() as raw:
+        tmp = Path(raw)
+        fixture(tmp)
+        statement = tmp / "ACCESSIBILITY.md"
+        statement.write_text(
+            statement.read_text(encoding="utf-8").replace("website/scripts/axe-exemptions.json", "website/scripts/exemptions.json"),
+            encoding="utf-8",
+        )
+        result = run(tmp)
+        assert result.returncode == 1
+        assert "website/scripts/axe-exemptions.json" in result.stderr
+
+
+def test_upstream_text_in_accessibility_statement_is_rejected() -> None:
+    with tempfile.TemporaryDirectory() as raw:
+        tmp = Path(raw)
+        fixture(tmp)
+        statement = tmp / "ACCESSIBILITY.md"
+        statement.write_text(
+            statement.read_text(encoding="utf-8") + "\nClamUI\n",
+            encoding="utf-8",
+        )
+        result = run(tmp)
+        assert result.returncode == 1
+        assert "upstream-only text" in result.stderr
+
+
 def main() -> int:
     tests = [
         test_clean_tree_passes,
@@ -166,6 +223,10 @@ def main() -> int:
         test_phone_header_clipping_returns,
         test_workflow_step_drift_is_reported,
         test_desktop_flow_step_drift_is_reported,
+        test_missing_accessibility_statement_is_rejected,
+        test_unlinked_accessibility_statement_is_rejected,
+        test_accessibility_statement_claim_drift_is_rejected,
+        test_upstream_text_in_accessibility_statement_is_rejected,
     ]
     for test in tests:
         test()
