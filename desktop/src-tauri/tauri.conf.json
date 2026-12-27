@@ -3,7 +3,7 @@
   "productName": "Linux Defender",
   "mainBinaryName": "linux-defender",
   "version": "0.8.4",
-  "identifier": "io.github.linux_defender.linux-defender",
+  "identifier": "io.github.linux-defender.linux-defender",
   "build": {
     "beforeDevCommand": { "script": "bun run --cwd desktop dev", "cwd": "../.." },
     "beforeBuildCommand": { "script": "bun run --cwd desktop build", "cwd": "../.." },

@@ -1,3 +1,44 @@
+## 2026-12-26 0.8.4 Tauri-valid bundle identifier follow-up after Test/Packages failures (no tag or publication)
+
+The pushed 0.8.4 preparation commit `e852b03681c34502cf56f951a605c50667ec6e73`
+turned `Test` (run `52059806097`) and `Packages` / AppImage (run `52059806167`)
+red at Tauri CLI config validation. Both runs reported that the bundle
+identifier `io.github.linux_defender.linux-defender` in `tauri.conf.json` must
+contain only alphanumeric characters, hyphens and periods; Flathub's required
+underscore in the owner segment is rejected by Tauri's config schema before the
+build starts. The public identity surfaces, tests and runtime were intact; only
+the CLI config identifier was invalid.
+
+Fixed by separating the Tauri CLI build identifier from the public application
+identity without changing it anywhere user-visible:
+`desktop/src-tauri/tauri.conf.json` now stores the Tauri-valid
+`io.github.linux-defender.linux-defender`, while
+`desktop/src-tauri/src/runtime.rs` keeps
+`CANONICAL_LINUX_APPLICATION_ID = "io.github.linux_defender.linux-defender"` and
+continues to override `tauri_context.config_mut().identifier` before startup so
+the GTK/Flatpak runtime app id matches packaging (the same split used before the
+rename). Documented the distinction in `AGENTS.md`,
+`docs/clamui-fork/REBRAND.md`, `docs/release/NOTES-0.8.4.md` and
+`CHANGELOG.md`. `scripts/check-repo-consistency.py` now rejects an invalid
+Tauri identifier, checks the public icon path, pins the runtime constant and
+requires the runtime override; two negative tests were added to
+`scripts/tests/test_repo_consistency.py` (identifier with underscore rejected;
+runtime const mismatch rejected), bringing that suite to 16/16.
+
+Proof on the follow-up tree before commit: `python3 scripts/check-repo-consistency.py`
+OK, `python3 -m unittest scripts.tests.test_repo_consistency -v` 16/16,
+`bun run --cwd desktop build` and `bun run --cwd desktop tauri build --no-bundle`
+passed (`Finished release profile`, built `target/release/linux-defender`),
+`check-release-blog`, `check-root-release-docs`, `check-release-copy`,
+`check-website-version`, `check-stale-phrases`, `check-install-guidance`,
+`appstreamcli validate --no-net` and `git diff --check` all passed. Full
+`check-all.sh`, `audit-consistency.sh`, commit, push, post-push workflows,
+`release-readiness.py --check-ci` and deep audit run on the follow-up commit;
+no `v0.8.4` tag, release or store upload exists and `v0.8.3` remains the latest
+published release. Boundary unchanged: no live privileged/Polkit action, package
+install, service change, desktop pointer/tray click, external submission, store
+upload or real malware sample was run.
+
 ## 2026-12-26 0.8.4 release preparation after Flathub app ID rename (no tag or publication)
 
 The owner chose Flathub and approved the app ID rename to

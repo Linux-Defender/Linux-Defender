@@ -12,8 +12,11 @@ from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
   `https://github.com/linux-defender/linux-defender` under Flathub's GitHub
   code-hosting rule. The desktop entries, AppStream metadata, icons, Polkit
   policy and action (`.apply-preferences`), file-manager integrations,
-  Tauri/window identity, AppImage/DEB/RPM/Snap/Flatpak/AUR/Nix recipes, MCP
-  paths, scripts, active docs and website moved from the retired
+  Tauri/window identity (the config keeps the Tauri-valid build id
+  `io.github.linux-defender.linux-defender` because Tauri rejects underscores;
+  runtime startup overrides it with the public Flathub ID), AppImage/DEB/RPM/
+  Snap/Flatpak/AUR/Nix recipes, MCP paths, scripts, active docs and website
+  moved from the retired
   `io.github.linuxdefender.linuxdefender` ID. Both Flatpak manifests install
   `LICENSE` under `/app/share/licenses/io.github.linux_defender.linux-defender/`.
   `clamui` aliases, the protocol-v4 staging path, the helper binary path and

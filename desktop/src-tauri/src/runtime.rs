@@ -32,6 +32,10 @@ use tauri::{
 use tauri_plugin_clipboard_manager::ClipboardExt;
 use tauri_plugin_notification::{Action, ActionType, NotificationExt};
 
+// Flathub requires underscores in owner segments (io.github.linux_defender),
+// while Tauri's config schema rejects underscores. tauri.conf.json therefore
+// carries a Tauri-valid bundle identifier; startup overrides it with the
+// canonical public ID so GTK/Flatpak application identity matches packaging.
 const CANONICAL_LINUX_APPLICATION_ID: &str = "io.github.linux_defender.linux-defender";
 const MAX_EXPORT_BYTES: usize = 64 * 1024 * 1024;
 

@@ -26,6 +26,13 @@ REPOSITORY_NAME = "Linux-Defender"
 EXPECTED_APP_ID = (
     f"io.github.{REPOSITORY_OWNER.lower().replace('-', '_')}.{REPOSITORY_NAME.lower()}"
 )
+# Tauri's config schema allows only ASCII alphanumerics, '-' and '.'; underscore
+# is invalid, so tauri.conf.json uses the hyphenated build identifier while
+# runtime.rs overrides config.identifier with APP_ID before the GTK app starts.
+EXPECTED_TAURI_BUNDLE_IDENTIFIER = (
+    f"io.github.{REPOSITORY_OWNER.lower()}.{REPOSITORY_NAME.lower()}"
+)
+TAURI_BUNDLE_IDENTIFIER = "io.github.linux-defender.linux-defender"
 # Historical records and the 0.8.4 migration notes may name the old ID as a
 # previous identity; no active code, package, site or guide may keep using it.
 LEGACY_APP_ID_ALLOWED_FILES = {
@@ -157,8 +164,34 @@ def main() -> int:
     if f"<icon_name>{APP_ID}</icon_name>" not in policy:
         failures.append("Polkit icon name does not match the public app id")
     tauri_conf = read("desktop/src-tauri/tauri.conf.json")
-    if '"identifier"' not in tauri_conf or APP_ID not in tauri_conf:
-        failures.append("Tauri bundle identifier does not match the public app id")
+    if TAURI_BUNDLE_IDENTIFIER != EXPECTED_TAURI_BUNDLE_IDENTIFIER:
+        failures.append(
+            f"Tauri bundle identifier {TAURI_BUNDLE_IDENTIFIER!r} does not map to the repository "
+            f"({EXPECTED_TAURI_BUNDLE_IDENTIFIER!r})"
+        )
+    if not re.fullmatch(r"[A-Za-z0-9.-]+", TAURI_BUNDLE_IDENTIFIER):
+        failures.append(
+            "Tauri bundle identifier uses characters rejected by the Tauri config schema "
+            "(only ASCII letters, digits, '-' and '.' are allowed)"
+        )
+    tauri_identifier = match(
+        r'"identifier"\s*:\s*"([^"]+)"',
+        tauri_conf,
+        "Tauri bundle identifier",
+        failures,
+    )
+    if tauri_identifier and tauri_identifier != TAURI_BUNDLE_IDENTIFIER:
+        failures.append(
+            f"Tauri bundle identifier is {tauri_identifier!r}, expected "
+            f"{TAURI_BUNDLE_IDENTIFIER!r} (Tauri-valid build id)"
+        )
+    if f"icons/{APP_ID}.png" not in tauri_conf:
+        failures.append("Tauri config icon path does not use the public app id")
+    runtime = read("desktop/src-tauri/src/runtime.rs")
+    if f'const CANONICAL_LINUX_APPLICATION_ID: &str = "{APP_ID}";' not in runtime:
+        failures.append("runtime.rs does not pin the canonical public app id")
+    if "tauri_context.config_mut().identifier = CANONICAL_LINUX_APPLICATION_ID.into();" not in runtime:
+        failures.append("runtime.rs does not override Tauri's config identifier with the public app id")
 
     # Additive-only guarantee: every individual workflow and check entry point
     # must remain present. Unification must not silently remove an old check.

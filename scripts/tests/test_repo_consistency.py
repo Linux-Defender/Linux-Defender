@@ -53,6 +53,50 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         finally:
             target.write_text(original, encoding="utf-8")
 
+    def test_tauri_identifier_is_cli_valid_and_runtime_uses_public_id(self) -> None:
+        """Tauri rejects underscores, so config and runtime ids have distinct roles."""
+        target = ROOT / "desktop/src-tauri/tauri.conf.json"
+        original = target.read_text(encoding="utf-8")
+        identifier = re.search(r'"identifier"\s*:\s*"([^"]+)"', original)
+        self.assertIsNotNone(identifier)
+        self.assertNotIn("_", identifier.group(1))
+        self.assertEqual(identifier.group(1), "io.github.linux-defender.linux-defender")
+        try:
+            target.write_text(
+                original.replace(
+                    '"identifier": "io.github.linux-defender.linux-defender"',
+                    '"identifier": "io.github.linux_defender.linux-defender"',
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Tauri bundle identifier", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_runtime_override_of_public_app_id_fails_closed(self) -> None:
+        """The GTK/Flatpak runtime identity must stay pinned to the public app id."""
+        target = ROOT / "desktop/src-tauri/src/runtime.rs"
+        original = target.read_text(encoding="utf-8")
+        marker = 'const CANONICAL_LINUX_APPLICATION_ID: &str = "io.github.linux_defender.linux-defender";'
+        self.assertIn(marker, original)
+        try:
+            target.write_text(
+                original.replace(
+                    marker,
+                    'const CANONICAL_LINUX_APPLICATION_ID: &str = "io.github.other.app";',
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("runtime.rs does not pin the canonical public app id", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
     def test_version_surface_mismatch_fails_closed(self) -> None:
         """Every bumped release surface is checked, not just the Cargo workspace."""
         manifest = (ROOT / "Cargo.toml").read_text(encoding="utf-8")
