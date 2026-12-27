@@ -33,6 +33,13 @@ from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
   Guarded by scheduler tests, `scripts/tests/test_fleet2_fixes.py`, the
   `appimage-persistent-launcher` support-parity contract and a generated-AppRun
   shell probe.
+- **Rootkit finding evidence:** `crates/linux-defender-core/src/audit.rs`
+  parses chkrootkit `INFECTED:` output with the absolute file paths printed on
+  following lines (up to 20 findings and 8 paths each, sanitized). Heuristic
+  warnings such as `INFECTED: Possible Malicious Linux.Xor.DDoS installed`
+  (chkrootkit flags any executable under `/tmp`, including AppImage
+  `/tmp/.mount_*` mounts) now show the exact paths to verify; the
+  security-audit guide and MDX mirror explain the check. No UI string changed.
 - **Live verification and freshness:** the owner-requested 2026-12-26 session
   exercised real AppImage pointer navigation, Audit -> rkhunter through root
   `pkexec`, Scheduled systemd user units, one confirmed Website URL submission

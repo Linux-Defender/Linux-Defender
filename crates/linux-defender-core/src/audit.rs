@@ -1908,6 +1908,58 @@ fn rkhunter_findings(stdout: &str) -> Vec<String> {
         .collect()
 }
 
+/// Parse chkrootkit's warning-only output, keeping the absolute paths that
+/// triggered a finding. chkrootkit prints an `INFECTED:` header and then the
+/// matching file paths on following lines (for example its Linux.Xor.DDoS
+/// check flags any executable under `/tmp`, including AppImage mounts). Without
+/// those paths the UI shows only an alarming summary with no evidence to check.
+/// Bounded to 20 findings and 8 paths per finding so a hostile transcript cannot
+/// flood the UI.
+fn chkrootkit_findings(stdout: &str) -> Vec<String> {
+    const MAX_PATHS: usize = 8;
+    let mut findings: Vec<String> = Vec::new();
+    let mut active: Option<usize> = None;
+    let mut path_counts: Vec<usize> = Vec::new();
+    for raw in stdout.lines() {
+        let line = raw.trim();
+        if line.is_empty() {
+            continue;
+        }
+        if line.contains("INFECTED") {
+            if findings.len() >= 20 {
+                active = None;
+                continue;
+            }
+            findings.push(sanitize_line(line));
+            path_counts.push(0);
+            active = Some(findings.len() - 1);
+            continue;
+        }
+        let Some(index) = active else { continue };
+        if !line.starts_with('/') {
+            active = None;
+            continue;
+        }
+        if path_counts[index] >= MAX_PATHS {
+            if !findings[index].ends_with(" …") {
+                findings[index].push_str(" …");
+            }
+            continue;
+        }
+        let path = sanitize_line(line);
+        if !path.is_empty() && !findings[index].contains(&path) {
+            findings[index].push_str(if path_counts[index] == 0 {
+                " — "
+            } else {
+                ", "
+            });
+            findings[index].push_str(&path);
+            path_counts[index] += 1;
+        }
+    }
+    findings
+}
+
 fn deep_rootkit(
     ctx: &Context,
     mut section: AuditSection,
@@ -1918,13 +1970,7 @@ fn deep_rootkit(
     let findings = if tool == "rkhunter" {
         rkhunter_findings(&output.stdout)
     } else {
-        output
-            .stdout
-            .lines()
-            .filter(|line| line.contains("INFECTED"))
-            .take(20)
-            .map(sanitize_line)
-            .collect::<Vec<_>>()
+        chkrootkit_findings(&output.stdout)
     };
     // rkhunter exits 1 when it reports warnings, including informational lines
     // that are filtered out above. A real command failure stays Unknown.
@@ -2419,6 +2465,44 @@ mod rootkit_tests {
         assert_eq!(infected.checks[0].status, AuditStatus::Fail);
         assert_eq!(infected.checks[1].status, AuditStatus::Fail);
         assert_eq!(infected.checks[2].status, AuditStatus::Warning);
+    }
+
+    #[test]
+    fn chkrootkit_findings_keep_triggering_paths_without_mixing_findings() {
+        let output = [
+            "INFECTED: Possible Malicious Linux.Xor.DDoS installed",
+            "/tmp/.mount_DeepAILgKPPn/AppRun",
+            "/tmp/helper.sh",
+            "INFECTED: Possible Malicious Linux.Proxy.10 installed",
+            "/etc/cron.hourly/gcc.sh",
+        ]
+        .join("\n");
+        let findings = chkrootkit_findings(&output);
+        assert_eq!(findings.len(), 2);
+        assert_eq!(
+            findings[0],
+            "INFECTED: Possible Malicious Linux.Xor.DDoS installed — /tmp/.mount_DeepAILgKPPn/AppRun, /tmp/helper.sh"
+        );
+        assert_eq!(
+            findings[1],
+            "INFECTED: Possible Malicious Linux.Proxy.10 installed — /etc/cron.hourly/gcc.sh"
+        );
+    }
+
+    #[test]
+    fn chkrootkit_findings_bound_paths_and_sanitize_output() {
+        let mut output = String::from("INFECTED: Possible Malicious Linux.Xor.DDoS installed\n");
+        output.push_str("/tmp/bad\u{202e}name\n");
+        for index in 0..12 {
+            output.push_str(&format!("/tmp/file-{index}\n"));
+        }
+        let findings = chkrootkit_findings(&output);
+        assert_eq!(findings.len(), 1);
+        assert!(findings[0].contains("/tmp/badname"));
+        assert!(findings[0].contains("/tmp/file-6"));
+        assert!(!findings[0].contains("/tmp/file-7"));
+        assert!(!findings[0].contains('\u{202e}'));
+        assert!(findings[0].ends_with(" …"));
     }
 
     #[test]
