@@ -21,7 +21,7 @@ Linux Defender sanitizes untrusted log text, validates paths before file operati
 
 Flatpak helper operations select host tools from fixed system paths. Metadata checks follow system-provided tool symlinks; executable targets must be regular files, root-owned, owner-executable, and not group- or other-writable. The canonical privileged-helper path has separate, unchanged checks.
 
-Dependency auditing covers the locked Rust crates, desktop packages, website packages, and MCP assist packages, and the audit step reports every advisory it finds.
+Dependency auditing covers the locked Rust crates, desktop packages, website packages, and MCP assist packages, and the audit step reports every advisory it finds. `deny.toml`, `osv-scanner.toml` and `.cargo/audit.toml` record reviewed exceptions for cargo-deny, OSV-Scanner/the OpenSSF Scorecard and cargo-audit, kept aligned by `scripts/check-advisory-policy.py`.
 
 ## Disclosure and safe use
 
@@ -46,10 +46,13 @@ had no fixed 5.x release while four consumers still require zbus 5. The
 vendored `vendor/zbus-5.19.0` applies the upstream fix from PR #2251: unknown
 header field codes and flag bits are ignored instead of rejecting the message.
 Both `Cargo.lock` and `fuzz/Cargo.lock` resolve that path crate, the fixed
-zbus 6 chain is on 6.9.0, and `osv-scanner.toml` records the reviewed policy
-exception for the patched 5.x version. `scripts/check-build-wiring.py` pins
-the vendor tree hash, both patch entries, the security markers and the
-regression tests in `crates/linux-defender-core/tests/zbus_security.rs`.
+zbus 6 chain is on 6.9.0, and `deny.toml`, `osv-scanner.toml` and
+`.cargo/audit.toml` record the reviewed policy exception for the patched 5.x
+version (cargo-audit 0.22 still scans path crates by version).
+`scripts/check-build-wiring.py` pins the vendor tree hash, both patch entries,
+the security markers, lockfile resolution and the regression tests in
+`crates/linux-defender-core/tests/zbus_security.rs`;
+`scripts/check-advisory-policy.py` keeps all three policy files aligned.
 
 Two *vulnerable* advisories were fixed rather than allowed: RUSTSEC-2026-0649
 (unvalidated `RawValue` built from a Map) and RUSTSEC-2026-0650 (stack overflow

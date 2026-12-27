@@ -1,0 +1,16 @@
+# Reviewed cargo-audit policy, read automatically from .cargo/audit.toml by
+# every `cargo audit` invocation in CI (root Cargo.lock and fuzz/Cargo.lock).
+# scripts/check-advisory-policy.py keeps vulnerability exceptions aligned with
+# deny.toml and osv-scanner.toml.
+#
+# Informational unmaintained/unsound notices stay visible as non-fatal warnings
+# and are deliberately not listed here.
+#
+# RUSTSEC-2026-0724 is version-based and has no fixed 5.x release while ksni,
+# secret-service 5 and two Tauri plugins still require zbus 5. cargo-audit 0.22
+# scans path crates, so it reports zbus 5.19.0 even though vendor/zbus-5.19.0
+# carries the upstream fix (PR #2251). No patched 5.x version exists to bump to;
+# scripts/check-build-wiring.py pins the vendor tree hash, patch markers,
+# lockfile wiring and regression tests that keep the backport in place.
+[advisories]
+ignore = ["RUSTSEC-2026-0724"]

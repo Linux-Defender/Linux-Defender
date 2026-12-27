@@ -1,3 +1,30 @@
+## 2026-12-27 cargo-audit reviewed exception for patched vendored zbus 5
+
+After the CodeQL exclusion push `560ee764` went green on CodeQL and closed all
+12 vendored alerts, `Dependency Audit` run 52121853133 failed the Rust step:
+cargo-audit 0.22.0 scans path crates by version and flagged zbus 5.19.0 for
+`RUSTSEC-2026-0724` (and emitted the vendored glib unsound notice as an allowed
+warning). The local cargo-audit 0.23.0 skips path packages, which is why the
+pre-push audit and first push run had exited 0 without the exception.
+
+Added `.cargo/audit.toml` with the reviewed ignore for `RUSTSEC-2026-0724` only
+(informational unmaintained notices remain visible as non-fatal warnings).
+Extended `scripts/check-advisory-policy.py` and
+`scripts/tests/test_advisory_policy.py` so deny.toml, osv-scanner.toml and
+.cargo/audit.toml must agree: every vulnerability exception in deny/OSV must be
+ignored by cargo-audit, every cargo-audit ignore must be a reviewed
+vulnerability exception, and the five unmaintained notices stay warnings.
+`scripts/check-build-wiring.py` and `scripts/tests/test_zbus_backport.py` also
+require the `.cargo/audit.toml` RUSTSEC-2026-0724 entry beside the vendor hash,
+patch markers, lockfile resolution and Rust regression tests. Synced
+SECURITY.md, the website security guide, scripts/watchers docs, changelog,
+readiness and ledgers. The final push reruns every triggered workflow and
+readiness/freshness/deep audit; CodeQL reports no open alert on the tip and
+Dependency Audit passes. No `v0.8.4` tag or release was created and `v0.8.3`
+remains the latest published release. Boundary unchanged: no live
+privileged/Polkit action, package install, service change, desktop/tray click,
+external submission, store upload or malware sample was run.
+
 ## 2026-12-27 CodeQL ignores vendored third-party crates
 
 The post-push deep audit on `98572ec8` failed `check-code-scanning.py`: CodeQL

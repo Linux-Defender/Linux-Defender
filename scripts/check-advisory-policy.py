@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Fail when deny.toml drifts from osv-scanner.toml.
+"""Fail when deny.toml, osv-scanner.toml and .cargo/audit.toml drift.
 
-Both files carry the same reviewed advisory exceptions and the same reasoning.
-cargo-deny reads deny.toml in CI; OSV-Scanner and the OpenSSF Scorecard read
-osv-scanner.toml. If one gains an exception the other lacks, one gate is
-misconfigured, so this check keeps them identical and fails closed.
+deny.toml and osv-scanner.toml carry the same reviewed advisory exceptions and
+reasoning. cargo-deny reads deny.toml in CI; OSV-Scanner and the OpenSSF
+Scorecard read osv-scanner.toml. cargo-audit additionally scans path crates in
+0.22, so its project config (.cargo/audit.toml) must review every ignored
+vulnerability while keeping informational warnings visible. If one gains an
+exception the others lack, one gate is misconfigured, so this check keeps them
+aligned and fails closed.
 """
 from __future__ import annotations
 
@@ -107,6 +110,44 @@ def osv_sidecars(root: Path) -> list[str]:
     return failures
 
 
+# Informational notices remain visible to every scanner as non-fatal warnings;
+# cargo-audit must not hide them. Any advisory in deny.toml/osv-scanner.toml
+# outside this set is a vulnerability exception and must also be reviewed in
+# .cargo/audit.toml, because cargo-audit 0.22 scans path dependencies.
+CARGO_AUDIT_INFORMATIONAL = {
+    "RUSTSEC-2024-0370",
+    "RUSTSEC-2026-0543",
+    "RUSTSEC-2026-0370",
+    "RUSTSEC-2026-0371",
+    "RUSTSEC-2026-0372",
+}
+
+
+def audit_ids(root: Path) -> tuple[set[str], list[str]]:
+    failures: list[str] = []
+    path = root / ".cargo/audit.toml"
+    if not path.is_file():
+        return set(), [
+            ".cargo/audit.toml: missing; cargo-audit has no reviewed policy for patched path crates"
+        ]
+    try:
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as exc:
+        return set(), [f".cargo/audit.toml: invalid TOML: {exc}"]
+    entries = data.get("advisories", {}).get("ignore")
+    if not isinstance(entries, list):
+        return set(), [".cargo/audit.toml: [advisories].ignore must be an array"]
+    ids: set[str] = set()
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, str) or not entry.strip():
+            failures.append(
+                f".cargo/audit.toml: [advisories].ignore entry #{index + 1} is not an advisory id"
+            )
+            continue
+        ids.add(entry)
+    return ids, failures
+
+
 LOCKFILES = ("Cargo.lock", "fuzz/Cargo.lock")
 
 
@@ -168,6 +209,17 @@ def main() -> int:
         failures.append(f"{advisory}: ignored in deny.toml but not in osv-scanner.toml")
     for advisory in sorted(osv - deny):
         failures.append(f"{advisory}: ignored in osv-scanner.toml but not in deny.toml")
+    audit, audit_failures = audit_ids(ROOT)
+    failures.extend(audit_failures)
+    expected_audit = deny - CARGO_AUDIT_INFORMATIONAL
+    for advisory in sorted(expected_audit - audit):
+        failures.append(
+            f"{advisory}: vulnerability exception in deny.toml/osv-scanner.toml is missing from .cargo/audit.toml"
+        )
+    for advisory in sorted(audit - expected_audit):
+        failures.append(
+            f"{advisory}: ignored in .cargo/audit.toml but not a reviewed vulnerability exception in deny.toml/osv-scanner.toml"
+        )
     locked, lock_failures = locked_packages(ROOT)
     failures.extend(lock_failures)
     failures.extend(osv_sidecars(ROOT))
@@ -185,7 +237,8 @@ def main() -> int:
         print(f"{len(failures)} policy failure(s)", file=sys.stderr)
         return 1
     print(
-        f"Advisory policy OK: deny.toml and osv-scanner.toml agree on {len(deny)} exception(s); "
+        f"Advisory policy OK: deny.toml, osv-scanner.toml and .cargo/audit.toml agree on "
+        f"{len(deny)} exception(s) ({len(expected_audit)} vulnerability ignore(s) in cargo-audit); "
         f"{len(overrides)} package override(s) verified against {len(LOCKFILES)} lockfiles"
     )
     return 0

@@ -172,7 +172,7 @@ def main() -> int:
         failures.append(
             "vendored zbus tree changed; review the upstream backport and refresh VENDORED_ZBUS_HASH"
         )
-    for rel in ("deny.toml", "osv-scanner.toml", "fuzz/osv-scanner.toml"):
+    for rel in (".cargo/audit.toml", "deny.toml", "osv-scanner.toml", "fuzz/osv-scanner.toml"):
         if "RUSTSEC-2026-0724" not in read(rel):
             failures.append(f"{rel} is missing the reviewed RUSTSEC-2026-0724 backport entry")
 

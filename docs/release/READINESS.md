@@ -21,10 +21,10 @@ Date: 2026-12-27. Scope: the whole Linux Defender workspace — Rust core, Tauri
 - `flathub/cargo-sources.json` was regenerated with the pinned
   `flatpak-builder-tools` generators, removing the external zbus 5.19.0 source
   in favor of the copied `vendor/` path and updating zbus/zbus_macros 6.9.0 and
-  zoter 0.3.0. `deny.toml`, `osv-scanner.toml` and `fuzz/osv-scanner.toml`
-  record the reviewed exception for the patched 5.19.0 package (the policy guard
-  keeps all three aligned); `cargo audit` reports only the five pre-existing
-  unmaintained warnings.
+  zoter 0.3.0. `.cargo/audit.toml`, `deny.toml`, `osv-scanner.toml` and
+  `fuzz/osv-scanner.toml` record the reviewed exception for the patched 5.19.0
+  package (the policy guard keeps all four aligned; informational unmaintained
+  notices remain visible warnings).
 - Added `crates/linux-defender-core/tests/zbus_security.rs` (3 regression tests
   for unknown field/flag tolerance, known-flag round trip and zero field-code
   rejection), `scripts/tests/test_zbus_backport.py` (3 guard tests) and
@@ -41,12 +41,24 @@ Date: 2026-12-27. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `scripts/check-repo-consistency.py` + `scripts/tests/test_repo_consistency.py`
   guard that exclusion. CodeQL rerun on the follow-up commit closes those
   12 alerts and `check-code-scanning.py` is green again.
+- On `560ee764` CodeQL went green and closed all 12 vendored alerts, but
+  `Dependency Audit` run 52121853133 failed `RUSTSEC-2026-0724` on zbus 5.19.0:
+  cargo-audit 0.22.0 scans path crates by version (the local cargo-audit 0.23.0
+  skipped them, which is why the pre-push audit missed it). Added
+  `.cargo/audit.toml` with the reviewed `RUSTSEC-2026-0724` ignore only,
+  extended `scripts/check-advisory-policy.py` and its tests to require
+  vulnerability exceptions in all three policy files while leaving informational
+  notices visible, and taught `check-build-wiring.py`/`test_zbus_backport.py` to
+  require it. The final push reruns every triggered workflow; CodeQL reports no
+  open alert on the tip and `Dependency Audit` passes.
 - Proof: `cargo test -p linux-defender-core --test zbus_security` 3/3; `cargo
-  audit` and `cargo audit --file fuzz/Cargo.lock` exit 0; pinned OSV-Scanner
+  audit` and `cargo audit --file fuzz/Cargo.lock` exit 0 with the reviewed
+  exception; pinned OSV-Scanner
   2.7.1 reports `No issues found`; `check-build-wiring.py`, `check-advisory-
   policy.py`, `test_zbus_backport.py`, packaging consistency and full
-  static/push/deep audit rerun on this commit. `v0.8.3` remains the latest
-  published release and no `v0.8.4` tag or release was created.
+  static/push/deep audit rerun on the final commit; all 12 exact-SHA workflows
+  green. `v0.8.3` remains the latest published release and no `v0.8.4` tag or
+  release was created.
 
 ### Update 2026-12-27 (accessibility statement verification, repo/site links and fail-closed guard — no tag created)
 

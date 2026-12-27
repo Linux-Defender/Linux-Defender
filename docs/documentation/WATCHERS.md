@@ -8,7 +8,7 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 | `consistency.yml` | Weekly | Full repo/app/site audit: static checks, builds, clippy, tests, git/CI sync. |
 | `a11y-desktop.yml` | Weekly | axe-core WCAG 2.2 A/AA and Playwright UI flows over the desktop UI in light and dark themes, with a mocked native bridge. |
 | `codeql.yml` | Weekly | Code scanning for Actions workflows, TypeScript, Python, and Rust with security and quality queries; `.github/codeql/codeql-config.yml` excludes untracked build output such as `target/` and vendored third-party crates under `vendor/` (reviewed instead through pinned hashes and security regression tests). |
-| `dependency-audit.yml` | Weekly | Rust and all Bun workspaces, including the MCP assist server. |
+| `dependency-audit.yml` | Weekly | Rust (cargo-audit with `.cargo/audit.toml`, cargo-deny with `deny.toml`) and all Bun workspaces, including the MCP assist server. |
 | `deploy-website.yml` | Weekly | Published site rebuild so the latest-release navigation stays current. Runs on `ubuntu-latest`, whose image ships third-party apt repositories; the Chromium install for Mermaid therefore retries, falls back to a browser-only install, and proves the browser launches before the build depends on it. |
 | `doc-links.yml` | Weekly | Every external documentation link; opens or refreshes one issue on dead links and closes it once the checks are clean again. |
 | `fuzz.yml` | Weekly | `cargo-fuzz` targets over the ClamAV transcript parsers and configuration validation; pull requests that touch the core fuzz for 90 seconds per target, the weekly and manual runs use ten minutes, and a crash uploads its input as an artifact. |

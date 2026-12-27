@@ -53,7 +53,7 @@ class ZbusBackportGuardTests(unittest.TestCase):
             "zero_header_field_code_is_still_invalid",
         ):
             self.assertIn(marker, tests)
-        for rel in ("deny.toml", "osv-scanner.toml", "fuzz/osv-scanner.toml"):
+        for rel in (".cargo/audit.toml", "deny.toml", "osv-scanner.toml", "fuzz/osv-scanner.toml"):
             self.assertIn(
                 "RUSTSEC-2026-0724",
                 (ROOT / rel).read_text(encoding="utf-8"),

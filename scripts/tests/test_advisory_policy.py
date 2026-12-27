@@ -77,6 +77,10 @@ class AdvisoryPolicyGuardTests(unittest.TestCase):
         root = Path(tmp.name)
         (root / "deny.toml").write_text(DENY_TOML, encoding="utf-8")
         (root / "osv-scanner.toml").write_text(OSV_TOML, encoding="utf-8")
+        (root / ".cargo").mkdir()
+        (root / ".cargo/audit.toml").write_text(
+            "[advisories]\nignore = []\n", encoding="utf-8"
+        )
         (root / "Cargo.lock").write_text(CARGO_LOCK, encoding="utf-8")
         (root / "fuzz").mkdir()
         (root / "fuzz/Cargo.lock").write_text(CARGO_LOCK, encoding="utf-8")
@@ -160,6 +164,40 @@ class AdvisoryPolicyGuardTests(unittest.TestCase):
         result = run(root)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("verified against 2 lockfiles", result.stdout)
+
+    def test_missing_audit_config_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / ".cargo/audit.toml").unlink()
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(".cargo/audit.toml: missing", result.stderr)
+
+    def test_vulnerability_missing_from_audit_config_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / "deny.toml").write_text(
+            DENY_TOML.replace(
+                '    { id = "RUSTSEC-2026-0543", reason = "' + REASON + '" },',
+                '    { id = "RUSTSEC-2026-0543", reason = "' + REASON + '" },\n'
+                '    { id = "RUSTSEC-2026-0724", reason = "Patched in vendored crate with no fixed upstream release." },',
+            ),
+            encoding="utf-8",
+        )
+        (root / "osv-scanner.toml").write_text(
+            OSV_TOML + '\n[[IgnoredVulns]]\nid = "RUSTSEC-2026-0724"\nreason = "mirror"\n',
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("RUSTSEC-2026-0724: vulnerability exception", result.stderr)
+
+    def test_unreviewed_audit_ignore_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / ".cargo/audit.toml").write_text(
+            '[advisories]\nignore = ["RUSTSEC-2026-0724"]\n', encoding="utf-8"
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("RUSTSEC-2026-0724: ignored in .cargo/audit.toml", result.stderr)
 
     def test_missing_license_policy_fails_closed(self) -> None:
         root = self.fixture()
