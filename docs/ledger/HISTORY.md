@@ -67,6 +67,17 @@ the latest published release. Boundary unchanged: no live privileged/Polkit
 action, package install, service change, desktop/tray click, external
 submission, store upload or malware sample was run.
 
+The first push of that work (`7faed81f`) went green on every workflow except
+`Nix`: the refreshed `desktop/yarn.lock` changed the `fetchYarnDeps` output, so
+the old offline-cache hash in `nix/package.nix` failed the fixed-output hash
+check (specified `sha256-Hlbjl8+ZjO+DzR8UmJYtf/uE7ZKVNobf4IGH9kkRnqk=`, got
+`sha256-CXT/Ma+S4MCVniMZ2O5yXtZ7AH9wr8mkzLZ49aPibHs=`). Updated that hash,
+recorded the lockfile sha256 beside it, and extended
+`scripts/check-nix-packaging.py` (with two new mutation tests, 9 total) to
+fail locally whenever `desktop/yarn.lock` no longer matches the recorded
+digest, closing the gap that let a stale cache hash reach CI. The follow-up
+commit reruns the exact-SHA workflows, readiness and deep audit gates.
+
 ## 2026-12-27 cargo-audit reviewed exception for patched vendored zbus 5
 
 After the CodeQL exclusion push `560ee764` went green on CodeQL and closed all

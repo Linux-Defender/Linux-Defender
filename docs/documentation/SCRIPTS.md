@@ -128,7 +128,7 @@ application runtime dependencies.
 - `scripts/check-ipc-operations.py` — every literal frontend IPC operation resolves to a core handler, and the runtime's closed `FRONTEND_OPERATIONS` allowlist stays in exact two-way sync with the frontend.
 - `scripts/check-packaging-license.py` — every format ships LICENSE and no build-only signing key.
 - `scripts/check-packaging-consistency.py` — all seven formats, the AUR tag pin and recipe compatibility, the AUR locale loop excluding `po/DRAFT_LINGUAS`, Debian helper keyring export and declared `dpkg-sig`/`gnupg` tools, and pinned SHA-256-verified Snap Rustup/Bun downloads (`rust-toolchain.toml` channel, no installer pipes).
-- `scripts/check-nix-packaging.py` — the flake, the NixOS and Home Manager modules, `nix/package.nix` and the NixOS VM test against the core's helper path, the polkit policy id, every shipped binary, the workspace version and the `host-power-off` feature the other formats enable.
+- `scripts/check-nix-packaging.py` — the flake, the NixOS and Home Manager modules, `nix/package.nix` and the NixOS VM test against the core's helper path, the polkit policy id, every shipped binary, the workspace version, the `host-power-off` feature the other formats enable and the recorded `desktop/yarn.lock` sha256 that keeps the Nix offline cache hash in step.
 - `scripts/check-packaging-freshness.py` — reviewed packaging reference drift.
 - `scripts/check-potfiles.sh` — Rust/TS gettext source coverage.
 - `scripts/check-gettext-sources.py` — fail-closed Rust gettext extraction guard for translated audit titles and `tr!` literals.

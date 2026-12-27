@@ -29,6 +29,7 @@ SOURCES = [
     "nix/home-manager-module.nix",
     "nix/tests/nixos.nix",
     "Cargo.toml",
+    "desktop/yarn.lock",
     "crates/linux-defender-core/src/privileged.rs",
     "data/io.github.linux_defender.linux-defender.policy",
 ]
@@ -67,7 +68,11 @@ class NixPackagingTests(TestCase):
         self.assertIsInstance(status, int)
         if status == 0:
             return []
-        return [line.strip() for line in err.getvalue().splitlines() if line.strip().startswith(("nix", "flake", "the ", "missing"))]
+        return [
+            line.strip()
+            for line in err.getvalue().splitlines()
+            if line.strip() and not line.strip().startswith("Nix packaging failures:")
+        ]
 
     def test_the_repository_nix_packaging_is_consistent(self) -> None:
         self.assertEqual(self.check(), [])
@@ -98,6 +103,19 @@ class NixPackagingTests(TestCase):
     def test_the_upstream_brand_is_rejected(self) -> None:
         self.edit("nix/nixos-module.nix", "programs.linux-defender", "programs.clamui")
         self.assertTrue(any("upstream brand" in line for line in self.check()))
+
+    def test_a_changed_yarn_lock_requires_a_new_nix_hash(self) -> None:
+        path = self.base / "desktop/yarn.lock"
+        path.write_text(path.read_text(encoding="utf-8") + "\n# changed\n", encoding="utf-8")
+        self.assertTrue(any("desktop/yarn.lock sha256" in line for line in self.check()))
+
+    def test_a_missing_yarn_lock_digest_is_rejected(self) -> None:
+        self.edit(
+            "nix/package.nix",
+            "    # desktop/yarn.lock sha256: ade3a0474dc0a5a90a88898a621c81e2cb1911e0c2fa2cdcaee34c5684bd6322\n",
+            "",
+        )
+        self.assertTrue(any("does not record desktop/yarn.lock" in line for line in self.check()))
 
 
 if __name__ == "__main__":

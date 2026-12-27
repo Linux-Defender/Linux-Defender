@@ -10,7 +10,9 @@ checker parses the files and compares them against the real sources of truth:
 * `data/*.policy` (the action id and the helper the policy names),
 * `desktop/src-tauri/Cargo.toml` and `crates/*/Cargo.toml` (the binaries),
 * `Cargo.toml` (the workspace version),
-* the other package recipes (every one enables `host-power-off`).
+* the other package recipes (every one enables `host-power-off`),
+* `desktop/yarn.lock` (the recorded lockfile sha256 must match so a stale
+  `fetchYarnDeps` hash fails locally instead of only in CI).
 
 It also rejects the upstream brand and a nixpkgs input that is not
 `nixos-unstable`, and requires the flake's lockfile to pin the revision the
@@ -18,6 +20,7 @@ input resolves to.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -152,8 +155,23 @@ def main() -> int:
     yarn_hashes = re.findall(r'hash = "(sha256-[A-Za-z0-9+/]{43}=)"', package)
     if not yarn_hashes:
         failures.append("nix/package.nix carries no sha256 SRI hash")
-    if not (ROOT / "desktop/yarn.lock").exists():
+    yarn_lock = ROOT / "desktop/yarn.lock"
+    if not yarn_lock.exists():
         failures.append("desktop/yarn.lock is missing, so the yarn cache cannot be rebuilt")
+    else:
+        recorded = re.search(r"# desktop/yarn\.lock sha256: ([0-9a-f]{64})", package)
+        actual = hashlib.sha256(yarn_lock.read_bytes()).hexdigest()
+        if not recorded:
+            failures.append(
+                "nix/package.nix does not record desktop/yarn.lock's sha256; "
+                "add the lockfile sha256 beside the fetchYarnDeps hash"
+            )
+        elif recorded.group(1) != actual:
+            failures.append(
+                "nix/package.nix records desktop/yarn.lock sha256 "
+                f"{recorded.group(1)} but the lockfile is {actual}; refresh both "
+                "the recorded sha256 and the fetchYarnDeps hash"
+            )
     # Every file the crates compile in with include_bytes!/include_str! must be
     # in the fileset too; a missing one fails only inside a long CI build.
     crate_files = list(ROOT.glob("crates/*/src/**/*.rs"))

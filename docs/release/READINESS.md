@@ -44,6 +44,13 @@ Date: 2026-12-27. Scope: the whole Linux Defender workspace — Rust core, Tauri
   the latest published release. Boundary unchanged: no live privileged/Polkit
   action, package install, service change, desktop/tray click, external
   submission, store upload or malware sample.
+- Post-push `Nix` run `52178814511` on `7faed81f` failed its fixed-output hash
+  after the dependency refresh changed `desktop/yarn.lock`;
+  `nix/package.nix` now carries the matching `fetchYarnDeps` hash
+  (`sha256-CXT/Ma+S4MCVniMZ2O5yXtZ7AH9wr8mkzLZ49aPibHs=`) and records the
+  lockfile sha256 (`ade3a047...`), and `check-nix-packaging.py` (9 tests)
+  rejects a stale lock digest locally before a long CI build. The follow-up
+  commit reruns all exact-HEAD workflows, readiness and deep audit.
 
 ### Update 2026-12-27 (RUSTSEC-2026-0724 fixed in vendored zbus 5.19.0, zbus 6.9.0, repaired red audits)
 
