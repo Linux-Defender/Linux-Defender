@@ -122,6 +122,30 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
                 finally:
                     target.write_text(original, encoding="utf-8")
 
+    def test_bun_lockfiles_must_use_the_ci_compatible_version(self) -> None:
+        """Every tracked bun.lock must stay readable by CI's pinned Bun 1.3.14."""
+        lockfiles = (
+            "ai/mcp/linux-defender-assist/bun.lock",
+            "desktop/a11y/bun.lock",
+            "desktop/bun.lock",
+            "website/bun.lock",
+        )
+        for rel in lockfiles:
+            with self.subTest(lockfile=rel):
+                target = ROOT / rel
+                original = target.read_text(encoding="utf-8")
+                self.assertIn('"lockfileVersion": 1', original)
+                try:
+                    target.write_text(
+                        original.replace('"lockfileVersion": 1', '"lockfileVersion": 2', 1),
+                        encoding="utf-8",
+                    )
+                    result = self.run_checker()
+                    self.assertNotEqual(result.returncode, 0, f"{rel} v2 did not fail")
+                    self.assertIn(f"{rel} is not lockfileVersion 1", result.stderr)
+                finally:
+                    target.write_text(original, encoding="utf-8")
+
     def test_wrong_workflow_count_fails_closed(self) -> None:
         target = ROOT / "AGENTS.md"
         original = target.read_text(encoding="utf-8")

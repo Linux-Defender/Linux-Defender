@@ -139,10 +139,18 @@ def main() -> int:
         failures.append(f"version mismatch across layers: {versions}")
 
     # CI pins Bun 1.3.14, which reads lockfileVersion 1. A newer local Bun can
-    # silently write v2 and break frozen installs in CI.
-    mcp_lock = read("ai/mcp/linux-defender-assist/bun.lock")
-    if '"lockfileVersion": 1' not in mcp_lock:
-        failures.append("MCP bun.lock is not lockfileVersion 1 (CI pins Bun 1.3.14)")
+    # silently write v2 and break frozen installs in CI, so guard every tracked
+    # Bun lockfile (desktop, desktop/a11y, website and the MCP assistant).
+    bun_locks = (
+        "ai/mcp/linux-defender-assist/bun.lock",
+        "desktop/a11y/bun.lock",
+        "desktop/bun.lock",
+        "website/bun.lock",
+    )
+    for rel in bun_locks:
+        lock = read(rel)
+        if '"lockfileVersion": 1' not in lock:
+            failures.append(f"{rel} is not lockfileVersion 1 (CI pins Bun 1.3.14)")
 
     # Public app identity in every package format.
     if APP_ID != EXPECTED_APP_ID:

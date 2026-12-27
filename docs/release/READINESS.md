@@ -6,6 +6,31 @@ Date: 2026-12-27. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-26, for the next model)
 
+### Update 2026-12-27 (Issue #75 closed, validation sweep and a11y lockfile CI fix)
+
+- Issue #75 (`Failed runs on main`) was closed cleanly by dispatched `Main Health`
+  run `52187829158` on `30bc93a4` at `2026-12-27T23:25:33Z` once every
+  workflow's latest main run was green; no historical run was deleted.
+- Re-dispatched validation workflows on `30bc93a4`: `Validate Website`
+  (`52188650567`), `Doc Links` (`52188655182`), `Upstream Freshness`
+  (`52188660223`), `Fuzzing` (`52188669672`), `Workflow Audit` (`52188674089`),
+  `Signature Database` (`52188678566`) and `Translations` (`52188682834`)
+  passed. `Desktop Accessibility` (`52188665050`) caught a real CI issue:
+  `desktop/a11y/bun.lock` was written with `lockfileVersion: 2` by a newer
+  local Bun, while CI pins Bun 1.3.14 and rejects v2 under `--frozen-lockfile`.
+  Regenerated the lockfile with pinned Bun 1.3.14 (only the version changed)
+  and verified the frozen install.
+- `scripts/check-repo-consistency.py` now fails if any of the four tracked
+  Bun lockfiles (`desktop/a11y/bun.lock`, `desktop/bun.lock`,
+  `website/bun.lock`, `ai/mcp/linux-defender-assist/bun.lock`) is not
+  `lockfileVersion: 1`; `scripts/tests/test_repo_consistency.py` adds four
+  negative mutation tests. The follow-up push reruns exact-HEAD workflows,
+  dispatches `Desktop Accessibility` on the fix commit, and rechecks
+  readiness, freshness and the deep audit. No `v0.8.4` tag/release was created
+  and `v0.8.3` remains the latest published release; boundary unchanged (no
+  live privileged/Polkit action, package install, service change,
+  desktop/tray click, external submission, store upload or malware sample).
+
 ### Update 2026-12-27 (ClamUI pin 7d64cfb3: Turkish catalog, dependency and action refresh)
 
 - Re-read ClamUI `master` through

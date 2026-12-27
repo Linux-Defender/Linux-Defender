@@ -1,3 +1,34 @@
+## 2026-12-27 Issue #75 closure, validation sweep and Desktop Accessibility lockfile fix
+
+Issue #75 (`Failed runs on main`, opened 2026-12-27T22:27:34Z) listed only
+`Nix` run `52178814511` on `7faed81f`, whose hash mismatch had already been
+fixed on `30bc93a4`. Dispatching `main-health.yml` on `main` (run
+`52187829158` on `30bc93a4`) completed green and closed the issue at
+`2026-12-27T23:25:33Z` with the bot comment confirming every workflow's most
+recent run passed; no historical run was edited or deleted.
+
+Fresh `workflow_dispatch` validation on `30bc93a4` then ran `Validate Website`
+(`52188650567`), `Doc Links` (`52188655182`), `Upstream Freshness`
+(`52188660223`), `Fuzzing` (`52188669672`), `Workflow Audit` (`52188674089`),
+`Signature Database` (`52188678566`) and `Translations` (`52188682834`) to
+green. `Desktop Accessibility` (`52188665050`) exposed one real failure in
+`Install axe-core and Playwright`: the new `desktop/a11y/bun.lock` had
+`lockfileVersion: 2` because it was generated locally by a newer Bun, while
+CI pins Bun 1.3.14, which only reads lockfile version 1 and rejected the file
+under `--frozen-lockfile`. Regenerated the lockfile with the pinned Bun
+1.3.14 (only `lockfileVersion` changed), verified the frozen install, extended
+`scripts/check-repo-consistency.py` to require `lockfileVersion: 1` in all
+four tracked Bun lockfiles (`desktop/a11y`, `desktop`, `website`,
+`ai/mcp/linux-defender-assist`) with a new four-surface mutation test in
+`scripts/tests/test_repo_consistency.py`, and recorded the guard in the
+scripts index, parity matrix, status/readiness, changelog and request ledger.
+The follow-up push reruns exact-HEAD workflows, dispatches `Desktop
+Accessibility` on the fix commit, and rechecks readiness and the deep audit.
+No `v0.8.4` tag or release was created and `v0.8.3` remains the latest
+published release. Boundary unchanged: no live privileged/Polkit action,
+package install, service change, desktop/tray click, external submission,
+store upload or malware sample was run.
+
 ## 2026-12-27 ClamUI Turkish catalog, dependency and action refresh (pin 7d64cfb3)
 
 The post-push freshness pass on the 0.8.4 prep work reported ClamUI `master`
