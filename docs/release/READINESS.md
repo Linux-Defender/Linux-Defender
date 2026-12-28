@@ -6,6 +6,29 @@ Date: 2026-12-27. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-26, for the next model)
 
+### Update 2026-12-27 (Failed custom-feed warning opens highlighted database settings)
+
+- Ported the last missing upstream ClamUI affordance: a failed custom
+  signature source now shows a warning on the Database update log with
+  **Open database settings**, opening **Preferences → Database → Custom
+  Signature Databases** with the failed URL highlighted and scrolled into view
+  (revealing a URLhaus/provider row hidden by **Suggested** without exposing
+  its key or private path).
+- Core `updater.rs` adds abort-gated `failed_custom_source` (safe origin,
+  SHA-256 fingerprint, optional HTTP status), an origin-only localized error
+  and redaction; frontend validation/routing/highlighting uses
+  `freshclamStringValue`, WebCrypto SHA-256 and
+  `visibleCustomUrlsForFailedSource`. Four new UI/error strings are translated
+  in all shipped catalogs (2,140 messages; Japanese draft 1,402/2,140).
+- Proof: targeted Rust `updater::tests` (26 passed), desktop Bun tests,
+  desktop typecheck/build, two new Playwright flows, four helper tests,
+  revised screenshots, translations/review/docs/MDX/release records and
+  fail-closed repo-consistency guard with mutation tests. No `v0.8.4` tag or
+  release was created and `v0.8.3` remains the latest published release;
+  boundary unchanged (no live privileged/Polkit action, package install,
+  service change, desktop/tray click, external submission, store upload or
+  malware sample).
+
 ### Update 2026-12-27 (Issue #75 closed, validation sweep and a11y lockfile CI fix)
 
 - Issue #75 (`Failed runs on main`) was closed cleanly by dispatched `Main Health`

@@ -5,6 +5,7 @@
 // after the a11y build). The dist directory can be overridden with
 // LINUX_DEFENDER_A11Y_DIST (or the historical CLAMUI_A11Y_DIST name).
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { after, before, describe, test } from "node:test";
 
@@ -952,6 +953,82 @@ describe("database update", () => {
     await alert.waitFor();
     assert.equal(await alert.innerText(), "freshclam could not reach the database mirror");
     assert.equal(await app.page.getByRole("button", { name: "Update database", exact: true }).isEnabled(), true);
+    await app.close();
+  });
+
+  test("a failed custom signature source opens database settings at the highlighted row", async () => {
+    const url = "https://feeds.example.invalid/private/key/feed.ndb";
+    const otherUrl = "https://example.invalid/other.ndb";
+    const fingerprint = createHash("sha256").update(url).digest("hex");
+    const app = await openApp((arg) => {
+      window.__mockOverrides = {
+        "urlhaus.feed_url": () => ({ url: null }),
+        "config.load": (args) => args.kind === "freshclam"
+          ? { kind: "freshclam", path: "/etc/clamav/freshclam.conf", readable: true, values: { DatabaseCustomURL: [arg.url, arg.otherUrl] } }
+          : { kind: "clamd", path: "/etc/clamav/clamd.conf", readable: true, values: {} },
+        "updater.update": () => ({
+          status: "error",
+          stdout: "",
+          stderr: "",
+          exit_code: 1,
+          databases_updated: 0,
+          error_message: "FreshClam could not update a custom signature database from https://feeds.example.invalid. It skipped the remaining custom sources.",
+          update_method: "manual",
+          updated_databases: [],
+          up_to_date_databases: [],
+          rate_limited_databases: {},
+          failed_custom_source: { origin: "https://feeds.example.invalid", fingerprint: arg.fingerprint, http_status: 410 },
+        }),
+      };
+    }, { url, otherUrl, fingerprint });
+    await nav(app.page, "Database (Ctrl+2)");
+    await app.page.getByRole("button", { name: "Update database", exact: true }).click();
+    const warning = app.page.locator(".database-failed-source");
+    await warning.waitFor();
+    assert.match(await warning.innerText(), /Check the source in database settings\. If it is permanently unavailable, you can remove it and save your changes\./);
+    await warning.getByRole("button", { name: "Open database settings", exact: true }).click();
+    await app.page.locator("section.content-page[data-page='preferences']:not([hidden])").waitFor();
+    const databaseCategory = app.page.getByRole("navigation", { name: "Preference categories" }).getByRole("button", { name: "Database", exact: true });
+    await app.page.waitForFunction(() => document.querySelector(".url-list mark")?.textContent === "https://feeds.example.invalid/private/key/feed.ndb");
+    assert.equal(await databaseCategory.getAttribute("aria-current"), "page");
+    assert.match(await app.page.locator(".url-list").innerText(), /https:\/\/example\.invalid\/other\.ndb/);
+    await app.close();
+  });
+
+  test("a failed hidden URLhaus provider row is revealed and highlighted without exposing its key", async () => {
+    const url = "https://urlhaus-api.abuse.ch/v2/files/exports/secret-key/urlhaus_clamav.ndb";
+    const fingerprint = createHash("sha256").update(url).digest("hex");
+    const app = await openApp((arg) => {
+      window.__mockOverrides = {
+        "urlhaus.feed_url": () => ({ url: null }),
+        "config.load": (args) => args.kind === "freshclam"
+          ? { kind: "freshclam", path: "/etc/clamav/freshclam.conf", readable: true, values: { DatabaseCustomURL: [arg.url] } }
+          : { kind: "clamd", path: "/etc/clamav/clamd.conf", readable: true, values: {} },
+        "updater.update": () => ({
+          status: "error",
+          stdout: "",
+          stderr: "",
+          exit_code: 1,
+          databases_updated: 0,
+          error_message: "FreshClam could not update a custom signature database from https://urlhaus-api.abuse.ch. It skipped the remaining custom sources.",
+          update_method: "manual",
+          updated_databases: [],
+          up_to_date_databases: [],
+          rate_limited_databases: {},
+          failed_custom_source: { origin: "https://urlhaus-api.abuse.ch", fingerprint: arg.fingerprint },
+        }),
+      };
+    }, { url, fingerprint });
+    await nav(app.page, "Database (Ctrl+2)");
+    await app.page.getByRole("button", { name: "Update database", exact: true }).click();
+    const warning = app.page.locator(".database-failed-source");
+    await warning.waitFor();
+    assert.match(await warning.innerText(), /Check the source in database settings and try the update again\./);
+    await warning.getByRole("button", { name: "Open database settings", exact: true }).click();
+    await app.page.waitForFunction(() => document.querySelector(".url-list mark")?.textContent === "URLhaus feed (malware URL blocklist)");
+    const content = await app.page.locator("section.content-page[data-page='preferences']").innerText();
+    assert.ok(!content.includes("secret-key"), "the URLhaus API key must stay hidden");
+    assert.equal(await app.page.locator(".url-list mark").count(), 1);
     await app.close();
   });
 });

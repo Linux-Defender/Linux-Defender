@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { changedConfigValues, isConfigDraftDirty, valuesEqual } from "../src/configDraft";
+import { changedConfigValues, freshclamStringValue, isConfigDraftDirty, valuesEqual } from "../src/configDraft";
 
 describe("valuesEqual", () => {
   test("treats identical key/value maps as equal regardless of key order", () => {
@@ -75,5 +75,24 @@ describe("changedConfigValues", () => {
 
   test("returns an empty map when nothing changed", () => {
     expect(changedConfigValues({ A: ["1"] }, { A: ["1"] })).toEqual({});
+  });
+});
+
+describe("freshclamStringValue", () => {
+  const url = "https://example.invalid/private/key/feed.ndb";
+
+  test("reads a quoted value and ignores its trailing comment", () => {
+    expect(freshclamStringValue(`  "${url}" # comment`)).toBe(url);
+  });
+
+  test("keeps an unquoted value as-is, including trailing text", () => {
+    expect(freshclamStringValue(`${url} # comment`)).toBe(`${url} # comment`);
+  });
+
+  test("rejects empty and malformed quoted values", () => {
+    expect(freshclamStringValue("")).toBeUndefined();
+    expect(freshclamStringValue("  ")).toBeUndefined();
+    expect(freshclamStringValue('"')).toBeUndefined();
+    expect(freshclamStringValue('"" # empty')).toBeUndefined();
   });
 });

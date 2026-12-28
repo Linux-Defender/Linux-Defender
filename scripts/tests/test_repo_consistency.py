@@ -336,6 +336,52 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         finally:
             target.write_text(original, encoding="utf-8")
 
+    def test_failed_custom_source_struct_cannot_expose_a_raw_url(self) -> None:
+        target = ROOT / "crates/linux-defender-core/src/updater.rs"
+        original = target.read_text(encoding="utf-8")
+        marker = "pub struct FailedCustomSource {\n    pub origin: String,"
+        self.assertIn(marker, original)
+        try:
+            target.write_text(
+                original.replace(marker, "pub struct FailedCustomSource {\n    pub url: String,\n    pub origin: String,", 1),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("FailedCustomSource fields must stay", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_failed_custom_source_button_cannot_disappear(self) -> None:
+        target = ROOT / "desktop/src/pages/Database.tsx"
+        original = target.read_text(encoding="utf-8")
+        self.assertIn('_("Open database settings")', original)
+        try:
+            target.write_text(
+                original.replace('_("Open database settings")', '_("Database settings")', 1),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Database.tsx lost failed custom-source UI contract", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_failed_source_highlighting_and_reveal_cannot_disappear(self) -> None:
+        target = ROOT / "desktop/src/pages/ConfigPreferences.tsx"
+        original = target.read_text(encoding="utf-8")
+        self.assertIn("visibleCustomUrlsForFailedSource(", original)
+        try:
+            target.write_text(
+                original.replace("visibleCustomUrlsForFailedSource(", "visibleCustomUrls(", 1),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("ConfigPreferences.tsx lost failed-source highlighting contract", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
 if __name__ == "__main__":
     unittest.main()
 

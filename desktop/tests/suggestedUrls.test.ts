@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ensureProviderUrls, isUrlhausFeed, visibleCustomUrls } from "../src/suggestedUrls";
+import { ensureProviderUrls, isUrlhausFeed, visibleCustomUrls, visibleCustomUrlsForFailedSource } from "../src/suggestedUrls";
 
 const urlhaus = "https://urlhaus-api.abuse.ch/v2/files/exports/key/urlhaus_clamav.ndb";
 
@@ -29,5 +29,23 @@ describe("Provider URL draft", () => {
   test("URLhaus feed is recognised", () => {
     expect(isUrlhausFeed(urlhaus)).toBe(true);
     expect(isUrlhausFeed("https://example.invalid/x.ndb")).toBe(false);
+  });
+});
+
+describe("visibleCustomUrlsForFailedSource", () => {
+  test("reveals a failed provider row while Suggested is off", () => {
+    const stored = ensureProviderUrls(["https://example.invalid/custom.ndb"], urlhaus).values;
+    expect(visibleCustomUrlsForFailedSource(stored, false, urlhaus)).toEqual([
+      "https://example.invalid/custom.ndb",
+      urlhaus,
+    ]);
+  });
+
+  test("keeps default visibility when Suggested is on or the source is unknown", () => {
+    const stored = ensureProviderUrls(["https://example.invalid/custom.ndb"], urlhaus).values;
+    expect(visibleCustomUrlsForFailedSource(stored, true, urlhaus)).toEqual(stored);
+    expect(visibleCustomUrlsForFailedSource(stored, false, "https://example.invalid/missing.ndb")).toEqual([
+      "https://example.invalid/custom.ndb",
+    ]);
   });
 });

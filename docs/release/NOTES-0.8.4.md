@@ -7,6 +7,13 @@ from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
 
 ## Release scope
 
+- **Failed custom signature source jump:** a failed custom freshclam source now
+  shows a Database warning with **Open database settings**, which opens
+  **Preferences → Database → Custom Signature Databases** and highlights the
+  matching URL (including a provider row hidden by **Suggested**) using a
+  SHA-256 fingerprint while keeping API keys and private paths out of the UI and
+  errors. The host freshclam source order and stop-on-failure behavior are
+  unchanged and documented.
 - **Flathub-compliant application ID:** all live identity surfaces now use
   `io.github.linux_defender.linux-defender`, derived from
   `https://github.com/linux-defender/linux-defender` under Flathub's GitHub

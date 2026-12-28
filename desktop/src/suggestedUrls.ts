@@ -41,3 +41,15 @@ export function ensureProviderUrls(
 export function visibleCustomUrls(values: readonly string[], showSuggested: boolean): string[] {
   return showSuggested ? [...values] : values.filter((url) => !isProviderUrl(url));
 }
+
+/** Visible custom URLs, always keeping a failed source visible even when
+ * Suggested currently hides provider rows, so navigation can highlight it. */
+export function visibleCustomUrlsForFailedSource(
+  values: readonly string[],
+  showSuggested: boolean,
+  failedUrl?: string,
+): string[] {
+  const visible = visibleCustomUrls(values, showSuggested);
+  if (!failedUrl || visible.includes(failedUrl) || !values.includes(failedUrl)) return visible;
+  return values.filter((url) => visible.includes(url) || url === failedUrl);
+}

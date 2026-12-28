@@ -11,6 +11,8 @@ This release moves Linux Defender to the Flathub-compliant `io.github.linux_defe
 
 Audit rootkit findings now append the chkrootkit paths that triggered them, making its `/tmp` heuristic easy to verify.
 
+A failed custom signature source now shows a Database warning with **Open database settings**, opening the matching row in **Preferences → Database → Custom Signature Databases** (including a URLhaus/provider row hidden by **Suggested**) without exposing API keys or private paths.
+
 The `RUSTSEC-2026-0724` D-Bus advisory is fixed: zbus 5.19.0 is vendored with upstream PR #2251's unknown-field/flag tolerance (no fixed 5.x release exists), the direct zbus 6 chain moves to 6.9.0, and the regenerated Flatpak cargo sources match the lockfile.
 
 **Upgrading from the earlier Flatpak bundle:** releases through 0.8.3 used the sandbox `~/.var/app/io.github.linuxdefender.linuxdefender`. Flatpak sandboxes cannot read each other's data, so after installing this release copy the old `config/` and `data/` directories into `~/.var/app/io.github.linux_defender.linux-defender/` on the host before launching, or re-enter settings. Native settings and data under `~/.config/linux-defender` and `~/.local/share/linux-defender` are unaffected. Upgrading the host helper replaces the old Polkit policy with `io.github.linux_defender.linux-defender.policy`.

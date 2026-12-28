@@ -21,6 +21,7 @@ export type PreferencesHandle = { flush: (mode: "direct" | "full" | "explicit") 
 type PreferencesProps = {
   /** True while Preferences is the visible page; false means it was closed. */
   active: boolean;
+  customSourceRequest?: { fingerprint: string };
   onSaveStatusChange?: (status: { dirty: boolean; busy: boolean }) => void;
 };
 
@@ -68,7 +69,7 @@ const NAVIGATION: NavigationItem[] = PREFERENCE_GROUPS.flatMap((group) => group.
 
 
 /** The twelve-page preferences host. Config pages stay mounted to retain unsaved drafts. */
-const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Preferences({ active, onSaveStatusChange }, ref) {
+const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Preferences({ active, customSourceRequest, onSaveStatusChange }, ref) {
   const [settings, setSettings] = useState<Settings | null>(null);
   const settingsRef = useRef<Settings>({});
   const confirmedSettingsRef = useRef<Settings>({});
@@ -81,6 +82,13 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
   const [saveStatus, setSaveStatus] = useState({ dirty: false, busy: false });
   const configRef = useRef<ConfigPreferencesHandle>(null);
   const wasActive = useRef(active);
+
+  useEffect(() => {
+    if (customSourceRequest) {
+      setSelected("database");
+      setConfigSection("database");
+    }
+  }, [customSourceRequest]);
 
   const flush = useCallback(async (mode: "direct" | "full" | "explicit"): Promise<void> => {
     await configRef.current?.flush(mode);
@@ -263,7 +271,7 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
             />
           </div>
           <div hidden={!showsConfig}>
-            <ConfigPreferences ref={configRef} section={configSection} />
+            <ConfigPreferences ref={configRef} section={configSection} failedSourceFingerprint={customSourceRequest?.fingerprint} />
           </div>
         </section>
       </div>

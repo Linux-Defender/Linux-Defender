@@ -6,8 +6,8 @@ import { NumberStepper } from "../NumberStepper";
 import { Modal } from "../Modal";
 import { type ManualConfiguration, useConfigurationRecovery } from "../ConfigurationRecovery";
 import { cloneValues, mergeAuthorizedConfig } from "../configAuthorize";
-import { ensureProviderUrls, visibleCustomUrls } from "../suggestedUrls";
-import { changedConfigValues, isConfigDraftDirty } from "../configDraft";
+import { ensureProviderUrls, visibleCustomUrlsForFailedSource } from "../suggestedUrls";
+import { changedConfigValues, freshclamStringValue, isConfigDraftDirty } from "../configDraft";
 import { isHelperTrustError, recheckHelperAfterSave } from "../helperTrustError";
 import { _ } from "../i18n";
 import { addNewestFirst, moveEntry, parseListDraft } from "../pathList";
@@ -382,9 +382,49 @@ function parseCustomUrls(raw: string): string[] {
   return parsed;
 }
 
-function CustomUrlListField({ values, onChange, showSuggested }: { values: string[]; onChange: (next: string[]) => void; showSuggested: boolean }) {
+function CustomUrlListField({ values, onChange, showSuggested, failedSourceFingerprint }: {
+  values: string[];
+  onChange: (next: string[]) => void;
+  showSuggested: boolean;
+  failedSourceFingerprint?: string;
+}) {
   const [draft, setDraft] = useState("");
-  const visible = visibleCustomUrls(values, showSuggested);
+  const [failedSource, setFailedSource] = useState<{ fingerprint: string; url: string }>();
+  const failedSourceMark = useRef<HTMLElement>(null);
+  const scrolledFailedSource = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!failedSourceFingerprint || !globalThis.crypto?.subtle) {
+      setFailedSource(undefined);
+      return;
+    }
+    let active = true;
+    const encoder = new TextEncoder();
+    void Promise.all(values.map(async (url) => {
+      const source = freshclamStringValue(url);
+      if (source === undefined) return undefined;
+      const hash = await crypto.subtle.digest("SHA-256", encoder.encode(source));
+      const fingerprint = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
+      return fingerprint === failedSourceFingerprint ? { fingerprint, url } : undefined;
+    })).then((sources) => {
+      if (active) setFailedSource(sources.find((source) => source !== undefined));
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, [failedSourceFingerprint, values]);
+
+  useEffect(() => {
+    if (!failedSource || failedSource.fingerprint !== failedSourceFingerprint) {
+      scrolledFailedSource.current = null;
+      return;
+    }
+    const scrollKey = `${failedSource.fingerprint}:${failedSource.url}`;
+    if (scrolledFailedSource.current === scrollKey) return;
+    scrolledFailedSource.current = scrollKey;
+    failedSourceMark.current?.scrollIntoView({ block: "nearest" });
+  }, [failedSource, failedSourceFingerprint]);
+
+  const highlightedUrl = failedSource && failedSource.fingerprint === failedSourceFingerprint ? failedSource.url : undefined;
+  const visible = visibleCustomUrlsForFailedSource(values, showSuggested, highlightedUrl);
   const add = () => {
     const candidates = parseCustomUrls(draft);
     if (candidates.length === 0) {
@@ -404,26 +444,32 @@ function CustomUrlListField({ values, onChange, showSuggested }: { values: strin
     <label className="field field-control" htmlFor="config-databasecustomurl">{_("Add URLs")}</label>
     <textarea id="config-databasecustomurl" value={draft} rows={3} placeholder={"DatabaseCustomURL https://example.invalid/signatures.ndb"} onChange={(event) => setDraft(event.target.value)} />
     <div className="toolbar actions"><button className="button" type="button" onClick={add}>{_("Add")}</button></div>
-    {visible.length > 0 && <ul className="table url-list">
-      {visible.map((item, index) => <li className="row setting-row" key={item} draggable
-        onDragStart={(event) => event.dataTransfer.setData("text/plain", String(values.indexOf(item)))}
-        onDragOver={(event) => event.preventDefault()}
-        onDrop={(event) => {
-          event.preventDefault();
-          const from = Number(event.dataTransfer.getData("text/plain"));
-          if (Number.isInteger(from) && from >= 0 && from < values.length) {
-            onChange(moveEntry(values, from, values.indexOf(item)));
-          }
-        }}
-      >
-        <span className="drag-handle" aria-hidden="true"><Icon name="expand" /></span>
-        <code className="monospace">{displayCustomUrl(item)}</code>
-        <div className="actions">
-          <button className="button icon-button" type="button" disabled={index === 0} aria-label={_("Move {item} up", { item: displayCustomUrl(item) })} title={_("Move up")} onClick={() => onChange(moveEntry(values, values.indexOf(item), Math.max(0, values.indexOf(item) - 1)))}><Icon name="chevron-up" /></button>
-          <button className="button icon-button" type="button" disabled={index === visible.length - 1} aria-label={_("Move {item} down", { item: displayCustomUrl(item) })} title={_("Move down")} onClick={() => onChange(moveEntry(values, values.indexOf(item), Math.min(values.length - 1, values.indexOf(item) + 1)))}><Icon name="chevron-down" /></button>
-          <button className="button danger" type="button" aria-label={_("Remove {item}", { item: displayCustomUrl(item) })} onClick={() => onChange(values.filter((valueItem) => valueItem !== item))}>{_("Remove")}</button>
-        </div>
-      </li>)}
+    {visible.length > 0 && <ul className="table url-list" aria-label={_("Custom Signature Databases")}>
+      {visible.map((item) => {
+        const valueIndex = values.indexOf(item);
+        const highlighted = highlightedUrl === item && failedSource !== undefined;
+        return <li className="row setting-row" key={item} draggable
+          onDragStart={(event) => event.dataTransfer.setData("text/plain", String(valueIndex))}
+          onDragOver={(event) => event.preventDefault()}
+          onDrop={(event) => {
+            event.preventDefault();
+            const from = Number(event.dataTransfer.getData("text/plain"));
+            if (Number.isInteger(from) && from >= 0 && from < values.length) {
+              onChange(moveEntry(values, from, valueIndex));
+            }
+          }}
+        >
+          <span className="drag-handle" aria-hidden="true"><Icon name="expand" /></span>
+          <code className="monospace">{highlighted
+            ? <mark ref={failedSourceMark}>{displayCustomUrl(item)}</mark>
+            : displayCustomUrl(item)}</code>
+          <div className="actions">
+            <button className="button icon-button" type="button" disabled={valueIndex === 0} aria-label={_("Move {item} up", { item: displayCustomUrl(item) })} title={_("Move up")} onClick={() => onChange(moveEntry(values, valueIndex, Math.max(0, valueIndex - 1)))}><Icon name="chevron-up" /></button>
+            <button className="button icon-button" type="button" disabled={valueIndex === values.length - 1} aria-label={_("Move {item} down", { item: displayCustomUrl(item) })} title={_("Move down")} onClick={() => onChange(moveEntry(values, valueIndex, Math.min(values.length - 1, valueIndex + 1)))}><Icon name="chevron-down" /></button>
+            <button className="button danger" type="button" aria-label={_("Remove {item}", { item: displayCustomUrl(item) })} onClick={() => onChange(values.filter((valueItem) => valueItem !== item))}>{_("Remove")}</button>
+          </div>
+        </li>;
+      })}
     </ul>}
   </div>;
 }
@@ -432,7 +478,12 @@ export type ConfigPreferencesHandle = {
   flush: (mode: "direct" | "full" | "explicit") => Promise<void>;
 };
 
-const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string }>(function ConfigPreferences({ section }, ref) {
+type ConfigPreferencesProps = {
+  section: string;
+  failedSourceFingerprint?: string;
+};
+
+const ConfigPreferences = forwardRef<ConfigPreferencesHandle, ConfigPreferencesProps>(function ConfigPreferences({ section, failedSourceFingerprint }, ref) {
   const { clear: clearConfigurationRecovery, helperFailed, open: openConfigurationRecovery } = useConfigurationRecovery();
   const [freshclam, setFreshclam] = useState<ConfigDocument | null>(null);
   const [clamd, setClamd] = useState<ConfigDocument | null>(null);
@@ -1061,7 +1112,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
         <TextField label={_("Database Mirror")} field="DatabaseMirror" value={value(freshclamValues, "DatabaseMirror")} onChange={(next) => setFreshclamField("DatabaseMirror", next)} />
       </section>
       <section className="preference-section form-section"><h3 className="section-heading">{_("Custom Signature Databases")}</h3>
-        <CustomUrlListField values={freshclamValues.DatabaseCustomURL ?? []} showSuggested={showSuggested} onChange={(next) => updateConfig("freshclam", (values) => valuesForMany(values, "DatabaseCustomURL", next))} />
+        <CustomUrlListField values={freshclamValues.DatabaseCustomURL ?? []} showSuggested={showSuggested} failedSourceFingerprint={failedSourceFingerprint} onChange={(next) => updateConfig("freshclam", (values) => valuesForMany(values, "DatabaseCustomURL", next))} />
         <div className="toolbar actions"><button className="button" type="button" onClick={toggleSuggested} aria-pressed={showSuggested}>{_("Suggested")}</button></div>
         <p className="muted">{_(
           // Translators: Keep the button labels Suggested and Save & Apply translated, and keep RFXN and InterServer unchanged.

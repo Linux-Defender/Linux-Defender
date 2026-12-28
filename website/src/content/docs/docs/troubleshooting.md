@@ -18,7 +18,7 @@ If a manual or forced update stops for inactivity, check host `freshclam` output
 
 ## A custom signature source fails and later sources are skipped
 
-FreshClam processes `DatabaseCustomURL` entries in the order written. Some freshclam versions stop the custom-URL phase after one source fails, for example when a provider returns HTTP 410 Gone, so later custom sources are not attempted. Remove or replace the failing URL under **Preferences → Database → Custom Signature Databases**, then run the update again. The failure of a third-party source does not invalidate the official ClamAV database update, but do not assume later custom sources were refreshed until a successful update run lists them.
+FreshClam processes `DatabaseCustomURL` entries in the order written. Some freshclam versions stop the custom-URL phase after one source fails, for example when a provider returns HTTP 410 Gone, so later custom sources are not attempted. Remove or replace the failing URL under **Preferences → Database → Custom Signature Databases**, then run the update again. When FreshClam reports which custom source failed, the Database update log shows a warning with an **Open database settings** button. The button opens **Preferences → Database** and highlights the matching custom URL, including a provider row hidden by the **Suggested** filter, without exposing API keys or full private paths. The failure of a third-party source does not invalidate the official ClamAV database update, but do not assume later custom sources were refreshed until a successful update run lists them.
 
 ## Legacy data directories were merged
 

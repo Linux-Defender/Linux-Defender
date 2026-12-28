@@ -1041,6 +1041,17 @@ p.success,
 }
 
 .database-update-log > .muted { margin: 0; }
+.database-update-log > .database-failed-source {
+  margin: 0;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.database-failed-source > p {
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin: 0;
+}
 
 .group-row + .group-row,
 .preference-row + .preference-row,
@@ -3525,6 +3536,15 @@ pre.notice {
 .url-list { grid-column: 1 / -1; width: 100%; }
 .url-list .row { min-height: 0; gap: 12px; }
 .url-list .row > code { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.url-list .row > code > mark {
+  border: 1px solid var(--warn-line);
+  border-radius: 4px;
+  padding: 1px 3px;
+  background: var(--warn-bg);
+  color: var(--fg);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .url-list .row > .button { flex: 0 0 auto; white-space: nowrap; }
 
 /* "After the Scan": the shut-down switch and the full system check sit side by

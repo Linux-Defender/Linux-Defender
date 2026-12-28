@@ -20,6 +20,11 @@ use std::time::{Duration, Instant};
 const TERMINATE_GRACE: Duration = Duration::from_secs(5);
 const KILL_WAIT: Duration = Duration::from_secs(2);
 const OUTPUT_DRAIN_GRACE: Duration = Duration::from_secs(2);
+const CUSTOM_URL_FAILURE_PREFIXES: [&str; 2] = [
+    "Update failed for custom database URL: ",
+    "Unexpected error when attempting to update from custom database URL: ",
+];
+const CUSTOM_URL_ABORT: &str = "fc_download_url_databases: fc_download_url_database failed:";
 const SERVICE_NAMES: [&str; 2] = ["clamav-freshclam.service", "freshclam.service"];
 
 fn trn(ctx: &Context, singular: &str, plural: &str, count: u64) -> String {
@@ -67,6 +72,17 @@ pub enum FreshclamServiceStatus {
     Unknown,
 }
 
+/// A custom signature feed FreshClam could not update. Only the URL origin and
+/// a SHA-256 fingerprint of the effective source are safe to expose: custom
+/// feed paths can contain personal API keys or local file names.
+#[derive(Clone, Debug, Serialize, PartialEq, Eq)]
+pub struct FailedCustomSource {
+    pub origin: String,
+    pub fingerprint: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub http_status: Option<u16>,
+}
+
 #[derive(Clone, Debug, Serialize)]
 pub struct UpdateResult {
     pub status: UpdateStatus,
@@ -79,6 +95,10 @@ pub struct UpdateResult {
     pub updated_databases: Vec<String>,
     pub up_to_date_databases: Vec<String>,
     pub rate_limited_databases: BTreeMap<String, Option<String>>,
+    /// A failing custom signature source, with the credential-bearing path
+    /// replaced by its SHA-256 fingerprint for UI navigation and highlighting.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub failed_custom_source: Option<FailedCustomSource>,
     /// The freshclam service visibly replaced a database file after the restart
     /// request. Without it, a service update is only requested.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -103,6 +123,7 @@ impl UpdateResult {
             updated_databases: Vec::new(),
             up_to_date_databases: Vec::new(),
             rate_limited_databases: BTreeMap::new(),
+            failed_custom_source: None,
             service_confirmed: false,
             service_database_current: false,
         }
@@ -120,6 +141,7 @@ impl UpdateResult {
             updated_databases: Vec::new(),
             up_to_date_databases: Vec::new(),
             rate_limited_databases: BTreeMap::new(),
+            failed_custom_source: None,
             service_confirmed: false,
             service_database_current: false,
         }
@@ -140,6 +162,7 @@ impl UpdateResult {
             updated_databases: Vec::new(),
             up_to_date_databases: Vec::new(),
             rate_limited_databases: BTreeMap::new(),
+            failed_custom_source: None,
             service_confirmed: false,
             service_database_current: false,
         }
@@ -204,6 +227,9 @@ fn redact_result(result: &mut UpdateResult) {
             &crate::common::sanitize_line(&message),
         )));
     }
+    if let Some(source) = result.failed_custom_source.as_mut() {
+        source.origin = crate::common::sanitize_line(&source.origin);
+    }
     result.rate_limited_databases = result
         .rate_limited_databases
         .iter()
@@ -219,6 +245,17 @@ fn redact_result(result: &mut UpdateResult) {
 }
 
 fn localize_result(ctx: &Context, result: &mut UpdateResult) {
+    if let Some(source) = &result.failed_custom_source {
+        result.error_message = Some(
+            crate::i18n::translate(
+                ctx,
+                // Translators: Keep {origin} unchanged; it is a URL origin such as https://example.org with no path or credentials.
+                "FreshClam could not update a custom signature database from {origin}. It skipped the remaining custom sources.",
+            )
+            .replace("{origin}", &source.origin),
+        );
+        return;
+    }
     if result.status == UpdateStatus::Cancelled {
         result.error_message = Some(crate::i18n::translate(ctx, "Update cancelled by user"));
     }
@@ -443,36 +480,107 @@ pub fn parse_output(
     (parsed.updated, parsed.up_to_date, parsed.rate_limited)
 }
 
-/// Extract host and file name from freshclam's "Update failed for custom
-/// database URL" line. The key-bearing path is deliberately discarded: only
-/// the host and final file name are safe to show and log.
+/// Extract host and file name from a freshclam custom-database failure line.
+/// The key-bearing path is deliberately discarded: only the host and final
+/// file name are safe to show and log. Parsing with the URL crate also strips
+/// inline userinfo and query strings instead of treating them as the host.
 fn failed_custom_database(stdout: &str, stderr: &str) -> Option<(String, String)> {
-    for line in format!("{stdout}\n{stderr}").lines() {
-        let Some(rest) = line
-            .trim()
-            .strip_prefix("Update failed for custom database URL: ")
+    for line in stdout.lines().chain(stderr.lines()) {
+        let line = crate::common::sanitize_line(line);
+        let Some(rest) = CUSTOM_URL_FAILURE_PREFIXES
+            .iter()
+            .find_map(|prefix| line.trim().strip_prefix(prefix))
         else {
             continue;
         };
-        let after_scheme = rest
-            .strip_prefix("https://")
-            .or_else(|| rest.strip_prefix("http://"))
-            .unwrap_or(rest);
-        let (host, path) = after_scheme.split_once('/').unwrap_or((after_scheme, ""));
-        let file = path
-            .rsplit('/')
-            .next()
-            .unwrap_or("")
-            .split('?')
-            .next()
+        let raw_url = rest.split_whitespace().next().unwrap_or("");
+        let Ok(url) = url::Url::parse(raw_url) else {
+            continue;
+        };
+        let host = url
+            .host_str()
+            .map(|host| {
+                url.port()
+                    .map(|port| format!("{host}:{port}"))
+                    .unwrap_or_else(|| host.to_owned())
+            })
+            .or_else(|| (url.scheme() == "file").then_some("file://".to_owned()));
+        let file = url
+            .path_segments()
+            .and_then(|mut segments| segments.rfind(|segment| !segment.is_empty()))
             .unwrap_or("");
-        let host = crate::common::sanitize_line(host);
+        let host = host.map(|host| crate::common::sanitize_line(&host));
         let file = crate::common::sanitize_line(file);
-        if !host.is_empty() && !file.is_empty() {
-            return Some((host, file));
+        if let Some(host) = host.filter(|host| !host.is_empty()) {
+            if !file.is_empty() {
+                return Some((host, file));
+            }
         }
     }
     None
+}
+
+fn diagnostic_lines(output: &str) -> impl Iterator<Item = String> + '_ {
+    output
+        .lines()
+        .map(crate::common::sanitize_line)
+        .filter(|line| !line.trim().is_empty())
+}
+
+/// Keep only the URL origin for display. Userinfo, path, query and fragment
+/// may contain API keys or local paths, so none of them leave this function.
+fn url_origin(url: &str) -> Option<String> {
+    let url = url::Url::parse(url).ok()?;
+    let origin = match url.scheme() {
+        "http" | "https" | "ftp" => url.origin().ascii_serialization(),
+        "ftps" => {
+            let host = url.host()?;
+            let port = url
+                .port()
+                .map(|port| format!(":{port}"))
+                .unwrap_or_default();
+            format!("ftps://{host}{port}")
+        }
+        "file" => "file://".to_owned(),
+        _ => return None,
+    };
+    let origin = crate::common::sanitize_line(&origin);
+    (!origin.is_empty()).then_some(origin)
+}
+
+fn download_http_error(line: &str) -> Option<(u16, &str)> {
+    if let Some((_, source)) = line.split_once("downloadFile: file not found: ") {
+        return Some((404, source));
+    }
+    let (_, response) = line.split_once("downloadFile: Unexpected response (")?;
+    let (status, source) = response.split_once(") from ")?;
+    let code = status.parse().ok()?;
+    (100..=599).contains(&code).then_some((code, source))
+}
+
+/// Parse FreshClam's custom-URL failure block without exposing the source URL.
+/// A failure line alone is ambiguous; require the enclosing loop-abort
+/// diagnostic too, matching upstream ClamUI's conservative parser.
+fn failed_custom_source(stdout: &str, stderr: &str) -> Option<FailedCustomSource> {
+    let lines = || diagnostic_lines(stdout).chain(diagnostic_lines(stderr));
+    if !lines().any(|line| line.contains(CUSTOM_URL_ABORT)) {
+        return None;
+    }
+    lines().find_map(|line| {
+        let url = CUSTOM_URL_FAILURE_PREFIXES
+            .iter()
+            .find_map(|prefix| line.split_once(prefix).map(|(_, url)| url))?;
+        let origin = url_origin(url)?;
+        Some(FailedCustomSource {
+            origin,
+            fingerprint: crate::common::sha256_hex(url),
+            http_status: lines().find_map(|line| {
+                let (status, source) = download_http_error(&line)?;
+                let suffix = source.strip_prefix(url)?;
+                (suffix.is_empty() || suffix.starts_with(" (Proxy: ")).then_some(status)
+            }),
+        })
+    })
 }
 
 fn error_message(
@@ -599,6 +707,9 @@ fn error_message(
 }
 
 pub fn interpret_result(stdout: String, stderr: String, exit_code: i32) -> UpdateResult {
+    let failed_custom_source = (exit_code != 0)
+        .then(|| failed_custom_source(&stdout, &stderr))
+        .flatten();
     let (updated_databases, up_to_date_databases, rate_limited_databases) =
         parse_output(&stdout, &stderr);
     let status = if exit_code == 0 {
@@ -631,6 +742,7 @@ pub fn interpret_result(stdout: String, stderr: String, exit_code: i32) -> Updat
         updated_databases,
         up_to_date_databases,
         rate_limited_databases,
+        failed_custom_source,
         service_confirmed: false,
         service_database_current: false,
     }
@@ -1559,6 +1671,7 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
                                 updated_databases: Vec::new(),
                                 up_to_date_databases: Vec::new(),
                                 rate_limited_databases: BTreeMap::new(),
+                                failed_custom_source: None,
                                 service_confirmed: false,
                                 service_database_current: false,
                             };
@@ -1759,10 +1872,10 @@ mod tests {
     }
 
     use super::{
-        confirm_service_update_with, database_in, failed_custom_database, parse_output,
-        pipe_output, redact_result, run_update_command, service_update_outcome,
-        use_service_for_update, ServiceUpdateOutcome, UpdateOutputBuffer, UpdateResult,
-        UpdateStatus,
+        confirm_service_update_with, database_in, failed_custom_database, localize_result,
+        parse_output, pipe_output, redact_result, run_update_command, service_update_outcome,
+        use_service_for_update, FailedCustomSource, ServiceUpdateOutcome, UpdateOutputBuffer,
+        UpdateResult, UpdateStatus,
     };
     use crate::{Context, Paths};
     use std::io::Cursor;
@@ -1880,6 +1993,156 @@ mod tests {
         result.stderr = line;
         redact_result(&mut result);
         assert!(!result.stderr.contains(secret));
+    }
+
+    #[test]
+    fn failed_custom_source_reports_safe_origin_fingerprint_and_http_status() {
+        let secret = "4bf8c78f1e2c86892a179019b21653d9c6f8469596e87501";
+        let url = format!(
+            "https://urlhaus-api.abuse.ch/v2/files/exports/{secret}/urlhaus_clamav.ndb?token=hidden"
+        );
+        let abort = "fc_download_url_databases: fc_download_url_database failed: downloadFile: Unexpected response (410)";
+        let failure = format!("Update failed for custom database URL: {url}");
+        let status = format!("downloadFile: Unexpected response (410) from {url}");
+        let parsed = super::failed_custom_source(abort, &format!("{failure}\n{status}"))
+            .expect("structured failure");
+        assert_eq!(parsed.origin, "https://urlhaus-api.abuse.ch");
+        assert_eq!(parsed.fingerprint, crate::common::sha256_hex(&url));
+        assert_eq!(parsed.http_status, Some(410));
+        let parsed_json = serde_json::to_string(&parsed).unwrap();
+        assert!(!parsed_json.contains(secret), "{parsed_json}");
+        assert!(!parsed_json.contains("hidden"), "{parsed_json}");
+
+        // The URL and the abort marker may arrive on different streams.
+        let mut result =
+            super::interpret_result(format!("{abort}\n"), format!("{failure}\n{status}\n"), 1);
+        assert_eq!(
+            result
+                .failed_custom_source
+                .as_ref()
+                .map(|source| source.origin.as_str()),
+            Some("https://urlhaus-api.abuse.ch")
+        );
+        redact_result(&mut result);
+        assert!(!result.stdout.contains(secret));
+        assert!(!result.stderr.contains(secret));
+        let value = serde_json::to_value(&result).unwrap();
+        assert_eq!(
+            value["failed_custom_source"]["origin"],
+            "https://urlhaus-api.abuse.ch"
+        );
+        assert_eq!(value["failed_custom_source"]["http_status"], 410);
+        assert!(!value.to_string().contains(secret));
+        assert!(!value.to_string().contains("hidden"));
+    }
+
+    #[test]
+    fn failed_custom_source_requires_abort_and_matching_known_http_status() {
+        let url = "https://example.org/feed.ndb?key=secret";
+        let abort = "fc_download_url_databases: fc_download_url_database failed: something";
+        let failure =
+            format!("Unexpected error when attempting to update from custom database URL: {url}");
+        assert!(super::failed_custom_source("", &failure).is_none());
+        assert!(super::failed_custom_source(abort, "").is_none());
+        assert!(super::interpret_result(abort.into(), failure.clone(), 0)
+            .failed_custom_source
+            .is_none());
+
+        let not_found = format!("downloadFile: file not found: {url}");
+        let parsed = super::failed_custom_source(abort, &format!("{failure}\n{not_found}"))
+            .expect("404 failure");
+        assert_eq!(parsed.http_status, Some(404));
+
+        let proxied =
+            format!("downloadFile: file not found: {url} (Proxy: http://user:pass@proxy:8080)");
+        let parsed = super::failed_custom_source(abort, &format!("{failure}\n{proxied}"))
+            .expect("proxied failure");
+        assert_eq!(parsed.http_status, Some(404));
+
+        let unrelated = "downloadFile: file not found: https://mirror.example/other.ndb";
+        let parsed = super::failed_custom_source(abort, &format!("{failure}\n{unrelated}"))
+            .expect("failure without matching status");
+        assert_eq!(parsed.http_status, None);
+
+        let invalid = format!("downloadFile: Unexpected response (700) from {url}");
+        let parsed = super::failed_custom_source(abort, &format!("{failure}\n{invalid}"))
+            .expect("failure with invalid status");
+        assert_eq!(parsed.http_status, None);
+
+        let (host, file) = failed_custom_database(&failure, "").expect("legacy host/file parser");
+        assert_eq!(host, "example.org");
+        assert_eq!(file, "feed.ndb");
+    }
+
+    #[test]
+    fn failed_custom_source_origin_never_leaks_credentials_paths_or_query_tokens() {
+        let abort = "fc_download_url_databases: fc_download_url_database failed: something";
+        for (url, expected) in [
+            (
+                "https://alice:s3cret@example.org:8443/keys/secret.ndb?token=topsecret",
+                "https://example.org:8443",
+            ),
+            (
+                "ftps://alice:s3cret@example.org:2121/secret/feed.ndb",
+                "ftps://example.org:2121",
+            ),
+            ("file:///home/alice/private/feed.ndb", "file://"),
+        ] {
+            let failure = format!("Update failed for custom database URL: {url}");
+            let parsed = super::failed_custom_source(abort, &failure).expect("structured failure");
+            assert_eq!(parsed.origin, expected);
+            assert_eq!(parsed.fingerprint, crate::common::sha256_hex(url));
+            let json = serde_json::to_string(&parsed).unwrap();
+            assert!(!json.contains("s3cret"), "{json}");
+            assert!(!json.contains("topsecret"), "{json}");
+            assert!(!json.contains("alice"), "{json}");
+            assert!(!json.contains("private"), "{json}");
+        }
+
+        let (host, file) = failed_custom_database(
+            "Update failed for custom database URL: https://alice:s3cret@example.org:8443/keys/feed.ndb?token=x",
+            "",
+        )
+        .expect("safe host/file");
+        assert_eq!(host, "example.org:8443");
+        assert_eq!(file, "feed.ndb");
+        let (host, file) = failed_custom_database(
+            "Update failed for custom database URL: file:///home/alice/private/feed.ndb",
+            "",
+        )
+        .expect("safe file host/file");
+        assert_eq!(host, "file://");
+        assert_eq!(file, "feed.ndb");
+    }
+
+    #[test]
+    fn failed_custom_source_message_uses_origin_and_serialization_skips_none() {
+        let root = tempfile::tempdir().unwrap();
+        let ctx = context(root.path());
+        let secret = "4bf8c78f1e2c86892a179019b21653d9c6f8469596e87501";
+        let url = format!("https://example.org/keys/{secret}/feed.ndb");
+        let abort = "fc_download_url_databases: fc_download_url_database failed: something";
+        let failure = format!("Update failed for custom database URL: {url}");
+        let mut result = super::interpret_result(abort.into(), failure, 1);
+        localize_result(&ctx, &mut result);
+        let message = result.error_message.unwrap_or_default();
+        assert!(message.contains("https://example.org"), "{message}");
+        assert!(
+            message.contains("skipped the remaining custom sources"),
+            "{message}"
+        );
+        assert!(!message.contains(secret), "{message}");
+
+        let empty = UpdateResult::error("failed");
+        let value = serde_json::to_value(&empty).unwrap();
+        assert!(value.get("failed_custom_source").is_none());
+        let no_status = FailedCustomSource {
+            origin: "https://example.org".to_owned(),
+            fingerprint: "a".repeat(64),
+            http_status: None,
+        };
+        let value = serde_json::to_value(&no_status).unwrap();
+        assert!(value.get("http_status").is_none());
     }
 
     #[test]

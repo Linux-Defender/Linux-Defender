@@ -216,6 +216,7 @@ function toastClass(type: Toast["type"]): string {
 export default function App({ initialSystemTitlebar = null }: { initialSystemTitlebar?: boolean | null } = {}): ReactNode {
   const [activePage, setActivePage] = useState<PageId>("overview");
   const [sectionRequest, setSectionRequest] = useState<{ page: PageId; section: string; nonce: number } | null>(null);
+  const [customSourceRequest, setCustomSourceRequest] = useState<{ fingerprint: string }>();
   const activePageRef = useRef<PageId>("overview");
   const sectionRequestNonce = useRef(0);
   const lastFocusedPage = useRef<PageId | null>(null);
@@ -335,6 +336,12 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
       return next;
     });
     setActivePage(page);
+    const customSourceFingerprint = page === "preferences"
+      && typeof args.customSource === "string"
+      && /^[0-9a-f]{64}$/.test(args.customSource)
+      ? args.customSource
+      : undefined;
+    setCustomSourceRequest(customSourceFingerprint ? { fingerprint: customSourceFingerprint } : undefined);
     if (typeof args.section === "string" && args.section) {
       sectionRequestNonce.current += 1;
       setSectionRequest({ page, section: args.section, nonce: sectionRequestNonce.current });
@@ -344,6 +351,10 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
       window.dispatchEvent(new CustomEvent("linux-defender-quick-scan"));
     }
   }, []);
+
+  const openCustomSources = useCallback((fingerprint: string): void => {
+    selectPage("preferences", { customSource: fingerprint });
+  }, [selectPage]);
 
   // Keyboard and native-event navigation can leave focus inside a page that
   // has just been hidden. Move focus to the newly shown page on real changes
@@ -1084,14 +1095,14 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
       if (page === "database") {
         return (
           <section className="content-page" key={page} data-page={page} tabIndex={-1} hidden={!selected} aria-hidden={!selected} aria-label={pageLabel(page)}>
-            <MemoDatabase startRequest={updateStartRequest} />
+            <MemoDatabase startRequest={updateStartRequest} onOpenCustomSources={openCustomSources} />
           </section>
         );
       }
       if (page === "preferences") {
         return (
           <section className="content-page" key={page} data-page={page} tabIndex={-1} hidden={!selected} aria-hidden={!selected} aria-label={pageLabel(page)}>
-            <Preferences ref={preferencesRef} active={selected} onSaveStatusChange={setPreferencesSaveStatus} />
+            <Preferences ref={preferencesRef} active={selected} onSaveStatusChange={setPreferencesSaveStatus} customSourceRequest={customSourceRequest} />
           </section>
         );
       }
@@ -1102,7 +1113,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
         </section>
       );
     });
-  }, [activePage, mountedPages, updateStartRequest]);
+  }, [activePage, customSourceRequest, mountedPages, openCustomSources, updateStartRequest]);
 
   const catalog = activeCatalog();
   const translatorCredits = aboutCredits?.translator_credits?.trim();

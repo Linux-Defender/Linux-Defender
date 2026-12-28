@@ -128,7 +128,13 @@ accessibility work while adopting safe upstream ideas additively.
   Service-signal results distinguish confirmed replacement, an already-current
   database (`service_database_current`), and an unconfirmed request awaiting service
   logs; the tray restores its settled status when an unconfirmed result on unknown
-  database age proves nothing either way.
+  database age proves nothing either way. A structured failed custom signature source
+  (`failed_custom_source`: safe URL origin, SHA-256 fingerprint, optional HTTP status)
+  adds a warning above the freshclam output with permanent-unavailable (404/410)
+  versus retry guidance and **Open database settings**. The button opens
+  **Preferences → Database → Custom Signature Databases**, highlights the matching
+  URL (including a URLhaus/provider row hidden by **Suggested**) and scrolls it into
+  view; API keys, credentials, paths and query tokens are never exposed.
 - **Logs** (`pages/Logs.tsx`): a **Log overview** summary card (saved logs, ClamAV daemon,
   export formats), Historical/ClamAV Daemon tabs, CSV/JSON/text export, clear-all, live
   daemon refresh with a localized one-second **Refresh in N s** countdown next to daemon

@@ -1,3 +1,24 @@
+## 2026-12-27 Failed custom signature source warning and Open database settings jump
+
+Ported the upstream ClamUI custom-feed affordance that was still missing from the
+0.8.4 parity pass. Core `updater.rs` now returns a structured
+`failed_custom_source` only when FreshClam's custom-URL abort marker is present,
+using a safe URL origin (http/https/ftp/ftps/file without credentials, path,
+query or fragment), a SHA-256 fingerprint of the effective source and an optional
+matched HTTP status; the error message uses only the origin and `redact_result`
+sanitizes it. The Database page validates the new field, shows 404/410
+permanent-unavailability or retry copy, and offers **Open database settings**,
+which routes through App/Preferences to **Database → Custom Signature
+Databases**. The URL list resolves FreshClam quoted values, hashes candidates
+with WebCrypto SHA-256, highlights the failing row with `<mark>`, reveals a
+URLhaus/provider row hidden by **Suggested**, and scrolls it into view once
+without exposing keys or private paths. Added the four UI/error strings across
+all shipped catalogs (2,140 messages; Japanese draft kept at 1,402/2,140),
+updated troubleshooting docs and MDX mirrors, UI inventory, parity matrix,
+status, release notes, changelog and guards. Boundary unchanged: no live
+privileged/Polkit action, package install, service change, desktop/tray click,
+external submission, store upload or malware sample; no new tag or release.
+
 ## 2026-12-27 Issue #75 closure, validation sweep and Desktop Accessibility lockfile fix
 
 Issue #75 (`Failed runs on main`, opened 2026-12-27T22:27:34Z) listed only

@@ -384,6 +384,78 @@ def main() -> int:
         if "service_database_current" not in database_ui:
             failures.append("the Database page must explain an already-current service update")
 
+        # A failed custom signature source must stay structured, credential-safe
+        # and wired to the Preferences database row. Each layer is checked here
+        # because a renamed field or dropped button otherwise compiles cleanly
+        # while the user loses the only path to the failing source.
+        source_struct = re.search(
+            r"pub struct FailedCustomSource \{(?P<body>.*?)\n\}", updater, re.S
+        )
+        if not source_struct:
+            failures.append("updater.rs lost the FailedCustomSource struct")
+        else:
+            fields = set(re.findall(r"\bpub\s+([a-z_]+)\s*:", source_struct.group("body")))
+            if fields != {"origin", "fingerprint", "http_status"}:
+                failures.append(
+                    "FailedCustomSource fields must stay origin/fingerprint/http_status "
+                    f"(raw URLs or secrets must never be serialized): {sorted(fields)}"
+                )
+        for required in (
+            "CUSTOM_URL_ABORT",
+            "fn failed_custom_source(",
+            "pub failed_custom_source: Option<FailedCustomSource>",
+            "FreshClam could not update a custom signature database from {origin}",
+            "sha256_hex(url)",
+        ):
+            if required not in updater:
+                failures.append(f"updater.rs lost failed custom-source contract: {required}")
+
+        failed_source_ui = read("desktop/src/pages/Database.tsx")
+        for required in (
+            "failed_custom_source?: FailedCustomSource",
+            "function isFailedCustomSource(",
+            "Open database settings",
+            "database-failed-source",
+            "onOpenCustomSources(failedSource.fingerprint)",
+        ):
+            if required not in failed_source_ui:
+                failures.append(f"Database.tsx lost failed custom-source UI contract: {required}")
+        if "FailedCustomSource" in failed_source_ui and re.search(
+            r"type FailedCustomSource = \{(?P<body>.*?)\n\};", failed_source_ui, re.S
+        ):
+            ui_fields = set(re.findall(
+                r"\b([a-z_]+)\??:",
+                re.search(r"type FailedCustomSource = \{(?P<body>.*?)\n\};", failed_source_ui, re.S).group("body"),
+            ))
+            if ui_fields != {"origin", "fingerprint", "http_status"}:
+                failures.append(
+                    "frontend FailedCustomSource must stay origin/fingerprint/http_status only "
+                    f"(do not render raw URLs): {sorted(ui_fields)}"
+                )
+        app_ui = read("desktop/src/App.tsx")
+        if "customSource: fingerprint" not in app_ui or "setCustomSourceRequest" not in app_ui:
+            failures.append("App.tsx lost Preferences custom-source navigation state")
+        preferences_ui = read("desktop/src/pages/Preferences.tsx")
+        if "customSourceRequest" not in preferences_ui or "failedSourceFingerprint" not in preferences_ui:
+            failures.append("Preferences.tsx lost failed-source forwarding to Database config")
+        config_ui = read("desktop/src/pages/ConfigPreferences.tsx")
+        for required in (
+            "failedSourceFingerprint",
+            "freshclamStringValue(url)",
+            'crypto.subtle.digest("SHA-256"',
+            "visibleCustomUrlsForFailedSource(",
+            "<mark ref={failedSourceMark}>",
+            'scrollIntoView({ block: "nearest" })',
+        ):
+            if required not in config_ui:
+                failures.append(f"ConfigPreferences.tsx lost failed-source highlighting contract: {required}")
+        suggested_ui = read("desktop/src/suggestedUrls.ts")
+        if "export function visibleCustomUrlsForFailedSource(" not in suggested_ui:
+            failures.append("suggestedUrls.ts lost failed-source provider-row reveal helper")
+        troubleshooting = read("website/src/content/docs/docs/troubleshooting.md")
+        if "Open database settings" not in troubleshooting or "without exposing API keys" not in troubleshooting:
+            failures.append("troubleshooting.md lost the failed custom-source jump guidance")
+
     # Quitting must never silently cancel a running scan. The window close and
     # the in-app Quit ask first; tray Quit used to call force_exit directly and
     # killed scans without a word. Every quit entry point has to reach the same
