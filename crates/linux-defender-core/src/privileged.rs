@@ -535,6 +535,33 @@ fn canonical_parent(path: &Path) -> AppResult<PathBuf> {
     }
 }
 
+/// Lexically match the ClamAV configuration destinations the helper may write.
+/// This performs no filesystem access; [`validate_destination`] still checks
+/// parent ownership and canonicalization before any privileged write.
+pub(crate) fn is_clamav_config_destination(path: &Path) -> bool {
+    if !path.is_absolute()
+        || path
+            .components()
+            .any(|component| !matches!(component, Component::RootDir | Component::Normal(_)))
+    {
+        return false;
+    }
+    if path.extension().and_then(|extension| extension.to_str()) != Some("conf") {
+        return false;
+    }
+    let Some(stem) = path.file_stem().and_then(|stem| stem.to_str()) else {
+        return false;
+    };
+    if stem.is_empty() {
+        return false;
+    }
+    if path == Path::new(ALLOWED_DEST_FILE) {
+        return true;
+    }
+    path.parent()
+        .is_some_and(|parent| ALLOWED_DEST_DIRS.iter().any(|dir| parent == Path::new(dir)))
+}
+
 /// Canonicalize and enforce the narrow ClamAV configuration destination list.
 pub fn validate_destination(destination: &Path) -> AppResult<PathBuf> {
     if destination.file_name().is_none() {

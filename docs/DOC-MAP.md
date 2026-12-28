@@ -178,6 +178,8 @@ forgotten or orphaned.
 - [website/src/content/docs/blog/2026-12-25-linux-defender-0-8-2](../website/src/content/docs/blog/2026-12-25-linux-defender-0-8-2.md)
 - [website/src/content/docs/blog/2026-12-26-linux-defender-0-8-3](../website/src/content/docs/blog/2026-12-26-linux-defender-0-8-3.md)
 - [website/src/content/docs/blog/2026-12-26-linux-defender-0-8-4](../website/src/content/docs/blog/2026-12-26-linux-defender-0-8-4.md)
+- [website/src/content/docs/blog/2026-12-28-real-time-protection-on-linux-clamonacc](../website/src/content/docs/blog/2026-12-28-real-time-protection-on-linux-clamonacc.md)
+- [website/src/content/docs/blog/2026-12-28-what-to-scan-on-a-linux-desktop](../website/src/content/docs/blog/2026-12-28-what-to-scan-on-a-linux-desktop.md)
 - [website/src/content/docs/docs/contributing/architecture](../website/src/content/docs/docs/contributing/architecture.md)
 - [website/src/content/docs/docs/contributing/code-of-conduct](../website/src/content/docs/docs/contributing/code-of-conduct.md)
 - [website/src/content/docs/docs/contributing/development](../website/src/content/docs/docs/contributing/development.md)

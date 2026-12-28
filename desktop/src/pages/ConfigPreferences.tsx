@@ -655,7 +655,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, ConfigPreferencesP
 
   const browseConfig = useCallback(async (kind: ConfigKind) => {
     try {
-      const [path] = await openPaths({ multiple: false, purpose: "config" });
+      const [path] = await openPaths({ multiple: false, clamavConfig: true });
       if (!path) return;
       if (!path.endsWith(".conf")) {
         notify(_("Select a .conf configuration file."), "warning");

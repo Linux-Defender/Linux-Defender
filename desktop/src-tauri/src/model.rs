@@ -35,6 +35,9 @@ pub struct ChoosePathsOptions {
     /// Native-side purpose tag. `config` grants the exact selected `.conf`
     /// file only for configuration operations instead of every file action.
     pub purpose: Option<String>,
+    /// Upstream-compatible config-picker flag. Equivalent to `purpose: "config"`
+    /// and always selects a single file under the config dialog title.
+    pub clamav_config: Option<bool>,
 }
 
 #[derive(Debug, Deserialize)]

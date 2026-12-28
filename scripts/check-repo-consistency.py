@@ -614,8 +614,8 @@ def main() -> int:
                 if "2,140" not in read(rel):
                     failures.append(f"{rel} lost the current 2,140-message catalog count")
             lock = read("parity-lock.json")
-            if '"commit": "72dd8ab4b4f68f037a21f6bedb8dc9f1c5018a12"' not in lock:
-                failures.append("parity-lock.json lost the reviewed ClamUI commit 72dd8ab4")
+            if '"commit": "f00192e778537a0dc0dfc34d1d1eef66118a66a0"' not in lock:
+                failures.append("parity-lock.json lost the reviewed ClamUI commit f00192e7")
         troubleshooting = read("website/src/content/docs/docs/troubleshooting.md")
         if "Open database settings" not in troubleshooting or "without exposing API keys" not in troubleshooting:
             failures.append("troubleshooting.md lost the failed custom-source jump guidance")

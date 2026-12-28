@@ -121,7 +121,12 @@ export function navigate(page: string, args: Record<string, unknown> = {}): void
 }
 
 export async function openPaths(
-  options: { directory?: boolean; multiple?: boolean; purpose?: "config" } = {},
+  options: {
+    directory?: boolean;
+    multiple?: boolean;
+    purpose?: "config";
+    clamavConfig?: boolean;
+  } = {},
 ): Promise<string[]> {
   const result = await invoke<PathsResult>("choose_paths", { options });
   return Array.isArray(result.paths) ? result.paths.filter((path): path is string => typeof path === "string") : [];

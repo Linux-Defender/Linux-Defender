@@ -12,6 +12,10 @@ const CLAMD_SIZE_DIRECTIVES: [&str; 3] = ["MaxFileSize", "MaxScanSize", "OnAcces
 
 static AUTHORIZED_DOCUMENTS: LazyLock<Mutex<BTreeMap<PathBuf, ConfigDocument>>> =
     LazyLock::new(|| Mutex::new(BTreeMap::new()));
+/// `.conf` files selected in the native file dialog during this session.
+static CHOSEN_CONFIG_PATHS: LazyLock<Mutex<BTreeSet<PathBuf>>> =
+    LazyLock::new(|| Mutex::new(BTreeSet::new()));
+const MAX_CHOSEN_CONFIG_PATHS: usize = 4096;
 /// Directives that may be added or changed through the renderer. Existing
 /// directives outside these lists are preserved only while unchanged; a new or
 /// modified unknown directive is rejected. This is intentionally an allowlist:
@@ -175,6 +179,14 @@ impl ConfigKind {
         match self {
             Self::Onaccess => Self::Clamd,
             other => other,
+        }
+    }
+
+    /// Where the configured path led when it was saved, after symlinks.
+    fn target_settings_key(self) -> &'static str {
+        match self {
+            Self::Freshclam => "freshclam_conf_target",
+            Self::Clamd | Self::Onaccess => "clamd_conf_target",
         }
     }
 }
@@ -363,6 +375,8 @@ impl ConfigDocument {
 struct Proposal {
     kind: ConfigKind,
     path: PathBuf,
+    /// Where the path led when it was checked, kept as the saved target.
+    target: Option<PathBuf>,
     document: Option<ConfigDocument>,
     content: String,
     changed: bool,
@@ -372,6 +386,7 @@ struct Proposal {
 struct ConfigOutcome {
     kind: ConfigKind,
     path: PathBuf,
+    target: Option<PathBuf>,
     changed: bool,
     written: bool,
     error: Option<String>,
@@ -402,9 +417,9 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
     }
 }
 
-fn needs_elevation_check(_ctx: &Context, args: Value) -> AppResult<Value> {
+fn needs_elevation_check(ctx: &Context, args: Value) -> AppResult<Value> {
     let object = object(args)?;
-    let path = absolute_path(&required_string(&object, "path")?)?;
+    let path = config_path(ctx, &required_string(&object, "path")?)?;
     Ok(json!({ "needs_elevation": needs_elevation(&path) }))
 }
 
@@ -417,13 +432,25 @@ fn detect(ctx: &Context, args: Value) -> AppResult<Value> {
     let path = configured_path(ctx, kind)
         .ok()
         .flatten()
-        .or_else(|| detected_path(kind));
+        .or_else(|| detected_path(kind))
+        .map(PathBuf::from);
     let Some(path) = path else {
         return Ok(
             json!({"kind": kind.as_str(), "path": Value::Null, "exists": false, "readable": false}),
         );
     };
-    let path = PathBuf::from(path);
+    let path = match config_path(ctx, &path.to_string_lossy()) {
+        Ok(path) => path,
+        Err(error) => {
+            return Ok(json!({
+                "kind": kind.as_str(),
+                "path": path,
+                "exists": false,
+                "readable": false,
+                "error": error,
+            }))
+        }
+    };
     let exists = host::config_file_exists(path.to_string_lossy().as_ref());
     let read = if exists {
         read_config_bytes(ctx, &path)
@@ -442,15 +469,34 @@ fn detect(ctx: &Context, args: Value) -> AppResult<Value> {
 fn load(ctx: &Context, args: Value) -> AppResult<Value> {
     let object = object(args)?;
     let kind = ConfigKind::parse(required_string(&object, "kind")?.as_str())?;
-    let path = optional_string(&object, "path")?
-        .or_else(|| configured_path(ctx, kind).ok().flatten())
-        .or_else(|| detected_path(kind));
+    let path = match optional_string(&object, "path")? {
+        Some(path) => Some(config_path(ctx, &path)?),
+        None => configured_path(ctx, kind)
+            .ok()
+            .flatten()
+            .or_else(|| detected_path(kind))
+            .map(PathBuf::from),
+    };
     let Some(path) = path else {
         return Ok(
             json!({"kind": kind.as_str(), "path": Value::Null, "values": {}, "readable": false, "needs_size_unit_migration": false, "error": crate::i18n::translate(ctx, "Configuration file not found")}),
         );
     };
-    let path = absolute_path(&path)?;
+    // A stored path the rules refuse is shown as unreadable, so the person can
+    // pick the file again or detect it.
+    let path = match config_path(ctx, &path.to_string_lossy()) {
+        Ok(path) => path,
+        Err(error) => {
+            return Ok(json!({
+                "kind": kind.as_str(),
+                "path": path,
+                "values": {},
+                "readable": false,
+                "needs_size_unit_migration": false,
+                "error": error,
+            }))
+        }
+    };
     match read_config_bytes(ctx, &path) {
         Ok(bytes) => {
             let mut document = ConfigDocument::parse(&bytes);
@@ -481,7 +527,7 @@ fn load(ctx: &Context, args: Value) -> AppResult<Value> {
 
 fn read_authorized(ctx: &Context, args: Value) -> AppResult<Value> {
     let object = object(args)?;
-    let path = absolute_path(&required_string(&object, "path")?)?;
+    let path = config_path(ctx, &required_string(&object, "path")?)?;
     // This operation is intentionally the only config entry point that can request pkexec.
     let bytes = crate::privileged::read_config(ctx, &path)?;
     let document = ConfigDocument::parse(&bytes);
@@ -529,6 +575,7 @@ fn save(ctx: &Context, args: Value, apply_schedule: bool) -> AppResult<Value> {
         .map(|proposal| ConfigOutcome {
             kind: proposal.kind,
             path: proposal.path.clone(),
+            target: proposal.target.clone(),
             changed: proposal.changed,
             written: !proposal.changed,
             error: None,
@@ -678,6 +725,20 @@ fn save(ctx: &Context, args: Value, apply_schedule: bool) -> AppResult<Value> {
             )
         })
         .collect::<Map<String, Value>>();
+    for outcome in outcomes.iter().filter(|outcome| {
+        outcome.error.is_none()
+            && (outcome.kind != ConfigKind::Freshclam
+                || host::is_allowed_freshclam_conf_path(&outcome.path.to_string_lossy()))
+    }) {
+        let target = outcome
+            .target
+            .as_ref()
+            // A target that is not valid UTF-8 cannot be stored exactly, so none is.
+            .and_then(|target| target.to_str())
+            .map(|target| Value::String(target.to_owned()))
+            .unwrap_or(Value::Null);
+        successful_paths.insert(outcome.kind.target_settings_key().to_owned(), target);
+    }
     let config_path_keys = successful_paths.keys().cloned().collect::<Vec<_>>();
     if outcomes.iter().any(|outcome| {
         outcome.kind.resolved_kind() == ConfigKind::Clamd && outcome.changed && outcome.written
@@ -820,7 +881,7 @@ fn prepare_proposals(ctx: &Context, arguments: &Map<String, Value>) -> AppResult
             .as_object()
             .ok_or_else(|| "Each config proposal must be an object".to_owned())?;
         let kind = ConfigKind::parse(required_string(config, "kind")?.as_str())?;
-        let path = absolute_path(&required_string(config, "path")?)?;
+        let (path, target) = checked_config_path(ctx, &required_string(config, "path")?)?;
         if !unique_paths.insert(path.clone()) {
             return Err(crate::i18n::translate(
                 ctx,
@@ -883,6 +944,7 @@ fn prepare_proposals(ctx: &Context, arguments: &Map<String, Value>) -> AppResult
         proposals.push(Proposal {
             kind,
             path,
+            target,
             document: Some(proposal),
             content,
             changed,
@@ -1024,10 +1086,202 @@ fn needs_elevation(path: &Path) -> bool {
 }
 
 fn is_system_path(path: &Path) -> bool {
-    let rendered = path.to_string_lossy();
     SYSTEM_PATH_PREFIXES
         .iter()
-        .any(|prefix| rendered.starts_with(prefix))
+        .any(|prefix| path.starts_with(prefix))
+}
+
+/// Records `.conf` files the user picked in the native dialog so the config
+/// actions accept them later in this session. Both the picked spelling and its
+/// current real location are remembered, capped like the desktop grant set.
+pub fn remember_chosen_paths<'a>(paths: impl IntoIterator<Item = &'a Path>) {
+    let Ok(mut chosen) = CHOSEN_CONFIG_PATHS.lock() else {
+        return;
+    };
+    for path in paths {
+        let Some(path) = normalized_config_candidate(path) else {
+            continue;
+        };
+        if chosen.len() >= MAX_CHOSEN_CONFIG_PATHS {
+            break;
+        }
+        chosen.insert(path.clone());
+        if chosen.len() < MAX_CHOSEN_CONFIG_PATHS {
+            if let Some(real) = real_location(&path) {
+                chosen.insert(real);
+            }
+        }
+    }
+}
+
+/// An absolute, normalized `.conf` path the config actions may read or write:
+/// a known ClamAV location, the configured file, or one picked in the dialog.
+/// Where it leads after symlinks must be allowed as well.
+fn config_path(ctx: &Context, raw: &str) -> AppResult<PathBuf> {
+    checked_config_path(ctx, raw).map(|(path, _)| path)
+}
+
+/// The allowed path and where it led when it was checked, or None for a file
+/// the system manages.
+fn checked_config_path(ctx: &Context, raw: &str) -> AppResult<(PathBuf, Option<PathBuf>)> {
+    let path: PathBuf = absolute_path(raw)?.components().collect();
+    match approved_target(ctx, &path) {
+        Some(target) => Ok((path, target)),
+        None => Err(
+            "Configuration path is not a ClamAV configuration file chosen in Linux Defender"
+                .to_owned(),
+        ),
+    }
+}
+
+#[cfg(test)]
+fn is_allowed_config_path(ctx: &Context, path: &Path) -> bool {
+    approved_target(ctx, path).is_some()
+}
+
+fn approved_target(ctx: &Context, path: &Path) -> Option<Option<PathBuf>> {
+    let path = normalized_config_candidate(path)?;
+    if !is_listed_config_path(ctx, &path) {
+        return None;
+    }
+    // On NixOS the system ClamAV files are generated by services.clamav and
+    // the next activation would undo a change, so the file is shown read-only.
+    if managed_by(&path).is_some() {
+        return Some(None);
+    }
+    let real = real_location(&path)?;
+    (real == path || is_listed_config_path(ctx, &real) || is_saved_target(ctx, &path, &real))
+        .then_some(Some(real))
+}
+
+/// The system that owns a configuration file Linux Defender must not change.
+fn managed_by(path: &Path) -> Option<&'static str> {
+    (crate::host::distro() == Some(crate::host::Distro::NixOS)
+        && crate::privileged::is_clamav_config_destination(path))
+    .then_some("nixos")
+}
+
+/// The configured path still leads where it led when it was saved.
+fn is_saved_target(ctx: &Context, path: &Path, real: &Path) -> bool {
+    let Ok(settings) = ctx.settings() else {
+        return false;
+    };
+    [ConfigKind::Clamd, ConfigKind::Freshclam]
+        .into_iter()
+        .any(|kind| {
+            let setting = |key: &str| settings.get(key).and_then(Value::as_str).map(Path::new);
+            setting(kind.settings_key()) == Some(path)
+                && setting(kind.target_settings_key()) == Some(real)
+        })
+}
+
+fn is_listed_config_path(ctx: &Context, path: &Path) -> bool {
+    let Some(path) = normalized_config_candidate(path) else {
+        return false;
+    };
+    let rendered = path.to_string_lossy();
+    if crate::privileged::is_clamav_config_destination(&path)
+        || host::is_allowed_clamd_conf_path(rendered.as_ref())
+        || host::is_allowed_freshclam_conf_path(rendered.as_ref())
+    {
+        return true;
+    }
+    for kind in [ConfigKind::Clamd, ConfigKind::Freshclam] {
+        if let Some(configured) = configured_path(ctx, kind)
+            .ok()
+            .flatten()
+            .and_then(|configured| normalized_config_candidate(Path::new(&configured)))
+        {
+            if configured == path {
+                return true;
+            }
+        }
+    }
+    CHOSEN_CONFIG_PATHS
+        .lock()
+        .map(|chosen| chosen.contains(&path))
+        .unwrap_or(false)
+}
+
+/// The path with every symlink resolved. For a path that does not exist yet,
+/// its nearest existing folder is resolved and the rest appended. Inside
+/// Flatpak a system path is resolved on the host, where it is read and written.
+fn real_location(path: &Path) -> Option<PathBuf> {
+    if is_flatpak() && is_system_path(path) {
+        let output = host::run_host(
+            "readlink",
+            &[
+                "-fz".to_owned(),
+                "--".to_owned(),
+                path.to_string_lossy().into_owned(),
+            ],
+            Some(10),
+        )
+        .ok()?;
+        let resolved = nul_terminated_path(output.stdout)?;
+        return (output.status.success() && resolved.is_absolute()).then_some(resolved);
+    }
+    if let Ok(real) = fs::canonicalize(path) {
+        return Some(real);
+    }
+    if fs::symlink_metadata(path).is_ok() {
+        // A dangling symlink leads nowhere ClamAV can safely check.
+        return None;
+    }
+    let mut missing = Vec::new();
+    let mut ancestor = path;
+    loop {
+        missing.push(ancestor.file_name()?);
+        ancestor = ancestor.parent()?;
+        if let Ok(real) = fs::canonicalize(ancestor) {
+            return Some(
+                missing
+                    .iter()
+                    .rev()
+                    .fold(real, |real, name| real.join(name)),
+            );
+        }
+        if fs::symlink_metadata(ancestor).is_ok() {
+            return None;
+        }
+    }
+}
+
+/// One path terminated by a single NUL byte, taken as it is. Newlines are valid
+/// in file names, so nothing else is trimmed.
+fn nul_terminated_path(mut bytes: Vec<u8>) -> Option<PathBuf> {
+    if bytes.pop() != Some(0) || bytes.is_empty() || bytes.contains(&0) {
+        return None;
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::ffi::OsStringExt;
+        Some(PathBuf::from(std::ffi::OsString::from_vec(bytes)))
+    }
+    #[cfg(not(unix))]
+    {
+        String::from_utf8(bytes).ok().map(PathBuf::from)
+    }
+}
+
+fn has_conf_name(path: &Path) -> bool {
+    path.extension().and_then(|extension| extension.to_str()) == Some("conf")
+        && path
+            .file_stem()
+            .and_then(|stem| stem.to_str())
+            .is_some_and(|stem| !stem.is_empty())
+}
+
+fn normalized_config_candidate(path: &Path) -> Option<PathBuf> {
+    if !path.is_absolute()
+        || path
+            .components()
+            .any(|component| !matches!(component, Component::RootDir | Component::Normal(_)))
+    {
+        return None;
+    }
+    let path: PathBuf = path.components().collect();
+    has_conf_name(&path).then_some(path)
 }
 
 fn absolute_path(raw: &str) -> AppResult<PathBuf> {
@@ -1561,6 +1815,7 @@ mod tests {
                 Proposal {
                     kind: ConfigKind::Freshclam,
                     path: failed_path.clone(),
+                    target: None,
                     document: Some(failed_document),
                     content: failed_content,
                     changed: true,
@@ -1568,6 +1823,7 @@ mod tests {
                 Proposal {
                     kind: ConfigKind::Clamd,
                     path: PathBuf::from("/etc/clamav/clamd-unconfirmed.conf"),
+                    target: None,
                     document: Some(unconfirmed_document),
                     content: unconfirmed_content,
                     changed: true,
@@ -1575,6 +1831,7 @@ mod tests {
                 Proposal {
                     kind: ConfigKind::Clamd,
                     path: PathBuf::from("/etc/clamav/clamd.conf"),
+                    target: None,
                     document: Some(written_document),
                     content: written_content,
                     changed: true,
@@ -1582,6 +1839,7 @@ mod tests {
                 Proposal {
                     kind: ConfigKind::Onaccess,
                     path: PathBuf::from("/etc/clamav/onaccess.conf"),
+                    target: None,
                     document: Some(unchanged_document),
                     content: unchanged_content,
                     changed: false,
@@ -1591,6 +1849,7 @@ mod tests {
                 ConfigOutcome {
                     kind: ConfigKind::Freshclam,
                     path: failed_path.clone(),
+                    target: None,
                     changed: true,
                     written: false,
                     error: Some(
@@ -1601,6 +1860,7 @@ mod tests {
                 ConfigOutcome {
                     kind: ConfigKind::Clamd,
                     path: PathBuf::from("/etc/clamav/clamd-unconfirmed.conf"),
+                    target: None,
                     changed: true,
                     written: false,
                     error: None,
@@ -1608,6 +1868,7 @@ mod tests {
                 ConfigOutcome {
                     kind: ConfigKind::Clamd,
                     path: PathBuf::from("/etc/clamav/clamd.conf"),
+                    target: None,
                     changed: true,
                     written: true,
                     error: None,
@@ -1615,6 +1876,7 @@ mod tests {
                 ConfigOutcome {
                     kind: ConfigKind::Onaccess,
                     path: PathBuf::from("/etc/clamav/onaccess.conf"),
+                    target: None,
                     changed: false,
                     written: true,
                     error: None,
@@ -1660,7 +1922,8 @@ pub fn fuzz_config_round_trip(data: &[u8]) {
 
 #[cfg(test)]
 mod sentinel_line_tests {
-    use super::{normalize_size_value, render_directive, ConfigDocument};
+    use super::{normalize_size_value, nul_terminated_path, render_directive, ConfigDocument};
+    use std::path::PathBuf;
 
     #[test]
     fn new_size_directive_never_indexes_with_sentinel() {
@@ -1674,5 +1937,101 @@ mod sentinel_line_tests {
         assert!(!rendered.contains("usize::MAX"));
         assert_eq!(normalize_size_value("100"), "100M");
         assert!(render_directive("MaxFileSize", "100M").contains("MaxFileSize"));
+    }
+
+    #[test]
+    fn host_paths_are_read_up_to_a_single_nul() {
+        assert_eq!(
+            nul_terminated_path(b"/etc/clamav/clamd.conf\n\0".to_vec()),
+            Some(PathBuf::from("/etc/clamav/clamd.conf\n"))
+        );
+        assert_eq!(
+            nul_terminated_path(b"/etc/clamav/clamd.conf\0".to_vec()),
+            Some(PathBuf::from("/etc/clamav/clamd.conf"))
+        );
+        for refused in [
+            &b"/etc/clamav/clamd.conf\n"[..],
+            b"/etc/clamav/a.conf\0/b.conf\0",
+            b"\0",
+            b"",
+        ] {
+            assert_eq!(nul_terminated_path(refused.to_vec()), None);
+        }
+    }
+
+    #[test]
+    fn system_paths_are_matched_by_component() {
+        use super::is_system_path;
+        use std::path::Path;
+
+        assert!(is_system_path(Path::new("/etc//clamav/clamd.conf")));
+        assert!(is_system_path(Path::new("/usr/local/etc/freshclam.conf")));
+        assert!(!is_system_path(Path::new("/etcetera/clamd.conf")));
+        assert!(!is_system_path(Path::new("/home/user/clamd.conf")));
+    }
+
+    #[test]
+    fn known_clamav_locations_are_allowed_and_other_paths_are_not() {
+        use super::{is_allowed_config_path, remember_chosen_paths};
+        use crate::common::{Context, Paths};
+        use std::path::Path;
+
+        let root = std::env::temp_dir().join(format!(
+            "linux-defender-config-allowlist-{}",
+            std::process::id()
+        ));
+        let ctx = Context::with_paths(Paths {
+            home: root.join("home"),
+            config_dir: root.join("config/linux-defender"),
+            data_dir: root.join("data/linux-defender"),
+        })
+        .expect("context");
+        for allowed in [
+            "/etc/clamav/clamd.conf",
+            "/etc/clamav/onaccess.conf",
+            "/etc/clamd.d/scan.conf",
+            "/etc/clamd.conf",
+            "/etc/freshclam.conf",
+            "/etc/clamav/freshclam.conf",
+            "/etc/clamav-unofficial-sigs/foo.conf",
+        ] {
+            assert!(
+                is_allowed_config_path(&ctx, Path::new(allowed)),
+                "{allowed}"
+            );
+        }
+        for refused in [
+            "/etc/clamav/../shadow.conf",
+            "/etc/clamav/clamd.conf.bak",
+            "/etc/clamav/.conf",
+            "/etc/clamav/UPPER.CONF",
+            "/etc/ssh/sshd_config.conf",
+            "/usr/local/etc/clamd.conf",
+            "etc/clamav/clamd.conf",
+            "/etc/clamav/sub/clamd.conf",
+        ] {
+            assert!(
+                !is_allowed_config_path(&ctx, Path::new(refused)),
+                "{refused}"
+            );
+        }
+        let chosen = "/tmp/linux-defender-chosen-test.conf";
+        remember_chosen_paths([Path::new(chosen)]);
+        assert!(is_allowed_config_path(&ctx, Path::new(chosen)));
+        remember_chosen_paths([
+            Path::new("tmp/linux-defender-relative.conf"),
+            Path::new("/tmp/linux-defender-notes.txt"),
+            Path::new("/tmp/../linux-defender-traversal.conf"),
+        ]);
+        for refused in [
+            "tmp/linux-defender-relative.conf",
+            "/tmp/linux-defender-notes.txt",
+            "/tmp/../linux-defender-traversal.conf",
+        ] {
+            assert!(
+                !is_allowed_config_path(&ctx, Path::new(refused)),
+                "{refused}"
+            );
+        }
     }
 }

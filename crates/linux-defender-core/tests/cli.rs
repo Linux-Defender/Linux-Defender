@@ -1071,7 +1071,6 @@ fn yara_cli_reports_status_and_rejects_invalid_arguments() {
             "--tier requires",
         ),
         (&["yara", "update", "--bogus"][..], "Unknown option"),
-        (&["yara", "scan"][..], "No paths specified"),
         (&["yara", "bogus"][..], "Usage: linux-defender yara"),
     ] {
         let output = cli_with_xdg(&root)
@@ -1083,6 +1082,24 @@ fn yara_cli_reports_status_and_rejects_invalid_arguments() {
         assert!(
             rendered.contains(message),
             "{args:?} omitted {message}: {rendered}"
+        );
+    }
+    let output = cli_with_xdg(&root)
+        .args(["yara", "scan"])
+        .output()
+        .expect("run yara scan without paths");
+    let rendered = format!("{}{}", stdout(&output), stderr(&output));
+    if cfg!(feature = "yara") {
+        assert_eq!(output.status.code(), Some(2));
+        assert!(
+            rendered.contains("No paths specified"),
+            "yara scan without paths omitted argument guidance: {rendered}"
+        );
+    } else {
+        assert_eq!(output.status.code(), Some(1));
+        assert!(
+            rendered.contains("YARA-X"),
+            "featureless yara scan did not explain the missing engine: {rendered}"
         );
     }
     let _ = std::fs::remove_dir_all(root);

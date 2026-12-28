@@ -8,6 +8,146 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.4` (20 assets, published `2026-12-28T11:19:34Z`), and `main` is the candidate 0.8.5 maintenance line with no `v0.8.5` tag or release created.
 
+### Update 2026-12-28 (Post-0.8.4 ClamUI follow-up: PR #702 merged as `f00192e7`, blog posts/covers ported, pin refreshed)
+
+- Freshness drift moved ClamUI `master` from `edbc6b0f` to
+  `f00192e778537a0dc0dfc34d1d1eef66118a66a0` (squash merge of PR #702,
+  `docs(blog): add posts on scan targets and on-access scanning`, 9 files / 340
+  additions / 22 deletions) and open pulls from 5 to 4
+  (`a4ddf41edce9cf14d76f0ebfb7932b1594adae804eb7984733744a9ad22dcdb3`), leaving
+  #693, #699, #700 and #701 open; `clamui-issues` stayed at 36 with digest
+  `1fe7c384769dfdcd74236dfa99f2302269127739dfb42162f1c060f75b50ea7b`. Release
+  `v0.6.2`, site and skill pins were unchanged.
+- Reviewed and ported/adapted the merged documentation: created rebranded local
+  posts `2026-12-28-what-to-scan-on-a-linux-desktop.md` and
+  `2026-12-28-real-time-protection-on-linux-clamonacc.md` with new local Guardian
+  SVG covers and all links checked against local routes; verified every behavior
+  claim against local code/docs (Quick Scan XDG Downloads, Home Folder cache and
+  Trash exclusions, Full Scan exclusions, both-backend clamd limits, global
+  exclusion entries, Device Scan, Nautilus/Nemo/Dolphin/Thunar actions, CLI
+  `0/1/2/130` exits, On-Access preferences/helper/service restart/NixOS read-only
+  behavior). Added the `--log`/silent/performance correction to the local
+  `2026-12-11-how-clamav-works-on-your-desktop.md` post and flattened all 12
+  local blog SVG covers to a flat Guardian background in the same direction as
+  upstream's four flat-background cover changes.
+- Refreshed `parity-lock.json` to commit `f00192e7`, issues count 36 / digest
+  `1fe7c384...`, pulls count 4 / digest `a4ddf41e...`, and deployed-site
+  fingerprints `clamui-blog` `9ad1c7fa...` / `clamui-docs-sitemap`
+  `c27a5d57...` (both moved when PR #702 appeared on the project site), all reviewed
+  2026-12-28;
+  updated the consistency pin guard and synced parity matrix, status, changelog,
+  architecture docs and ledger. `check-upstream-freshness.py` zero drift/errors.
+- Also made the YARA CLI invalid-argument test feature-aware so the standalone
+  core suite passes with and without the `yara` feature, and added both new
+  posts to the website axe matrix.
+- Proof: website check/build (57 pages), 38 website axe page runs in both
+  themes including both new posts, Lighthouse 4 URLs, Chromium render of both
+  posts with no console/network errors or overflow, blog-widget/
+  site-security-header/a11y checks, Rust fmt, complete featureless core suite,
+  `--features yara --test cli` 27/27, config integration 20/20, config unit 4/4,
+  settings guard 1/1, runtime 82/82, VirusTotal integration 18/18 and unit
+  29/29, desktop typecheck + Bun 225/225, `check-upstream-freshness.py` zero
+  drift/errors, full clean-tree gates and exact-HEAD workflows on the final
+  commit. Version remains `0.8.4`; no `v0.8.5` tag/release or store upload;
+  boundary unchanged.
+
+### Update 2026-12-28 (Post-0.8.4 ClamUI follow-up: PR #698 merged, PRs #699/#700 reviewed, upload query hardening and tracker refresh)
+
+- The post-push freshness check on `78875ae5` reported ClamUI `master` moved
+  `72dd8ab4` → `edbc6b0f` (squash merge of PR #698, closing issue #697),
+  `clamui-issues` moved 37 → 36 (`c23d561a...`) because #697 closed while
+  #694–#696 remain open, and `clamui-pulls` moved 2 → 3 (`01cc8777...`) after
+  PRs #699 and #700 opened; release `v0.6.2`, site and skill pins were unchanged.
+- Reviewed merged PR #698 (same 4-character mask patch) and kept it unimported:
+  local `mask_api_key` returns full bullets (`••••••••`) with zero key
+  characters for configured keys and `Not set` for empty/missing keys, which is
+  stricter.
+- Reviewed new PR #699 (`fix(virustotal): keep large-file uploads on the
+  VirusTotal origin`, head `ac20894a`) and PR #700 (`fix(desktop): only open
+  ClamUI's own folders and files with open_path`, head `447b42a9`, closes
+  #695). Local code already covered both: production VT uploads require exact
+  HTTPS `www.virustotal.com`, default port, no userinfo/fragment, non-empty
+  `/_ah/upload/` path and keyed requests require exact `/api/v3/`; `open_path`
+  only opens directories under app-owned config/data roots, exact native
+  selected session directories, or the startup on-disk configured YARA folder,
+  rejecting files, final symlinks and outside paths. Added upload URL
+  query-string rejection and enforced the upload path in the explicit
+  same-origin test constructors; unit/integration tests cover query, fragment,
+  credentials, foreign host, HTTP, custom port, wrong path and no upload request.
+  Local `open_path` keeps the YARA rules folder **Open Folder** action reachable
+  through native selection or the startup configured directory.
+- Refreshed `parity-lock.json` to ClamUI commit `edbc6b0f`, issues count 36 /
+  digest `c23d561ad8fc54cbcb77c97b4dce97461030baab498ea592196922e578050dd0`, pulls
+  count 3 / digest
+  `01cc87779fd245cad586575d14f66a3f89ec39c94124fbacc0b8d488ac47abbe`, both
+  reviewed 2026-12-28; `check-upstream-freshness.py` zero drift/errors; updated
+  parity matrix, status, architecture docs, changelog and ledger.
+- Proof: `cargo fmt --all -- --check`, VirusTotal integration 18/18, upload URL
+  and official API URL unit tests, full clean-tree gates (`update-all.sh
+  --check`, `check-all.sh`, `audit-consistency.sh`, `release-readiness.py
+  --check-ci`, `deep-audit.sh`) and exact-HEAD workflows on the final commit.
+  Version remains `0.8.4`; no `v0.8.5` tag/release or store upload; boundary
+  unchanged.
+
+### Update 2026-12-28 (Post-0.8.4 ClamUI follow-up: PR #698 merged, PRs #699–#701 reviewed, config core allowlist, upload query and open_path hardening)
+
+- The post-push freshness check on `78875ae5` reported ClamUI `master` moved
+  `72dd8ab4` → `edbc6b0f` (squash merge of PR #698, closing issue #697) and open
+  pulls moved 2 → 5 after PRs #699, #700, #701 and #702 opened (latest digest
+  `b096bb51...`); `clamui-issues` stayed at 36 with final digest `1fe7c384...`
+  (project automation changed #694's `updatedAt`; body and labels unchanged);
+  release `v0.6.2`, site and skill pins were unchanged.
+- Reviewed merged PR #698 (same 4-character mask patch) and kept it unimported:
+  local `mask_api_key` returns full bullets (`••••••••`) with zero key
+  characters for configured keys and `Not set` for empty/missing keys, which is
+  stricter.
+- Reviewed PR #699 (`fix(virustotal): keep large-file uploads on the
+  VirusTotal origin`, updated head `18c4c9e7`), PR #700 (`fix(desktop): only
+  open ClamUI's own folders and files with open_path`, updated head
+  `27e4af47`, closes #695) and PR #701 (`fix(config): only accept ClamAV
+  config paths ClamUI knows or the user picked`, head `f08683db`, closes #694),
+  plus new PR #702 (`docs(blog): add posts on scan targets and on-access
+  scanning`, head `278cebf8`, reviewed while open because it was ClamUI-branded
+  moving documentation needing rebranding and local behavior verification; it
+  later merged as `f00192e7` and was ported as recorded in the newest update
+  above).
+  Local VT upload restrictions already covered #699; this pass also rejects
+  upload URL query strings and enforces `/_ah/upload/` in explicit same-origin
+  test constructors. Local `open_path` already restricted to app-owned
+  directories, exact native-selected directories or the startup configured YARA
+  directory; it now normalizes the requested path before metadata/open so a
+  trailing slash cannot follow a final symlink, with a regression test. Ported
+  #701 as core defense in depth: `config.load`/`save`/`apply`/`needs_elevation`/
+  `read_authorized` accept only absolute normalized `.conf` paths that are
+  known ClamAV locations, the configured path or a session-chosen path recorded
+  from the native config dialog; `detect` remains path-free, generic settings
+  updates already reject config path keys; the updated PR #701 head also
+  resolves symlink targets (and nearest ancestors for new files), remembers
+  picked and real paths at dialog choice, returns stored invalid paths as
+  unreadable, persists saved target keys (`clamd_conf_target`/
+  `freshclam_conf_target`) so a stored symlink only remains usable where it led
+  when saved, resolves Flatpak system paths on the host via `readlink -fz --`
+  with NUL-terminated parsing, guards target keys from generic settings updates, and adds a translated
+  config dialog title; local core/runtime mirrors those checks including the
+  `clamavConfig` picker alias and NixOS-only managed bypass, and tests cover
+  arbitrary/traversal/uppercase/non-config refusals, symlink escape/re-pointing,
+  saved-target symlinks, stored unreadable responses and the configured-path
+  restart flow. Local
+  `open_path` keeps the YARA rules folder **Open Folder** action reachable
+  through native selection or the startup configured directory.
+- Refreshed `parity-lock.json` to ClamUI commit `edbc6b0f`, issues count 36 /
+  digest `1fe7c384769dfdcd74236dfa99f2302269127739dfb42162f1c060f75b50ea7b`, pulls
+  count 5 / digest
+  `b096bb51f0416b764adceb9cb22728d55f172b990da23089e5b1145c767e7a82`, both
+  reviewed 2026-12-28; `check-upstream-freshness.py` zero drift/errors; updated
+  parity matrix, status, architecture docs, changelog and ledger.
+- Proof: `cargo fmt --all -- --check`, config integration 20/20, config unit
+  3/3, settings guard 1/1, runtime 82/82, VirusTotal integration 18/18, full clean-tree gates
+  (`update-all.sh --check`, `check-all.sh`, `audit-consistency.sh`,
+  `release-readiness.py --check-ci`, `deep-audit.sh`) and exact-HEAD workflows
+  on the final commit. Version remains `0.8.4`; no `v0.8.5` tag/release or store
+  upload; boundary unchanged.
+
 ### Update 2026-12-28 (Post-0.8.4 ClamUI security reports #694–#697 hardened, PR #698 reviewed, tracker refresh)
 
 - Post-0.8.4 freshness drift at pinned ClamUI `72dd8ab4`: `clamui-issues`

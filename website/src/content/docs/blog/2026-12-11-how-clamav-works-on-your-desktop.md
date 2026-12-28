@@ -50,6 +50,8 @@ Access-based scanning ("scan each file as it is read or written") is a `clamd` f
 - a scanner account that can read those paths, but cannot read things it should not;
 - exclusions for the scanner's own paths and for anything that would otherwise loop.
 
+By default `clamonacc` only reports; it does not stop the program from opening an infected file. ClamAV's documentation also notes that it "will operate silently" unless you start it with `--log`, so without a log nobody sees those reports. `OnAccessPrevention yes` blocks the open, but then file accesses wait for the scan: ClamAV's own example watches a single Downloads folder and recommends raising `MaxQueue`, `MaxThreads` and `OnAccessMaxThreads` if clamonacc is too slow. Watch the folders where new files arrive, not your whole home folder. [Real-time protection on Linux](/Linux-Defender/blog/2026-12-28-real-time-protection-on-linux-clamonacc) goes deeper.
+
 Start small — `~/Downloads` is a reasonable first include path — because a watcher over the whole filesystem will find its own log files, retrigger itself, and burn CPU. On this system the paths live under the `OnAccess*` directives of the daemon's configuration, so this application edits them alongside the rest of `clamd`'s settings rather than keeping a separate list that could disagree.
 
 ## Permissions, which is where it usually goes wrong

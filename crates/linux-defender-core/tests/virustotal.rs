@@ -324,7 +324,7 @@ fn path_substitution_is_rejected_before_upload() {
 fn fake_http_large_file_requests_one_time_url_before_streaming_upload() {
     let fake = Arc::new(FakeHttp::scripted(vec![
         json_response(404, "{}"),
-        json_response(200, r#"{"data":"http://fake/upload-once"}"#),
+        json_response(200, r#"{"data":"http://fake/_ah/upload/once"}"#),
         json_response(200, "{}"),
         json_response(200, &report(0, 0)),
     ]));
@@ -346,7 +346,7 @@ fn fake_http_large_file_requests_one_time_url_before_streaming_upload() {
     let requests = fake.requests();
     assert_eq!(requests.len(), 4);
     assert!(requests[1].url.ends_with("/files/upload_url"));
-    assert_eq!(requests[2].url, "http://fake/upload-once");
+    assert_eq!(requests[2].url, "http://fake/_ah/upload/once");
     assert!(matches!(requests[2].body, HttpBody::File { length, .. } if length > 32 * 1024 * 1024));
 }
 
@@ -366,6 +366,8 @@ fn strict_large_file_upload_rejects_untrusted_upload_urls() {
         "http://www.virustotal.com/_ah/upload/once",
         "https://www.virustotal.com:8443/_ah/upload/once",
         "https://user@www.virustotal.com/_ah/upload/once",
+        "https://www.virustotal.com/_ah/upload/once?next=1",
+        "https://www.virustotal.com/_ah/upload/once#fragment",
         "https://www.virustotal.com/api/v3/files/upload-here",
     ] {
         let fake = Arc::new(FakeHttp::scripted(vec![

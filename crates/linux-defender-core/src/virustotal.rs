@@ -22,6 +22,8 @@ use url::Url;
 use walkdir::WalkDir;
 
 pub const VT_API_BASE: &str = "https://www.virustotal.com/api/v3";
+/// Path prefix of the one-time large-file upload URLs.
+const VT_UPLOAD_PATH_PREFIX: &str = "/_ah/upload/";
 pub const VT_MAX_FILE_SIZE: u64 = 650 * 1024 * 1024;
 pub const VT_FOLDER_MAX_FILES: usize = 100;
 pub const VT_FOLDER_MAX_BYTES: u64 = 1024 * 1024 * 1024;
@@ -68,14 +70,23 @@ fn is_official_api_url(raw: &str) -> bool {
 }
 
 /// Large-file upload URLs returned by VirusTotal are pre-signed and must stay
-/// on VirusTotal's official HTTPS origin and upload path. The explicit test
-/// constructor allows same-origin HTTP fakes without weakening production
-/// clients.
+/// on VirusTotal's official HTTPS origin and upload path, with no credentials,
+/// query or fragment. The explicit test constructor allows same-origin HTTP
+/// fakes without weakening production clients.
 fn is_allowed_upload_url(raw: &str, base_url: &str, allow_test_urls: bool) -> bool {
     let Ok(url) = Url::parse(raw) else {
         return false;
     };
-    if !url.username().is_empty() || url.password().is_some() || url.fragment().is_some() {
+    if !url.username().is_empty()
+        || url.password().is_some()
+        || url.query().is_some()
+        || url.fragment().is_some()
+    {
+        return false;
+    }
+    if !url.path().starts_with(VT_UPLOAD_PATH_PREFIX)
+        || url.path().len() <= VT_UPLOAD_PATH_PREFIX.len()
+    {
         return false;
     }
     if allow_test_urls {
@@ -86,11 +97,7 @@ fn is_allowed_upload_url(raw: &str, base_url: &str, allow_test_urls: bool) -> bo
             && url.host_str() == base.host_str()
             && url.port_or_known_default() == base.port_or_known_default();
     }
-    url.scheme() == "https"
-        && url.host_str() == Some("www.virustotal.com")
-        && url.port().is_none()
-        && url.path().starts_with("/_ah/upload/")
-        && url.path().len() > "/_ah/upload/".len()
+    url.scheme() == "https" && url.host_str() == Some("www.virustotal.com") && url.port().is_none()
 }
 
 /// Local request budget for the VirusTotal API. The defaults match the free
@@ -3975,20 +3982,29 @@ mod proxy_tests {
             "https://user:pass@www.virustotal.com/_ah/upload/opaque-token",
             "https://www.virustotal.com/api/v3/files/upload",
             "https://www.virustotal.com/_ah/upload/",
+            "https://www.virustotal.com/_ah/upload/opaque-token?next=1",
             "https://www.virustotal.com/_ah/upload/opaque-token#fragment",
         ] {
             assert!(!is_allowed_upload_url(bad, VT_API_BASE, false), "{bad}");
         }
         assert!(is_allowed_upload_url(
+            "http://fake/_ah/upload/once",
+            "http://fake/api/v3",
+            true
+        ));
+        for bad in [
+            "http://evil/_ah/upload/once",
             "http://fake/upload-once",
-            "http://fake/api/v3",
-            true
-        ));
-        assert!(!is_allowed_upload_url(
-            "http://evil/upload-once",
-            "http://fake/api/v3",
-            true
-        ));
+            "http://fake/_ah/upload/",
+            "http://fake/_ah/upload/once?next=1",
+            "http://fake/_ah/upload/once#fragment",
+            "http://user@fake/_ah/upload/once",
+        ] {
+            assert!(
+                !is_allowed_upload_url(bad, "http://fake/api/v3", true),
+                "{bad}"
+            );
+        }
     }
 }
 

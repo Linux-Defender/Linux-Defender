@@ -230,10 +230,11 @@ fn is_selected_config_file(path: &Path) -> bool {
     let Ok(metadata) = std::fs::symlink_metadata(path) else {
         return false;
     };
-    let is_conf = path
-        .extension()
-        .and_then(|extension| extension.to_str())
-        .is_some_and(|extension| extension.eq_ignore_ascii_case("conf"));
+    let is_conf = path.extension().and_then(|extension| extension.to_str()) == Some("conf")
+        && path
+            .file_stem()
+            .and_then(|stem| stem.to_str())
+            .is_some_and(|stem| !stem.is_empty());
     metadata.file_type().is_file() && is_conf
 }
 
@@ -1065,14 +1066,19 @@ async fn choose_paths(
         directory,
         filters,
         purpose,
+        clamav_config,
     } = options;
-    let directory = directory.unwrap_or(false);
-    let multiple = multiple.unwrap_or(true);
-    let config_selection = match purpose.as_deref() {
+    let purpose_config = match purpose.as_deref() {
         None => false,
         Some("config") => true,
         Some(_) => return Err("invalid file dialog purpose".into()),
     };
+    let clamav_config = clamav_config == Some(true);
+    // Upstream's config picker always selects one file under Linux Defender's
+    // own title, regardless of defaults for other dialogs.
+    let directory = !clamav_config && directory.unwrap_or(false);
+    let multiple = !clamav_config && multiple.unwrap_or(true);
+    let config_selection = purpose_config || clamav_config;
     if config_selection && (directory || multiple) {
         return Err("configuration selection must be a single file".into());
     }
@@ -1084,7 +1090,9 @@ async fn choose_paths(
     let filters = filters.unwrap_or_default();
     validate_filters(&filters)?;
     let title = title.unwrap_or_else(|| {
-        if directory {
+        if config_selection {
+            translate(&state.ctx, "Select a .conf configuration file.")
+        } else if directory {
             translate(&state.ctx, "Add Folders")
         } else {
             translate(&state.ctx, "Add Files")
@@ -1110,6 +1118,11 @@ async fn choose_paths(
     for path in &chosen.paths {
         if config_selection {
             state.path_grants.grant_config_selected_wire(path);
+            if state.path_grants.allows_config(path) {
+                if let Ok(selected) = path_from_wire(path) {
+                    linux_defender_core::config::remember_chosen_paths([selected.as_path()]);
+                }
+            }
         } else {
             state.path_grants.grant_selected_wire(path);
         }
@@ -1282,13 +1295,18 @@ fn open_directory_allowed(
     raw: &str,
     path: &Path,
 ) -> bool {
-    let Ok(metadata) = std::fs::symlink_metadata(path) else {
+    // Normalize before inspecting and opening so a trailing slash cannot make
+    // lstat follow a final symlink while the grant check sees the link path.
+    let Some(path) = normalize_absolute(path) else {
+        return false;
+    };
+    let Ok(metadata) = std::fs::symlink_metadata(&path) else {
         return false;
     };
     if !metadata.file_type().is_dir() {
         return false;
     }
-    grants.allows_exact(raw) || is_within_app_directory(paths, path)
+    grants.allows_exact(raw) || is_within_app_directory(paths, &path)
 }
 
 #[tauri::command]
@@ -1298,7 +1316,9 @@ async fn open_path(state: State<'_, AppState>, path: String) -> Result<(), Strin
     }
     let _operation = state.active_jobs.register("native.open_path".into())?;
     let raw_path = path;
-    let path = path_from_wire(&raw_path)?;
+    let requested = path_from_wire(&raw_path)?;
+    let path = normalize_absolute(&requested)
+        .ok_or_else(|| "requested path is not an absolute normalized path".to_owned())?;
     let metadata =
         std::fs::symlink_metadata(&path).map_err(|_| "requested path does not exist".to_owned())?;
     if !metadata.file_type().is_dir() {
@@ -2128,6 +2148,13 @@ mod tests {
         grants.grant_exact(&escape);
         assert!(!open_directory_allowed(
             &paths, &grants, escape_raw, &escape
+        ));
+        let escape_with_slash = format!("{escape_raw}/");
+        assert!(!open_directory_allowed(
+            &paths,
+            &grants,
+            &escape_with_slash,
+            Path::new(&escape_with_slash)
         ));
 
         let _ = std::fs::remove_dir_all(&root);

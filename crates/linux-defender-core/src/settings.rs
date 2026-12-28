@@ -24,7 +24,12 @@ const SECRET_SETTING_KEYS: &[&str] = &[
 /// file has been read and validated. Accepting them through the generic
 /// settings patch would let the renderer point config detection at any file
 /// and then read it back through `config.load`.
-const CONFIG_PATH_SETTING_KEYS: &[&str] = &["clamd_conf_path", "freshclam_conf_path"];
+const CONFIG_PATH_SETTING_KEYS: &[&str] = &[
+    "clamd_conf_path",
+    "freshclam_conf_path",
+    "clamd_conf_target",
+    "freshclam_conf_target",
+];
 const DEFAULT_UPDATE_INACTIVITY_TIMEOUT_MINUTES: u64 = 10;
 const UPDATE_INACTIVITY_TIMEOUT_KEY: &str = "update_inactivity_timeout_minutes";
 
@@ -643,13 +648,20 @@ mod tests {
     fn generic_settings_update_cannot_redirect_config_paths() {
         let temp = TempDir::new().expect("temporary directory");
         let context = Context::with_paths(paths(&temp)).expect("context");
-        for key in ["clamd_conf_path", "freshclam_conf_path"] {
+        for key in [
+            "clamd_conf_path",
+            "freshclam_conf_path",
+            "clamd_conf_target",
+            "freshclam_conf_target",
+        ] {
             let error = dispatch(&context, "update", json!({key: "/etc/passwd"})).unwrap_err();
             assert!(error.contains("configuration page"), "{error}");
         }
         let settings = context.settings().expect("settings read");
         assert_eq!(settings["clamd_conf_path"], "");
         assert_eq!(settings["freshclam_conf_path"], "");
+        assert!(settings.get("clamd_conf_target").is_none());
+        assert!(settings.get("freshclam_conf_target").is_none());
     }
 
     #[test]
