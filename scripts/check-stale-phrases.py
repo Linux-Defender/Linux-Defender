@@ -215,29 +215,29 @@ STALE = {
     "or select one provider explicitly": (
         "Website URL inspection runs available providers automatically; single-provider choice is an optional Advanced override"
     ),
-    "0.8.4 is the latest published release": (
-        "v0.8.4 is prepared and not yet tagged or published; v0.8.3 is the latest published release"
+    "0.8.4 is prepared for release": (
+        "v0.8.4 is published; use released wording and point to the live release"
     ),
-    "`v0.8.4` is the latest published release.": (
-        "v0.8.4 is prepared and not yet tagged or published; v0.8.3 is the latest published release"
+    "`v0.8.4` is prepared for signing and publication": (
+        "v0.8.4 is published; use released wording and point to the live release"
     ),
-    "`v0.8.4` tag is published": (
-        "v0.8.4 is not tagged or published yet; v0.8.3 is the latest published tag"
+    "`v0.8.4` is not yet tagged or published": (
+        "v0.8.4 is published; use released wording and point to the live release"
     ),
-    "`v0.8.4` release attaches": (
-        "v0.8.4 release assets are not published yet; describe the prepared release in future tense"
+    "`v0.8.4` release will attach": (
+        "v0.8.4 is published; describe attached release assets in present tense"
     ),
-    "`v0.8.4` release publishes": (
-        "v0.8.4 release assets are not published yet; describe the prepared release in future tense"
+    "`v0.8.4` release will publish": (
+        "v0.8.4 is published; describe published release assets in present tense"
     ),
-    "`v0.8.4` release provides": (
-        "v0.8.4 release assets are not published yet; describe the prepared release in future tense"
+    "`v0.8.4` release will provide": (
+        "v0.8.4 is published; describe provided release assets in present tense"
     ),
-    "`v0.8.4` GitHub release attaches": (
-        "v0.8.4 release assets are not published yet; describe the prepared release in future tense"
+    "`v0.8.4` GitHub release will attach": (
+        "v0.8.4 is published; describe attached release assets in present tense"
     ),
-    "`v0.8.4` GitHub release publishes": (
-        "v0.8.4 release assets are not published yet; describe the prepared release in future tense"
+    "`v0.8.4` GitHub release will publish": (
+        "v0.8.4 is published; describe published release assets in present tense"
     ),
     "#686 remains open/unmerged": (
         "PR #686 was merged and its Turkish catalog was ported"

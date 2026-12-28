@@ -83,10 +83,9 @@ fails if one changes without review.
 
 ## Development status
 
-**0.8.4 is prepared for release** (Rust core, Tauri desktop runtime,
-React/TypeScript UI). The latest published release is `v0.8.3`; when `v0.8.4` is
-published, its [release](https://github.com/Linux-Defender/Linux-Defender/releases)
-will attach:
+**0.8.4 is the latest published release** (Rust core, Tauri desktop runtime,
+React/TypeScript UI), following `v0.8.3`. Its
+[release](https://github.com/Linux-Defender/Linux-Defender/releases) attaches:
 
 - signed amd64 and arm64 Debian app and helper packages, and signed x86_64/aarch64 RPM helper packages
 - signed x86_64 and aarch64 AppImages with detached signatures and zsync metadata
@@ -97,10 +96,10 @@ will attach:
 Release and distribution boundaries:
 
 - The AppImage matrix builds native x86_64 and aarch64 images; both are
-  attached to `v0.8.3` currently and will be attached to `v0.8.4` on publication.
-- Snap bundles build for amd64 and arm64 and are attached to `v0.8.3` currently
-  and will be attached to `v0.8.4` on publication, with no Snap Store listing. AUR
-  recipes remain unsubmitted, and no Flathub listing exists yet. The
+  attached to `v0.8.4`.
+- Snap bundles build for amd64 and arm64 and are attached to `v0.8.4`, with no
+  Snap Store listing. AUR recipes remain unsubmitted, and no Flathub listing
+  exists yet. The
   [release checklist](RELEASING.md#live-verification-boundaries) names these
   external-account steps.
 - **0.8.4 uses the Flathub-compliant `io.github.linux_defender.linux-defender` app ID.** Existing native/AppImage settings stay under `~/.config/linux-defender` and `~/.local/share/linux-defender`; when upgrading a Flatpak bundle from 0.8.3 or earlier, copy the old sandbox's `config/` and `data/` into the new sandbox before launch — see the [installation guide](website/src/content/docs/docs/installation.md#flatpak-sandboxed).

@@ -2,7 +2,7 @@
 title: Get Linux Defender
 description: One starting point for every Linux desktop — one product, six app packages and a Fedora/RHEL helper, no feature fragmentation.
 badge:
-  text: Prepared release
+  text: Latest release
   variant: success
 ---
 
@@ -10,8 +10,8 @@ Linux Defender is **one product**. Seven formats ship — DEB, AppImage, Flatpak
 
 ## One path that works everywhere
 
-Linux Defender 0.8.4 is prepared for release and is not yet tagged or published; the latest published release is
-`v0.8.3`. Signed DEB app/helper, RPM helper, and x86_64/aarch64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` will be attached to the [`v0.8.4` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.4) when published; the same 20-asset set is attached to [`v0.8.3`](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.3) now. The reproducible route for every distro remains a source build from the repository:
+Linux Defender 0.8.4 is the latest published release, following
+`v0.8.3`. Signed DEB app/helper, RPM helper, and x86_64/aarch64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` are attached to the [`v0.8.4` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.4); the prior [`v0.8.3` release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.3) keeps its own 20-asset set. The reproducible route for every distro remains a source build from the repository:
 
 ```bash
 git clone https://github.com/Linux-Defender/Linux-Defender.git
@@ -31,7 +31,7 @@ You do not have to compare feature lists. Run `./scripts/recommend-format.sh` fr
 - **RPM helper + AppImage** (Fedora/RHEL): signed privileged helper, portable app.
 - **AppImage**: universal single file on any distro; bundles GTK 3 and WebKitGTK 4.1, uses host ClamAV.
 - **Flatpak**: sandboxed release bundles for x86_64 and aarch64; no Flathub listing is published yet. Host tools via `flatpak-spawn --host`.
-- **Snap**: classic confinement for hosts managed by snapd; the `v0.8.4` release will attach both amd64 and arm64 snaps when published, with no Snap Store publication yet. Build one locally with `snapcraft pack`.
+- **Snap**: classic confinement for hosts managed by snapd; the `v0.8.4` release attaches both amd64 and arm64 snaps, with no Snap Store publication yet. Build one locally with `snapcraft pack`.
 - **Nix**: `nix run github:Linux-Defender/Linux-Defender` for the app alone, or the flake's NixOS module to install it, its privileged helper and policy, and `services.clamav` declaratively.
 
 Every format keeps host ClamAV outside the package — the engine and signature database are never bundled.

@@ -1,9 +1,9 @@
 # Linux Defender 0.8.4 — release notes source
 
-Source notes for the prepared 0.8.4 Flathub-identity, AppImage-scheduler,
-failed-source recovery and ClamUI-parity release. `v0.8.4` is not yet tagged or
-published; `v0.8.3` remains the latest published release. The canonical release
-body is [RELEASE_NOTES.md](../../RELEASE_NOTES.md), prepared from this draft after
+Source notes for the 0.8.4 Flathub-identity, AppImage-scheduler, failed-source
+recovery and ClamUI-parity release. `v0.8.4` is the latest published release,
+following `v0.8.3`. The canonical release body is
+[RELEASE_NOTES.md](../../RELEASE_NOTES.md), prepared from this draft after
 re-reading `CHANGELOG.md`; readiness proof stays in [READINESS.md](READINESS.md).
 
 ## Release scope
@@ -128,9 +128,8 @@ without the helper, and nothing installs or starts when the app opens or exits.
 ## Release boundary
 
 Preparing the 0.8.4 release commit does not create or move a tag, publish a
-release, or modify `v0.8.3`; `v0.8.3` remains the latest published release
-until the maintainer sends the release word, signs `v0.8.4` through the
-signer workflow, verifies the draft and publishes it. Live Polkit prompts,
+release, or modify `v0.8.3`; publication proceeds only through the reviewed
+signed-tag workflow, draft verification and GitHub release publication. Live Polkit prompts,
 package installation, host service changes, desktop/tray pointer clicks,
 external submissions and real malware samples remain manual boundaries
 documented in [RELEASING.md](../../RELEASING.md#live-verification-boundaries).

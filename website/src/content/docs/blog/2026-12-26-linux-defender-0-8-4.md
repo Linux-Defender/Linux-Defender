@@ -17,7 +17,7 @@ tags:
   - desktop
 ---
 
-**Release status: prepared for signing and publication.** `v0.8.4` is not yet tagged or published, and `v0.8.3` remains the latest published release. When published, Linux Defender 0.8.4 is available from the [GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.4). Every artifact is built from the signed tag by GitHub Actions and carries the release signing key's detached signatures where the format supports them.
+Linux Defender 0.8.4 is available from the [GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.4). This is the latest published release, following `v0.8.3`. Every artifact is built from the signed tag by GitHub Actions and carries the release signing key's detached signatures where the format supports them.
 
 The full release notes, including every asset and the checksum, are on the [release notes page](/Linux-Defender/docs/reference/release-notes/). Download and verify from the [release page](/Linux-Defender/docs/download/).
 

@@ -529,19 +529,25 @@ def main() -> int:
             if required not in draft_ui:
                 failures.append(f"configDraft.ts lost ClamAV optparser parity contract: {required}")
         # Current release state and reviewed upstream pin must stay truthful
-        # while v0.8.4 is prepared but not tagged/published.
+        # for the published v0.8.4 release, following v0.8.3.
         current_version = versions.get("workspace Cargo.toml", "")
         if current_version == "0.8.4":
             release_notes = read("RELEASE_NOTES.md")
             for required in (
                 "Release status:",
-                "prepared for signing and publication",
-                "not yet tagged or published",
-                "`v0.8.3` remains the latest published release",
                 "`v0.8.4` is the latest published release, following `v0.8.3`",
+                "Flatpak has no Flathub listing yet",
             ):
                 if required not in release_notes:
-                    failures.append(f"RELEASE_NOTES.md lost prepared-release status contract: {required}")
+                    failures.append(f"RELEASE_NOTES.md lost published-release status contract: {required}")
+            for stale in (
+                "prepared for signing and publication",
+                "prepared for release",
+                "not yet tagged or published",
+                "remains the latest published release",
+            ):
+                if stale in release_notes:
+                    failures.append(f"RELEASE_NOTES.md still contains stale prepared-state claim: {stale}")
             for rel in (
                 "README.md",
                 "SECURITY.md",
@@ -566,24 +572,37 @@ def main() -> int:
             ):
                 text = read(rel)
                 if "0.8.3" not in text or "0.8.4" not in text:
-                    failures.append(f"{rel} must distinguish prepared v0.8.4 from latest published v0.8.3")
+                    failures.append(f"{rel} must distinguish published v0.8.4 from prior v0.8.3")
                 for pattern, label in (
-                    (r"v?0\.8\.4`? is the latest published", "claims v0.8.4 is latest published"),
-                    (r"v?0\.8\.4`? (?:GitHub )?release (?:attaches|publishes|provides)", "states v0.8.4 release assets as published"),
-                    (r"v?0\.8\.4`? tag is published", "claims v0.8.4 tag is published"),
-                    (r"v?0\.8\.4`? release is the latest published", "claims v0.8.4 release is latest published"),
+                    (r"v?0\.8\.4`? is (?:still )?(?:prepared|unpublished|not yet)", "claims v0.8.4 is still prepared/unpublished"),
+                    (r"v?0\.8\.4`? (?:GitHub )?release (?:will|is expected to) (?:attach|publish|provide)", "describes published v0.8.4 assets in future tense"),
+                    (r"v?0\.8\.4`? tag is not published", "claims v0.8.4 tag is not published"),
+                    (r"when `?v?0\.8\.4`? is published", "claims v0.8.4 is not yet published"),
+                    (r"when published, the `?v?0\.8\.4", "claims v0.8.4 is not yet published"),
                 ):
                     if re.search(pattern, text):
-                        failures.append(f"{rel} {label} while v0.8.4 is prepared/unpublished")
+                        failures.append(f"{rel} {label} while v0.8.4 is published")
+            if "**0.8.4 is the latest published release**" not in read("README.md"):
+                failures.append("README.md lost the published v0.8.4 release marker")
+            if "currently `v0.8.4`, following `v0.8.3`" not in read("SECURITY.md"):
+                failures.append("SECURITY.md lost the published v0.8.4 release marker")
             blog = read("website/src/content/docs/blog/2026-12-26-linux-defender-0-8-4.md")
             for required in (
-                "Release status: prepared for signing and publication",
-                "not yet tagged or published",
+                "Linux Defender 0.8.4 is available from the",
+                "latest published release, following `v0.8.3`",
                 "`72dd8ab4`",
                 "2,140/2,140-message catalog",
             ):
                 if required not in blog:
-                    failures.append(f"release blog lost prepared-state/upstream contract: {required}")
+                    failures.append(f"release blog lost published-state/upstream contract: {required}")
+            for stale in (
+                "Release status: prepared",
+                "prepared for signing and publication",
+                "not yet tagged or published",
+                "When published, Linux Defender 0.8.4",
+            ):
+                if stale in blog:
+                    failures.append(f"release blog still contains stale prepared-state claim: {stale}")
             for rel in (
                 "docs/release/NOTES-0.8.4.md",
                 "CHANGELOG.md",
