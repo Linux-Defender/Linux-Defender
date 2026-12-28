@@ -5,7 +5,7 @@
 This is the canonical, operator-facing release procedure. It owns the order of
 operations and the checks a maintainer runs; the dated proof that the current
 tree is ready lives in [docs/release/READINESS.md](docs/release/READINESS.md),
-the next release prose lives in [docs/release/NOTES-0.8.4.md](docs/release/NOTES-0.8.4.md),
+the latest release prose lives in [docs/release/NOTES-0.8.4.md](docs/release/NOTES-0.8.4.md) and the next version uses a new `docs/release/NOTES-<version>.md`,
 and store publishing lives in [docs/release/STORES.md](docs/release/STORES.md).
 Release blog posts follow the [release blog post template](docs/release/BLOG-POST-TEMPLATE.md).
 The assistant skill at
@@ -44,10 +44,11 @@ signing key is `signing-key.asc`; the published fingerprint is
 
 ## 0. Prepare the release commit
 
-Start from a clean `main` that is not behind `origin/main`. Use the
-[0.8.4 notes draft](docs/release/NOTES-0.8.4.md) and the `[Unreleased]` section
-of [CHANGELOG.md](CHANGELOG.md) as source material; re-read merged changes
-rather than assuming the draft is current.
+Start from a clean `main` that is not behind `origin/main`. Use the latest
+release notes ([docs/release/NOTES-0.8.4.md](docs/release/NOTES-0.8.4.md)) and
+the `[Unreleased]` section of [CHANGELOG.md](CHANGELOG.md) as source material,
+then create `docs/release/NOTES-<version>.md` for the new release; re-read
+merged changes rather than assuming the previous notes are current.
 
 1. **Bump every version surface together.** `scripts/check-repo-consistency.py`
    is the authority, and `scripts/check-website-version.py` cross-checks the

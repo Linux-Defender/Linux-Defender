@@ -6,6 +6,57 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-28, for the next model)
 
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.4` (20 assets, published `2026-12-28T11:19:34Z`), and `main` is the candidate 0.8.5 maintenance line with no `v0.8.5` tag or release created.
+
+### Update 2026-12-28 (Post-0.8.4 ClamUI PR #693 review, issue #76 closure, plural-header guard and 0.8.5 release-state audit)
+
+- Reviewed ClamUI [PR #693](https://github.com/linx-systems/clamui/pull/693)
+  (`chore(l10n): update translations`, head `4561c51f`, base `72dd8ab4`)
+  in full and did not import it: its `po/tr.po` diff resets Weblate metadata,
+  changes `Plural-Forms` from `n > 1` to `n != 1`, drops `X-Generator`, and
+  adds zero translated messages; its DCO check fails. The fork keeps the
+  complete reviewed 2,140/2,140-message Turkish catalog and refreshes
+  `parity-lock.json` `clamui-pulls` to count 1 / digest
+  `8bd6fb9673663a65d5a54337b0c50b5a9779822498ae229b8a04063712f04852`
+  (reviewed 2026-12-28). Commit `77226b84` recorded the review; commit
+  `883cd1f6` recorded the closure; manual Upstream Freshness run
+  `52339740807` on `77226b84` completed successfully and auto-closed issue #76
+  at `2026-12-28T16:44:14Z` with the clean-run comment.
+- Commit `315900b7` hardened per-locale plural headers: `scripts/check-po-plurals.ts`
+  now validates every catalog's `Plural-Forms` against its documented rule
+  (including `tr: n > 1`, `fr`/`pt_BR: n > 1`, the `n != 1` languages and
+  single-form `ja`/`vi`/`zh_CN` catalogs) from `scripts/check-translations.sh`;
+  `scripts/tests/check-translations.test.ts` covers every locale plus the PR
+  #693 Turkish regression and an end-to-end `check-translations.sh` rejection.
+- Candidate 0.8.5 audit reconciled published release state across active docs:
+  `CHANGELOG.md`, `RELEASING.md`, `docs/release/NOTES-0.8.4.md`,
+  `docs/release/STORES.md`, this report, `docs/clamui-fork/{STATUS,PARITY-MATRIX}.md`,
+  and `website/src/content/docs/docs/contributing/development.md` now describe
+  `v0.8.4` as published (tag object `7d42fb34`, commit `fa695824`, 20 assets,
+  AUR re-pin `5615b26c`) without present-tense pre-release contradictions.
+  Historical dated sections use past-tense checkpoint wording; the PR #693
+  ledger section moved to newest-first top in `docs/ledger/HISTORY.md`, the
+  dangling closed-records rows in `docs/ledger/REQUESTS.md` now sit in the
+  table, and the `parity-lock.json` PR #693 note documents the plural guard.
+- `scripts/check-stale-phrases.py` now normalizes wrapped whitespace so a
+  stale claim split across lines is still caught, and rejects 19 additional
+  release-state claims (175 known-bad claims across 239 tracked Markdown/MDX
+  and AppStream files); `scripts/tests/test_stale_phrases.py` adds wrapped
+  match coverage and every new denylist entry. Targeted proof on this audit
+  tree: `check-stale-phrases.py` OK, 5/5 stale-phrase tests, repository
+  consistency OK, website version OK, doc indexes/ownership/links OK, release
+  copy/blog OK, parity matrix OK, packaging consistency OK across seven
+  formats, dependencies inventory OK, `check-upstream-freshness.py` zero
+  drift/errors, `check-signatures.py` current/detecting, and `git diff --check`
+  clean. Full clean-tree `update-all.sh --check`, `check-all.sh`,
+  `audit-consistency.sh`, `release-readiness.py --check-ci` and
+  `deep-audit.sh` are rerun on the final committed tree.
+- Version remains `0.8.4`; no `v0.8.5` tag or release was created and no store
+  upload occurred. Boundary unchanged: no live privileged/Polkit action, real
+  package install, service change, desktop pointer/tray click, external
+  submission, store upload or real malware sample was run; aarch64 packages
+  were inspected rather than executed on this x86_64 host.
+
 ### Update 2026-12-28 (0.8.4 published, 20 assets verified, AUR re-pinned and website deployed)
 
 - `sign-release-tag.yml` run
@@ -92,8 +143,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   2026-12-28), and synced the parity matrix/status, release notes, signing guide
   and MDX mirror, release blog, changelog and ledgers. No app, UI, catalog,
   packaging, screenshot or action pin changed; `check-upstream-freshness.py`
-  reports zero drift/errors; no `v0.8.4` tag or release was created and `v0.8.3`
-  remains latest published; boundary unchanged (no live privileged/Polkit
+  reports zero drift/errors; at that checkpoint, no `v0.8.4` tag or release had been created and `v0.8.3` was latest published at that checkpoint; boundary unchanged (no live privileged/Polkit
   action, package install, service change, desktop/tray click, external
   submission, store upload or malware sample).
 
@@ -121,7 +171,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `docs/release/NOTES-0.8.4.md`, `flathub/RELEASE_NOTES.md`, the release blog
   post, `README.md`, `SECURITY.md`, `appimage/README.md`, all affected website
   docs/MDX mirrors and contributing guides state that `v0.8.4` is prepared and
-  not yet tagged or published while `v0.8.3` remains the latest published
+  not yet tagged or published while `v0.8.3` was the latest published
   release. Removed superseded `#686 was not imported`/`2,136` current claims and
   the stale `b0844db8` current ClamUI pin; at that pass the pin was `7d64cfb3`
   (later advanced to `72dd8ab4` above) and current catalog count is `2,140`
@@ -139,8 +189,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   warnings`. Full `check-all.sh`, `update-all.sh --check` and
   `deep-audit.sh --no-report` are run on the final clean commit, with the
   result recorded in the ledger row.
-  No new UI strings (`po/` unchanged at 2,140); no `v0.8.4` tag or release was
-  created and `v0.8.3` remains the latest published release; boundary unchanged.
+  No new UI strings (`po/` unchanged at 2,140); at that checkpoint no `v0.8.4` tag or release had been created and `v0.8.3` was the latest published release; boundary unchanged.
 
 ### Update 2026-12-28 (Clear three CodeQL assertion-sink alerts from failed custom-source tests)
 
@@ -158,8 +207,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   negative mutation test in `scripts/tests/test_repo_consistency.py`; all
   `updater::tests` pass (26). Post-push exact-SHA workflows, CodeQL run
   `52229091953`, and `check-code-scanning.py` / `deep-audit.sh --no-report`
-  verified the alerts closed and record the final proof. No production behavior changed; no
-  `v0.8.4` tag or release was created and `v0.8.3` remains the latest published
+  verified the alerts closed and record the final proof. No production behavior changed; at that checkpoint, no `v0.8.4` tag or release had been created and `v0.8.3` was the latest published
   release; boundary unchanged.
 
 ### Update 2026-12-27 (Failed custom-feed warning opens highlighted database settings)
@@ -179,9 +227,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
 - Proof: targeted Rust `updater::tests` (26 passed), desktop Bun tests,
   desktop typecheck/build, two new Playwright flows, four helper tests,
   screenshot freshness metadata/verification, translations/review/docs/MDX/release records and
-  fail-closed repo-consistency guard with mutation tests. No `v0.8.4` tag or
-  release was created and `v0.8.3` remains the latest published release;
-  boundary unchanged (no live privileged/Polkit action, package install,
+  fail-closed repo-consistency guard with mutation tests. At that checkpoint no `v0.8.4` tag or release had been created and `v0.8.3` was the latest published release; boundary unchanged (no live privileged/Polkit action, package install,
   service change, desktop/tray click, external submission, store upload or
   malware sample).
 
@@ -205,8 +251,8 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `lockfileVersion: 1`; `scripts/tests/test_repo_consistency.py` adds four
   negative mutation tests. The follow-up push reruns exact-HEAD workflows,
   dispatches `Desktop Accessibility` on the fix commit, and rechecks
-  readiness, freshness and the deep audit. No `v0.8.4` tag/release was created
-  and `v0.8.3` remains the latest published release; boundary unchanged (no
+  readiness, freshness and the deep audit. At that checkpoint, no `v0.8.4` tag/release had been created
+  and `v0.8.3` was the latest published release at that checkpoint; boundary unchanged (no
   live privileged/Polkit action, package install, service change,
   desktop/tray click, external submission, store upload or malware sample).
 
@@ -245,8 +291,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `check-translations.sh`, `check-cross-layer.py`, `check-nothing-lost.py`,
   `generate-translation-review.py --check`), dependency/action/workflow guards,
   `git diff --check`, full `check-all.sh` and exact-HEAD workflows/readiness/deep
-  audit after push. No `v0.8.4` tag or release was created and `v0.8.3` remains
-  the latest published release. Boundary unchanged: no live privileged/Polkit
+  audit after push. At that checkpoint, no `v0.8.4` tag or release had been created and `v0.8.3` was the latest published release at that checkpoint. Boundary unchanged: no live privileged/Polkit
   action, package install, service change, desktop/tray click, external
   submission, store upload or malware sample.
 - Post-push `Nix` run `52178814511` on `7faed81f` failed its fixed-output hash
@@ -308,8 +353,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   2.7.1 reports `No issues found`; `check-build-wiring.py`, `check-advisory-
   policy.py`, `test_zbus_backport.py`, packaging consistency and full
   static/push/deep audit rerun on the final commit; all 12 exact-SHA workflows
-  green. `v0.8.3` remains the latest published release and no `v0.8.4` tag or
-  release was created.
+  green. At that checkpoint `v0.8.3` was the latest published release and no `v0.8.4` tag or release had been created.
 
 ### Update 2026-12-27 (accessibility statement verification, repo/site links and fail-closed guard — no tag created)
 
@@ -330,8 +374,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   unlinked from README, docs README, CONTRIBUTING, website README or the
   website development guide; `scripts/tests/test_website_a11y.py` now has 12
   negative tests. No app, catalog, packaging, screenshot, tool or pin changed.
-- No `v0.8.4` tag, release or store upload exists and `v0.8.3` remains the
-  latest published release.
+- At that checkpoint, no `v0.8.4` tag, release or store upload existed and `v0.8.3` was the latest published release at that checkpoint.
 
 ### Update 2026-12-27 (ClamUI PR #688 merged as 20cba0c9, PR #684 head advance, tracker refresh — no tag created)
 
@@ -366,8 +409,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   release-blog and `git diff --check` pass. Full `check-all.sh`, push, post-push
   workflows, `release-readiness.py --check-ci` and `deep-audit.sh --no-report`
   rerun on this refresh commit.
-- No `v0.8.4` tag, release or store upload exists and `v0.8.3` remains the
-  latest published release.
+- At that checkpoint, no `v0.8.4` tag, release or store upload existed and `v0.8.3` was the latest published release at that checkpoint.
 
 ### Update 2026-12-27 (pre-release ClamUI PR #688 More sidebar grouping and documentation button, tracker refresh — no tag created)
 
@@ -400,8 +442,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   release-blog and `git diff --check` pass. Full `check-all.sh`, push, post-push
   workflows, `release-readiness.py --check-ci` and `deep-audit.sh --no-report`
   rerun on this refresh commit.
-- No `v0.8.4` tag, release or store upload exists and `v0.8.3` remains the
-  latest published release.
+- At that checkpoint, no `v0.8.4` tag, release or store upload existed and `v0.8.3` was the latest published release at that checkpoint.
 
 ### Update 2026-12-27 (pre-release ClamUI PR #686 Turkish catalog and merged PR #687 accessibility statement, tracker refresh — no tag created)
 
@@ -457,8 +498,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   Full `check-all.sh`, push, post-push workflows,
   `release-readiness.py --check-ci` and `deep-audit.sh --no-report` rerun on
   this refresh commit.
-- No `v0.8.4` tag, release or store upload exists and `v0.8.3` remains the
-  latest published release.
+- At that checkpoint, no `v0.8.4` tag, release or store upload existed and `v0.8.3` was the latest published release at that checkpoint.
 
 ### Update 2026-12-27 (pre-release ClamUI PR #683 merge, PR #684 and issue #685 Turkish catalog review, tracker refresh — no tag created)
 
@@ -516,8 +556,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   Full `check-all.sh`, push, post-push workflows,
   `release-readiness.py --check-ci` and `deep-audit.sh --no-report` rerun on
   this refresh commit.
-- No `v0.8.4` tag, release or store upload exists and `v0.8.3` remains the
-  latest published release. Boundary unchanged: no live privileged/Polkit
+- At that checkpoint, no `v0.8.4` tag, release or store upload existed and `v0.8.3` was the latest published release at that checkpoint. Boundary unchanged: no live privileged/Polkit
   action, real package install, service change, desktop pointer/tray click,
   external submission, store upload or real malware sample was run.
 
@@ -557,8 +596,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   Full `check-all.sh`, push, post-push workflows,
   `release-readiness.py --check-ci` and `deep-audit.sh --no-report` rerun on
   this refresh commit.
-- No `v0.8.4` tag, release or store upload exists and `v0.8.3` remains the
-  latest published release. Boundary unchanged: no live privileged/Polkit
+- At that checkpoint, no `v0.8.4` tag, release or store upload existed and `v0.8.3` was the latest published release at that checkpoint. Boundary unchanged: no live privileged/Polkit
   action, real package install, service change, desktop pointer/tray click,
   external submission, store upload or real malware sample was run.
 
@@ -594,8 +632,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `appstreamcli validate --no-net` and `git diff --check` passed. Full
   `check-all.sh`, `audit-consistency.sh`, push, post-push workflows,
   `release-readiness.py --check-ci` and deep audit run on this follow-up commit;
-  no `v0.8.4` tag, release or store upload exists and `v0.8.3` remains the
-  latest published release.
+  at that checkpoint, no `v0.8.4` tag, release or store upload existed and `v0.8.3` was the latest published release at that checkpoint.
 - Boundary unchanged: no live privileged/Polkit action, real package install,
   service change, desktop pointer/tray click, external submission, store upload
   or real malware sample was run.
@@ -605,9 +642,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
 - Prepared **0.8.4** on top of the immutable signed `v0.8.3` release (`v0.8.3`
   tag object `a3a313206f93c5d6dfd3616954c28473a91d8f5a` peeled to commit
   `3eba17ab98df95d568d04d497a39afdf28e9c62a`) without creating a tag, publishing
-  a release, uploading to a store, or modifying `v0.8.3`; `v0.8.3` remains the
-  latest published release until the maintainer says the word and signs
-  `v0.8.4`.
+  a release, uploading to a store, or modifying `v0.8.3`; `v0.8.3` was the latest published release at that checkpoint; publication followed after the maintainer gave the word and signed `v0.8.4`.
 - The owner chose Flathub and approved the app ID rename to
   `io.github.linux_defender.linux-defender` because the retired
   `io.github.linuxdefender.linuxdefender` ID does not map to this GitHub
@@ -678,7 +713,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `{HEX}test.test.eicar.1040.UNOFFICIAL`). Full `check-all.sh`,
   `audit-consistency.sh`, push, post-push workflows,
   `release-readiness.py --check-ci` and deep audit are recorded after the
-  release-prep commit; no `v0.8.4` tag or release exists yet.
+  release-prep commit; at that checkpoint, no `v0.8.4` tag or release existed yet.
 - Boundary unchanged: no live privileged/Polkit action, real package install,
   service change, desktop pointer/tray click, external submission, store upload
   or real malware sample was run.
@@ -753,7 +788,7 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   malware samples in an isolated VM, native ARM hardware, interactive Polkit
   prompt cancel/approve, portal dialogs and panel-tray pointer clicks, and
   native-speaker translation review. `v0.8.1` remains immutable at
-  `4a78a388...`; `v0.8.3` remains the latest published release.
+  `4a78a388...`; `v0.8.3` was the latest published release at that checkpoint.
 - Local proof: `cargo fmt --check`, scheduler lib tests 10/10,
   `python3 scripts/tests/test_fleet2_fixes.py` 5/5,
   `python3 scripts/check-support-parity.py`, generated-AppRun shell probe,

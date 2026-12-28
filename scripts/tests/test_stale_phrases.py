@@ -45,6 +45,18 @@ class StalePhraseTests(TestCase):
             self.assertEqual(code, 1)
             self.assertIn("exists only in the Flatpak build", err)
 
+    def test_a_wrapped_stale_claim_fails(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ld-stale-") as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / "docs/page.md").write_text(
+                "The integration manager exists only in the\nFlatpak build.\n",
+                encoding="utf-8",
+            )
+            code, err = self.run_checker(root, ["docs/page.md"])
+            self.assertEqual(code, 1)
+            self.assertIn("exists only in the Flatpak build", err)
+
     def test_each_new_claim_is_in_the_denylist(self) -> None:
         for phrase in (
             "never rebased",
@@ -93,6 +105,25 @@ class StalePhraseTests(TestCase):
             "current ClamUI pin is `b0844db8`",
             "pinned at `b0844db8`",
             "2,136/2,136-message catalog",
+            "`v0.8.4` remains untagged",
+            "v0.8.4 remains untagged",
+            "No `v0.8.4` tag or release was created",
+            "no `v0.8.4` tag or release was created",
+            "No `v0.8.4` tag/release was created",
+            "no `v0.8.4` tag/release was created",
+            "No `v0.8.4` tag or release exists",
+            "no `v0.8.4` tag or release exists",
+            "No `v0.8.4` tag, release or store upload exists",
+            "no `v0.8.4` tag, release or store upload exists",
+            "`v0.8.3` remains the latest published release",
+            "v0.8.3 remains the latest published release",
+            "`v0.8.3` remains latest",
+            "v0.8.3 remains latest",
+            "(`v0.8.3` includes both classic Snaps)",
+            "The previous published release is `v0.8.3`.",
+            "while their source commit and checksum",
+            "no tag or release created",
+            "No tag or release created",
         ):
             self.assertIn(phrase, checker.STALE)
 

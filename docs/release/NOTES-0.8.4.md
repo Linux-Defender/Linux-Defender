@@ -107,10 +107,12 @@ Flatpak has no Flathub listing yet; the app ID is now ready for the
 maintainer-owned Flathub submission described in [STORES.md](STORES.md). Snap
 has no Snap Store publication, and the AUR recipes remain source recipes
 awaiting a maintainer account and submission. The AUR recipes carry the 0.8.4
-package version during preparation while their source commit and checksum
-remain pinned to immutable `v0.8.3` until `scripts/pin-aur-release.py v0.8.4`
-runs after the release exists. Nix continues to build from the flake at the
-repository root rather than a signed release asset. Flatpak bundles and classic
+package version and were re-pinned to the signed `v0.8.4` tag commit
+`fa695824` with archive SHA-256
+`72c454505f6c716e0934eaef0cd0622ecfc7c4a74f452540e465a6a6b4346c7e` by
+`scripts/pin-aur-release.py v0.8.4` (commit `5615b26c`) after the release
+existed; they remain unsubmitted to the AUR. Nix continues to build from the
+flake at the repository root rather than a signed release asset. Flatpak bundles and classic
 Snap packages are built and verified by CI and checksummed but not GPG-signed by
 the release key.
 
@@ -127,9 +129,9 @@ without the helper, and nothing installs or starts when the app opens or exits.
 
 ## Release boundary
 
-Preparing the 0.8.4 release commit does not create or move a tag, publish a
-release, or modify `v0.8.3`; publication proceeds only through the reviewed
-signed-tag workflow, draft verification and GitHub release publication. Live Polkit prompts,
+The 0.8.4 release was published from the reviewed signed tag through the
+signed-tag workflow, draft verification and GitHub release publication without
+moving or modifying `v0.8.3`. Live Polkit prompts,
 package installation, host service changes, desktop/tray pointer clicks,
 external submissions and real malware samples remain manual boundaries
 documented in [RELEASING.md](../../RELEASING.md#live-verification-boundaries).

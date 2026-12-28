@@ -1,3 +1,54 @@
+## 2026-12-28 Candidate 0.8.5 maintenance audit: release-state reconciliation, wrapped-stale guard and ledger ordering
+
+Audited the post-0.8.4 tree at `315900b7` as the candidate 0.8.5 maintenance line. The latest published release remains `v0.8.4` (tag object `7d42fb34d569e2c89d9cbbfcdc31a4e24d13acab`, peeled commit `fa6958240f76f908df7d429169a3bbd41659d311`, 20 assets published `2026-12-28T11:19:34Z`, AUR re-pin `5615b26c`); no `v0.8.5` tag or release exists.
+
+Reconciled stale release-state wording across active documentation. `CHANGELOG.md` published-history tails, `RELEASING.md` notes pointer, `docs/release/NOTES-0.8.4.md` AUR pin and publication wording, `docs/release/STORES.md` Snap proof example, `docs/release/READINESS.md` dated pre-release snapshots, `docs/clamui-fork/{STATUS,PARITY-MATRIX}.md` dated checkpoints, and `website/src/content/docs/docs/contributing/development.md` now consistently distinguish published `v0.8.4` from prior `v0.8.3` without present-tense "untagged/remains latest" contradictions. Added an explicit historical-snapshot note to `READINESS.md` and recorded the post-release commits `77226b84` (PR #693 review, pull tracker count 1 / digest `8bd6fb96...`), `883cd1f6` (issue #76 closure) and `315900b7` (plural-header guard) in `READINESS.md`, `STATUS.md` and `CHANGELOG.md` `[Unreleased]`.
+
+Restored ledger ordering: moved the `2026-12-28 ClamUI PR #693 review and pull tracker refresh` section from EOF to the newest-first top of `docs/ledger/HISTORY.md`, removed the blank line that detached the last two closed rows from the `docs/ledger/REQUESTS.md` table, and extended the `parity-lock.json` PR #693 note with the `scripts/check-po-plurals.ts` guard and test coverage. No user-facing application, catalog, packaging, version or release-asset change was made.
+
+Hardened the stale-phrase guard: `scripts/check-stale-phrases.py` now normalizes whitespace before matching so wrapped stale claims are caught, and adds 19 denylist entries for stale release-state wording (published `v0.8.4`, prior `v0.8.3` latest claims, AUR pre-pin wording, Snap proof, previous-release wording). `scripts/tests/test_stale_phrases.py` adds a wrapped-match regression and every new denylist claim. Target proof on the audit tree: `check-stale-phrases.py` OK (175 claims absent from 239 files), 5/5 stale-phrase tests, repository consistency OK, website version OK, doc indexes/ownership/links OK, release copy/blog OK, parity matrix OK, packaging consistency OK across seven formats, dependencies inventory OK, `check-upstream-freshness.py` zero drift/errors, `check-signatures.py` current/detecting, and `git diff --check` clean. Full clean-tree `update-all.sh --check`, `check-all.sh`, `audit-consistency.sh`, `release-readiness.py --check-ci` and `deep-audit.sh` are rerun on the final committed tree.
+
+Boundary unchanged: no live privileged/Polkit action, real package install, service change, desktop pointer/tray click, external submission, store upload or real malware sample was run; aarch64 packages were inspected rather than executed on this x86_64 host.
+
+## 2026-12-28 ClamUI PR #693 review and pull tracker refresh
+
+The scheduled Upstream Freshness run `52313906867` failed on issue #76 with
+exactly one reviewed surface drifted: `clamui-pulls` had moved from 0 to 1 open
+item while the ClamUI repository head remained at
+`72dd8ab4b4f68f037a21f6bedb8dc9f1c5018a12`, the 33 open issues, release, sites,
+skills and ClamAV release were unchanged, and there were zero fetch errors.
+The single open item is upstream [PR
+#693](https://github.com/linx-systems/clamui/pull/693)
+(`chore(l10n): update translations`, head `4561c51f`, base `72dd8ab4`).
+
+The complete PR diff was read: it changes only `po/tr.po` (6 additions, 7
+deletions), resetting `PO-Revision-Date`, `Last-Translator` and `Language-Team`
+to Weblate placeholders, changing `Plural-Forms` from `(n > 1)` to `n != 1`,
+dropping `X-Generator`, and rewrapping one `msgid`; it adds no translated
+message (zero `msgstr` changes; all 87 Turkish plural entries already have
+identical forms) and its DCO sign-off check is failing. **Reviewed and not
+imported:** the change is Weblate metadata churn, not a translation fix.
+Importing it would drop the `umitsolmz` attribution and make count 0 select the
+plural form instead of the singular, contradicting the documented Turkish
+`n > 1` rule. Linux Defender keeps the complete 2,140/2,140-message reviewed
+Turkish catalog (`po/tr.po`) with valid metadata and attribution. To prevent
+this drift from ever returning, `scripts/check-po-plurals.ts` now validates
+every catalog's `Plural-Forms` header against its documented per-locale rule
+(including `tr: n > 1`, `fr`/`pt_BR: n > 1`, the `n != 1` languages and the
+single-form `ja`/`vi`/`zh_CN` catalogs); `scripts/tests/check-translations.test.ts`
+adds unit coverage including the PR #693 Turkish header regression plus an
+end-to-end `check-translations.sh` rejection test. The rule is documented in
+the translating guide, its MDX mirror, the translations README and the scripts
+index.
+`parity-lock.json` now records `clamui-pulls` count 1, digest
+`8bd6fb9673663a65d5a54337b0c50b5a9779822498ae229b8a04063712f04852`, reviewed
+2026-12-28; the parity matrix was updated with the review. No app, catalog,
+packaging, website, screenshot or pin other than the tracker fingerprint
+changed. `python3 scripts/check-upstream-freshness.py` reports zero drift and
+zero fetch errors. The manual Upstream Freshness run `52339740807` on commit
+`77226b84` completed successfully and automatically closed issue #76 as
+completed at `2026-12-28T16:44:14Z` with the clean-run comment.
+
 ## 2026-12-28 Publish 0.8.4, verify 20 assets, re-pin AUR and deploy website
 
 The signed tag `v0.8.4` was created by successful `sign-release-tag.yml` run
@@ -4931,42 +4982,3 @@ mirror, UI inventory, status, readiness, ledger and changelog. `v0.8.1` remains
 latest; no tag. Boundary unchanged: no live privileged/Polkit action, package
 install, service change, desktop/tray click, external submission, store upload
 or malware sample was run.
-
-## 2026-12-28 ClamUI PR #693 review and pull tracker refresh
-
-The scheduled Upstream Freshness run `52313906867` failed on issue #76 with
-exactly one reviewed surface drifted: `clamui-pulls` had moved from 0 to 1 open
-item while the ClamUI repository head remained at
-`72dd8ab4b4f68f037a21f6bedb8dc9f1c5018a12`, the 33 open issues, release, sites,
-skills and ClamAV release were unchanged, and there were zero fetch errors.
-The single open item is upstream [PR
-#693](https://github.com/linx-systems/clamui/pull/693)
-(`chore(l10n): update translations`, head `4561c51f`, base `72dd8ab4`).
-
-The complete PR diff was read: it changes only `po/tr.po` (6 additions, 7
-deletions), resetting `PO-Revision-Date`, `Last-Translator` and `Language-Team`
-to Weblate placeholders, changing `Plural-Forms` from `(n > 1)` to `n != 1`,
-dropping `X-Generator`, and rewrapping one `msgid`; it adds no translated
-message (zero `msgstr` changes; all 87 Turkish plural entries already have
-identical forms) and its DCO sign-off check is failing. **Reviewed and not
-imported:** the change is Weblate metadata churn, not a translation fix.
-Importing it would drop the `umitsolmz` attribution and make count 0 select the
-plural form instead of the singular, contradicting the documented Turkish
-`n > 1` rule. Linux Defender keeps the complete 2,140/2,140-message reviewed
-Turkish catalog (`po/tr.po`) with valid metadata and attribution. To prevent
-this drift from ever returning, `scripts/check-po-plurals.ts` now validates
-every catalog's `Plural-Forms` header against its documented per-locale rule
-(including `tr: n > 1`, `fr`/`pt_BR: n > 1`, the `n != 1` languages and the
-single-form `ja`/`vi`/`zh_CN` catalogs); `scripts/tests/check-translations.test.ts`
-adds unit coverage including the PR #693 Turkish header regression plus an
-end-to-end `check-translations.sh` rejection test. The rule is documented in
-the translating guide, its MDX mirror, the translations README and the scripts
-index.
-`parity-lock.json` now records `clamui-pulls` count 1, digest
-`8bd6fb9673663a65d5a54337b0c50b5a9779822498ae229b8a04063712f04852`, reviewed
-2026-12-28; the parity matrix was updated with the review. No app, catalog,
-packaging, website, screenshot or pin other than the tracker fingerprint
-changed. `python3 scripts/check-upstream-freshness.py` reports zero drift and
-zero fetch errors. The manual Upstream Freshness run `52339740807` on commit
-`77226b84` completed successfully and automatically closed issue #76 as
-completed at `2026-12-28T16:44:14Z` with the clean-run comment.

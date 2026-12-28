@@ -275,6 +275,63 @@ STALE = {
     "2,136/2,136-message catalog": (
         "the current fork catalog is 2,140/2,140; 2,136 was the Turkish port baseline"
     ),
+    "`v0.8.4` remains untagged": (
+        "v0.8.4 is published; use released wording and point to the live release"
+    ),
+    "v0.8.4 remains untagged": (
+        "v0.8.4 is published; use released wording and point to the live release"
+    ),
+    "No `v0.8.4` tag or release was created": (
+        "v0.8.4 is published; historical checkpoints must use past-tense pre-release wording"
+    ),
+    "no `v0.8.4` tag or release was created": (
+        "v0.8.4 is published; historical checkpoints must use past-tense pre-release wording"
+    ),
+    "No `v0.8.4` tag/release was created": (
+        "v0.8.4 is published; historical checkpoints must use past-tense pre-release wording"
+    ),
+    "no `v0.8.4` tag/release was created": (
+        "v0.8.4 is published; historical checkpoints must use past-tense pre-release wording"
+    ),
+    "No `v0.8.4` tag or release exists": (
+        "v0.8.4 is published; historical checkpoints must use past-tense pre-release wording"
+    ),
+    "no `v0.8.4` tag or release exists": (
+        "v0.8.4 is published; historical checkpoints must use past-tense pre-release wording"
+    ),
+    "No `v0.8.4` tag, release or store upload exists": (
+        "v0.8.4 is published; historical checkpoints must use past-tense pre-release wording"
+    ),
+    "no `v0.8.4` tag, release or store upload exists": (
+        "v0.8.4 is published; historical checkpoints must use past-tense pre-release wording"
+    ),
+    "`v0.8.3` remains the latest published release": (
+        "v0.8.4 is the latest published release; use past-tense checkpoint wording"
+    ),
+    "`v0.8.3` remains latest": (
+        "v0.8.4 is the latest published release; use past-tense checkpoint wording"
+    ),
+    "v0.8.3 remains latest": (
+        "v0.8.4 is the latest published release; use past-tense checkpoint wording"
+    ),
+    "v0.8.3 remains the latest published release": (
+        "v0.8.4 is the latest published release; use past-tense checkpoint wording"
+    ),
+    "(`v0.8.3` includes both classic Snaps)": (
+        "v0.8.4 includes both classic Snaps in the published release proof"
+    ),
+    "The previous published release is `v0.8.3`.": (
+        "v0.8.4 is the latest published release; describe history without calling v0.8.3 previous"
+    ),
+    "while their source commit and checksum": (
+        "AUR recipes are re-pinned to v0.8.4 after publication; use current pin facts"
+    ),
+    "no tag or release created": (
+        "v0.8.4 is published; historical checkpoints must use past-tense pre-release wording"
+    ),
+    "No tag or release created": (
+        "v0.8.4 is published; historical checkpoints must use past-tense pre-release wording"
+    ),
 }
 
 
@@ -284,10 +341,13 @@ def main() -> int:
              if (p.endswith((".md", ".mdx")) or p.endswith("metainfo.xml"))
              and not any(part in SKIP_PARTS for part in Path(p).parts)]
     hits: list[str] = []
+    def normalize(value: str) -> str:
+        return " ".join(value.split())
+
     for path in files:
-        text = path.read_text(encoding="utf-8", errors="replace")
+        text = normalize(path.read_text(encoding="utf-8", errors="replace"))
         for phrase, reason in STALE.items():
-            if phrase in text:
+            if normalize(phrase) in text:
                 hits.append(f"{path.relative_to(ROOT)}: {phrase!r} ({reason})")
     # The ledger records the history of these fixes, not the stale wording
     # itself; it is excluded explicitly so the record can describe the change.

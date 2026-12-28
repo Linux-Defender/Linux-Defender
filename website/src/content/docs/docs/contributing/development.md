@@ -6,7 +6,7 @@ description: Build and validate the Linux Defender Rust core, Tauri desktop, pac
 ## Prerequisites
 
 Python 3 is required for the built-site link checker, catalog tools, and Flatpak source generation. Linux Defender 0.8.4 is the latest published release, built on the reviewed ClamUI Rust/Tauri/React source baseline.
-The previous published release is `v0.8.3`. It has a headless Rust core (`crates/linux-defender-core`) and a Tauri 2 desktop (`desktop/src-tauri`) with a React/TypeScript frontend (`desktop/`). The desktop needs the Linux WebKitGTK **4.1** API and GTK 3 development libraries. Python is not an application build or runtime dependency. The `Release` workflow builds the attached DEB, RPM, AppImage, Flatpak, and classic Snap artifacts, and the AUR recipes remain a separate source path.
+It follows the previous published release `v0.8.3`. It has a headless Rust core (`crates/linux-defender-core`) and a Tauri 2 desktop (`desktop/src-tauri`) with a React/TypeScript frontend (`desktop/`). The desktop needs the Linux WebKitGTK **4.1** API and GTK 3 development libraries. Python is not an application build or runtime dependency. The `Release` workflow builds the attached DEB, RPM, AppImage, Flatpak, and classic Snap artifacts, and the AUR recipes remain a separate source path.
 
 ### Debian or Ubuntu
 

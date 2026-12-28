@@ -1008,8 +1008,8 @@ percentage while using cumulative counts. The custom
 transform keyframe (static under reduced motion), exposed as `role="progressbar"` with
 `aria-valuenow`. Guarded by Rust depth/parity/shard tests, Bun monotonic-progress tests,
 Playwright flow updates and `check-scan-layout.py` mutation tests; scanning guide and MDX
-mirror synced. No ClamUI source changed; `v0.8.2` remains the latest published release and
-this fix awaits the next patch release.
+mirror synced. No ClamUI source changed; `v0.8.2` was the latest published release at that
+checkpoint and this fix awaited the next patch release.
 
 ## Scan progress truthfulness and automatic hash throughput (2026-12-25, `99984e98`)
 
@@ -1314,8 +1314,8 @@ reviewed upstream catalog). `clamui-pulls` was refreshed to count 3, digest
 `395cfe28a5d0ffb1370bad65d9e545bc085e2a739a0dcc44272e19562042f69c`
 (reviewed 2026-12-27). ClamUI is pinned at
 `7d64cfb31515e05b046d8af8b2f4bc4e0e7a0f7a` (reviewed 2026-12-27);
-`check-upstream-freshness.py` reports zero drift and zero errors. No `v0.8.4`
-tag or release exists (`v0.8.3` remains latest published); boundary unchanged
+`check-upstream-freshness.py` reports zero drift and zero errors. At that checkpoint, no `v0.8.4`
+tag or release existed (`v0.8.3` was latest published); boundary unchanged
 (no live privileged/Polkit action, package install, service change,
 desktop/tray click, external submission, store upload or malware sample).
 
@@ -1341,9 +1341,9 @@ ClamUI is pinned at `72dd8ab4b4f68f037a21f6bedb8dc9f1c5018a12` (reviewed
 `4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945`
 (reviewed 2026-12-28; superseded below by count 1 / digest `8bd6fb96...`
 after PR #693). No app, catalog, packaging, screenshot or action pin
-changed; `check-upstream-freshness.py` reports zero drift and zero errors; no
-`v0.8.4` tag or release exists (`v0.8.3` remains latest published); boundary
-unchanged.
+changed; `check-upstream-freshness.py` reports zero drift and zero errors; at that
+checkpoint, no `v0.8.4` tag or release existed (`v0.8.3` was latest published);
+boundary unchanged.
 
 ## ClamUI PR #693 reviewed and pull tracker refreshed (2026-12-28)
 
