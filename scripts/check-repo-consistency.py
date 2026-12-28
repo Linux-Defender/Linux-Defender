@@ -281,6 +281,23 @@ def main() -> int:
     if claimed_scheduled and int(claimed_scheduled) != scheduled:
         failures.append(f"AGENTS.md claims {claimed_scheduled} scheduled workflows; found {scheduled}")
 
+    refresh = read(".github/workflows/dependabot-refresh.yml")
+    for branch in ("dependabot/cargo/**", "dependabot/bun/**", "dependabot/npm_and_yarn/**"):
+        if f"      - '{branch}'\n" not in refresh:
+            failures.append(f"dependabot-refresh.yml lost the Dependabot push trigger {branch}")
+    if not re.search(r"^concurrency:\n(?:  #[^\n]*\n)*  group: dependabot-refresh\s*$", refresh, re.M):
+        failures.append(
+            "dependabot-refresh.yml concurrency group must serialize push and manual runs "
+            "so they cannot race publishing to the same branch"
+        )
+    if "sender.login == 'dependabot[bot]'" not in refresh:
+        failures.append("dependabot-refresh.yml push trigger lost the Dependabot sender guard")
+    if "eligible=false" not in refresh or "if: needs.generate.outputs.eligible == 'true'" not in refresh:
+        failures.append("dependabot-refresh.yml lost the skipped-update eligibility gate")
+    for expected in ("refs/heads/main", '.base.ref == "main"'):
+        if expected not in refresh:
+            failures.append(f"dependabot-refresh.yml no longer targets main: {expected}")
+
     # A workflow must not reason about a trigger it no longer declares. This is
     # how `dependabot-refresh.yml` kept a dead `EVENT_NAME == pull_request_target`
     # branch and an always-empty `github.event.pull_request.head.sha` after its
@@ -562,7 +579,7 @@ def main() -> int:
             for required in (
                 "Release status: prepared for signing and publication",
                 "not yet tagged or published",
-                "`7d64cfb3`",
+                "`72dd8ab4`",
                 "2,140/2,140-message catalog",
             ):
                 if required not in blog:
@@ -578,8 +595,8 @@ def main() -> int:
                 if "2,140" not in read(rel):
                     failures.append(f"{rel} lost the current 2,140-message catalog count")
             lock = read("parity-lock.json")
-            if '"commit": "7d64cfb31515e05b046d8af8b2f4bc4e0e7a0f7a"' not in lock:
-                failures.append("parity-lock.json lost the reviewed ClamUI commit 7d64cfb3")
+            if '"commit": "72dd8ab4b4f68f037a21f6bedb8dc9f1c5018a12"' not in lock:
+                failures.append("parity-lock.json lost the reviewed ClamUI commit 72dd8ab4")
         troubleshooting = read("website/src/content/docs/docs/troubleshooting.md")
         if "Open database settings" not in troubleshooting or "without exposing API keys" not in troubleshooting:
             failures.append("troubleshooting.md lost the failed custom-source jump guidance")

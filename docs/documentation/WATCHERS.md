@@ -97,10 +97,13 @@ step below. The updater is configured for noise control rather than speed:
   the PR, and the branch is deleted so a merged update cannot leave a duplicate
   branch behind.
 - `dependabot-refresh.yml` republishes the generated Flatpak/Dependabot sources and
-  re-dispatches verification. Its automatic trigger is off because GitHub ended
-  every bot-branch `pull_request_target` run in `startup_failure` with zero jobs
-  (the same workflow succeeds when dispatched), so run it explicitly before
-  merging:
+  re-dispatches verification. It runs automatically on Dependabot branch pushes
+  (`dependabot/cargo/**`, `dependabot/bun/**`, `dependabot/npm_and_yarn/**`) after
+  GitHub began blocking `pull_request_target` on public repositories, with
+  Dependabot sender/head/eligible-file guards, a dependency-data-only snapshot
+  and trusted scripts from `main`; one serialized concurrency group prevents a
+  branch push and a manual run from racing. A maintainer can still run it from
+  `main` before merging:
 
       gh workflow run dependabot-refresh.yml -f pr_number=<n>
 

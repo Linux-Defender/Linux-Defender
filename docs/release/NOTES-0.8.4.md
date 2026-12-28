@@ -61,9 +61,9 @@ re-reading `CHANGELOG.md`; readiness proof stays in [READINESS.md](READINESS.md)
   `qemu-aarch64-static` execution of aarch64 AppImage/DEB/Snap binaries. The
   post-publish ClamUI review advanced the pin through `b0844db8` and successive
   tracker refreshes to the final reviewed
-  `7d64cfb31515e05b046d8af8b2f4bc4e0e7a0f7a` (`v0.6.2`, 33 open issues, 3 open
-  PRs #692/#689/#682) with zero freshness drift. PR #683's notification/audit
-  label corrections were ported; PR #684 and PR #692 were untranslated Weblate
+  `72dd8ab4b4f68f037a21f6bedb8dc9f1c5018a12` (`v0.6.2`, 33 open issues, 0 open
+  PRs) with zero freshness drift. PR #683's notification/audit label
+  corrections were ported; PR #684 and PR #692 were untranslated Weblate
   Turkish skeletons (0/1,537) and were not imported; issue #685's Turkish
   attachment was reviewed; merged PR #686 (`5ca99d9a`) supplied the Turkish
   catalog, completed here as a reviewed 2,140/2,140-message catalog (2,136 at
@@ -84,12 +84,18 @@ re-reading `CHANGELOG.md`; readiness proof stays in [READINESS.md](READINESS.md)
   Playwright 1.66.1 with tracked `desktop/a11y/bun.lock`; #690 zbus advisory
   ignore superseded by the patched vendored zbus 5.19.0/zbus 6.9.0 policy; and
   #691 action pins `taiki-e/install-action` v2.91.5 and
-  `softprops/action-gh-release` v3.1.0. Open PR #689's dependency update was
-  ported ahead of merge as libc 0.2.192 and the resolved newer patch zip 9.10.1
-  with lockfiles, Flatpak cargo sources and `dependencies.txt` regenerated;
-  #682 retains the deliberate explicit-dispatch workflow. The pin is
-  `7d64cfb3`, changelog `395cfe28...`, with 3 open PRs (`63fc056e...`) and 33
-  open issues (`36fc827a...`), zero freshness drift.
+  `softprops/action-gh-release` v3.1.0. PR #689's dependency update merged as
+  `72dd8ab4` after advancing through `8f593800`; it was ported ahead of merge as
+  libc 0.2.192 and the resolved newer patch zip 9.10.1 with lockfiles, Flatpak
+  cargo sources and `dependencies.txt` matching the merged commit.
+  Merged PR #682 (`ff71a83a`) moved the Dependabot refresh to guarded branch
+  pushes; it was ported and hardened in `.github/workflows/dependabot-refresh.yml`
+  for `main` (branch push triggers plus manual fallback, Dependabot sender/head/
+  eligible-file checks, safe skip for unrelated updates and a publish gate) with
+  one serialized concurrency group fixing the push/manual publish race noted in
+  upstream review. #692 closed unmerged. The pin is `72dd8ab4`, changelog
+  `395cfe28...`, with 0 open PRs (empty-list digest `4f53cda1...`, reviewed
+  2026-12-28) and 33 open issues (`36fc827a...`), zero freshness drift.
 - **Release set:** 0.8.4 keeps the 20-asset release set: four DEB app/helper
   packages, four RPM/`.asc` helper packages, six AppImage/`.sig`/`.zsync`
   files, two Flatpak bundles, two classic Snap packages, the CycloneDX SBOM

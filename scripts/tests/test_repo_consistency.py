@@ -502,6 +502,52 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         finally:
             target.write_text(original, encoding="utf-8")
 
+    def test_dependabot_refresh_concurrency_cannot_race_push_and_manual(self) -> None:
+        target = ROOT / ".github/workflows/dependabot-refresh.yml"
+        original = target.read_text(encoding="utf-8")
+        marker = "  group: dependabot-refresh\n"
+        self.assertIn(marker, original)
+        try:
+            target.write_text(
+                original.replace(
+                    marker,
+                    "  group: dependabot-refresh-${{ github.event_name == 'push' && github.ref_name || inputs.pr_number }}\n",
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("concurrency group must serialize push and manual runs", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_dependabot_push_triggers_cannot_disappear(self) -> None:
+        target = ROOT / ".github/workflows/dependabot-refresh.yml"
+        original = target.read_text(encoding="utf-8")
+        marker = "      - 'dependabot/cargo/**'\n"
+        self.assertIn(marker, original)
+        try:
+            target.write_text(original.replace(marker, "", 1), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("lost the Dependabot push trigger dependabot/cargo/**", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_dependabot_push_sender_guard_cannot_disappear(self) -> None:
+        target = ROOT / ".github/workflows/dependabot-refresh.yml"
+        original = target.read_text(encoding="utf-8")
+        marker = " && github.event.sender.login == 'dependabot[bot]'"
+        self.assertIn(marker, original)
+        try:
+            target.write_text(original.replace(marker, "", 1), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("lost the Dependabot sender guard", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -249,10 +249,28 @@ STALE = {
         "the reviewed Turkish catalog is shipped with 2,140/2,140 messages"
     ),
     "current ClamUI pin is `b0844db8`": (
-        "the reviewed ClamUI pin is 7d64cfb3"
+        "the reviewed ClamUI pin is 72dd8ab4"
     ),
     "pinned at `b0844db8`": (
-        "the reviewed ClamUI pin is 7d64cfb3"
+        "the reviewed ClamUI pin is 72dd8ab4"
+    ),
+    "current ClamUI pin is `7d64cfb3`": (
+        "the reviewed ClamUI pin is 72dd8ab4"
+    ),
+    "pinned at `7d64cfb3`": (
+        "the reviewed ClamUI pin is 72dd8ab4"
+    ),
+    "current ClamUI pin is `ff71a83a`": (
+        "the reviewed ClamUI pin is 72dd8ab4"
+    ),
+    "pinned at `ff71a83a`": (
+        "the reviewed ClamUI pin is 72dd8ab4"
+    ),
+    "PR #682 retains the deliberate explicit-dispatch workflow": (
+        "PR #682 merged as ff71a83a and the push-triggered refresh is ported with one serialized concurrency group"
+    ),
+    "#682 retains the deliberate explicit-dispatch workflow": (
+        "PR #682 merged as ff71a83a and the push-triggered refresh is ported with one serialized concurrency group"
     ),
     "2,136/2,136-message catalog": (
         "the current fork catalog is 2,140/2,140; 2,136 was the Turkish port baseline"

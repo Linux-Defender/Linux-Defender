@@ -6,6 +6,45 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-28, for the next model)
 
+### Update 2026-12-28 (ClamUI PR #682/#689 merged and Dependabot refresh ported; pin `72dd8ab4`)
+
+- The pre-release freshness check saw ClamUI `master` move `7d64cfb3` →
+  `ff71a83ab4abeb437de70cff31af429ba10238d0` (squash merge of PR #682,
+  `ci: run the Dependabot source refresh on Dependabot pushes`) →
+  `72dd8ab4b4f68f037a21f6bedb8dc9f1c5018a12` (squash merge of PR #689, cargo
+  minor/patch dependency bump) and `clamui-pulls` drop 3 → 0; release `v0.6.2`,
+  33 open issues, changelog/site fingerprints and all other
+  repo/release/site/skill pins stayed unchanged.
+- Reviewed and **ported** merged #682 into
+  `.github/workflows/dependabot-refresh.yml`, adapted to `main`: Dependabot
+  branch pushes (`dependabot/cargo|bun|npm_and_yarn/**`) run the guarded refresh
+  with manual `workflow_dispatch` fallback, Dependabot sender/head/eligible-file
+  validation from a dependency snapshot, safe skip for unrelated updates and a
+  publish job gated on eligibility; local `consistency.yml` dispatch is kept.
+  The upstream pre-merge review flagged that push runs used `github.ref_name`
+  while manual runs used `inputs.pr_number`, allowing concurrent publishes to the
+  same branch; the port uses one serialized `dependabot-refresh` concurrency
+  group to remove that race. `scripts/check-repo-consistency.py` and three new
+  mutation tests guard push triggers, the constant group and the Dependabot
+  sender guard; docs (`WATCHERS`, README, session log, release/parity records)
+  now describe the push trigger plus manual fallback.
+- PR #689 advanced through `8f593800` (master merge and locked Flatpak cargo
+  source refresh) and merged as `72dd8ab4`; its libc 0.2.192 / zip 9.10.0
+  update was already ported ahead of merge as libc 0.2.192 and the resolved
+  newer patch zip 9.10.1 with lockfiles, `flathub/cargo-sources.json` and
+  `dependencies.txt`, and those versions match the merged commit. PR #692
+  closed unmerged as an unchanged 0/1,537 Weblate skeleton and was not imported.
+- Refreshed `parity-lock.json` to pin ClamUI at `72dd8ab4` (reviewed 2026-12-28)
+  and `clamui-pulls` to count 0 / digest
+  `4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945` (reviewed
+  2026-12-28), and synced the parity matrix/status, release notes, signing guide
+  and MDX mirror, release blog, changelog and ledgers. No app, UI, catalog,
+  packaging, screenshot or action pin changed; `check-upstream-freshness.py`
+  reports zero drift/errors; no `v0.8.4` tag or release was created and `v0.8.3`
+  remains latest published; boundary unchanged (no live privileged/Polkit
+  action, package install, service change, desktop/tray click, external
+  submission, store upload or malware sample).
+
 ### Update 2026-12-28 (Failed custom-source jump hardening, release-state sync and recovery from review findings)
 
 - Reviewing `dcfc3667`/`3e8385c8` found five actionable gaps in the failed
@@ -32,9 +71,9 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
   docs/MDX mirrors and contributing guides state that `v0.8.4` is prepared and
   not yet tagged or published while `v0.8.3` remains the latest published
   release. Removed superseded `#686 was not imported`/`2,136` current claims and
-  the stale `b0844db8` current ClamUI pin; current pin is `7d64cfb3` and current
-  catalog count is `2,140` (`2,136` at the Turkish port plus four failed-source
-  strings). Previous update's "revised screenshots" wording corrected to
+  the stale `b0844db8` current ClamUI pin; at that pass the pin was `7d64cfb3`
+  (later advanced to `72dd8ab4` above) and current catalog count is `2,140`
+  (`2,136` at the Turkish port plus four failed-source strings). Previous update's "revised screenshots" wording corrected to
   screenshot freshness metadata/verification. Guards reject regressions in the
   redaction order, quoted normalization, visible-row move, focus contract,
   release-doc pin/state consistency and stale release claims.

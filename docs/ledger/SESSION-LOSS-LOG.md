@@ -107,3 +107,13 @@ red `startup_failure` run next to every Dependabot pull request, and it never re
 job. Re-adding it is one `on: pull_request_target:` block once a probe shows it working
 again.
 
+**2026-12-28 update:** upstream ClamUI PR #682 merged as `ff71a83a` and replaced the
+blocked `pull_request_target` trigger with guarded Dependabot branch pushes
+(`dependabot/cargo/**`, `dependabot/bun/**`, `dependabot/npm_and_yarn/**`) plus manual
+`workflow_dispatch` fallback. Linux Defender ported and hardened that workflow for
+`main`: it validates the Dependabot sender, pushed head and eligible Cargo/desktop files
+from a dependency-data snapshot, skips unrelated updates without failing, gates publish
+on eligibility, and uses one serialized `dependabot-refresh` concurrency group so a
+branch push and a manual run cannot race publishing to the same branch. The manual
+`gh workflow run dependabot-refresh.yml -f pr_number=<n>` path remains available.
+

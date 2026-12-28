@@ -1,3 +1,53 @@
+## 2026-12-28 ClamUI PR #682/#689 merged, Dependabot refresh ported and pin `72dd8ab4`
+
+The pre-release freshness check first saw `clamui-pulls` digest drift at count 3,
+then ClamUI `master` moved `7d64cfb3` →
+`ff71a83ab4abeb437de70cff31af429ba10238d0` (squash merge of PR #682,
+`ci: run the Dependabot source refresh on Dependabot pushes`) →
+`72dd8ab4b4f68f037a21f6bedb8dc9f1c5018a12` (squash merge of PR #689, cargo
+minor/patch dependency bump) and the open pull tracker dropped 3 → 0 while
+release `v0.6.2`, the 33 open issues, changelog and site fingerprints and every
+other repo/release/site/skill pin stayed unchanged. Reviewed the PRs: #689
+advanced through `6ae3430a` to `8f593800` by merging master and refreshing
+locked Flatpak cargo sources, then merged as `72dd8ab4`; its libc 0.2.192 /
+zip 9.10.0 update was already ported ahead of merge as libc 0.2.192 and the
+resolved newer patch zip 9.10.1 with lockfiles, `flathub/cargo-sources.json`
+and `dependencies.txt` matching the merged commit. #692 closed unmerged as an
+unchanged 0/1,537-message Weblate skeleton and was not imported.
+
+**Ported and hardened merged PR #682:** `.github/workflows/dependabot-refresh.yml`
+now triggers on Dependabot branch pushes (`dependabot/cargo/**`,
+`dependabot/bun/**`, `dependabot/npm_and_yarn/**`) plus the manual
+`workflow_dispatch` fallback, validates the Dependabot sender, pushed head and
+eligible Cargo/desktop changed files from a dependency-data snapshot, skips
+unrelated updates without failing, gates publish on an `eligible` output, and
+targets this fork's `main` branch while retaining local `consistency.yml`
+dispatch. The upstream pre-merge review flagged that push runs used
+`github.ref_name` while manual runs used `inputs.pr_number`, so both could race
+publishing to the same branch; the port uses one serialized
+`dependabot-refresh` concurrency group with `cancel-in-progress: false` to
+remove that race. Added fail-closed checks in `scripts/check-repo-consistency.py`
+(push triggers, constant group, Dependabot sender, eligibility gate, `main`
+target) with three mutation tests in `scripts/tests/test_repo_consistency.py`;
+updated `scripts/check-stale-phrases.py`, `scripts/check-workflows.py`,
+`docs/documentation/WATCHERS.md`, README, session log, contribution signing
+guide and MDX mirror, release blog, release notes/readiness, changelog, parity
+matrix/status and ledgers.
+
+Refreshed `parity-lock.json` pin to
+`72dd8ab4b4f68f037a21f6bedb8dc9f1c5018a12` (reviewed 2026-12-28) and
+`clamui-pulls` to count 0 / digest
+`4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945` (reviewed
+2026-12-28). No app, UI, catalog, packaging, screenshot or action pin changed.
+Proof: `check-upstream-freshness.py` zero drift/errors; repo-consistency +
+mutations, workflow/pin/action checks, stale-phrase, documentation
+index/link/ownership, root-release-doc, release-copy/blog/version and full
+static checks on the clean commit; post-push workflows,
+`release-readiness.py --check-ci` and deep audit rerun. No `v0.8.4` tag or
+release was created; `v0.8.3` remains latest published; boundary unchanged (no
+live privileged/Polkit action, package install, service change, desktop/tray
+click, external submission, store upload or malware sample).
+
 ## 2026-12-28 Re-verify commits dcfc3667 and 3e8385c8, harden failed-source jump and sync release state
 
 Reviewed `dcfc3667` (failed custom-source settings jump) and `3e8385c8`
@@ -158,17 +208,22 @@ Weblate skeleton and was not imported; #689 proposes libc 0.2.192 and zip
 9.10.0, and the dependency update was ported ahead of merge as libc 0.2.192 and
 the resolved newer patch zip 9.10.1 with minimal `Cargo.lock`/`fuzz/Cargo.lock`
 changes, regenerated `flathub/cargo-sources.json` and refreshed
-`dependencies.txt`; #682's push-triggered Dependabot refresh remains open and
-unmerged, so the explicit tested `workflow_dispatch` workflow stays.
+`dependencies.txt`; #682's push-triggered Dependabot refresh was open at that
+snapshot. **Superseded by the 2026-12-28 review above:** #689 merged as
+`72dd8ab4`, #682 merged as `ff71a83a` and its push-triggered refresh was ported
+and hardened, #692 closed unmerged, and the pin became `72dd8ab4` with zero open
+PRs.
 
-`parity-lock.json` now pins ClamUI at
-`7d64cfb31515e05b046d8af8b2f4bc4e0e7a0f7a`, `clamui-changelog`
+`parity-lock.json` pinned ClamUI at
+`7d64cfb31515e05b046d8af8b2f4bc4e0e7a0f7a` at that snapshot (now
+`72dd8ab4`), `clamui-changelog`
 `395cfe28a5d0ffb1370bad65d9e545bc085e2a739a0dcc44272e19562042f69c`,
 `clamui-issues` count 33 /
 `36fc827adbef6beba0440b633563789aa4a5a2f6330988f4bb5d7e20c727e0bc`,
 and `clamui-pulls` count 3 /
 `63fc056e47921cebfd63c6fbd882dad86fb295e31be239e27e23a217f7ce30d0`
-(all reviewed 2026-12-27); the parity matrix, status, release notes/readiness,
+(all reviewed 2026-12-27; pulls now count 0 /
+`4f53cda1...`); the parity matrix, status, release notes/readiness,
 changelog and ledgers are synced. Verification covers freshness zero drift,
 translation/POT/cross-layer/nothing-lost/review guards, dependency/action/
 workflow guards, full `check-all.sh`, exact-SHA workflows, readiness and deep

@@ -73,8 +73,9 @@ TRIGGERS = {
     "issues", "workflow_run", "check_run", "deployment", "page_build",
 }
 # auto-assign only runs on `opened` (no synchronize events), so stale runs are
-# impossible; dependabot-refresh has a dedicated per-PR group with
-# cancel-in-progress: false so its guarded generation is never interrupted.
+# impossible; dependabot-refresh uses one serialized group with
+# cancel-in-progress: false so its guarded generation is never interrupted and
+# a push cannot race a manual refresh of the same Dependabot branch.
 CONCURRENCY_EXEMPT = {"auto-assign.yml", "dependabot-refresh.yml"}
 EXTERNAL_USE = re.compile(r"uses:\s*[A-Za-z0-9._-]+/[A-Za-z0-9._/-]+@([^\s#]+)")
 PINNED = re.compile(r"^[0-9a-f]{40}$")
