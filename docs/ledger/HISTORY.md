@@ -4955,4 +4955,6 @@ catalog (`po/tr.po`) with valid metadata and the `umitsolmz` attribution.
 2026-12-28; the parity matrix was updated with the review. No app, catalog,
 packaging, website, screenshot or pin other than the tracker fingerprint
 changed. `python3 scripts/check-upstream-freshness.py` reports zero drift and
-zero fetch errors.
+zero fetch errors. The manual Upstream Freshness run `52339740807` on commit
+`77226b84` completed successfully and automatically closed issue #76 as
+completed at `2026-12-28T16:44:14Z` with the clean-run comment.
