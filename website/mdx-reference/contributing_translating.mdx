@@ -72,7 +72,7 @@ Render-time Rust and frontend gettext calls must use static literal message IDs,
 
 ## Plural-form headers
 
-Each catalog's `Plural-Forms` header is runtime data and must match its language. `de`, `en`, `es`, `et`, `hu`, `it`, `nb`, and `sv` use two forms with `n != 1`. `fr`, `pt_BR`, and `tr` use two forms with `n > 1`, so both `0` and `1` select the singular form. `vi` and `zh_CN` have one form and always select form `0`. Preserve the header and every required `msgstr[N]` when translating.
+Each catalog's `Plural-Forms` header is runtime data and must match its language. `de`, `en`, `es`, `et`, `hu`, `it`, `nb`, and `sv` use two forms with `n != 1`. `fr`, `pt_BR`, and `tr` use two forms with `n > 1`, so both `0` and `1` select the singular form. `vi` and `zh_CN` have one form and always select form `0`. Preserve the header and every required `msgstr[N]` when translating; `scripts/check-translations.sh` fails if a catalog's `Plural-Forms` header drifts from this table.
 
 ## About and translator credits
 

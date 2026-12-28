@@ -5,7 +5,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:f
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-import { findPartialPlurals } from "../check-po-plurals";
+import { findPartialPlurals, findPluralHeaderProblems } from "../check-po-plurals";
 
 const root = resolve(import.meta.dir, "../..");
 
@@ -41,6 +41,36 @@ describe("findPartialPlurals", () => {
 
   test("reports a form beyond nplurals", () => {
     expect(findPartialPlurals(plural("", "{n} failid").replace('msgstr[1] "{n} failid"', 'msgstr[2] "{n} failid"'))).toMatchObject([{ msgid: "{n} file", filled: 0, expected: 2, outOfRange: [2] }]);
+  });
+});
+
+describe("findPluralHeaderProblems", () => {
+  function header(line: string): string {
+    return `msgid ""\nmsgstr ""\n"Content-Type: text/plain; charset=UTF-8\\n"\n"${line}\\n"\n`;
+  }
+
+  test("accepts the documented Turkish 0/1 singular rule", () => {
+    expect(findPluralHeaderProblems("po/tr.po", header("Plural-Forms: nplurals=2; plural=(n > 1);"))).toEqual([]);
+  });
+
+  test("accepts equivalent whitespace and parentheses", () => {
+    expect(findPluralHeaderProblems("po/sv.po", header("Plural-Forms: nplurals=2; plural=n != 1;"))).toEqual([]);
+  });
+
+  test("rejects the upstream PR #693 Turkish n != 1 header regression", () => {
+    const problems = findPluralHeaderProblems("po/tr.po", header("Plural-Forms: nplurals=2; plural=n != 1;"));
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain("locale 'tr'");
+    expect(problems[0]).toContain("nplurals=2; plural=n > 1");
+  });
+
+  test("rejects an undocumented locale", () => {
+    const problems = findPluralHeaderProblems("po/xx.po", header("Plural-Forms: nplurals=2; plural=n != 1;"));
+    expect(problems).toEqual(["No documented Plural-Forms rule exists for locale 'xx'; update scripts/check-po-plurals.ts and translating.md together"]);
+  });
+
+  test("rejects a malformed header", () => {
+    expect(findPluralHeaderProblems("po/tr.po", header("Plural-Forms: nplurals=2"))).toHaveLength(1);
   });
 });
 
@@ -190,6 +220,15 @@ describe("check-translations.sh", () => {
     edit(dir, "po/sv.po", (text) => text.replace(/^(msgstr "[^\n]+")$/m, 'msgstr ""'));
     const result = run(dir);
     expect(result.code).toBe(0);
+  });
+
+  test("rejects a catalog whose plural header drifts from its language rule", () => {
+    const dir = copyProject();
+    edit(dir, "po/tr.po", (text) =>
+      text.replace("Plural-Forms: nplurals=2; plural=(n > 1);", "Plural-Forms: nplurals=2; plural=n != 1;"));
+    const result = run(dir);
+    expect(result.code).toBe(1);
+    expect(result.output).toContain("Plural-Forms for locale 'tr'");
   });
 
   test("rejects whitespace inside a shipped language code", () => {

@@ -13,8 +13,8 @@ Status and instructions for the **Linux Defender** gettext catalogs.
   draft `ja` in `po/DRAFT_LINGUAS`: 1,402 of 2,140 messages (65%), tracked but
   never shipped until complete.
 - **Automated status: green.** `update-pot.sh --check`, `check-potfiles.sh`,
-  `check-gettext-sources.py` (7 guard tests), `check-translations.sh`,
-  `msgfmt -c`, and `msgcmp` all pass. Every active
+  `check-gettext-sources.py` (7 guard tests), `check-translations.sh` (including
+  the per-locale `Plural-Forms` header guard), `msgfmt -c`, and `msgcmp` all pass. Every active
   catalog contains all 2,140 source messages, including both plural forms where
   the source has a plural.
 - **Human status: open by design.** The generated

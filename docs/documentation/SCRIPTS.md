@@ -99,7 +99,7 @@ application runtime dependencies.
 - `scripts/tests/test_translation_review.py` — the review report stays current, labels every `po/DRAFT_LINGUAS` locale as a draft that is not reviewed as a gap, and never reports a shipped catalog as partially translated.
 - `scripts/check-built-links.py` — built-site links, anchors, and HTML/CSS structure.
 - `scripts/check-compiled-catalogs.ts` — compiled catalog identity check; `draft:` entries allow untranslated entries but still validate every translated one.
-- `scripts/check-po-plurals.ts` — reads PO source for plural entries that fill only some forms (msgfmt silently drops a half-translated plural).
+- `scripts/check-po-plurals.ts` — reads PO source for plural entries that fill only some forms (msgfmt silently drops a half-translated plural) and validates every catalog's `Plural-Forms` header against its documented language rule.
 - `scripts/check-cross-layer.py` — IPC/CLI/locale/feature contracts from source, plus every `desktop/src/settingsKeys.ts` key against the core settings defaults.
 - `scripts/check-support-parity.py` — declarative cross-service support invariants (VT/urlscan/urlhaus, frontend validators, scheduler, quarantine, capabilities, sanitization).
 - `scripts/check-dead-files.py` — orphaned docs/modules/skills.

@@ -4945,11 +4945,23 @@ The single open item is upstream [PR
 
 The complete PR diff was read: it changes only `po/tr.po` (6 additions, 7
 deletions), resetting `PO-Revision-Date`, `Last-Translator` and `Language-Team`
-to Weblate placeholders, changing `Plural-Forms` to `n != 1`, dropping
-`X-Generator`, and rewrapping one `msgid`; it adds no translated message and
-its DCO sign-off check is failing. **Reviewed and not imported:** Linux
-Defender already ships the complete 2,140/2,140-message reviewed Turkish
-catalog (`po/tr.po`) with valid metadata and the `umitsolmz` attribution.
+to Weblate placeholders, changing `Plural-Forms` from `(n > 1)` to `n != 1`,
+dropping `X-Generator`, and rewrapping one `msgid`; it adds no translated
+message (zero `msgstr` changes; all 87 Turkish plural entries already have
+identical forms) and its DCO sign-off check is failing. **Reviewed and not
+imported:** the change is Weblate metadata churn, not a translation fix.
+Importing it would drop the `umitsolmz` attribution and make count 0 select the
+plural form instead of the singular, contradicting the documented Turkish
+`n > 1` rule. Linux Defender keeps the complete 2,140/2,140-message reviewed
+Turkish catalog (`po/tr.po`) with valid metadata and attribution. To prevent
+this drift from ever returning, `scripts/check-po-plurals.ts` now validates
+every catalog's `Plural-Forms` header against its documented per-locale rule
+(including `tr: n > 1`, `fr`/`pt_BR: n > 1`, the `n != 1` languages and the
+single-form `ja`/`vi`/`zh_CN` catalogs); `scripts/tests/check-translations.test.ts`
+adds unit coverage including the PR #693 Turkish header regression plus an
+end-to-end `check-translations.sh` rejection test. The rule is documented in
+the translating guide, its MDX mirror, the translations README and the scripts
+index.
 `parity-lock.json` now records `clamui-pulls` count 1, digest
 `8bd6fb9673663a65d5a54337b0c50b5a9779822498ae229b8a04063712f04852`, reviewed
 2026-12-28; the parity matrix was updated with the review. No app, catalog,
