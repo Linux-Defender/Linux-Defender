@@ -41,11 +41,34 @@ HELPER_GUIDANCE = (
     "helper executable for explicit host installation. Every other feature works "
     "without the helper, and nothing installs or starts when the app opens or exits."
 )
+UPGRADING_INTRO = (
+    "Signed DEB and RPM helper packages, the AppImage, the Flatpak bundles, and any "
+    "attached classic Snap packages are available from the release. Existing "
+    "settings, scan history, quarantine, and schedules upgrade in place. Linux "
+    "Defender still does not bundle ClamAV or its virus database; install and "
+    "update the host engine separately."
+)
+STORE_STATUS = (
+    "Flatpak has no Flathub listing yet, Snap has no Snap Store publication, and "
+    "the AUR source recipes remain unsubmitted."
+)
+SIGNATURE_GUIDANCE = (
+    "The Flatpak bundles and any attached classic Snap packages are checksummed "
+    "but not GPG-signed by the release key; the detached signatures cover the "
+    "AppImage assets and the RPM helper packages, and DEB packages carry their "
+    "package signatures."
+)
 BOUNDARY_SENTENCE = (
     "Release automation does not run live privileged/Polkit actions, install "
     "packages, change host services, click desktop pointer/tray UI, submit "
     "externally, upload to stores, or run real malware samples; those remain "
     "documented manual verification steps."
+)
+ISSUE_GUIDANCE = (
+    "If you find a problem, open an issue with the version, distribution, and the "
+    "relevant log lines. Security reports belong in the private advisory flow "
+    "described in [SECURITY.md]("
+    "https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md)."
 )
 TEMPLATE_MARKERS = (
     'title: "Linux Defender X.Y.Z released"',
@@ -61,8 +84,12 @@ TEMPLATE_MARKERS = (
     "SHA256SUMS",
     FINGERPRINT,
     SECURITY_LINK,
+    UPGRADING_INTRO,
+    STORE_STATUS,
     HELPER_GUIDANCE,
+    SIGNATURE_GUIDANCE,
     BOUNDARY_SENTENCE,
+    ISSUE_GUIDANCE,
 )
 
 
@@ -314,6 +341,14 @@ def post_problems(root: Path, post: dict) -> list[str]:
             len(body),
         )
         upgrade = collapse(body[upgrade_start:next_heading])
+        if UPGRADING_INTRO not in upgrade:
+            problems.append(
+                f"{slug} Upgrading must include the shared package and upgrade guidance"
+            )
+        if STORE_STATUS not in upgrade:
+            problems.append(
+                f"{slug} Upgrading must include the shared store-availability status"
+            )
         if HELPER_GUIDANCE not in upgrade:
             problems.append(
                 f"{slug} Upgrading must include the format and privileged-helper guidance"
@@ -321,16 +356,30 @@ def post_problems(root: Path, post: dict) -> list[str]:
 
     if "Verify before you install" in headings:
         verify_start = heading_matches[headings.index("Verify before you install")].end()
-        verify = body[verify_start:]
+        verify = collapse(body[verify_start:])
         if "SHA256SUMS" not in verify:
             problems.append(f"{slug} Verify before you install must mention SHA256SUMS")
         if FINGERPRINT not in verify:
             problems.append(f"{slug} Verify before you install must state the release fingerprint")
         if SECURITY_LINK not in verify:
             problems.append(f"{slug} Verify before you install must link SECURITY.md")
-        if BOUNDARY_SENTENCE not in collapse(verify):
+        if SIGNATURE_GUIDANCE not in verify:
+            problems.append(
+                f"{slug} Verify before you install must include the shared signing guidance"
+            )
+        if BOUNDARY_SENTENCE not in verify:
             problems.append(
                 f"{slug} Verify before you install must state the live verification boundary"
+            )
+        if ISSUE_GUIDANCE not in verify:
+            problems.append(
+                f"{slug} Verify before you install must include the shared issue/security guidance"
+            )
+        ordered = (SIGNATURE_GUIDANCE, BOUNDARY_SENTENCE, ISSUE_GUIDANCE)
+        positions = [verify.find(part) for part in ordered]
+        if all(position >= 0 for position in positions) and positions != sorted(positions):
+            problems.append(
+                f"{slug} Verify before you install must order: signing guidance -> live verification boundary -> issue/security guidance"
             )
 
     return problems

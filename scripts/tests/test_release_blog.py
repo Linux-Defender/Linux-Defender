@@ -38,8 +38,12 @@ https://github.com/Linux-Defender/Linux-Defender/releases/tag/vX.Y.Z
 SHA256SUMS
 F0325E26C3FD0BD872B623D7507AED3D98148CD6
 https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md
+Signed DEB and RPM helper packages, the AppImage, the Flatpak bundles, and any attached classic Snap packages are available from the release. Existing settings, scan history, quarantine, and schedules upgrade in place. Linux Defender still does not bundle ClamAV or its virus database; install and update the host engine separately.
+Flatpak has no Flathub listing yet, Snap has no Snap Store publication, and the AUR source recipes remain unsubmitted.
 For current releases, Flatpak and AppImage release assets do not include a separately packaged privileged helper. Protected host ClamAV settings need the version- and architecture-matched helper with explicit graphical Polkit authorization; Flatpak stays sandboxed and can install that signed helper package only through an explicit authorized host action on supported Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Every other feature works without the helper, and nothing installs or starts when the app opens or exits.
+The Flatpak bundles and any attached classic Snap packages are checksummed but not GPG-signed by the release key; the detached signatures cover the AppImage assets and the RPM helper packages, and DEB packages carry their package signatures.
 Release automation does not run live privileged/Polkit actions, install packages, change host services, click desktop pointer/tray UI, submit externally, upload to stores, or run real malware samples; those remain documented manual verification steps.
+If you find a problem, open an issue with the version, distribution, and the relevant log lines. Security reports belong in the private advisory flow described in [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).
 '''
 
 POST = '''\
@@ -73,17 +77,19 @@ The release changed one thing.
 
 ## Upgrading
 
-Existing settings upgrade in place.
+Signed DEB and RPM helper packages, the AppImage, the Flatpak bundles, and any attached classic Snap packages are available from the release. Existing settings, scan history, quarantine, and schedules upgrade in place. Linux Defender still does not bundle ClamAV or its virus database; install and update the host engine separately.
+
+Flatpak has no Flathub listing yet, Snap has no Snap Store publication, and the AUR source recipes remain unsubmitted.
 
 For current releases, Flatpak and AppImage release assets do not include a separately packaged privileged helper. Protected host ClamAV settings need the version- and architecture-matched helper with explicit graphical Polkit authorization; Flatpak stays sandboxed and can install that signed helper package only through an explicit authorized host action on supported Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Every other feature works without the helper, and nothing installs or starts when the app opens or exits.
 
 ## Verify before you install
 
-Check every download with `sha256sum --ignore-missing -c SHA256SUMS` and verify the detached signatures against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`.
+Check every download with `sha256sum --ignore-missing -c SHA256SUMS` and verify the detached signatures against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. The Flatpak bundles and any attached classic Snap packages are checksummed but not GPG-signed by the release key; the detached signatures cover the AppImage assets and the RPM helper packages, and DEB packages carry their package signatures.
 
 Release automation does not run live privileged/Polkit actions, install packages, change host services, click desktop pointer/tray UI, submit externally, upload to stores, or run real malware samples; those remain documented manual verification steps.
 
-If you find a problem, open an issue. Security reports belong in the private advisory flow described in [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).
+If you find a problem, open an issue with the version, distribution, and the relevant log lines. Security reports belong in the private advisory flow described in [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).
 '''
 
 OLD_POST = POST.replace("1.2.3", "1.2.2").replace("1-2-3", "1-2-2")
@@ -254,6 +260,51 @@ class ReleaseBlogTests(TestCase):
             any("Upgrading must include the format and privileged-helper guidance" in f for f in failures),
             failures,
         )
+
+    def test_upgrading_keeps_shared_package_guidance(self) -> None:
+        text = self.post_text()
+        marker = "Signed DEB and RPM helper packages, the AppImage, the Flatpak bundles, and any attached classic Snap packages are available from the release."
+        self.assertIn(marker, text)
+        self.write_post_text(text.replace(marker, ""))
+        failures = checker.check(self.root)
+        self.assertTrue(
+            any("Upgrading must include the shared package and upgrade guidance" in f for f in failures),
+            failures,
+        )
+
+    def test_upgrading_keeps_shared_store_status(self) -> None:
+        text = self.post_text()
+        marker = "Flatpak has no Flathub listing yet, Snap has no Snap Store publication, and the AUR source recipes remain unsubmitted."
+        self.assertIn(marker, text)
+        self.write_post_text(text.replace(marker, ""))
+        failures = checker.check(self.root)
+        self.assertTrue(
+            any("Upgrading must include the shared store-availability status" in f for f in failures),
+            failures,
+        )
+
+    def test_verify_block_keeps_signing_guidance(self) -> None:
+        text = self.post_text()
+        marker = "The Flatpak bundles and any attached classic Snap packages are checksummed but not GPG-signed by the release key; the detached signatures cover the AppImage assets and the RPM helper packages, and DEB packages carry their package signatures."
+        self.assertIn(marker, text)
+        self.write_post_text(text.replace(marker, ""))
+        failures = checker.check(self.root)
+        self.assertTrue(
+            any("Verify before you install must include the shared signing guidance" in f for f in failures),
+            failures,
+        )
+
+    def test_verify_block_keeps_paragraph_order(self) -> None:
+        text = self.post_text()
+        head, verify = text.split("## Verify before you install\n\n", 1)
+        paragraphs = verify.strip().split("\n\n")
+        self.assertEqual(len(paragraphs), 3)
+        reordered = head + "## Verify before you install\n\n" + "\n\n".join(
+            [paragraphs[0], paragraphs[2], paragraphs[1]]
+        ) + "\n"
+        self.write_post_text(reordered)
+        failures = checker.check(self.root)
+        self.assertTrue(any("must order: signing guidance" in f for f in failures), failures)
 
     def test_verify_block_keeps_live_verification_boundary(self) -> None:
         text = self.post_text()

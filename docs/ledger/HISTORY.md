@@ -1,3 +1,20 @@
+## 2026-12-28 Release blog consistency, guarded shared template and 0.8.4 content refresh
+
+Normalized all seven release posts from 0.7.5 through 0.8.4 to the shared
+Upgrading and Verify blocks with one canonical paragraph order (format-signing
+guidance, live-verification boundary, issue/security guidance), added the
+format-signing sentence and shared store-status paragraph to older posts, and
+refreshed the 0.8.4 post with the zbus advisory backport, explainable
+`chkrootkit` findings, Turkish language wiring and full accessibility-statement
+details. Extended `scripts/check-release-blog.py` and
+`scripts/tests/test_release_blog.py` to require the shared Upgrading and Verify
+blocks plus verification paragraph order, updated
+`docs/release/BLOG-POST-TEMPLATE.md`, and recorded the change in `CHANGELOG.md`.
+Proof: `check-release-blog.py` and 29 mutation tests pass; blog widgets,
+discussions, static docs and guards pass; website check/build pass. No app,
+catalog, packaging, screenshot or tag change; `v0.8.4` remains untagged and
+`v0.8.3` remains latest published.
+
 ## 2026-12-28 ClamUI PR #682/#689 merged, Dependabot refresh ported and pin `72dd8ab4`
 
 The pre-release freshness check first saw `clamui-pulls` digest drift at count 3,
