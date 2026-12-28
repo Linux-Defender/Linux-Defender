@@ -20,3 +20,22 @@ export function moveEntry<T>(values: T[], from: number, to: number): T[] {
   next.splice(to, 0, item);
   return next;
 }
+
+/** Swap an entry with its visible neighbor, keeping hidden rows in place. */
+export function moveVisibleEntry<T>(
+  values: readonly T[],
+  visible: readonly T[],
+  item: T,
+  offset: -1 | 1,
+): T[] {
+  const visibleIndex = visible.indexOf(item);
+  const valueIndex = values.indexOf(item);
+  const target = visibleIndex >= 0 ? visible[visibleIndex + offset] : undefined;
+  if (valueIndex < 0 || target === undefined) return values as T[];
+  const targetIndex = values.indexOf(target);
+  if (targetIndex < 0 || targetIndex === valueIndex) return values as T[];
+  const next = values.slice();
+  next[valueIndex] = target;
+  next[targetIndex] = item;
+  return next;
+}

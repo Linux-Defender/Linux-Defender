@@ -2,9 +2,54 @@
 
 Index: [release](README.md).
 
-Date: 2026-12-27. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
-## Current handoff state (2026-12-26, for the next model)
+## Current handoff state (2026-12-28, for the next model)
+
+### Update 2026-12-28 (Failed custom-source jump hardening, release-state sync and recovery from review findings)
+
+- Reviewing `dcfc3667`/`3e8385c8` found five actionable gaps in the failed
+  custom-source jump and stale release-facing copy. Fixed: `updater.rs` now
+  calls `redact_result` before `localize_result` so the localized safe origin is
+  not turned into `[REDACTED_URL]`, with a round-trip test proving the safe
+  origin survives and the feed secret stays out; `freshclamStringValue` now
+  mirrors ClamAV `optparser.c` (unquoted/quoted inline `#` comments and
+  trailing spaces/tabs stripped); `suggestedUrls.ts` and
+  `ConfigPreferences.tsx` normalize quoted FreshClam values before URLhaus
+  classification, hiding, masking and provider deduplication;
+  `moveVisibleEntry`/the URL list move buttons swap only visible neighbors and
+  leave hidden provider rows in place; and the jumped-to row receives
+  `tabIndex=-1`, `aria-current="true"` and a visible focus ring, with its focus
+  effect retrying through `requestAnimationFrame` until the row is focusable
+  instead of latching while its Preferences category is hidden. Added/updated
+  Bun tests for the parser, quoted provider values and visible moves, four
+  Playwright flows total (new quoted URLhaus and visible-move flows, plus focus
+  assertions on both failed-source jumps), and fail-closed repo-consistency
+  guards with mutation tests (28 total).
+- Release-facing copy is now truthful for the prepared state: `RELEASE_NOTES.md`,
+  `docs/release/NOTES-0.8.4.md`, `flathub/RELEASE_NOTES.md`, the release blog
+  post, `README.md`, `SECURITY.md`, `appimage/README.md`, all affected website
+  docs/MDX mirrors and contributing guides state that `v0.8.4` is prepared and
+  not yet tagged or published while `v0.8.3` remains the latest published
+  release. Removed superseded `#686 was not imported`/`2,136` current claims and
+  the stale `b0844db8` current ClamUI pin; current pin is `7d64cfb3` and current
+  catalog count is `2,140` (`2,136` at the Turkish port plus four failed-source
+  strings). Previous update's "revised screenshots" wording corrected to
+  screenshot freshness metadata/verification. Guards reject regressions in the
+  redaction order, quoted normalization, visible-row move, focus contract,
+  release-doc pin/state consistency and stale release claims.
+- Proof: 28/28 targeted Bun helper tests and 225/225 desktop tests (run from
+  `desktop` so `tests/setup-dom.ts` preloads the DOM environment), desktop
+  typecheck/build, 79/79 Playwright desktop flows through Bun with a 120 s
+  timeout (`desktop/a11y/flows.test.mjs` temporary copy removed), 56 desktop
+  axe page runs, website `astro check` and production build, 34 website axe
+  page runs, Rust workspace tests, `cargo fmt --all -- --check`, and
+  `cargo clippy -p linux-defender-core -p linux-defender --all-targets -- -D
+  warnings`. Full `check-all.sh`, `update-all.sh --check` and
+  `deep-audit.sh --no-report` are run on the final clean commit, with the
+  result recorded in the ledger row.
+  No new UI strings (`po/` unchanged at 2,140); no `v0.8.4` tag or release was
+  created and `v0.8.3` remains the latest published release; boundary unchanged.
 
 ### Update 2026-12-28 (Clear three CodeQL assertion-sink alerts from failed custom-source tests)
 
@@ -20,9 +65,9 @@ Date: 2026-12-27. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `message`, `masked`, `json` or `parsed_json` value into assertion output
   (requires static failure messages for these security tests), with a new
   negative mutation test in `scripts/tests/test_repo_consistency.py`; all
-  `updater::tests` pass (26). The post-push exact-SHA workflows, CodeQL
-  re-analysis and `check-code-scanning.py` / `deep-audit.sh --no-report` close
-  the alerts and record the final proof. No production behavior changed; no
+  `updater::tests` pass (26). Post-push exact-SHA workflows, CodeQL run
+  `52229091953`, and `check-code-scanning.py` / `deep-audit.sh --no-report`
+  verified the alerts closed and record the final proof. No production behavior changed; no
   `v0.8.4` tag or release was created and `v0.8.3` remains the latest published
   release; boundary unchanged.
 
@@ -42,7 +87,7 @@ Date: 2026-12-27. Scope: the whole Linux Defender workspace — Rust core, Tauri
   in all shipped catalogs (2,140 messages; Japanese draft 1,402/2,140).
 - Proof: targeted Rust `updater::tests` (26 passed), desktop Bun tests,
   desktop typecheck/build, two new Playwright flows, four helper tests,
-  revised screenshots, translations/review/docs/MDX/release records and
+  screenshot freshness metadata/verification, translations/review/docs/MDX/release records and
   fail-closed repo-consistency guard with mutation tests. No `v0.8.4` tag or
   release was created and `v0.8.3` remains the latest published release;
   boundary unchanged (no live privileged/Polkit action, package install,
@@ -80,7 +125,8 @@ Date: 2026-12-27. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `7d64cfb31515e05b046d8af8b2f4bc4e0e7a0f7a` (release `v0.6.2`, 33 open issues,
   3 open PRs #692/#689/#682) and ported the reviewed merged work since
   `20cba0c9`: #686 Turkish translation (`5ca99d9a`) as the complete
-  2,136/2,136-message fork catalog (`po/tr.po`, 0 fuzzy, 0 untranslated;
+  then-2,136/2,136-message fork catalog (now 2,140/2,140 after the four
+  failed-source strings; `po/tr.po`, 0 fuzzy, 0 untranslated;
   `tr` in `po/LINGUAS`, picker name/date format, config/MCP, docs/MDX mirrors,
   skills, guards and tests); #680 website overrides (`es-toolkit` plus
   strengthened TypeScript 7 ignore, keeping `domutils` 4.1.2); #676 website

@@ -3545,6 +3545,7 @@ pre.notice {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+.url-list .row[aria-current="true"]:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
 .url-list .row > .button { flex: 0 0 auto; white-space: nowrap; }
 
 /* "After the Scan": the shut-down switch and the full system check sit side by

@@ -1,3 +1,5 @@
+import { freshclamStringValue } from "./configDraft";
+
 /** Provider feeds are added to the draft once, idempotently. Suggested only
  * reveals or hides their rows; it never changes data. Pure helpers make the
  * no-duplicate / no-repeated-toast rules regression-tested. */
@@ -9,14 +11,20 @@ export const SUGGESTED_SIGNATURE_URLS = [
   "https://sigs.interserver.net/shell.ldb",
 ] as const;
 
+function effectiveUrl(url: string): string {
+  return freshclamStringValue(url) ?? url;
+}
+
 export function isUrlhausFeed(url: string): boolean {
-  return url.startsWith("https://urlhaus-api.abuse.ch/v2/files/exports/")
-    && url.endsWith("/urlhaus_clamav.ndb");
+  const source = effectiveUrl(url);
+  return source.startsWith("https://urlhaus-api.abuse.ch/v2/files/exports/")
+    && source.endsWith("/urlhaus_clamav.ndb");
 }
 
 export function isProviderUrl(url: string): boolean {
-  return isUrlhausFeed(url)
-    || (SUGGESTED_SIGNATURE_URLS as readonly string[]).includes(url);
+  const source = effectiveUrl(url);
+  return isUrlhausFeed(source)
+    || (SUGGESTED_SIGNATURE_URLS as readonly string[]).includes(source);
 }
 
 /** Ensure every provider is present exactly once. Returns changed=false when
@@ -26,8 +34,13 @@ export function ensureProviderUrls(
   urlhausUrl: string,
 ): { values: string[]; changed: boolean } {
   const values: string[] = [];
+  const seen = new Set<string>();
   for (const url of [...current, urlhausUrl, ...SUGGESTED_SIGNATURE_URLS]) {
-    if (!values.includes(url)) values.push(url);
+    const key = effectiveUrl(url);
+    if (!seen.has(key)) {
+      seen.add(key);
+      values.push(url);
+    }
   }
   const normalized = [...new Set(current)];
   return {

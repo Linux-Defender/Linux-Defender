@@ -990,7 +990,9 @@ describe("database update", () => {
     await app.page.locator("section.content-page[data-page='preferences']:not([hidden])").waitFor();
     const databaseCategory = app.page.getByRole("navigation", { name: "Preference categories" }).getByRole("button", { name: "Database", exact: true });
     await app.page.waitForFunction(() => document.querySelector(".url-list mark")?.textContent === "https://feeds.example.invalid/private/key/feed.ndb");
+    await app.page.waitForFunction(() => document.activeElement?.matches(".url-list .row[aria-current='true']"));
     assert.equal(await databaseCategory.getAttribute("aria-current"), "page");
+    assert.equal(await app.page.locator(".url-list .row[aria-current='true']").getAttribute("tabindex"), "-1");
     assert.match(await app.page.locator(".url-list").innerText(), /https:\/\/example\.invalid\/other\.ndb/);
     await app.close();
   });
@@ -1026,9 +1028,76 @@ describe("database update", () => {
     assert.match(await warning.innerText(), /Check the source in database settings and try the update again\./);
     await warning.getByRole("button", { name: "Open database settings", exact: true }).click();
     await app.page.waitForFunction(() => document.querySelector(".url-list mark")?.textContent === "URLhaus feed (malware URL blocklist)");
+    await app.page.waitForFunction(() => document.activeElement?.matches(".url-list .row[aria-current='true']"));
     const content = await app.page.locator("section.content-page[data-page='preferences']").innerText();
     assert.ok(!content.includes("secret-key"), "the URLhaus API key must stay hidden");
     assert.equal(await app.page.locator(".url-list mark").count(), 1);
+    await app.close();
+  });
+
+  test("a quoted failed URLhaus provider row stays masked and hidden-then-revealed", async () => {
+    const url = "https://urlhaus-api.abuse.ch/v2/files/exports/secret-key/urlhaus_clamav.ndb";
+    const stored = `"${url}" # reviewed`;
+    const fingerprint = createHash("sha256").update(url).digest("hex");
+    const app = await openApp((arg) => {
+      window.__mockOverrides = {
+        "urlhaus.feed_url": () => ({ url: null }),
+        "config.load": (args) => args.kind === "freshclam"
+          ? { kind: "freshclam", path: "/etc/clamav/freshclam.conf", readable: true, values: { DatabaseCustomURL: [arg.stored] } }
+          : { kind: "clamd", path: "/etc/clamav/clamd.conf", readable: true, values: {} },
+        "updater.update": () => ({
+          status: "error",
+          stdout: "",
+          stderr: "",
+          exit_code: 1,
+          databases_updated: 0,
+          error_message: "FreshClam could not update a custom signature database from https://urlhaus-api.abuse.ch. It skipped the remaining custom sources.",
+          update_method: "manual",
+          updated_databases: [],
+          up_to_date_databases: [],
+          rate_limited_databases: {},
+          failed_custom_source: { origin: "https://urlhaus-api.abuse.ch", fingerprint: arg.fingerprint },
+        }),
+      };
+    }, { stored, fingerprint });
+    await nav(app.page, "Database (Ctrl+2)");
+    await app.page.getByRole("button", { name: "Update database", exact: true }).click();
+    const warning = app.page.locator(".database-failed-source");
+    await warning.waitFor();
+    await warning.getByRole("button", { name: "Open database settings", exact: true }).click();
+    await app.page.waitForFunction(() => document.querySelector(".url-list mark")?.textContent === "URLhaus feed (malware URL blocklist)");
+    await app.page.waitForFunction(() => document.activeElement?.matches(".url-list .row[aria-current='true']"));
+    const content = await app.page.locator("section.content-page[data-page='preferences']").innerText();
+    assert.ok(!content.includes("secret-key"), "a quoted URLhaus API key must stay hidden");
+    assert.ok(!content.includes("# reviewed"), "an inline comment must not leak into the displayed row");
+    assert.equal(await app.page.locator(".url-list mark").count(), 1);
+    await app.close();
+  });
+
+  test("moving a visible custom URL keeps hidden provider rows in place", async () => {
+    const first = "https://example.invalid/first.ndb";
+    const hidden = "https://urlhaus-api.abuse.ch/v2/files/exports/secret-key/urlhaus_clamav.ndb";
+    const second = "https://example.invalid/second.ndb";
+    const app = await openApp((arg) => {
+      window.__mockOverrides = {
+        "urlhaus.feed_url": () => ({ url: null }),
+        "config.load": (args) => args.kind === "freshclam"
+          ? { kind: "freshclam", path: "/etc/clamav/freshclam.conf", readable: true, values: { DatabaseCustomURL: [arg.first, arg.hidden, arg.second] } }
+          : { kind: "clamd", path: "/etc/clamav/clamd.conf", readable: true, values: {} },
+      };
+    }, { first, hidden, second });
+    await nav(app.page, "Preferences");
+    await choosePreferencesCategory(app.page, "Database");
+    const list = app.page.getByRole("list", { name: "Custom Signature Databases" });
+    await list.getByText(first, { exact: true }).waitFor();
+    assert.deepEqual(await list.locator("code").allInnerTexts(), [first, second]);
+    await list.getByRole("button", { name: `Move ${first} down` }).click();
+    await app.page.waitForFunction(([firstUrl, secondUrl]) => {
+      const codes = [...document.querySelectorAll(".url-list code")].map((code) => code.textContent);
+      return codes.length === 2 && codes[0] === secondUrl && codes[1] === firstUrl;
+    }, [first, second]);
+    assert.deepEqual(await list.locator("code").allInnerTexts(), [second, first]);
+    assert.ok(!(await app.page.locator("body").innerText()).includes("secret-key"));
     await app.close();
   });
 });

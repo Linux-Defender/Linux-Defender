@@ -17,7 +17,7 @@ tags:
   - desktop
 ---
 
-Linux Defender 0.8.4 is available from the [GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.4). Every artifact is built from the signed tag by GitHub Actions and carries the release signing key's detached signatures where the format supports them.
+**Release status: prepared for signing and publication.** `v0.8.4` is not yet tagged or published, and `v0.8.3` remains the latest published release. When published, Linux Defender 0.8.4 is available from the [GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.4). Every artifact is built from the signed tag by GitHub Actions and carries the release signing key's detached signatures where the format supports them.
 
 The full release notes, including every asset and the checksum, are on the [release notes page](/Linux-Defender/docs/reference/release-notes/). Download and verify from the [release page](/Linux-Defender/docs/download/).
 
@@ -33,9 +33,15 @@ Native settings and data under `~/.config/linux-defender` and `~/.local/share/li
 
 A live test of the v0.8.3 AppImage found that `AppRun` overwrote `APPIMAGE` with the transient `/tmp/.mount_*/AppRun`, so a saved schedule's generated systemd user unit pointed at a mount that vanished. The AppImage builder now preserves the runtime `APPIMAGE` and falls back to absolute `ARGV0` or `$HERE/AppRun` only when absent. The Rust scheduler selects a persistent launcher and rejects `/tmp` or runtime-directory mounts when creating or rebinding a schedule. Scheduler tests, fleet regression tests, a support-parity contract and a generated-AppRun shell probe guard the fix.
 
-### Live boundary verification and upstream freshness
+### Failed custom-source recovery and ClamUI parity
 
-An owner-requested one-off live session exercised real AppImage pointer navigation, Audit -> Run rkhunter through a real root `pkexec` session, Scheduled enable/disable systemd user units, one confirmed Website URL submission to both keyring-configured services, an isolated user Flatpak install/run/uninstall, a live SNI/DBusMenu tray click, the EICAR scan/quarantine/restore/delete cycle and aarch64 AppImage/DEB/Snap binaries under `qemu-aarch64-static`. Remaining human/account-only checks stay documented in the release procedure. The post-publish ClamUI freshness review also refreshed the reviewed pin to `b0844db8` with zero drift.
+A failed custom signature source now shows a Database warning with **Open database settings**. It opens **Preferences → Database → Custom Signature Databases**, focuses and highlights the matching row, and scrolls it into view — including a URLhaus/provider row hidden by **Suggested** — while the live error names only the safe URL origin after redaction and never exposes API keys, credentials or private paths. Quoted FreshClam values and inline comments follow ClamAV optparser rules so quoted URLhaus rows stay masked; moving visible rows keeps hidden providers in place.
+
+The reviewed ClamUI pin is `7d64cfb3` (`v0.6.2`, 33 open issues, 3 open PRs) with zero drift. Merged Turkish PR #686 was ported as a complete 2,140/2,140-message catalog (2,136 at the port plus the four failed-source strings), merged PR #687 was adapted as the root `ACCESSIBILITY.md` with desktop/website axe commands and reporting, merged PR #688 was reviewed and not imported because this fork keeps its own primary/More layout, and dependency/action updates #676/#677/#680/#681/#689/#691 were applied. The failed-source tests also keep CodeQL assertion-sink output static.
+
+### Live boundary verification
+
+An owner-requested one-off live session exercised real AppImage pointer navigation, Audit -> Run rkhunter through a real root `pkexec` session, Scheduled enable/disable systemd user units, one confirmed Website URL submission to both keyring-configured services, an isolated user Flatpak install/run/uninstall, a live SNI/DBusMenu tray click, the EICAR scan/quarantine/restore/delete cycle and aarch64 AppImage/DEB/Snap binaries under `qemu-aarch64-static`. Remaining human/account-only checks stay documented in the release procedure.
 
 ## Upgrading
 

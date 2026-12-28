@@ -1614,8 +1614,8 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
                         .detail
                         .unwrap_or_else(|| "freshclam not installed".to_owned()),
                 );
-                localize_result(ctx, &mut result);
                 redact_result(&mut result);
+                localize_result(ctx, &mut result);
                 save_log(ctx, &result, started.elapsed());
                 let value = serde_json::to_value(&result)
                     .map_err(|error| format!("Cannot serialize update result: {error}"))?;
@@ -1644,8 +1644,8 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
                         .replace("{pid}", &pid)
                         .replace("{hint}", &stop_hint()),
                     );
-                    localize_result(ctx, &mut result);
                     redact_result(&mut result);
+                    localize_result(ctx, &mut result);
                     save_log(ctx, &result, started.elapsed());
                     let value = serde_json::to_value(&result)
                         .map_err(|error| format!("Cannot serialize update result: {error}"))?;
@@ -1722,8 +1722,8 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
             if result.update_method == UpdateMethod::ServiceSignal {
                 result.databases_updated = 0;
             }
-            localize_result(ctx, &mut result);
             redact_result(&mut result);
+            localize_result(ctx, &mut result);
             save_log(ctx, &result, started.elapsed());
             let value = serde_json::to_value(&result)
                 .map_err(|error| format!("Cannot serialize update result: {error}"))?;
@@ -2151,11 +2151,18 @@ mod tests {
         let abort = "fc_download_url_databases: fc_download_url_database failed: something";
         let failure = format!("Update failed for custom database URL: {url}");
         let mut result = super::interpret_result(abort.into(), failure, 1);
+        // Match the live dispatch order: redaction must happen before
+        // localization so the localized origin URL is not re-redacted.
+        redact_result(&mut result);
         localize_result(&ctx, &mut result);
         let message = result.error_message.unwrap_or_default();
         assert!(
             message.contains("https://example.org"),
-            "localized failed source lost the safe origin"
+            "failed source lost the safe origin after redaction and localization"
+        );
+        assert!(
+            !message.contains("[REDACTED_URL]"),
+            "failed source message wrongly redacted its safe origin"
         );
         assert!(
             message.contains("skipped the remaining custom sources"),

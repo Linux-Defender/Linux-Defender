@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ensureProviderUrls, isUrlhausFeed, visibleCustomUrls, visibleCustomUrlsForFailedSource } from "../src/suggestedUrls";
+import { ensureProviderUrls, isProviderUrl, isUrlhausFeed, visibleCustomUrls, visibleCustomUrlsForFailedSource } from "../src/suggestedUrls";
 
 const urlhaus = "https://urlhaus-api.abuse.ch/v2/files/exports/key/urlhaus_clamav.ndb";
 
@@ -29,6 +29,19 @@ describe("Provider URL draft", () => {
   test("URLhaus feed is recognised", () => {
     expect(isUrlhausFeed(urlhaus)).toBe(true);
     expect(isUrlhausFeed("https://example.invalid/x.ndb")).toBe(false);
+  });
+
+  test("quoted FreshClam values still classify, hide and deduplicate providers", () => {
+    const quoted = `"${urlhaus}" # reviewed`;
+    expect(isUrlhausFeed(quoted)).toBe(true);
+    expect(isProviderUrl(quoted)).toBe(true);
+    expect(visibleCustomUrls([quoted], false)).toEqual([]);
+    expect(visibleCustomUrlsForFailedSource([quoted], false, quoted)).toEqual([quoted]);
+    const result = ensureProviderUrls([quoted], urlhaus);
+    expect(result.changed).toBe(true);
+    expect(result.values).toContain(quoted);
+    expect(result.values.filter((url) => isUrlhausFeed(url))).toEqual([quoted]);
+    expect(result.values).toHaveLength(6);
   });
 });
 

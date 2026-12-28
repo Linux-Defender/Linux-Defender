@@ -355,7 +355,7 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
     def test_failed_source_assertions_cannot_interpolate_secret_bearing_messages(self) -> None:
         target = ROOT / "crates/linux-defender-core/src/updater.rs"
         original = target.read_text(encoding="utf-8")
-        marker = '"localized failed source lost the safe origin"'
+        marker = '"failed source message wrongly redacted its safe origin"'
         self.assertIn(marker, original)
         try:
             target.write_text(
@@ -397,6 +397,111 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
             self.assertIn("ConfigPreferences.tsx lost failed-source highlighting contract", result.stderr)
         finally:
             target.write_text(original, encoding="utf-8")
+
+    def test_updater_must_redact_before_localizing_live_results(self) -> None:
+        target = ROOT / "crates/linux-defender-core/src/updater.rs"
+        original = target.read_text(encoding="utf-8")
+        marker = "                redact_result(&mut result);\n                localize_result(ctx, &mut result);"
+        self.assertIn(marker, original)
+        try:
+            target.write_text(
+                original.replace(
+                    marker,
+                    "                localize_result(ctx, &mut result);\n                redact_result(&mut result);",
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("must redact update results before localizing", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_failed_source_focus_contract_cannot_disappear(self) -> None:
+        target = ROOT / "desktop/src/pages/ConfigPreferences.tsx"
+        original = target.read_text(encoding="utf-8")
+        marker = 'aria-current={highlighted ? "true" : undefined}'
+        self.assertIn(marker, original)
+        try:
+            target.write_text(
+                original.replace(marker, 'aria-current={undefined}', 1),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("ConfigPreferences.tsx lost failed-source highlighting contract", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_failed_source_focus_retry_cannot_latch_before_row_is_focusable(self) -> None:
+        target = ROOT / "desktop/src/pages/ConfigPreferences.tsx"
+        original = target.read_text(encoding="utf-8")
+        marker = "frame = window.requestAnimationFrame(focusFailedSource);"
+        self.assertIn(marker, original)
+        try:
+            target.write_text(
+                original.replace(marker, "frame = 0;", 1),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("ConfigPreferences.tsx lost failed-source highlighting contract", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_visible_row_move_must_preserve_hidden_rows(self) -> None:
+        target = ROOT / "desktop/src/pages/ConfigPreferences.tsx"
+        original = target.read_text(encoding="utf-8")
+        marker = "onChange(moveVisibleEntry(values, visible, item, -1))"
+        self.assertIn(marker, original)
+        try:
+            target.write_text(
+                original.replace(
+                    marker,
+                    "onChange(moveEntry(values, values.indexOf(item), values.indexOf(item) - 1))",
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("ConfigPreferences.tsx lost failed-source highlighting contract", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_quoted_provider_normalization_cannot_be_dropped(self) -> None:
+        target = ROOT / "desktop/src/suggestedUrls.ts"
+        original = target.read_text(encoding="utf-8")
+        marker = "return freshclamStringValue(url) ?? url;"
+        self.assertIn(marker, original)
+        try:
+            target.write_text(
+                original.replace(marker, "return url;", 1),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("suggestedUrls.ts lost FailedSource provider normalization contract", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_release_status_claim_must_stay_prepared(self) -> None:
+        target = ROOT / "README.md"
+        original = target.read_text(encoding="utf-8")
+        marker = "**0.8.4 is prepared for release**"
+        self.assertIn(marker, original)
+        try:
+            target.write_text(
+                original.replace(marker, "**0.8.4 is the latest published release**", 1),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("while v0.8.4 is prepared/unpublished", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
 
 if __name__ == "__main__":
     unittest.main()

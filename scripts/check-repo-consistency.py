@@ -423,6 +423,19 @@ def main() -> int:
                 f"output ({leaked_assertion.group(0)}); CodeQL treats assertion failure "
                 "messages as log sinks (rust/cleartext-logging), so keep them static"
             )
+        # Live update results must redact before localizing: the reverse order
+        # replaces the promised safe https origin with [REDACTED_URL].
+        live_updater = updater.split("#[cfg(test)]", 1)[0]
+        localized_count = len(re.findall(r"localize_result\(ctx, &mut result\);", live_updater))
+        ordered_count = len(re.findall(
+            r"redact_result\(&mut result\);\s*localize_result\(ctx, &mut result\);",
+            live_updater,
+        ))
+        if localized_count < 3 or ordered_count != localized_count:
+            failures.append(
+                "updater.rs must redact update results before localizing failed-source "
+                f"messages (localize {localized_count}, ordered {ordered_count})"
+            )
 
         failed_source_ui = read("desktop/src/pages/Database.tsx")
         for required in (
@@ -460,12 +473,113 @@ def main() -> int:
             "visibleCustomUrlsForFailedSource(",
             "<mark ref={failedSourceMark}>",
             'scrollIntoView({ block: "nearest" })',
+            "const source = freshclamStringValue(url) ?? url;",
+            "isUrlhausFeed(source)",
+            "moveVisibleEntry(values, visible, item, -1)",
+            "moveVisibleEntry(values, visible, item, 1)",
+            "failedSourceRow.current?.focus({ preventScroll: true })",
+            "document.activeElement === failedSourceRow.current",
+            "frame = window.requestAnimationFrame(focusFailedSource);",
+            "ref={highlighted ? failedSourceRow : undefined}",
+            "tabIndex={highlighted ? -1 : undefined}",
+            'aria-current={highlighted ? "true" : undefined}',
+            "visibleIndex === 0",
+            "visibleIndex === visible.length - 1",
         ):
             if required not in config_ui:
                 failures.append(f"ConfigPreferences.tsx lost failed-source highlighting contract: {required}")
         suggested_ui = read("desktop/src/suggestedUrls.ts")
-        if "export function visibleCustomUrlsForFailedSource(" not in suggested_ui:
-            failures.append("suggestedUrls.ts lost failed-source provider-row reveal helper")
+        for required in (
+            "import { freshclamStringValue } from \"./configDraft\"",
+            "export function visibleCustomUrlsForFailedSource(",
+            "function effectiveUrl(url: string): string",
+            "const source = effectiveUrl(url)",
+            "return freshclamStringValue(url) ?? url;",
+            "isUrlhausFeed(source)",
+            "includes(source)",
+        ):
+            if required not in suggested_ui:
+                failures.append(f"suggestedUrls.ts lost FailedSource provider normalization contract: {required}")
+        path_list_ui = read("desktop/src/pathList.ts")
+        if "export function moveVisibleEntry" not in path_list_ui or "visibleIndex + offset" not in path_list_ui:
+            failures.append("pathList.ts lost moveVisibleEntry for visible-row moves around hidden feeds")
+        draft_ui = read("desktop/src/configDraft.ts")
+        for required in (
+            "export function freshclamStringValue(",
+            "lastIndexOf('\"')",
+            'indexOf("#")',
+        ):
+            if required not in draft_ui:
+                failures.append(f"configDraft.ts lost ClamAV optparser parity contract: {required}")
+        # Current release state and reviewed upstream pin must stay truthful
+        # while v0.8.4 is prepared but not tagged/published.
+        current_version = versions.get("workspace Cargo.toml", "")
+        if current_version == "0.8.4":
+            release_notes = read("RELEASE_NOTES.md")
+            for required in (
+                "Release status:",
+                "prepared for signing and publication",
+                "not yet tagged or published",
+                "`v0.8.3` remains the latest published release",
+                "`v0.8.4` is the latest published release, following `v0.8.3`",
+            ):
+                if required not in release_notes:
+                    failures.append(f"RELEASE_NOTES.md lost prepared-release status contract: {required}")
+            for rel in (
+                "README.md",
+                "SECURITY.md",
+                "appimage/README.md",
+                "website/src/content/docs/docs/index.md",
+                "website/mdx-reference/index.mdx",
+                "website/src/content/docs/docs/installation.md",
+                "website/mdx-reference/installation.mdx",
+                "website/src/content/docs/docs/download.md",
+                "website/src/content/docs/docs/getting-started.md",
+                "website/src/content/docs/docs/guides/faq.md",
+                "website/mdx-reference/guides_faq.mdx",
+                "website/src/content/docs/docs/guides/scanning.md",
+                "website/mdx-reference/guides_scanning.mdx",
+                "website/src/content/docs/docs/troubleshooting.md",
+                "website/mdx-reference/troubleshooting.mdx",
+                "website/src/content/docs/docs/contributing/development.md",
+                "website/src/content/docs/docs/contributing/security.md",
+                "website/src/content/docs/docs/contributing/signing.md",
+                "website/mdx-reference/contributing_signing.mdx",
+                "website/src/content/docs/docs/reference/configuration.md",
+            ):
+                text = read(rel)
+                if "0.8.3" not in text or "0.8.4" not in text:
+                    failures.append(f"{rel} must distinguish prepared v0.8.4 from latest published v0.8.3")
+                for pattern, label in (
+                    (r"v?0\.8\.4`? is the latest published", "claims v0.8.4 is latest published"),
+                    (r"v?0\.8\.4`? (?:GitHub )?release (?:attaches|publishes|provides)", "states v0.8.4 release assets as published"),
+                    (r"v?0\.8\.4`? tag is published", "claims v0.8.4 tag is published"),
+                    (r"v?0\.8\.4`? release is the latest published", "claims v0.8.4 release is latest published"),
+                ):
+                    if re.search(pattern, text):
+                        failures.append(f"{rel} {label} while v0.8.4 is prepared/unpublished")
+            blog = read("website/src/content/docs/blog/2026-12-26-linux-defender-0-8-4.md")
+            for required in (
+                "Release status: prepared for signing and publication",
+                "not yet tagged or published",
+                "`7d64cfb3`",
+                "2,140/2,140-message catalog",
+            ):
+                if required not in blog:
+                    failures.append(f"release blog lost prepared-state/upstream contract: {required}")
+            for rel in (
+                "docs/release/NOTES-0.8.4.md",
+                "CHANGELOG.md",
+                "parity-lock.json",
+                "docs/clamui-fork/PARITY-MATRIX.md",
+                "docs/clamui-fork/STATUS.md",
+                "docs/translations/README.md",
+            ):
+                if "2,140" not in read(rel):
+                    failures.append(f"{rel} lost the current 2,140-message catalog count")
+            lock = read("parity-lock.json")
+            if '"commit": "7d64cfb31515e05b046d8af8b2f4bc4e0e7a0f7a"' not in lock:
+                failures.append("parity-lock.json lost the reviewed ClamUI commit 7d64cfb3")
         troubleshooting = read("website/src/content/docs/docs/troubleshooting.md")
         if "Open database settings" not in troubleshooting or "without exposing API keys" not in troubleshooting:
             failures.append("troubleshooting.md lost the failed custom-source jump guidance")

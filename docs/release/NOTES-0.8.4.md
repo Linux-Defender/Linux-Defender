@@ -1,19 +1,24 @@
 # Linux Defender 0.8.4 — release notes source
 
-Source notes for the 0.8.4 Flathub-identity and AppImage scheduler release. The
-canonical release body is [RELEASE_NOTES.md](../../RELEASE_NOTES.md), prepared
-from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
-[READINESS.md](READINESS.md).
+Source notes for the prepared 0.8.4 Flathub-identity, AppImage-scheduler,
+failed-source recovery and ClamUI-parity release. `v0.8.4` is not yet tagged or
+published; `v0.8.3` remains the latest published release. The canonical release
+body is [RELEASE_NOTES.md](../../RELEASE_NOTES.md), prepared from this draft after
+re-reading `CHANGELOG.md`; readiness proof stays in [READINESS.md](READINESS.md).
 
 ## Release scope
 
 - **Failed custom signature source jump:** a failed custom freshclam source now
   shows a Database warning with **Open database settings**, which opens
-  **Preferences → Database → Custom Signature Databases** and highlights the
-  matching URL (including a provider row hidden by **Suggested**) using a
-  SHA-256 fingerprint while keeping API keys and private paths out of the UI and
-  errors. The host freshclam source order and stop-on-failure behavior are
-  unchanged and documented.
+  **Preferences → Database → Custom Signature Databases**, focuses and
+  highlights the matching URL and scrolls it into view (including a provider row
+  hidden by **Suggested**) using a SHA-256 fingerprint while keeping API keys and
+  private paths out of the UI and errors. Redaction runs before localization so
+  the safe origin survives live IPC replies; `freshclamStringValue` mirrors
+  ClamAV `optparser.c` for quoted values and inline `#` comments so quoted
+  URLhaus/provider rows are still hidden and masked; move up/down swaps only
+  visible neighbors and preserves hidden rows. The host freshclam source order
+  and stop-on-failure behavior are unchanged and documented.
 - **Flathub-compliant application ID:** all live identity surfaces now use
   `io.github.linux_defender.linux-defender`, derived from
   `https://github.com/linux-defender/linux-defender` under Flathub's GitHub
@@ -54,30 +59,37 @@ from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
   to both keyring services, isolated Flatpak user install/run/uninstall, live
   SNI/DBusMenu tray click, EICAR scan/quarantine/restore/delete and
   `qemu-aarch64-static` execution of aarch64 AppImage/DEB/Snap binaries. The
-  post-publish ClamUI review pinned `b0844db8` and the then-six-PR tracker digest
-  with zero drift; pre-release tracker refreshes reviewed PR #683 (merged
-  upstream as `f5d34844`, with its notification/audit label corrections already
-  ported), PR #684 (an untranslated Weblate Turkish skeleton, 0/1,537 messages)
-  issue #685 (a complete Poedit Turkish attachment), and later PR #686
-  (upstream `po/tr.po` with `tr` wiring, 1,537 upstream messages; open/unmerged
-  and incomplete here after `msgmerge`: 1,282 translated, 440 fuzzy and 414
-  untranslated of 2,136) plus PR #687 (merged as `862ede28`, accessibility
-  statement). #686 was not imported; #687's upstream `ACCESSIBILITY.md` was
-  adapted and ported as Linux Defender's root `ACCESSIBILITY.md` with its real
-  desktop/website axe commands, CI triggers, exemptions, boundary, limitations
-  and reporting, plus a website README accessibility section, CONTRIBUTING and
-  website development-guide links, and a fail-closed `check-website-a11y.py`
-  guard over the statement's audited claims and links. A later tracker
-  refresh recorded PR #688 (upstream More sidebar grouping and Documentation
-  button, head `34d90012`), reviewed open/unmerged; upstream then merged it as
-  `20cba0c9`, and after reviewing the merged patch it was **not imported**
-  because Linux Defender already has its own primary/More sidebar layout and
-  docs URL and collapsing more entries would hide views this fork deliberately
-  keeps directly reachable. PR #684 advanced to `285888aa`, still a 0/1,537
-  skeleton and not imported. The pin is
-  `20cba0c9`, with eight open PRs (`75081967…`) and 34 open issues
-  (`61054f33…`) and zero drift. No unreviewed upstream code was pulled.
-- **Turkish translation and reviewed dependency/action refresh (2026-12-27):** ClamUI was reviewed through `7d64cfb31515e05b046d8af8b2f4bc4e0e7a0f7a` (`v0.6.2`, 33 open issues, 3 open PRs #692/#689/#682). Merged #686 Turkish translation (`5ca99d9a`) was ported and completed as a reviewed 2,136/2,136-message catalog (`po/tr.po`, 0 fuzzy, 0 untranslated; `tr` in `po/LINGUAS`, picker name/date format, config/MCP, docs/MDX mirrors, skills, guards and tests). Merged dependency/action PRs were applied: #680 `es-toolkit` override plus strengthened TypeScript 7 ignore (keeping `domutils` 4.1.2); #676 website `@lhci/cli` 0.18.0 and Playwright 1.66.1; #681 desktop `@babel/parser` 8.1.9 with TypeScript 7.1.2 already current and Flatpak bun sources refreshed; #677 a11y Playwright 1.66.1 with tracked `desktop/a11y/bun.lock`; #690 zbus ignore superseded by the patched vendored zbus 5.19.0/zbus 6.9.0 policy; and #691 action pins `taiki-e/install-action` v2.91.5 and `softprops/action-gh-release` v3.1.0. Open PR #689's dependency update (libc 0.2.192 and zip 9.10.0 proposed) was ported ahead of merge as libc 0.2.192 and the resolved newer patch zip 9.10.1 with lockfiles, Flatpak cargo sources and `dependencies.txt` regenerated; open #692 is an empty 0/1,537 Weblate skeleton and was not imported; open #682 retains the deliberate explicit-dispatch workflow. The pin is `7d64cfb3`, changelog `395cfe28...`, with 3 open PRs (`63fc056e...`) and 33 open issues (`36fc827a...`), zero freshness drift.
+  post-publish ClamUI review advanced the pin through `b0844db8` and successive
+  tracker refreshes to the final reviewed
+  `7d64cfb31515e05b046d8af8b2f4bc4e0e7a0f7a` (`v0.6.2`, 33 open issues, 3 open
+  PRs #692/#689/#682) with zero freshness drift. PR #683's notification/audit
+  label corrections were ported; PR #684 and PR #692 were untranslated Weblate
+  Turkish skeletons (0/1,537) and were not imported; issue #685's Turkish
+  attachment was reviewed; merged PR #686 (`5ca99d9a`) supplied the Turkish
+  catalog, completed here as a reviewed 2,140/2,140-message catalog (2,136 at
+  the port plus four failed-source strings; `po/tr.po`, 0 fuzzy, 0
+  untranslated) with `tr` in `po/LINGUAS`, picker name/date format, config/MCP,
+  docs/MDX mirrors, skills, guards and tests. Merged PR #687 (`862ede28`)
+  supplied `ACCESSIBILITY.md`, adapted and ported as the root statement with
+  Linux Defender's real desktop/website axe commands, CI triggers, exemptions,
+  WebKitGTK/Chromium boundary, limitations and reporting plus website README,
+  CONTRIBUTING and development-guide links and the fail-closed
+  `check-website-a11y.py` guard. Merged PR #688 (`20cba0c9`, More sidebar
+  grouping and Documentation button) was reviewed and not imported because this
+  fork keeps its own primary/More layout and directly reachable views. Merged
+  developer/action PRs were applied: #680 `es-toolkit` override and stronger
+  TypeScript 7 ignore (keeping `domutils` 4.1.2); #676 website `@lhci/cli`
+  0.18.0 and Playwright 1.66.1; #681 desktop `@babel/parser` 8.1.9 with
+  TypeScript 7.1.2 already current and Flatpak bun sources refreshed; #677 a11y
+  Playwright 1.66.1 with tracked `desktop/a11y/bun.lock`; #690 zbus advisory
+  ignore superseded by the patched vendored zbus 5.19.0/zbus 6.9.0 policy; and
+  #691 action pins `taiki-e/install-action` v2.91.5 and
+  `softprops/action-gh-release` v3.1.0. Open PR #689's dependency update was
+  ported ahead of merge as libc 0.2.192 and the resolved newer patch zip 9.10.1
+  with lockfiles, Flatpak cargo sources and `dependencies.txt` regenerated;
+  #682 retains the deliberate explicit-dispatch workflow. The pin is
+  `7d64cfb3`, changelog `395cfe28...`, with 3 open PRs (`63fc056e...`) and 33
+  open issues (`36fc827a...`), zero freshness drift.
 - **Release set:** 0.8.4 keeps the 20-asset release set: four DEB app/helper
   packages, four RPM/`.asc` helper packages, six AppImage/`.sig`/`.zsync`
   files, two Flatpak bundles, two classic Snap packages, the CycloneDX SBOM

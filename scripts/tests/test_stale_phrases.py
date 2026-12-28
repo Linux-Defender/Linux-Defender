@@ -79,6 +79,20 @@ class StalePhraseTests(TestCase):
             "Until a signed Linux Defender release includes those assets",
             "Linux Defender is a fork at 0.7.6",
             "`v0.7.6` release is the latest published release",
+            "0.8.4 is the latest published release",
+            "`v0.8.4` is the latest published release.",
+            "`v0.8.4` tag is published",
+            "`v0.8.4` release attaches",
+            "`v0.8.4` release publishes",
+            "`v0.8.4` release provides",
+            "`v0.8.4` GitHub release attaches",
+            "`v0.8.4` GitHub release publishes",
+            "#686 remains open/unmerged",
+            "#686 remains open",
+            "No Turkish catalog was imported",
+            "current ClamUI pin is `b0844db8`",
+            "pinned at `b0844db8`",
+            "2,136/2,136-message catalog",
         ):
             self.assertIn(phrase, checker.STALE)
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { addNewestFirst, moveEntry, parseListDraft } from "../src/pathList";
+import { addNewestFirst, moveEntry, moveVisibleEntry, parseListDraft } from "../src/pathList";
 
 describe("path list", () => {
   test("parses comma-separated drafts", () => {
@@ -26,5 +26,13 @@ describe("path list", () => {
     expect(moveEntry(values, 0, -1)).toBe(values);
     expect(moveEntry(values, 1, 2)).toBe(values);
     expect(moveEntry(values, 1, 1)).toBe(values);
+  });
+
+  test("moves only among visible entries while keeping hidden rows in place", () => {
+    const values = ["a", "hidden", "b", "c"];
+    const visible = ["a", "b", "c"];
+    expect(moveVisibleEntry(values, visible, "a", 1)).toEqual(["b", "hidden", "a", "c"]);
+    expect(moveVisibleEntry(values, visible, "b", -1)).toEqual(["b", "hidden", "a", "c"]);
+    expect(moveVisibleEntry(values, visible, "c", 1)).toBe(values);
   });
 });

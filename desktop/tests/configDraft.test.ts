@@ -85,8 +85,15 @@ describe("freshclamStringValue", () => {
     expect(freshclamStringValue(`  "${url}" # comment`)).toBe(url);
   });
 
-  test("keeps an unquoted value as-is, including trailing text", () => {
-    expect(freshclamStringValue(`${url} # comment`)).toBe(`${url} # comment`);
+  test("strips an unquoted inline comment and trailing spaces/tabs", () => {
+    expect(freshclamStringValue(`${url} # comment`)).toBe(url);
+    expect(freshclamStringValue(`${url}\t  # comment`)).toBe(url);
+    expect(freshclamStringValue(`${url}   `)).toBe(url);
+  });
+
+  test("trims quoted inline comments and keeps interior/URL fragments", () => {
+    expect(freshclamStringValue(`"${url} # comment"`)).toBe(url);
+    expect(freshclamStringValue(`"https://example.invalid/feed.ndb#fragment"`)).toBe("https://example.invalid/feed.ndb");
   });
 
   test("rejects empty and malformed quoted values", () => {

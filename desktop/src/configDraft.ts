@@ -63,10 +63,18 @@ export function changedConfigValues(values: ConfigValues, baseline: ConfigValues
 }
 
 /** Resolve a raw directive value using FreshClam's optparser.c string rules.
- * A value may be quoted to keep trailing comments or whitespace out of it. */
+ * Leading/trailing spaces and tabs are trimmed, a double-quoted value ends at
+ * its last quote, and an inline `#` comment (quoted or not) is stripped with
+ * trailing spaces/tabs. */
 export function freshclamStringValue(raw: string): string | undefined {
-  const value = raw.replace(/^[ \t]+|[ \t\n]+$/g, "");
-  if (!value.startsWith('"')) return value || undefined;
-  const closingQuote = value.lastIndexOf('"');
-  return closingQuote > 1 ? value.slice(1, closingQuote) : undefined;
+  let value = raw.replace(/^[ \t]+|[ \t\n]+$/g, "");
+  if (!value) return undefined;
+  if (value.startsWith('"')) {
+    const closingQuote = value.lastIndexOf('"');
+    if (closingQuote <= 0) return undefined;
+    value = value.slice(1, closingQuote);
+  }
+  const comment = value.indexOf("#");
+  if (comment >= 0) value = value.slice(0, comment).replace(/[ \t]+$/g, "");
+  return value || undefined;
 }

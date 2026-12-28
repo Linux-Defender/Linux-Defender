@@ -1,3 +1,42 @@
+## 2026-12-28 Re-verify commits dcfc3667 and 3e8385c8, harden failed-source jump and sync release state
+
+Reviewed `dcfc3667` (failed custom-source settings jump) and `3e8385c8`
+(secret-free updater test assertions) against the prepared 0.8.4 tree and found
+five actionable defects to fix rather than dismissing the preparation as done:
+1. live updater dispatch redacted the localized error after localization, so the
+   safe failed-source origin was replaced by `[REDACTED_URL]`; now every live
+   dispatch calls `redact_result` before `localize_result`, with a round-trip test
+   proving origin preservation and secret exclusion;
+2. `freshclamStringValue` did not match ClamAV `optparser.c` for unquoted/quoted
+   inline `#` comments and trailing spaces/tabs, so quoted URLhaus/provider
+   sources could bypass masking, hiding and deduplication; it now mirrors that
+   parser and `suggestedUrls`/`ConfigPreferences` use the normalized value;
+3. URL list move buttons swapped with hidden provider rows in raw array order;
+   shared `moveVisibleEntry` swaps only visible neighbors while hidden rows stay
+   in place;
+4. the jumped-to row lacked a visible focus target/`aria-current`/`tabIndex=-1`,
+   and its focus effect latched on the first attempt while the row was still
+   inside a hidden Preferences category; it now retries via
+   `requestAnimationFrame` until `document.activeElement` reaches the row (or a
+   5 s deadline) and shows a focus ring;
+5. live release-facing README/SECURITY/appimage/website/MDX/blog/copy still
+   claimed or implied `v0.8.4` was published or cited stale ClamUI pin `b0844db8`,
+   `#686 remains open/unmerged`, and the 2,136-message catalog; all live copy now
+   states prepared/unpublished `v0.8.4` with `v0.8.3` latest published, pin
+   `7d64cfb3` and 2,140 messages, while preserving the required post-publication
+   release-note sentence and MDX mirror parity.
+
+Added/updated Bun parser/provider/list tests, four Playwright flows, and
+fail-closed repo-consistency/stale-phrase guards with mutation tests (28
+repo-consistency tests). Proof: 28 targeted Bun tests and 225 desktop tests
+(from `desktop` with DOM preload), desktop typecheck/build, 79 desktop flows,
+56 desktop axe runs, website check/build and 34 axe runs, Rust workspace tests,
+rustfmt and clippy `-D warnings`; full `check-all.sh`, `update-all.sh --check`
+and `deep-audit.sh --no-report` on the final clean commit. No `v0.8.4` tag,
+release or publication was created; `v0.8.3` remains latest published; boundary
+unchanged (no live privileged/Polkit action, package install, service change,
+desktop/tray click, external submission, store upload or real malware sample).
+
 ## 2026-12-28 Clear CodeQL assertion-sink alerts from failed custom-source tests
 
 The pushed 0.8.4 preparation commit `dcfc3667` triggered three CodeQL

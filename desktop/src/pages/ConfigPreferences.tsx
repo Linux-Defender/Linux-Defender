@@ -6,11 +6,11 @@ import { NumberStepper } from "../NumberStepper";
 import { Modal } from "../Modal";
 import { type ManualConfiguration, useConfigurationRecovery } from "../ConfigurationRecovery";
 import { cloneValues, mergeAuthorizedConfig } from "../configAuthorize";
-import { ensureProviderUrls, visibleCustomUrlsForFailedSource } from "../suggestedUrls";
+import { ensureProviderUrls, isUrlhausFeed, visibleCustomUrlsForFailedSource } from "../suggestedUrls";
 import { changedConfigValues, freshclamStringValue, isConfigDraftDirty } from "../configDraft";
 import { isHelperTrustError, recheckHelperAfterSave } from "../helperTrustError";
 import { _ } from "../i18n";
-import { addNewestFirst, moveEntry, parseListDraft } from "../pathList";
+import { addNewestFirst, moveEntry, moveVisibleEntry, parseListDraft } from "../pathList";
 import { partitionByElevation, pendingProposals } from "../savePlan";
 import { errorMessage } from "../errorMessage";
 import { scannerSummaryText } from "../scannerSummary";
@@ -104,21 +104,12 @@ const FREQUENCIES: Schedule["schedule_frequency"][] = ["hourly", "daily", "weekl
 const FILE_TYPE_FIELDS = ["ScanPE", "ScanELF", "ScanOLE2", "ScanPDF", "ScanHTML", "ScanArchive"] as const;
 const SCANNER_BOOLEAN_FIELDS = ["LogVerbose", "LogSyslog"] as const;
 // URLhaus stopped serving anonymous ClamAV signatures; the feed now lives
-// behind an abuse.ch Auth-Key that forms part of the export path.
-const URLHAUS_EXPORT_PREFIX = "https://urlhaus-api.abuse.ch/v2/files/exports/";
-const URLHAUS_EXPORT_SUFFIX = "/urlhaus_clamav.ndb";
-
-function isUrlhausFeed(url: string): boolean {
-  return urlhausAuthKeyFromUrl(url) !== null;
-}
-
-function urlhausAuthKeyFromUrl(url: string): string | null {
-  if (!url.startsWith(URLHAUS_EXPORT_PREFIX) || !url.endsWith(URLHAUS_EXPORT_SUFFIX)) return null;
-  return url.slice(URLHAUS_EXPORT_PREFIX.length, url.length - URLHAUS_EXPORT_SUFFIX.length);
-}
-
+// behind an abuse.ch Auth-Key that forms part of the export path. Display the
+// parsed value so quoted config values and inline comments cannot bypass the
+// masking or provider-row hiding.
 function displayCustomUrl(url: string): string {
-  return isUrlhausFeed(url) ? _("URLhaus feed (malware URL blocklist)") : url;
+  const source = freshclamStringValue(url) ?? url;
+  return isUrlhausFeed(source) ? _("URLhaus feed (malware URL blocklist)") : source;
 }
 
 const defaultSchedule = (): Schedule => ({
@@ -391,6 +382,7 @@ function CustomUrlListField({ values, onChange, showSuggested, failedSourceFinge
   const [draft, setDraft] = useState("");
   const [failedSource, setFailedSource] = useState<{ fingerprint: string; url: string }>();
   const failedSourceMark = useRef<HTMLElement>(null);
+  const failedSourceRow = useRef<HTMLLIElement>(null);
   const scrolledFailedSource = useRef<string | null>(null);
 
   useEffect(() => {
@@ -419,8 +411,30 @@ function CustomUrlListField({ values, onChange, showSuggested, failedSourceFinge
     }
     const scrollKey = `${failedSource.fingerprint}:${failedSource.url}`;
     if (scrolledFailedSource.current === scrollKey) return;
-    scrolledFailedSource.current = scrollKey;
-    failedSourceMark.current?.scrollIntoView({ block: "nearest" });
+    let cancelled = false;
+    let frame = 0;
+    const deadline = performance.now() + 5000;
+    // The row may mount inside a hidden Preferences category first; retry
+    // until it is focusable instead of latching a failed focus attempt.
+    const focusFailedSource = () => {
+      if (cancelled) return;
+      failedSourceRow.current?.focus({ preventScroll: true });
+      if (failedSourceRow.current && document.activeElement === failedSourceRow.current) {
+        scrolledFailedSource.current = scrollKey;
+        failedSourceMark.current?.scrollIntoView({ block: "nearest" });
+        return;
+      }
+      if (performance.now() < deadline) {
+        frame = window.requestAnimationFrame(focusFailedSource);
+      } else {
+        scrolledFailedSource.current = scrollKey;
+      }
+    };
+    focusFailedSource();
+    return () => {
+      cancelled = true;
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, [failedSource, failedSourceFingerprint]);
 
   const highlightedUrl = failedSource && failedSource.fingerprint === failedSourceFingerprint ? failedSource.url : undefined;
@@ -445,10 +459,13 @@ function CustomUrlListField({ values, onChange, showSuggested, failedSourceFinge
     <textarea id="config-databasecustomurl" value={draft} rows={3} placeholder={"DatabaseCustomURL https://example.invalid/signatures.ndb"} onChange={(event) => setDraft(event.target.value)} />
     <div className="toolbar actions"><button className="button" type="button" onClick={add}>{_("Add")}</button></div>
     {visible.length > 0 && <ul className="table url-list" aria-label={_("Custom Signature Databases")}>
-      {visible.map((item) => {
+      {visible.map((item, visibleIndex) => {
         const valueIndex = values.indexOf(item);
         const highlighted = highlightedUrl === item && failedSource !== undefined;
         return <li className="row setting-row" key={item} draggable
+          ref={highlighted ? failedSourceRow : undefined}
+          tabIndex={highlighted ? -1 : undefined}
+          aria-current={highlighted ? "true" : undefined}
           onDragStart={(event) => event.dataTransfer.setData("text/plain", String(valueIndex))}
           onDragOver={(event) => event.preventDefault()}
           onDrop={(event) => {
@@ -464,8 +481,8 @@ function CustomUrlListField({ values, onChange, showSuggested, failedSourceFinge
             ? <mark ref={failedSourceMark}>{displayCustomUrl(item)}</mark>
             : displayCustomUrl(item)}</code>
           <div className="actions">
-            <button className="button icon-button" type="button" disabled={valueIndex === 0} aria-label={_("Move {item} up", { item: displayCustomUrl(item) })} title={_("Move up")} onClick={() => onChange(moveEntry(values, valueIndex, Math.max(0, valueIndex - 1)))}><Icon name="chevron-up" /></button>
-            <button className="button icon-button" type="button" disabled={valueIndex === values.length - 1} aria-label={_("Move {item} down", { item: displayCustomUrl(item) })} title={_("Move down")} onClick={() => onChange(moveEntry(values, valueIndex, Math.min(values.length - 1, valueIndex + 1)))}><Icon name="chevron-down" /></button>
+            <button className="button icon-button" type="button" disabled={visibleIndex === 0} aria-label={_("Move {item} up", { item: displayCustomUrl(item) })} title={_("Move up")} onClick={() => onChange(moveVisibleEntry(values, visible, item, -1))}><Icon name="chevron-up" /></button>
+            <button className="button icon-button" type="button" disabled={visibleIndex === visible.length - 1} aria-label={_("Move {item} down", { item: displayCustomUrl(item) })} title={_("Move down")} onClick={() => onChange(moveVisibleEntry(values, visible, item, 1))}><Icon name="chevron-down" /></button>
             <button className="button danger" type="button" aria-label={_("Remove {item}", { item: displayCustomUrl(item) })} onClick={() => onChange(values.filter((valueItem) => valueItem !== item))}>{_("Remove")}</button>
           </div>
         </li>;

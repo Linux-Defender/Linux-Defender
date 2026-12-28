@@ -215,6 +215,48 @@ STALE = {
     "or select one provider explicitly": (
         "Website URL inspection runs available providers automatically; single-provider choice is an optional Advanced override"
     ),
+    "0.8.4 is the latest published release": (
+        "v0.8.4 is prepared and not yet tagged or published; v0.8.3 is the latest published release"
+    ),
+    "`v0.8.4` is the latest published release.": (
+        "v0.8.4 is prepared and not yet tagged or published; v0.8.3 is the latest published release"
+    ),
+    "`v0.8.4` tag is published": (
+        "v0.8.4 is not tagged or published yet; v0.8.3 is the latest published tag"
+    ),
+    "`v0.8.4` release attaches": (
+        "v0.8.4 release assets are not published yet; describe the prepared release in future tense"
+    ),
+    "`v0.8.4` release publishes": (
+        "v0.8.4 release assets are not published yet; describe the prepared release in future tense"
+    ),
+    "`v0.8.4` release provides": (
+        "v0.8.4 release assets are not published yet; describe the prepared release in future tense"
+    ),
+    "`v0.8.4` GitHub release attaches": (
+        "v0.8.4 release assets are not published yet; describe the prepared release in future tense"
+    ),
+    "`v0.8.4` GitHub release publishes": (
+        "v0.8.4 release assets are not published yet; describe the prepared release in future tense"
+    ),
+    "#686 remains open/unmerged": (
+        "PR #686 was merged and its Turkish catalog was ported"
+    ),
+    "#686 remains open": (
+        "PR #686 was merged and its Turkish catalog was ported"
+    ),
+    "No Turkish catalog was imported": (
+        "the reviewed Turkish catalog is shipped with 2,140/2,140 messages"
+    ),
+    "current ClamUI pin is `b0844db8`": (
+        "the reviewed ClamUI pin is 7d64cfb3"
+    ),
+    "pinned at `b0844db8`": (
+        "the reviewed ClamUI pin is 7d64cfb3"
+    ),
+    "2,136/2,136-message catalog": (
+        "the current fork catalog is 2,140/2,140; 2,136 was the Turkish port baseline"
+    ),
 }
 
 
