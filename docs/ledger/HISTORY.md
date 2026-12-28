@@ -4931,3 +4931,28 @@ mirror, UI inventory, status, readiness, ledger and changelog. `v0.8.1` remains
 latest; no tag. Boundary unchanged: no live privileged/Polkit action, package
 install, service change, desktop/tray click, external submission, store upload
 or malware sample was run.
+
+## 2026-12-28 ClamUI PR #693 review and pull tracker refresh
+
+The scheduled Upstream Freshness run `52313906867` failed on issue #76 with
+exactly one reviewed surface drifted: `clamui-pulls` had moved from 0 to 1 open
+item while the ClamUI repository head remained at
+`72dd8ab4b4f68f037a21f6bedb8dc9f1c5018a12`, the 33 open issues, release, sites,
+skills and ClamAV release were unchanged, and there were zero fetch errors.
+The single open item is upstream [PR
+#693](https://github.com/linx-systems/clamui/pull/693)
+(`chore(l10n): update translations`, head `4561c51f`, base `72dd8ab4`).
+
+The complete PR diff was read: it changes only `po/tr.po` (6 additions, 7
+deletions), resetting `PO-Revision-Date`, `Last-Translator` and `Language-Team`
+to Weblate placeholders, changing `Plural-Forms` to `n != 1`, dropping
+`X-Generator`, and rewrapping one `msgid`; it adds no translated message and
+its DCO sign-off check is failing. **Reviewed and not imported:** Linux
+Defender already ships the complete 2,140/2,140-message reviewed Turkish
+catalog (`po/tr.po`) with valid metadata and the `umitsolmz` attribution.
+`parity-lock.json` now records `clamui-pulls` count 1, digest
+`8bd6fb9673663a65d5a54337b0c50b5a9779822498ae229b8a04063712f04852`, reviewed
+2026-12-28; the parity matrix was updated with the review. No app, catalog,
+packaging, website, screenshot or pin other than the tracker fingerprint
+changed. `python3 scripts/check-upstream-freshness.py` reports zero drift and
+zero fetch errors.
