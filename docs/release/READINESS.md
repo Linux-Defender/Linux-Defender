@@ -42,10 +42,12 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
 - Refreshed `parity-lock.json` and the pin guard to commit `c725ffed`, issues
   count 34 / digest `f2d4c364...`, pulls count 1 / digest `57adf93d...`
   (reviewed 2026-12-28), synced parity matrix, status, ledger and changelog.
-  `check-upstream-freshness.py` reports zero drift/errors; full clean-tree
-  gates, exact-tip workflows and `check-code-scanning.py` confirm zero open
-  alerts. Version remains `0.8.4`; no `v0.8.5` tag/release or store upload;
-  boundary unchanged.
+  `check-upstream-freshness.py` reports zero drift/errors; `CodeQL` workflow run
+  `52407720149` succeeded on `3d3931f0`, the code-scanning API shows zero open
+  alerts, and local `check-code-scanning.py` reports
+  `Code scanning OK: no open alert on 3d3931f0`. Full clean-tree gates and
+  exact-tip workflows confirm the same. Version remains `0.8.4`; no `v0.8.5`
+  tag/release or store upload; boundary unchanged.
 
 ### Update 2026-12-28 (Post-0.8.4 final ClamUI refresh: PR #700, #693 and #699 merged as `33ee6e02`, final #701 review, pin refreshed)
 
