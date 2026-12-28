@@ -145,16 +145,32 @@ fn request_allowed(action: &str) -> bool {
 #[derive(Default)]
 struct PathGrants {
     exact: Mutex<HashSet<PathBuf>>,
+    config: Mutex<HashSet<PathBuf>>,
 }
 
 impl PathGrants {
-    fn grant_exact(&self, path: &Path) {
+    fn insert_limited(set: &Mutex<HashSet<PathBuf>>, path: &Path) {
         if let Some(path) = normalize_absolute(path) {
-            let mut paths = self.exact.lock().expect("path grants poisoned");
+            let mut paths = set.lock().expect("path grants poisoned");
             if paths.len() < MAX_PATH_GRANTS {
                 paths.insert(path);
             }
         }
+    }
+
+    fn contains_limited(set: &Mutex<HashSet<PathBuf>>, raw: &str) -> bool {
+        let Some(path) = normalize_wire_path(raw) else {
+            return false;
+        };
+        set.lock().expect("path grants poisoned").contains(&path)
+    }
+
+    fn grant_exact(&self, path: &Path) {
+        Self::insert_limited(&self.exact, path);
+    }
+
+    fn grant_config_exact(&self, path: &Path) {
+        Self::insert_limited(&self.config, path);
     }
 
     fn grant_selected(&self, path: &Path) {
@@ -167,21 +183,58 @@ impl PathGrants {
         }
     }
 
+    /// Pre-authorize a directory persisted in on-disk settings before the
+    /// webview starts. Later renderer `settings.update` calls cannot add a
+    /// grant for a new path, so only the configured folder from startup can be
+    /// reopened without another native chooser selection.
+    fn grant_startup_directory_wire(&self, raw: &str) {
+        let Ok(path) = path_from_wire(raw) else {
+            return;
+        };
+        if std::fs::symlink_metadata(&path).is_ok_and(|metadata| metadata.file_type().is_dir()) {
+            self.grant_selected(&path);
+        }
+    }
+
+    fn grant_config_selected_wire(&self, raw: &str) {
+        let Ok(path) = path_from_wire(raw) else {
+            return;
+        };
+        if is_selected_config_file(&path) {
+            self.grant_config_exact(&path);
+        }
+    }
+
     fn grant_exact_wire(&self, raw: &str) {
         if let Ok(path) = path_from_wire(raw) {
             self.grant_exact(&path);
         }
     }
 
-    fn allows_exact(&self, raw: &str) -> bool {
-        let Some(path) = normalize_wire_path(raw) else {
-            return false;
-        };
-        self.exact
-            .lock()
-            .expect("path grants poisoned")
-            .contains(&path)
+    fn grant_config_exact_wire(&self, raw: &str) {
+        if let Ok(path) = path_from_wire(raw) {
+            self.grant_config_exact(&path);
+        }
     }
+
+    fn allows_exact(&self, raw: &str) -> bool {
+        Self::contains_limited(&self.exact, raw)
+    }
+
+    fn allows_config(&self, raw: &str) -> bool {
+        Self::contains_limited(&self.config, raw)
+    }
+}
+
+fn is_selected_config_file(path: &Path) -> bool {
+    let Ok(metadata) = std::fs::symlink_metadata(path) else {
+        return false;
+    };
+    let is_conf = path
+        .extension()
+        .and_then(|extension| extension.to_str())
+        .is_some_and(|extension| extension.eq_ignore_ascii_case("conf"));
+    metadata.file_type().is_file() && is_conf
 }
 
 fn normalize_absolute(path: &Path) -> Option<PathBuf> {
@@ -228,6 +281,18 @@ fn check_exact_grant(grants: &PathGrants, value: &Value, label: &str) -> Result<
     Ok(())
 }
 
+fn check_config_grant(grants: &PathGrants, value: &Value, label: &str) -> Result<(), String> {
+    let path = value
+        .as_str()
+        .ok_or_else(|| format!("{label} must be a string"))?;
+    if !grants.allows_config(path) {
+        return Err(format!(
+            "{label} was not selected or detected as a configuration file"
+        ));
+    }
+    Ok(())
+}
+
 fn validate_request_paths(action: &str, args: &Value, grants: &PathGrants) -> Result<(), String> {
     match action {
         "config.detect" => {
@@ -238,11 +303,16 @@ fn validate_request_paths(action: &str, args: &Value, grants: &PathGrants) -> Re
         "config.load" => {
             if let Some(path) = args.get("path") {
                 if !path.is_null() {
-                    check_exact_grant(grants, path, "configuration path")?;
+                    check_config_grant(grants, path, "configuration path")?;
                 }
             }
         }
-        "config.read_authorized" | "config.needs_elevation" | "profiles.import" => {
+        "config.read_authorized" | "config.needs_elevation" => {
+            if let Some(path) = args.get("path") {
+                check_config_grant(grants, path, "configuration path")?;
+            }
+        }
+        "profiles.import" => {
             if let Some(path) = args.get("path") {
                 check_exact_grant(grants, path, "path")?;
             }
@@ -275,7 +345,7 @@ fn validate_request_paths(action: &str, args: &Value, grants: &PathGrants) -> Re
                 for config in configs {
                     if let Some(path) = config.get("path") {
                         if !path.is_null() {
-                            check_exact_grant(grants, path, "configuration path")?;
+                            check_config_grant(grants, path, "configuration path")?;
                         }
                     }
                 }
@@ -618,6 +688,14 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
                 (WindowState::default(), true)
             }
         };
+    let path_grants = PathGrants::default();
+    if let Some(configured) = settings
+        .as_ref()
+        .and_then(|settings| settings.get("yara_rules_directory"))
+        .and_then(Value::as_str)
+    {
+        path_grants.grant_startup_directory_wire(configured);
+    }
     let state = AppState {
         ctx: ctx.clone(),
         initial: Mutex::new(StartupState {
@@ -642,7 +720,7 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             accepting: AtomicBool::new(true),
             idle: Condvar::new(),
         },
-        path_grants: PathGrants::default(),
+        path_grants,
         scan_progress: Mutex::new(ScanProgressCoalescer::new(Duration::from_millis(50))),
         start_minimized_pending: AtomicBool::new(false),
         watchdog_running: AtomicBool::new(false),
@@ -958,7 +1036,7 @@ async fn request(
     let value = result??;
     if matches!(action.as_str(), "config.detect" | "config.load") {
         if let Some(path) = value.get("path").and_then(Value::as_str) {
-            state.path_grants.grant_exact_wire(path);
+            state.path_grants.grant_config_exact_wire(path);
         }
     }
     if matches!(action.as_str(), "scanner.scan" | "scanner.eicar") {
@@ -986,9 +1064,18 @@ async fn choose_paths(
         multiple,
         directory,
         filters,
+        purpose,
     } = options;
     let directory = directory.unwrap_or(false);
     let multiple = multiple.unwrap_or(true);
+    let config_selection = match purpose.as_deref() {
+        None => false,
+        Some("config") => true,
+        Some(_) => return Err("invalid file dialog purpose".into()),
+    };
+    if config_selection && (directory || multiple) {
+        return Err("configuration selection must be a single file".into());
+    }
     if title.as_deref().is_some_and(|value| {
         value.chars().count() > 200 || value.chars().any(|character| character.is_control())
     }) {
@@ -1021,7 +1108,11 @@ async fn choose_paths(
     .await
     .map_err(|error| error.to_string())??;
     for path in &chosen.paths {
-        state.path_grants.grant_selected_wire(path);
+        if config_selection {
+            state.path_grants.grant_config_selected_wire(path);
+        } else {
+            state.path_grants.grant_selected_wire(path);
+        }
     }
     Ok(chosen)
 }
@@ -1175,32 +1266,46 @@ async fn open_external(state: State<'_, AppState>, url: String) -> Result<(), St
     .map_err(|error| error.to_string())?
 }
 
+fn is_within_app_directory(paths: &linux_defender_core::common::Paths, path: &Path) -> bool {
+    let Ok(canonical) = std::fs::canonicalize(path) else {
+        return false;
+    };
+    [&paths.config_dir, &paths.data_dir].iter().any(|root| {
+        std::fs::canonicalize(root)
+            .is_ok_and(|canonical_root| canonical.starts_with(canonical_root))
+    })
+}
+
+fn open_directory_allowed(
+    paths: &linux_defender_core::common::Paths,
+    grants: &PathGrants,
+    raw: &str,
+    path: &Path,
+) -> bool {
+    let Ok(metadata) = std::fs::symlink_metadata(path) else {
+        return false;
+    };
+    if !metadata.file_type().is_dir() {
+        return false;
+    }
+    grants.allows_exact(raw) || is_within_app_directory(paths, path)
+}
+
 #[tauri::command]
 async fn open_path(state: State<'_, AppState>, path: String) -> Result<(), String> {
     if path.is_empty() || path.len() > 64 * 1024 {
         return Err("path is too long".into());
     }
     let _operation = state.active_jobs.register("native.open_path".into())?;
-    let path = path_from_wire(&path)?;
+    let raw_path = path;
+    let path = path_from_wire(&raw_path)?;
     let metadata =
         std::fs::symlink_metadata(&path).map_err(|_| "requested path does not exist".to_owned())?;
-    if !metadata.file_type().is_file() && !metadata.file_type().is_dir() {
-        return Err("requested path is not a regular file or directory".into());
+    if !metadata.file_type().is_dir() {
+        return Err("requested path is not a regular directory".into());
     }
-    if metadata.file_type().is_file() {
-        use std::os::unix::fs::PermissionsExt;
-        let launcher = path
-            .extension()
-            .and_then(|extension| extension.to_str())
-            .is_some_and(|extension| {
-                matches!(
-                    extension.to_ascii_lowercase().as_str(),
-                    "desktop" | "service" | "sh" | "desktop~"
-                )
-            });
-        if launcher || metadata.permissions().mode() & 0o111 != 0 {
-            return Err("executable and launcher files cannot be opened by the app".into());
-        }
+    if !open_directory_allowed(&state.ctx.paths, &state.path_grants, &raw_path, &path) {
+        return Err("requested directory is not approved by the app".into());
     }
     tauri::async_runtime::spawn_blocking(move || open_with_desktop(path.as_os_str()))
         .await
@@ -1796,7 +1901,7 @@ mod tests {
     #[test]
     fn config_paths_require_exact_native_selection() {
         let grants = PathGrants::default();
-        grants.grant_exact(Path::new("/tmp/linux-defender-test.conf"));
+        grants.grant_config_exact(Path::new("/tmp/linux-defender-test.conf"));
         assert!(validate_request_paths(
             "config.load",
             &json!({"path": "/tmp/linux-defender-test.conf"}),
@@ -1847,6 +1952,43 @@ mod tests {
         assert!(
             validate_request_paths("config.detect", &json!({"kind": "clamd"}), &grants).is_ok()
         );
+    }
+
+    #[test]
+    fn config_grants_are_not_general_path_grants_and_vice_versa() {
+        let grants = PathGrants::default();
+        grants.grant_exact(Path::new("/tmp/linux-defender-scan-target"));
+        assert!(validate_request_paths(
+            "config.load",
+            &json!({"path": "/tmp/linux-defender-scan-target"}),
+            &grants
+        )
+        .is_err());
+        grants.grant_config_exact(Path::new("/tmp/linux-defender-config-only"));
+        assert!(validate_request_paths(
+            "config.load",
+            &json!({"path": "/tmp/linux-defender-config-only"}),
+            &grants
+        )
+        .is_ok());
+        assert!(validate_request_paths(
+            "virustotal.scan",
+            &json!({"path": "/tmp/linux-defender-config-only"}),
+            &grants
+        )
+        .is_err());
+        assert!(validate_request_paths(
+            "profiles.import",
+            &json!({"path": "/tmp/linux-defender-config-only"}),
+            &grants
+        )
+        .is_err());
+        assert!(validate_request_paths(
+            "profiles.import",
+            &json!({"path": "/tmp/linux-defender-scan-target"}),
+            &grants
+        )
+        .is_ok());
     }
 
     #[test]
@@ -1929,5 +2071,120 @@ mod tests {
         )
         .unwrap_err();
         assert!(error.contains("content only"));
+    }
+
+    #[test]
+    fn open_path_only_accepts_app_owned_or_natively_selected_directories() {
+        let unique = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let root = std::env::temp_dir().join(format!(
+            "linux-defender-open-path-{}-{unique}",
+            std::process::id()
+        ));
+        let config_dir = root.join("config");
+        let data_dir = root.join("data");
+        let themes = config_dir.join("themes");
+        let debug = data_dir.join("debug");
+        let outside = root.join("outside");
+        let file = outside.join("note.txt");
+        std::fs::create_dir_all(&themes).unwrap();
+        std::fs::create_dir_all(&debug).unwrap();
+        std::fs::create_dir_all(&outside).unwrap();
+        std::fs::write(&file, b"x").unwrap();
+        let paths = linux_defender_core::common::Paths {
+            home: root.clone(),
+            config_dir: config_dir.clone(),
+            data_dir: data_dir.clone(),
+        };
+        let grants = PathGrants::default();
+        let themes_raw = themes.to_str().unwrap();
+        let debug_raw = debug.to_str().unwrap();
+        let outside_raw = outside.to_str().unwrap();
+        let file_raw = file.to_str().unwrap();
+
+        assert!(open_directory_allowed(&paths, &grants, themes_raw, &themes));
+        assert!(open_directory_allowed(&paths, &grants, debug_raw, &debug));
+        assert!(!open_directory_allowed(
+            &paths,
+            &grants,
+            outside_raw,
+            &outside
+        ));
+        assert!(!open_directory_allowed(&paths, &grants, file_raw, &file));
+        grants.grant_exact(&outside);
+        assert!(open_directory_allowed(
+            &paths,
+            &grants,
+            outside_raw,
+            &outside
+        ));
+        assert!(!open_directory_allowed(&paths, &grants, file_raw, &file));
+
+        let escape = themes.join("escape");
+        std::os::unix::fs::symlink(&outside, &escape).unwrap();
+        let escape_raw = escape.to_str().unwrap();
+        grants.grant_exact(&escape);
+        assert!(!open_directory_allowed(
+            &paths, &grants, escape_raw, &escape
+        ));
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn selected_config_grants_require_a_regular_conf_file() {
+        let unique = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let root = std::env::temp_dir().join(format!(
+            "linux-defender-config-grant-{}-{unique}",
+            std::process::id()
+        ));
+        std::fs::create_dir_all(&root).unwrap();
+        let valid = root.join("clamd.conf");
+        let wrong_extension = root.join("notes.txt");
+        let link = root.join("linked.conf");
+        std::fs::write(&valid, b"LogFile /tmp/clamd.log\n").unwrap();
+        std::fs::write(&wrong_extension, b"x").unwrap();
+        std::os::unix::fs::symlink(&valid, &link).unwrap();
+
+        let grants = PathGrants::default();
+        grants.grant_config_selected_wire(valid.to_str().unwrap());
+        grants.grant_config_selected_wire(wrong_extension.to_str().unwrap());
+        grants.grant_config_selected_wire(link.to_str().unwrap());
+        assert!(grants.allows_config(valid.to_str().unwrap()));
+        assert!(!grants.allows_config(wrong_extension.to_str().unwrap()));
+        assert!(!grants.allows_config(link.to_str().unwrap()));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn startup_directory_grant_only_accepts_regular_directories() {
+        let unique = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let root = std::env::temp_dir().join(format!(
+            "linux-defender-startup-dir-{}-{unique}",
+            std::process::id()
+        ));
+        let folder = root.join("rules");
+        let file = root.join("rules.txt");
+        let link = root.join("rules-link");
+        std::fs::create_dir_all(&folder).unwrap();
+        std::fs::write(&file, b"x").unwrap();
+        std::os::unix::fs::symlink(&folder, &link).unwrap();
+
+        let grants = PathGrants::default();
+        grants.grant_startup_directory_wire(folder.to_str().unwrap());
+        grants.grant_startup_directory_wire(file.to_str().unwrap());
+        grants.grant_startup_directory_wire(link.to_str().unwrap());
+        assert!(grants.allows_exact(folder.to_str().unwrap()));
+        assert!(!grants.allows_exact(file.to_str().unwrap()));
+        assert!(!grants.allows_exact(link.to_str().unwrap()));
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

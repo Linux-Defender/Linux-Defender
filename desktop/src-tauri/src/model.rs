@@ -32,6 +32,9 @@ pub struct ChoosePathsOptions {
     pub multiple: Option<bool>,
     pub directory: Option<bool>,
     pub filters: Option<Vec<FileFilter>>,
+    /// Native-side purpose tag. `config` grants the exact selected `.conf`
+    /// file only for configuration operations instead of every file action.
+    pub purpose: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]

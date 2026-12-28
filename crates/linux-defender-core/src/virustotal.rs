@@ -50,6 +50,49 @@ const PROXY_UNSUPPORTED: &str = "The system proxy settings only offer a SOCKS pr
 /// Upper bound for asking the desktop which proxy to use (PAC scripts, the portal).
 const PROXY_LOOKUP_TIMEOUT: Duration = Duration::from_secs(10);
 
+/// Keyed VirusTotal requests must target the exact official API origin. The
+/// API key is never attached to subdomains, custom ports, userinfo URLs, or
+/// paths outside `/api/v3/`.
+fn is_official_api_url(raw: &str) -> bool {
+    let Ok(url) = Url::parse(raw) else {
+        return false;
+    };
+    let path = url.path();
+    url.scheme() == "https"
+        && url.host_str() == Some("www.virustotal.com")
+        && url.port().is_none()
+        && url.username().is_empty()
+        && url.password().is_none()
+        && path.starts_with("/api/v3/")
+        && path.len() > "/api/v3/".len()
+}
+
+/// Large-file upload URLs returned by VirusTotal are pre-signed and must stay
+/// on VirusTotal's official HTTPS origin and upload path. The explicit test
+/// constructor allows same-origin HTTP fakes without weakening production
+/// clients.
+fn is_allowed_upload_url(raw: &str, base_url: &str, allow_test_urls: bool) -> bool {
+    let Ok(url) = Url::parse(raw) else {
+        return false;
+    };
+    if !url.username().is_empty() || url.password().is_some() || url.fragment().is_some() {
+        return false;
+    }
+    if allow_test_urls {
+        let Ok(base) = Url::parse(base_url) else {
+            return false;
+        };
+        return url.scheme() == base.scheme()
+            && url.host_str() == base.host_str()
+            && url.port_or_known_default() == base.port_or_known_default();
+    }
+    url.scheme() == "https"
+        && url.host_str() == Some("www.virustotal.com")
+        && url.port().is_none()
+        && url.path().starts_with("/_ah/upload/")
+        && url.path().len() > "/_ah/upload/".len()
+}
+
 /// Local request budget for the VirusTotal API. The defaults match the free
 /// tier; zero turns a limit off and leaves throttling to VirusTotal's HTTP 429.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -715,11 +758,7 @@ impl HttpTransport for ReqwestTransport {
             // Defence in depth: the API key must never be attached to a host
             // outside VirusTotal, even if a future caller derives the URL from
             // remote data. Upload URLs are pre-signed and never keyed.
-            let official = reqwest::Url::parse(&request.url).is_ok_and(|url| {
-                let host = url.host_str().unwrap_or_default();
-                url.scheme() == "https"
-                    && (host == "www.virustotal.com" || host.ends_with(".virustotal.com"))
-            });
+            let official = is_official_api_url(&request.url);
             if !official {
                 return Err(TransportError::Other);
             }
@@ -760,6 +799,7 @@ pub struct VirusTotalClient {
     limits: VtRateLimits,
     daily_quota_file: Option<PathBuf>,
     resolver: Option<crate::net::HostResolver>,
+    allow_test_upload_urls: bool,
 }
 
 impl VirusTotalClient {
@@ -769,6 +809,7 @@ impl VirusTotalClient {
             VT_API_BASE,
             Arc::new(ReqwestTransport::new(api_key)?),
             Arc::new(RateLimiter::new()),
+            false,
         )?;
         client.resolver = Some(crate::net::system_resolve_host);
         Ok(client)
@@ -781,6 +822,7 @@ impl VirusTotalClient {
             VT_API_BASE,
             Arc::new(ReqwestTransport::new(api_key)?),
             Arc::clone(&state.limiter),
+            false,
         )?;
         client.limits = VtRateLimits::from_settings(&ctx.settings()?);
         client.daily_quota_file = Some(ctx.paths.data_dir.join(DAILY_QUOTA_FILE));
@@ -793,7 +835,13 @@ impl VirusTotalClient {
         base_url: impl Into<String>,
         transport: Arc<dyn HttpTransport>,
     ) -> AppResult<Self> {
-        Self::with_limiter(api_key, base_url, transport, Arc::new(RateLimiter::new()))
+        Self::with_limiter(
+            api_key,
+            base_url,
+            transport,
+            Arc::new(RateLimiter::new()),
+            false,
+        )
     }
 
     pub fn with_transport_and_resolver(
@@ -802,8 +850,49 @@ impl VirusTotalClient {
         transport: Arc<dyn HttpTransport>,
         resolver: crate::net::HostResolver,
     ) -> AppResult<Self> {
-        let mut client =
-            Self::with_limiter(api_key, base_url, transport, Arc::new(RateLimiter::new()))?;
+        let mut client = Self::with_limiter(
+            api_key,
+            base_url,
+            transport,
+            Arc::new(RateLimiter::new()),
+            false,
+        )?;
+        client.resolver = Some(resolver);
+        Ok(client)
+    }
+
+    /// Explicit test-only transport override for fake HTTP servers. Production
+    /// clients must use `new`/`new_for_context`, which keep the official origin
+    /// and upload-URL validation enabled.
+    #[doc(hidden)]
+    pub fn with_test_transport(
+        api_key: &str,
+        base_url: impl Into<String>,
+        transport: Arc<dyn HttpTransport>,
+    ) -> AppResult<Self> {
+        Self::with_limiter(
+            api_key,
+            base_url,
+            transport,
+            Arc::new(RateLimiter::new()),
+            true,
+        )
+    }
+
+    #[doc(hidden)]
+    pub fn with_test_transport_and_resolver(
+        api_key: &str,
+        base_url: impl Into<String>,
+        transport: Arc<dyn HttpTransport>,
+        resolver: crate::net::HostResolver,
+    ) -> AppResult<Self> {
+        let mut client = Self::with_limiter(
+            api_key,
+            base_url,
+            transport,
+            Arc::new(RateLimiter::new()),
+            true,
+        )?;
         client.resolver = Some(resolver);
         Ok(client)
     }
@@ -813,6 +902,7 @@ impl VirusTotalClient {
         base_url: impl Into<String>,
         transport: Arc<dyn HttpTransport>,
         limiter: Arc<RateLimiter>,
+        allow_test_upload_urls: bool,
     ) -> AppResult<Self> {
         if api_key.is_empty() {
             return Err("API key not configured".into());
@@ -824,6 +914,7 @@ impl VirusTotalClient {
             limits: VtRateLimits::FREE_TIER,
             daily_quota_file: None,
             resolver: None,
+            allow_test_upload_urls,
         })
     }
 
@@ -1255,24 +1346,8 @@ impl VirusTotalClient {
                 .and_then(|value| value.get("data").and_then(Value::as_str).map(str::to_owned))
             {
                 Some(raw_url) => {
-                    let Ok(parsed) = Url::parse(&raw_url) else {
-                        return VTScanResult::error(
-                            file_path,
-                            sha256,
-                            "Failed to obtain upload URL for large file",
-                        );
-                    };
-                    let host = parsed.host_str().unwrap_or_default();
-                    let official_host =
-                        host == "www.virustotal.com" || host.ends_with(".virustotal.com");
-                    // A non-official base_url is the test transport override;
-                    // it never receives the API key (include_api_key: false).
-                    let allowed = parsed.username().is_empty()
-                        && parsed.password().is_none()
-                        && !host.is_empty()
-                        && (parsed.scheme() == "https" && official_host
-                            || self.base_url.starts_with("http://"));
-                    if !allowed {
+                    if !is_allowed_upload_url(&raw_url, &self.base_url, self.allow_test_upload_urls)
+                    {
                         return VTScanResult::error(
                             file_path,
                             sha256,
@@ -3390,15 +3465,19 @@ mod quota_tests {
     }
 
     fn client(path: &Path, per_minute: usize, per_day: usize) -> VirusTotalClient {
-        VirusTotalClient::with_transport("key", "http://fake/api/v3", Arc::new(TimeoutTransport))
-            .unwrap()
-            .with_rate_limits(
-                VtRateLimits {
-                    per_minute,
-                    per_day,
-                },
-                Some(path.to_owned()),
-            )
+        VirusTotalClient::with_test_transport(
+            "key",
+            "http://fake/api/v3",
+            Arc::new(TimeoutTransport),
+        )
+        .unwrap()
+        .with_rate_limits(
+            VtRateLimits {
+                per_minute,
+                per_day,
+            },
+            Some(path.to_owned()),
+        )
     }
 
     #[test]
@@ -3509,6 +3588,7 @@ mod quota_tests {
             "http://fake/api/v3",
             Arc::new(TimeoutTransport),
             Arc::clone(&limiter),
+            false,
         )
         .unwrap()
         .with_rate_limits(
@@ -3523,6 +3603,7 @@ mod quota_tests {
             "http://fake/api/v3",
             Arc::new(TimeoutTransport),
             Arc::clone(&limiter),
+            false,
         )
         .unwrap();
         let cancelled = Arc::new(AtomicBool::new(false));
@@ -3777,7 +3858,7 @@ mod proxy_tests {
             sent: AtomicU64::new(0),
         });
         let client =
-            VirusTotalClient::with_transport("key", "http://fake/api/v3", transport.clone())
+            VirusTotalClient::with_test_transport("key", "http://fake/api/v3", transport.clone())
                 .unwrap()
                 .with_rate_limits(
                     VtRateLimits {
@@ -3859,6 +3940,55 @@ mod proxy_tests {
 
         let result = request_failure_result("/tmp/a", "", RequestFailure::ProxyUnsupported);
         assert_eq!(result.error_message.as_deref(), Some(PROXY_UNSUPPORTED));
+    }
+
+    #[test]
+    fn official_api_urls_are_exact_virustotal_https_endpoints() {
+        assert!(is_official_api_url(
+            "https://www.virustotal.com/api/v3/files"
+        ));
+        for bad in [
+            "http://www.virustotal.com/api/v3/files",
+            "https://api.virustotal.com/api/v3/files",
+            "https://www.virustotal.com:8443/api/v3/files",
+            "https://user@www.virustotal.com/api/v3/files",
+            "https://www.virustotal.com/other",
+            "https://www.virustotal.com/api/v3/",
+        ] {
+            assert!(!is_official_api_url(bad), "{bad}");
+        }
+    }
+
+    #[test]
+    fn large_upload_urls_are_scoped_to_the_official_upload_path() {
+        assert!(is_allowed_upload_url(
+            "https://www.virustotal.com/_ah/upload/opaque-token",
+            VT_API_BASE,
+            false
+        ));
+        for bad in [
+            "http://www.virustotal.com/_ah/upload/opaque-token",
+            "https://evil.example/_ah/upload/opaque-token",
+            "https://sub.virustotal.com/_ah/upload/opaque-token",
+            "https://www.virustotal.com:8443/_ah/upload/opaque-token",
+            "https://user@www.virustotal.com/_ah/upload/opaque-token",
+            "https://user:pass@www.virustotal.com/_ah/upload/opaque-token",
+            "https://www.virustotal.com/api/v3/files/upload",
+            "https://www.virustotal.com/_ah/upload/",
+            "https://www.virustotal.com/_ah/upload/opaque-token#fragment",
+        ] {
+            assert!(!is_allowed_upload_url(bad, VT_API_BASE, false), "{bad}");
+        }
+        assert!(is_allowed_upload_url(
+            "http://fake/upload-once",
+            "http://fake/api/v3",
+            true
+        ));
+        assert!(!is_allowed_upload_url(
+            "http://evil/upload-once",
+            "http://fake/api/v3",
+            true
+        ));
     }
 }
 
@@ -4164,7 +4294,7 @@ mod auto_hash_tests {
         .expect("profile");
         let transport = Arc::new(HashTransport::default());
         let client =
-            VirusTotalClient::with_transport("key", "http://fake/api/v3", transport.clone())
+            VirusTotalClient::with_test_transport("key", "http://fake/api/v3", transport.clone())
                 .expect("client")
                 .with_rate_limits(
                     VtRateLimits {
@@ -4221,7 +4351,7 @@ mod auto_hash_tests {
         std::fs::write(root.join("c.txt"), b"different content").expect("c");
         let transport = Arc::new(HashTransport::default());
         let client =
-            VirusTotalClient::with_transport("key", "http://fake/api/v3", transport.clone())
+            VirusTotalClient::with_test_transport("key", "http://fake/api/v3", transport.clone())
                 .expect("client")
                 .with_rate_limits(
                     VtRateLimits {

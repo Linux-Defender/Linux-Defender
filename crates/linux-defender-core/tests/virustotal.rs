@@ -150,6 +150,7 @@ fn credential_attributes_and_key_format_match_python_keyring_records() {
     // Never disclose key characters in IPC replies, even short ones.
     assert_eq!(mask_api_key(Some("abcdef0123456789")), "••••••••");
     assert_eq!(mask_api_key(Some("short")), "••••••••");
+    assert_eq!(mask_api_key(Some("")), "Not set");
     assert_eq!(mask_api_key(None), "Not set");
 }
 
@@ -157,7 +158,7 @@ fn credential_attributes_and_key_format_match_python_keyring_records() {
 fn fake_http_hash_lookup_counts_only_engines_that_scanned_without_uploading() {
     let fake = Arc::new(FakeHttp::scripted(vec![json_response(200, &report(1, 1))]));
     let client =
-        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+        VirusTotalClient::with_test_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
     let fixture = fixture_dir();
     let path = temporary_file(&fixture, "known", b"known");
     let result = client.scan_file(path.to_str().unwrap(), &AtomicBool::new(false));
@@ -181,7 +182,7 @@ fn fake_http_hash_lookup_counts_only_engines_that_scanned_without_uploading() {
 fn scan_accepts_percent_encoded_local_file_uri_without_changing_result_identity() {
     let fake = Arc::new(FakeHttp::scripted(vec![json_response(200, &report(0, 0))]));
     let client =
-        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+        VirusTotalClient::with_test_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
     let fixture = fixture_dir();
     let path = temporary_file(&fixture, "scan target", b"known URI sample");
     let uri = format!("file://{}", path.to_str().unwrap().replace(' ', "%20"));
@@ -238,7 +239,7 @@ fn progress_callback_reports_hash_lookup_and_analysis_link() {
         json_response(200, r#"{"data":{"attributes":{"status":"completed"}}}"#),
         json_response(200, &report(0, 0)),
     ]));
-    let client = VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake).unwrap();
+    let client = VirusTotalClient::with_test_transport("a1", "http://fake/api/v3", fake).unwrap();
     let fixture = fixture_dir();
     let path = temporary_file(&fixture, "progress", b"content needing upload");
     let events = Arc::new(Mutex::new(Vec::new()));
@@ -272,7 +273,7 @@ fn fake_http_unknown_file_uses_direct_streaming_upload_then_poll_and_hash_lookup
         json_response(200, &report(0, 0)),
     ]));
     let client =
-        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+        VirusTotalClient::with_test_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
     let fixture = fixture_dir();
     let path = temporary_file(&fixture, "unknown", b"previously unknown content");
     let expected = VirusTotalClient::calculate_sha256(&path, &AtomicBool::new(false)).unwrap();
@@ -300,7 +301,7 @@ fn path_substitution_is_rejected_before_upload() {
         vec![json_response(404, "{}")],
     ));
     let client =
-        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+        VirusTotalClient::with_test_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
 
     let expected = VirusTotalClient::calculate_sha256(&selected, &AtomicBool::new(false)).unwrap();
     let result = client.scan_file_with_upload(
@@ -328,7 +329,7 @@ fn fake_http_large_file_requests_one_time_url_before_streaming_upload() {
         json_response(200, &report(0, 0)),
     ]));
     let client =
-        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+        VirusTotalClient::with_test_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
     let fixture = fixture_dir();
     let path = temporary_file(&fixture, "large", &[]);
     File::options()
@@ -350,10 +351,58 @@ fn fake_http_large_file_requests_one_time_url_before_streaming_upload() {
 }
 
 #[test]
+fn strict_large_file_upload_rejects_untrusted_upload_urls() {
+    let fixture = fixture_dir();
+    let path = temporary_file(&fixture, "strict-large", &[]);
+    File::options()
+        .write(true)
+        .open(&path)
+        .unwrap()
+        .set_len(32 * 1024 * 1024 + 1)
+        .unwrap();
+    let expected = VirusTotalClient::calculate_sha256(&path, &AtomicBool::new(false)).unwrap();
+    for bad_url in [
+        "https://evil.example/_ah/upload/once",
+        "http://www.virustotal.com/_ah/upload/once",
+        "https://www.virustotal.com:8443/_ah/upload/once",
+        "https://user@www.virustotal.com/_ah/upload/once",
+        "https://www.virustotal.com/api/v3/files/upload-here",
+    ] {
+        let fake = Arc::new(FakeHttp::scripted(vec![
+            json_response(404, "{}"),
+            json_response(200, &format!(r#"{{"data":"{bad_url}"}}"#)),
+            json_response(200, "{}"),
+        ]));
+        let client = VirusTotalClient::with_transport(
+            "a1",
+            "https://www.virustotal.com/api/v3",
+            fake.clone(),
+        )
+        .unwrap();
+        let result = client.scan_file_with_upload(
+            path.to_str().unwrap(),
+            &expected,
+            &AtomicBool::new(false),
+        );
+        assert_eq!(result.status, VTScanStatus::Error, "{bad_url}");
+        assert_eq!(
+            result.error_message.as_deref(),
+            Some("Failed to obtain upload URL for large file"),
+            "{bad_url}"
+        );
+        let requests = fake.requests();
+        assert_eq!(requests.len(), 2, "no upload request for {bad_url}");
+        assert!(requests
+            .iter()
+            .all(|request| matches!(request.body, HttpBody::Empty)));
+    }
+}
+
+#[test]
 fn fifo_is_rejected_without_blocking_or_contacting_transport() {
     let fake = Arc::new(FakeHttp::default());
     let client =
-        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+        VirusTotalClient::with_test_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
     let fixture = fixture_dir();
     let path = fixture.path().join("sample.fifo");
     let path_c = CString::new(path.as_os_str().as_bytes()).unwrap();
@@ -373,7 +422,7 @@ fn fifo_is_rejected_without_blocking_or_contacting_transport() {
 fn cancelled_operation_never_uses_transport() {
     let fake = Arc::new(FakeHttp::default());
     let client =
-        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+        VirusTotalClient::with_test_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
     let fixture = fixture_dir();
     let path = temporary_file(&fixture, "cancelled", b"cancelled");
     let result = client.scan_file(path.to_str().unwrap(), &AtomicBool::new(true));
@@ -393,7 +442,7 @@ fn url_submission_polls_the_analysis_and_reports_url_engine_detections() {
         ),
     ]));
     let client =
-        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+        VirusTotalClient::with_test_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
     let url = "https://example.org/path?campaign=demo";
     let result = client.scan_url(url, &AtomicBool::new(false));
 
@@ -431,7 +480,7 @@ fn url_resolver_failure(_host: &str, _port: u16) -> Result<Vec<std::net::IpAddr>
 #[test]
 fn url_submission_rejects_hostnames_that_resolve_private_or_do_not_resolve() {
     let fake = Arc::new(FakeHttp::default());
-    let client = VirusTotalClient::with_transport_and_resolver(
+    let client = VirusTotalClient::with_test_transport_and_resolver(
         "a1",
         "http://fake/api/v3",
         fake.clone(),
@@ -450,7 +499,7 @@ fn url_submission_rejects_hostnames_that_resolve_private_or_do_not_resolve() {
     assert!(fake.requests().is_empty());
 
     let fake = Arc::new(FakeHttp::default());
-    let client = VirusTotalClient::with_transport_and_resolver(
+    let client = VirusTotalClient::with_test_transport_and_resolver(
         "a1",
         "http://fake/api/v3",
         fake.clone(),
@@ -469,7 +518,7 @@ fn url_submission_rejects_hostnames_that_resolve_private_or_do_not_resolve() {
 fn url_submission_rejects_credentials_and_non_web_schemes_before_network() {
     let fake = Arc::new(FakeHttp::default());
     let client =
-        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+        VirusTotalClient::with_test_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
 
     for url in [
         "file:///etc/passwd",
@@ -497,7 +546,7 @@ fn url_submission_rejects_credentials_and_non_web_schemes_before_network() {
 fn url_error_hash_uses_the_normalized_url() {
     let fake = Arc::new(FakeHttp::scripted(vec![json_response(429, "{}")]));
     let client =
-        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+        VirusTotalClient::with_test_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
     let raw = "HTTPS://Example.ORG:443/path?campaign=demo";
     let normalized = "https://example.org/path?campaign=demo";
 
@@ -516,7 +565,7 @@ fn url_error_hash_uses_the_normalized_url() {
 fn lookup_only_reports_unknown_files_without_uploading_them() {
     let fake = Arc::new(FakeHttp::scripted(vec![json_response(404, "{}")]));
     let client =
-        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+        VirusTotalClient::with_test_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
     let fixture = fixture_dir();
     let path = temporary_file(&fixture, "private", b"private bytes");
 
@@ -537,7 +586,7 @@ fn lookup_only_reports_unknown_files_without_uploading_them() {
 fn upload_is_refused_when_the_reviewed_hash_does_not_match() {
     let fake = Arc::new(FakeHttp::default());
     let client =
-        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+        VirusTotalClient::with_test_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
     let fixture = fixture_dir();
     let path = temporary_file(&fixture, "consent", b"consent sample");
     let wrong = "0".repeat(64);

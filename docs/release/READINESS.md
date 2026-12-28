@@ -8,6 +8,47 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.4` (20 assets, published `2026-12-28T11:19:34Z`), and `main` is the candidate 0.8.5 maintenance line with no `v0.8.5` tag or release created.
 
+### Update 2026-12-28 (Post-0.8.4 ClamUI security reports #694–#697 hardened, PR #698 reviewed, tracker refresh)
+
+- Post-0.8.4 freshness drift at pinned ClamUI `72dd8ab4`: `clamui-issues`
+  moved 33 → 37 (`9a900016...`) for security reports #694–#697 and
+  `clamui-pulls` moved 1 → 2 (`e7287043...`) for PR #698; repository, release
+  `v0.6.2`, site and skill pins stayed unchanged. Trackers refreshed in
+  `parity-lock.json` with review notes.
+- #694: `desktop/src-tauri/src/runtime.rs` now separates config-only path
+  grants from general native-selection grants. Config load/save/apply,
+  `read_authorized` and `needs_elevation` require a regular `.conf` chosen
+  through the native `config` purpose or a detected/loaded trusted config path;
+  general scan/drop/VT/profile grants cannot authorize config paths and config
+  grants cannot authorize VT/profile paths. `choose_paths` validates purpose
+  and rejects directory/multiple config selection; `api.ts` and
+  `ConfigPreferences.tsx` pass `purpose: "config"`. Tests cover isolation,
+  `.conf`/symlink rejection and exact selection.
+- #695: `open_path` now rejects files and symlinks and only opens directories
+  that are inside the app-owned config/data roots, exact native-selected
+  session directories, or the startup on-disk configured YARA rules directory
+  (pre-authorized only when it is a regular directory at startup). Tests cover
+  app-owned dirs, selected grants, outside paths, files and symlink escapes.
+- #696: production VirusTotal clients now require large-upload URLs to be
+  HTTPS on exact host `www.virustotal.com`, default port, no userinfo, no
+  fragment and `/_ah/upload/` with a non-empty token; keyed requests require
+  exact `https://www.virustotal.com/api/v3/...`. The old arbitrary HTTP test
+  branch is replaced by explicit `with_test_transport`/
+  `with_test_transport_and_resolver` constructors limited to same-origin test
+  bases. Unit tests cover URL rules and an integration test proves foreign
+  host, HTTP, non-default port, userinfo and wrong path are rejected with no
+  upload request.
+- #697 and PR #698: local `mask_api_key` already returns `••••••••` for every
+  configured key and `Not set` for missing/empty keys, exposing zero characters;
+  added the empty-key assertion. PR #698 reveals 4 characters plus `...`,
+  reviewed and not imported. #693 remains unimported and its rejected Turkish
+  plural header remains guarded.
+- Proof on the edited tree: `cargo test -p linux-defender --bin linux-defender`
+  81 passed, `cargo test -p linux-defender-core --test virustotal` 18 passed,
+  VT URL-rule unit tests pass, `check-upstream-freshness.py` zero drift/errors;
+  full clean-tree gates rerun on the final commit. Version remains `0.8.4`;
+  no `v0.8.5` tag/release or store upload; boundary unchanged.
+
 ### Update 2026-12-28 (Post-0.8.4 ClamUI PR #693 review, issue #76 closure, plural-header guard and 0.8.5 release-state audit)
 
 - Reviewed ClamUI [PR #693](https://github.com/linx-systems/clamui/pull/693)
