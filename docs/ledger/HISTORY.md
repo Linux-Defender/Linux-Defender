@@ -27,7 +27,7 @@ CycloneDX 1.7 SBOM JSON (759 components), `gh attestation verify` for all 20
 assets, and release body equality with `RELEASE_NOTES.md` minus the title; no
 nonexistent store listing is claimed. AUR recipes were then re-pinned with
 `scripts/pin-aur-release.py v0.8.4` in commit
-[5615b26c](https://github.com/Linux-Defender/Linux-Defender/commit/5615b26c45f7bb18762e12b45091e516ed30eb)
+[5615b26c](https://github.com/Linux-Defender/Linux-Defender/commit/5615b26c45f7bb18762e12bdb45091e516ed30eb)
 (`chore(aur): pin 0.8.4 source archive`) to tag commit `fa695824` and archive
 SHA-256 `72c454505f6c716e0934eaef0cd0622ecfc7c4a74f452540e465a6a6b4346c7e`;
 `python3 scripts/check-packaging-consistency.py` reports seven formats
