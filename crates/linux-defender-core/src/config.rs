@@ -1993,6 +1993,7 @@ mod sentinel_line_tests {
             "/etc/clamd.conf",
             "/etc/freshclam.conf",
             "/etc/clamav/freshclam.conf",
+            "/usr/local/etc/freshclam.conf",
             "/etc/clamav-unofficial-sigs/foo.conf",
         ] {
             assert!(

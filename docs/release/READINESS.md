@@ -8,6 +8,53 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.4` (20 assets, published `2026-12-28T11:19:34Z`), and `main` is the candidate 0.8.5 maintenance line with no `v0.8.5` tag or release created.
 
+### Update 2026-12-28 (Post-0.8.4 final ClamUI refresh: PR #700 and PR #693 merged as `95945a57`, PR #699/#701 final heads reviewed, pin refreshed)
+
+- Freshness drift moved ClamUI `master` from `f00192e7` to
+  `b6970f422d890b4571a325535cfec1c6a8712110` (squash merge of PR #700,
+  `fix(desktop): only open ClamUI's own folders and files with open_path`,
+  closing issue #695) and then to
+  `95945a57e64703c232642d41523990a231738fa3` (PR #693 merged); open issues
+  36 → 35 (`2c936dec6bd843b8d39eb3312ffe96ad5816fa8efccd6231459abaa3334db813`)
+  and open pulls 4 → 3 (`933c24e8dce6e1da76a354d429ca2a72290092a4c6bd0ec2605c120d3904e4d5`)
+  → 2 (`79fa057921354ccb89aa2d6d72946438734b9d7a738e1a3c921846d568a9d4ce`),
+  leaving PRs #699 and #701 open. Release `v0.6.2`, site and skill pins were
+  unchanged.
+- Reviewed merged PR #700 in full and kept the stronger local directory-only
+  `open_path` boundary (app-owned config/data roots, exact native-selected
+  session dirs, startup YARA folder; normalized path before metadata/open;
+  files/final symlinks/outside paths rejected). Its `debug_log_dir` helper is
+  not needed by the local path checks.
+- Reviewed final PR #699 head `8cb0e2a2f891ea614a3403bf7f5a0ecb19e05296`
+  (rebased from `8e754fb9`; non-PO patch verified identical) and ported the
+  fixed-origin guard into `ReqwestTransport`: `VT_ORIGIN` is checked in both
+  `prepare` (before proxy lookup/quota) and `execute` (before API-key
+  attachment), with unit coverage; local upload validation remains exact HTTPS
+  `www.virustotal.com` with no credentials/query/fragment and `/_ah/upload/`,
+  and explicit same-origin test constructors remain.
+- Reviewed final PR #701 head `16790c7647c48fd51d9db6d91dd19207041ee2b8`:
+  the non-PO patch matches reviewed `3a56ad36`, plus final commit `16790c76`
+  storing a target only when it is valid UTF-8 (local `save` already uses
+  `Path::to_str()` and omits non-UTF-8 targets); local already carried the full
+  config allowlist, symlink-target, saved-target, NUL parsing, Flatpak host
+  `readlink -fz --`, target-key settings guard and picker alias port, and now
+  also includes upstream's `/usr/local/etc/freshclam.conf` known location in
+  `host.rs` and the config allowlist test.
+- Reviewed PR #693 merged as `95945a57e64703c232642d41523990a231738fa3`; all
+  13 merged locale PO files were verified identical to reviewed head
+  `3aab4405`, whose 693 matching non-empty translation improvements were
+  ported into local `de/es/et/fr/hu/it/ja/nb/pt_BR/sv/tr/vi/zh_CN` catalogs
+  while preserving local headers (`tr: n > 1`), attribution, complete
+  2,140-message catalogs and the Japanese draft (now 1,409/2,140);
+  `po/TRANSLATION-REVIEW.md` was regenerated. Upstream Weblate metadata and
+  the failing-DCO history were not imported.
+- Refreshed `parity-lock.json` and the pin guard to commit `95945a57`, issues
+  count 35 / digest `2c936dec...`, pulls count 2 / digest `79fa0579...` (all
+  reviewed 2026-12-28), and synced parity matrix, status, ledger, changelog and
+  translation docs. `check-upstream-freshness.py` reports zero drift/errors.
+  Version remains `0.8.4`; no `v0.8.5` tag/release or store upload; boundary
+  unchanged.
+
 ### Update 2026-12-28 (Post-0.8.4 ClamUI follow-up: PR #702 merged as `f00192e7`, blog posts/covers ported, pin refreshed)
 
 - Freshness drift moved ClamUI `master` from `edbc6b0f` to

@@ -159,7 +159,7 @@ msgstr "Análisis programados"
 
 #: crates/linux-defender-core/src/audit.rs:699
 msgid "Scheduled scans are enabled"
-msgstr "Scheduled scans are enabled"
+msgstr "Los análisis programados están activados"
 
 #: crates/linux-defender-core/src/audit.rs:707
 msgid "Scheduled scans are not enabled"
@@ -171,16 +171,15 @@ msgstr "Active los análisis programados en Preferencias → Programación"
 
 #: crates/linux-defender-core/src/audit.rs:720
 msgid "No scheduling backend is available on this system"
-msgstr "No hay ningún backend de programación disponible en este sistema"
+msgstr "No hay ningún servicio de programación disponible en este sistema"
 
 #: crates/linux-defender-core/src/audit.rs:725
 msgid "Scheduled scans require a systemd user session or cron"
-msgstr ""
-"Los escaneos programados requieren una sesión de usuario systemd o cron"
+msgstr "Los análisis programados requieren una sesión de usuario systemd o cron"
 
 #: crates/linux-defender-core/src/audit.rs:927
 msgid "Open Ports"
-msgstr "Open Ports"
+msgstr "Puertos abiertos"
 
 #: crates/linux-defender-core/src/audit.rs:933
 msgid "{count} port listening, risky ports: {ports}"
@@ -429,7 +428,7 @@ msgstr "Desactive el reenvío de X11 para reducir la superficie de ataque"
 
 #: crates/linux-defender-core/src/audit.rs:1499
 msgid "Application firewalls"
-msgstr "Application firewalls"
+msgstr "Cortafuegos de aplicaciones"
 
 #: crates/linux-defender-core/src/audit.rs:1520
 #: crates/linux-defender-core/src/audit.rs:1563
@@ -615,7 +614,7 @@ msgstr "Cortafuegos"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:114
 msgid "UFW Firewall (last administrator check)"
-msgstr "Firewall UFW (última comprobación con acceso de administrador)"
+msgstr "Cortafuegos UFW (última comprobación de administrador)"
 
 #. Translators: {date} is a date and time, {result} the earlier UFW result sentence.
 #: crates/linux-defender-core/src/audit/firewall.rs:123
@@ -627,9 +626,7 @@ msgstr "Última comprobación con acceso de administrador el {date}: {result}"
 msgid ""
 "This saved result does not count toward the current status until UFW is "
 "checked again with administrator access."
-msgstr ""
-"Este resultado guardado no cuenta para el estado actual hasta que UFW se "
-"vuelva a comprobar con acceso de administrador."
+msgstr "Este resultado guardado no cuenta para el estado actual hasta que UFW se compruebe de nuevo con acceso de administrador."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:210
 msgid "Firewall manager overlap"
@@ -645,7 +642,7 @@ msgstr ""
 
 #: crates/linux-defender-core/src/audit/firewall.rs:330
 msgid "UFW was not found at a trusted system path."
-msgstr "UFW no se encontró en una ruta de sistema confiable."
+msgstr "No se encontró UFW en una ruta de sistema de confianza."
 
 #. Translators: UFW is the name of the firewall application.
 #: crates/linux-defender-core/src/audit/firewall.rs:336
@@ -653,13 +650,11 @@ msgstr "UFW no se encontró en una ruta de sistema confiable."
 msgid ""
 "Administrator authorization for the UFW status check was denied or "
 "unavailable."
-msgstr ""
-"Administrator authorization for the UFW status check was denied or "
-"unavailable."
+msgstr "Se denegó la autorización de administrador para comprobar el estado de UFW o no estaba disponible."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:358
 msgid "The UFW status check timed out."
-msgstr "La comprobación del estado de UFW caducó."
+msgstr "Se agotó el tiempo de espera de la comprobación del estado de UFW."
 
 #. Translators: UFW is the name of the firewall application.
 #: crates/linux-defender-core/src/audit/firewall.rs:361
@@ -670,7 +665,7 @@ msgstr ""
 
 #: crates/linux-defender-core/src/audit/firewall.rs:379
 msgid "The UFW status check failed."
-msgstr "The UFW status check failed."
+msgstr "Falló la comprobación del estado de UFW."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:517
 msgid ""
@@ -712,9 +707,7 @@ msgstr ""
 msgid ""
 "UFW is inactive, but another firewall manager is active and protecting the "
 "system."
-msgstr ""
-"UFW is inactive, but another firewall manager is active and protecting the "
-"system."
+msgstr "UFW está inactivo, pero otro gestor de cortafuegos está activo y protegiendo el sistema."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:554
 msgid "UFW reports inactive."
@@ -724,9 +717,7 @@ msgstr "UFW informa que está inactivo."
 msgid ""
 "UFW's service is active, but its default firewall policy could not be "
 "verified without administrator access."
-msgstr ""
-"UFW está activo, pero no se pudo verificar su política predeterminada de "
-"entrada."
+msgstr "El servicio de UFW está activo, pero su política de firewall predeterminada no se pudo verificar sin acceso de administrador."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:559
 msgid "UFW status could not be inspected safely."
@@ -744,9 +735,7 @@ msgstr "Comprobar UFW con acceso de administrador"
 msgid ""
 "Administrator access may be required to read UFW status. This check does not "
 "change firewall settings."
-msgstr ""
-"Administrator access may be required to read UFW status. This check does not "
-"change firewall settings."
+msgstr "Es posible que se requiera acceso de administrador para consultar el estado de UFW. Esta comprobación no modifica la configuración del cortafuegos."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:616
 msgid "Firewalld"
@@ -859,17 +848,15 @@ msgstr "No se pudo verificar la política INPUT de ip6tables"
 msgid ""
 "UFW and Firewalld are both active; review which one is meant to control your "
 "firewall rules."
-msgstr ""
-"UFW and Firewalld are both active; review which one is meant to control your "
-"firewall rules."
+msgstr "UFW y Firewalld están activos a la vez; compruebe cuál de ellos debe controlar las reglas del cortafuegos."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:934
 msgid "Firewalld is active and managing the firewall."
-msgstr "Firewalld está activo y gestionando el firewall."
+msgstr "Firewalld está activo y gestionando el cortafuegos."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:939
 msgid "No active firewall manager was detected."
-msgstr "No se detectó ningún gestor de firewall activo."
+msgstr "No se detectó ningún gestor de cortafuegos activo."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:943
 msgid "Enable UFW or Firewalld to protect the system."
@@ -937,37 +924,31 @@ msgstr ""
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:188
 msgid "OpenSnitch service"
-msgstr "OpenSnitch service"
+msgstr "Servicio de OpenSnitch"
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:194
 msgid ""
 "An OpenSnitch system service is active and running. This does not verify "
 "filtering."
-msgstr ""
-"An OpenSnitch system service is active and running. This does not verify "
-"filtering."
+msgstr "Un servicio de sistema de OpenSnitch está activo y en ejecución. Esto no verifica el filtrado."
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:197
 msgid "An installed OpenSnitch system service is inactive or failed."
-msgstr "Un servicio del sistema OpenSnitch instalado está inactivo o falló."
+msgstr "Un servicio de sistema de OpenSnitch instalado está inactivo o ha fallado."
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:200
 msgid "An OpenSnitch system service is changing state; its status is unknown."
-msgstr ""
-"Un servicio del sistema OpenSnitch está cambiando de estado; su estado es "
-"desconocido."
+msgstr "Un servicio de sistema de OpenSnitch está cambiando de estado; su estado es desconocido."
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:203
 msgid ""
 "No local OpenSnitch system service was detected. A manually started daemon "
 "was not checked."
-msgstr ""
-"No local OpenSnitch system service was detected. A manually started daemon "
-"was not checked."
+msgstr "No se detectó ningún servicio de sistema local de OpenSnitch. No se comprobó si hay un demonio iniciado manualmente."
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:206
@@ -984,16 +965,12 @@ msgstr "Interfaz gráfica de OpenSnitch"
 msgid ""
 "The OpenSnitch graphical interface is available. Its connection status was "
 "not checked."
-msgstr ""
-"The OpenSnitch graphical interface is available. Its connection status was "
-"not checked."
+msgstr "La interfaz gráfica de OpenSnitch está disponible. No se comprobó el estado de su conexión."
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:225
 msgid "No local OpenSnitch graphical interface launch target was detected."
-msgstr ""
-"No se detectó ningún objetivo de inicio local de la interfaz gráfica "
-"OpenSnitch."
+msgstr "No se detectó ningún medio local para iniciar la interfaz gráfica de OpenSnitch."
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:228
@@ -1167,9 +1144,7 @@ msgstr ""
 msgid ""
 "An existing file or directory in the current directory takes precedence over "
 "a subcommand of the same name only when no other arguments follow."
-msgstr ""
-"An existing file or directory in the current directory takes precedence over "
-"a subcommand of the same name only when no other arguments follow."
+msgstr "Si en el directorio actual hay un archivo o una carpeta con el mismo nombre que un subcomando y no siguen más argumentos, se abre esa ruta."
 
 #: crates/linux-defender-core/src/cli.rs:241
 msgid "Commands:"
@@ -2475,10 +2450,7 @@ msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
 "group), or use the ClamAV daemon backend."
-msgstr ""
-"ClamAV no pudo leer su base de datos de virus. Compruebe que los archivos de "
-"base de datos existan y que tenga permiso de lectura (por ejemplo, mediante "
-"el grupo 'clamav'), o utilice el backend del daemon de ClamAV."
+msgstr "ClamAV no pudo leer su base de datos de virus. Comprueba que los archivos de la base de datos existan y que tengas permiso de lectura (por ejemplo, a través del grupo «clamav»), o usa el demonio de ClamAV para el análisis."
 
 #: crates/linux-defender-core/src/scanner.rs:4329
 msgid "No files could be scanned"
@@ -2524,8 +2496,7 @@ msgstr[1] ""
 
 #: crates/linux-defender-core/src/scheduler.rs:515
 msgid "The AppImage for scheduled scans is missing or cannot be executed."
-msgstr ""
-"Falta el AppImage para los análisis programados o no se puede ejecutar."
+msgstr "Falta la AppImage de los análisis programados o no se puede ejecutar."
 
 #: crates/linux-defender-core/src/scheduler.rs:1304
 msgid "Scheduled scan cancelled"
@@ -2697,9 +2668,7 @@ msgstr "Se omite el análisis: se está usando batería"
 msgid ""
 "FreshClam could not update a custom signature database from {origin}. It "
 "skipped the remaining custom sources."
-msgstr ""
-"FreshClam no pudo actualizar una base de datos de firmas personalizada desde "
-"{origin}. Se omitieron las demás fuentes personalizadas."
+msgstr "FreshClam no pudo actualizar una base de datos de firmas personalizada de {origin}. Se omitieron las demás fuentes personalizadas."
 
 #: crates/linux-defender-core/src/updater.rs:260
 #: crates/linux-defender-core/src/updater.rs:318
@@ -2812,7 +2781,7 @@ msgstr "No se encontró el servicio freshclam en ejecución"
 #: crates/linux-defender-core/src/updater.rs:980
 #: crates/linux-defender-core/src/updater.rs:1008
 msgid "Restart requested for the freshclam service ({unit})"
-msgstr "Reinicio solicitado para el servicio freshclam ({unit})"
+msgstr "Se solicitó reiniciar el servicio freshclam ({unit})"
 
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
 #: crates/linux-defender-core/src/updater.rs:1340
@@ -2825,8 +2794,8 @@ msgstr ""
 #: crates/linux-defender-core/src/updater.rs:1371
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
-msgstr[0] "Update timed out after {minutes} minute without output"
-msgstr[1] "Update timed out after {minutes} minutes without output"
+msgstr[0] "La actualización agotó el tiempo de espera tras {minutes} minuto sin salida"
+msgstr[1] "La actualización agotó el tiempo de espera tras {minutes} minutos sin salida"
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
@@ -2967,9 +2936,7 @@ msgstr "API rate limit exceeded"
 msgid ""
 "Daily VirusTotal request limit reached. Try again later or raise the limit "
 "in Preferences."
-msgstr ""
-"Se alcanzó el límite diario de solicitudes de VirusTotal. Inténtalo más "
-"tarde o aumenta el límite en Preferencias."
+msgstr "Se alcanzó el límite diario de solicitudes a VirusTotal. Inténtelo más tarde o aumente el límite en Preferencias."
 
 #: crates/linux-defender-core/src/virustotal.rs:1802
 msgid "Invalid API key"
@@ -2984,19 +2951,14 @@ msgstr "Request timed out after retries"
 msgid ""
 "Could not connect to VirusTotal. If your network requires a proxy, set it in "
 "the system proxy settings or in HTTPS_PROXY."
-msgstr ""
-"No se pudo conectar con VirusTotal. Si tu red requiere un proxy, configúralo "
-"en los ajustes de proxy del sistema o en HTTPS_PROXY."
+msgstr "No se pudo conectar con VirusTotal. Si su red requiere un proxy, configúrelo en los ajustes de proxy del sistema o en HTTPS_PROXY."
 
 #. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
 #: crates/linux-defender-core/src/virustotal.rs:1809
 msgid ""
 "The system proxy settings only offer a SOCKS proxy, which VirusTotal lookups "
 "cannot use. Configure an HTTP proxy or set HTTPS_PROXY."
-msgstr ""
-"Los ajustes de proxy del sistema solo ofrecen un proxy SOCKS, que las "
-"consultas de VirusTotal no pueden usar. Configura un proxy HTTP o define "
-"HTTPS_PROXY."
+msgstr "La configuración de proxy del sistema solo ofrece un proxy SOCKS, que las consultas a VirusTotal no pueden usar. Configure un proxy HTTP o defina HTTPS_PROXY."
 
 #: crates/linux-defender-core/src/virustotal.rs:1814
 msgid "Request failed"
@@ -3250,7 +3212,7 @@ msgstr "Abrir"
 #: desktop/src/App.tsx:123 desktop/src/appIndex.ts:91
 #: desktop/src/pages/Overview.tsx:183
 msgid "Overview"
-msgstr "Resumen"
+msgstr "Vista general"
 
 #: desktop/src/App.tsx:125 desktop/src/App.tsx:1354 desktop/src/appIndex.ts:92
 #: desktop/src/pages/Logs.tsx:94 desktop/src/pages/Logs.tsx:503
@@ -3847,7 +3809,7 @@ msgstr "El resultado del análisis se guarda antes de apagar el equipo."
 
 #: desktop/src/PowerOffDialog.tsx:51
 msgid "Cancel Shutdown"
-msgstr "Cancelar el apagado"
+msgstr "Cancelar apagado"
 
 #: desktop/src/PowerOffDialog.tsx:72
 msgid "The shutdown countdown could not be read, so the computer stays on."
@@ -3873,7 +3835,7 @@ msgstr "Apagando…"
 
 #: desktop/src/ScanProgressPanel.tsx:33
 msgid "Target {index}/{count}: {path}"
-msgstr "Destino {index}/{count}: {path}"
+msgstr "Objetivo {index}/{count}: {path}"
 
 #: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Overview.tsx:231
 #: desktop/src/pages/Results.tsx:175 desktop/src/pages/Scan.tsx:996
@@ -3887,8 +3849,8 @@ msgstr "Analizando"
 #: desktop/src/ScanProgressPanel.tsx:40
 msgid "{count} file scanned overall"
 msgid_plural "{count} files scanned overall"
-msgstr[0] "{count} file scanned overall"
-msgstr[1] "{count} archivos analizados"
+msgstr[0] "{count} archivo analizado en total"
+msgstr[1] "{count} archivos analizados en total"
 
 #: desktop/src/ScanProgressPanel.tsx:42
 msgid "Waiting for scan data…"
@@ -3917,7 +3879,7 @@ msgstr "Comprobando reglas YARA: {done} de {total} archivos"
 
 #: desktop/src/ScanProgressPanel.tsx:50
 msgid "File estimate is approximate; progress is indeterminate."
-msgstr "La estimación de archivos es aproximada; el progreso es indeterminado."
+msgstr "La cantidad estimada de archivos es aproximada; el progreso es indeterminado."
 
 #: desktop/src/ScanProgressPanel.tsx:51
 msgid ""
@@ -4110,7 +4072,7 @@ msgstr "Análisis profundos"
 
 #: desktop/src/appIndex.ts:57 desktop/src/pages/Audit.tsx:732
 msgid "Essentials"
-msgstr "Essentials"
+msgstr "Elementos esenciales"
 
 #: desktop/src/appIndex.ts:58 desktop/src/pages/Audit.tsx:749
 msgid "Hardening checks"
@@ -4118,7 +4080,7 @@ msgstr "Hardening checks"
 
 #: desktop/src/appIndex.ts:59 desktop/src/pages/Audit.tsx:762
 msgid "Acknowledged"
-msgstr "Acknowledged"
+msgstr "Confirmados"
 
 #: desktop/src/appIndex.ts:62 desktop/src/pages/Network.tsx:513
 msgid "Network snapshot"
@@ -4758,7 +4720,7 @@ msgstr "Actualizar auditoría"
 
 #: desktop/src/pages/Audit.tsx:654
 msgid "Hide missing optional items"
-msgstr "Hide missing optional items"
+msgstr "Ocultar elementos opcionales ausentes"
 
 #: desktop/src/pages/Audit.tsx:655 desktop/src/pages/Overview.tsx:315
 #: desktop/src/pages/SettingsPreferences.tsx:544
@@ -4771,11 +4733,11 @@ msgstr "Protegido"
 
 #: desktop/src/pages/Audit.tsx:664
 msgid "Checking your system…"
-msgstr "Checking your system…"
+msgstr "Comprobando su sistema…"
 
 #: desktop/src/pages/Audit.tsx:664
 msgid "Action recommended"
-msgstr "Action recommended"
+msgstr "Se recomienda actuar"
 
 #: desktop/src/pages/Audit.tsx:665
 msgid "Essential security checks are passing."
@@ -4783,13 +4745,12 @@ msgstr "Essential security checks are passing."
 
 #: desktop/src/pages/Audit.tsx:665
 msgid "Running the essential security checks."
-msgstr "Running the essential security checks."
+msgstr "Ejecutando las comprobaciones de seguridad esenciales."
 
 #: desktop/src/pages/Audit.tsx:665
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
-msgstr ""
-"One or more essential checks need your attention. Review Essentials below."
+msgstr "Una o más comprobaciones esenciales necesitan su atención. Revise «Elementos esenciales» más abajo."
 
 #: desktop/src/pages/Audit.tsx:669
 msgid "Issues"
@@ -4868,17 +4829,15 @@ msgstr "Learn more about hardening checks"
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
-msgstr ""
-"These checks were reviewed and acknowledged. They no longer count toward the "
-"Protected status above."
+msgstr "Estas comprobaciones se revisaron y confirmaron. Ya no cuentan para el estado «Protegido» mostrado arriba."
 
 #: desktop/src/pages/Audit.tsx:768
 msgid "Revoking…"
-msgstr "Revoking…"
+msgstr "Revocando…"
 
 #: desktop/src/pages/Audit.tsx:768
 msgid "Revoke"
-msgstr "Revoke"
+msgstr "Revocar"
 
 #: desktop/src/pages/Audit.tsx:830
 msgid "{count} check"
@@ -4899,7 +4858,7 @@ msgstr "No se devolvieron detalles de la auditoría."
 
 #: desktop/src/pages/Audit.tsx:863
 msgid "All interfaces"
-msgstr "All interfaces"
+msgstr "Todas las interfaces"
 
 #: desktop/src/pages/Audit.tsx:864
 msgid "IPv6"
@@ -4933,7 +4892,7 @@ msgstr ""
 
 #: desktop/src/pages/Audit.tsx:873
 msgid "Protocol"
-msgstr "Protocol"
+msgstr "Protocolo"
 
 #: desktop/src/pages/Audit.tsx:873 desktop/src/pages/Network.tsx:341
 msgid "Local address"
@@ -4941,11 +4900,11 @@ msgstr "Dirección local"
 
 #: desktop/src/pages/Audit.tsx:873
 msgid "Port"
-msgstr "Port"
+msgstr "Puerto"
 
 #: desktop/src/pages/Audit.tsx:873
 msgid "Binding"
-msgstr "Binding"
+msgstr "Vinculación"
 
 #: desktop/src/pages/Audit.tsx:873 desktop/src/pages/Network.tsx:346
 msgid "Process"
@@ -4985,11 +4944,11 @@ msgstr "Learn more (opens in browser)"
 
 #: desktop/src/pages/Audit.tsx:949
 msgid "Acknowledging…"
-msgstr "Acknowledging…"
+msgstr "Confirmando…"
 
 #: desktop/src/pages/Audit.tsx:949
 msgid "Acknowledge"
-msgstr "Acknowledge"
+msgstr "Confirmar"
 
 #: desktop/src/pages/Audit.tsx:951 desktop/src/pages/Components.tsx:468
 #: desktop/src/pages/Logs.tsx:521 desktop/src/pages/Logs.tsx:546
@@ -5295,7 +5254,7 @@ msgstr "Move {item} up"
 #: desktop/src/pages/ConfigPreferences.tsx:360
 #: desktop/src/pages/ConfigPreferences.tsx:467
 msgid "Move up"
-msgstr "Move up"
+msgstr "Subir"
 
 #: desktop/src/pages/ConfigPreferences.tsx:361
 #: desktop/src/pages/ConfigPreferences.tsx:468
@@ -5305,7 +5264,7 @@ msgstr "Move {item} down"
 #: desktop/src/pages/ConfigPreferences.tsx:361
 #: desktop/src/pages/ConfigPreferences.tsx:468
 msgid "Move down"
-msgstr "Move down"
+msgstr "Bajar"
 
 #: desktop/src/pages/ConfigPreferences.tsx:362
 #: desktop/src/pages/ConfigPreferences.tsx:469
@@ -5448,7 +5407,7 @@ msgstr "Analizar archivos comprimidos"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1034
 msgid "Changes saved."
-msgstr "Changes saved."
+msgstr "Cambios guardados."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1089
 msgid "This host builds the ClamAV configuration from configuration.nix"
@@ -5742,9 +5701,7 @@ msgstr "Modo de prevención"
 msgid ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
-msgstr ""
-"Block access to infected files instead of only reporting them. Denies file "
-"opens via fanotify."
+msgstr "Bloquear el acceso a los archivos infectados en lugar de solo informar sobre ellos. Deniega la apertura de archivos mediante fanotify."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1192
 msgid "Extra Scanning"
@@ -5754,8 +5711,7 @@ msgstr "Análisis adicional"
 #: desktop/src/pages/ConfigPreferences.tsx:1192
 msgid ""
 "Also scan newly created or moved files in monitored directories via inotify."
-msgstr ""
-"Also scan newly created or moved files in monitored directories via inotify."
+msgstr "Analizar también los archivos recién creados o movidos en los directorios supervisados mediante inotify."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1196
 msgid "Deny on Error"
@@ -5775,9 +5731,7 @@ msgstr "Desactivar DDD"
 msgid ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
-msgstr ""
-"Disable Dynamic Directory Determination for recursive subdirectory tracking. "
-"Useful if large directory trees hit inotify watch limits."
+msgstr "Desactivar la determinación dinámica de directorios (DDD) para el seguimiento recursivo de subdirectorios. Útil si árboles de directorios grandes alcanzan los límites de observación de inotify."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1202
 msgid "Performance Settings"
@@ -6277,19 +6231,15 @@ msgstr "Preparando el receptor del progreso de la actualización…"
 msgid ""
 "Check the source in database settings. If it is permanently unavailable, you "
 "can remove it and save your changes."
-msgstr ""
-"Compruebe la fuente en los ajustes de la base de datos. Si no está "
-"disponible de forma permanente, puede eliminarla y guardar los cambios."
+msgstr "Revise la fuente en la configuración de la base de datos. Si ha dejado de estar disponible de forma permanente, puede eliminarla y guardar los cambios."
 
 #: desktop/src/pages/Database.tsx:446
 msgid "Check the source in database settings and try the update again."
-msgstr ""
-"Compruebe la fuente en los ajustes de la base de datos e intente actualizar "
-"de nuevo."
+msgstr "Revise la fuente en la configuración de la base de datos y vuelva a intentar la actualización."
 
 #: desktop/src/pages/Database.tsx:447
 msgid "Open database settings"
-msgstr "Abrir ajustes de la base de datos"
+msgstr "Abrir la configuración de la base de datos"
 
 #: desktop/src/pages/Database.tsx:450
 msgid "No update has been requested in this session."
@@ -7772,7 +7722,7 @@ msgstr "EICAR self-test"
 
 #: desktop/src/pages/Results.tsx:135
 msgid "No threats found"
-msgstr "No threats found"
+msgstr "No se encontraron amenazas"
 
 #: desktop/src/pages/Results.tsx:136
 msgid "Threats detected"
@@ -7780,7 +7730,7 @@ msgstr "Threats detected"
 
 #: desktop/src/pages/Results.tsx:137
 msgid "Scan failed"
-msgstr "Scan failed"
+msgstr "El análisis falló"
 
 #: desktop/src/pages/Results.tsx:138
 msgid "Scan stopped"
@@ -8162,7 +8112,7 @@ msgstr "Linux Defender comprueba primero el hash del archivo en VirusTotal."
 
 #: desktop/src/pages/Scan.tsx:312
 msgid "VirusTotal does not know this file. Upload it?"
-msgstr "VirusTotal no conoce este archivo. ¿Subirlo?"
+msgstr "VirusTotal no conoce este archivo. ¿Quieres subirlo?"
 
 #: desktop/src/pages/Scan.tsx:313
 msgid ""
@@ -8176,7 +8126,7 @@ msgstr ""
 
 #: desktop/src/pages/Scan.tsx:316
 msgid "Calculating file hash…"
-msgstr "Calculating file hash…"
+msgstr "Calculando el hash del archivo…"
 
 #: desktop/src/pages/Scan.tsx:316
 msgid "Checking the VirusTotal file report…"
@@ -8206,8 +8156,7 @@ msgstr "Cancel scan"
 
 #: desktop/src/pages/Scan.tsx:323
 msgid "VirusTotal may share uploaded files with its premium customers."
-msgstr ""
-"VirusTotal puede compartir los archivos subidos con sus clientes premium."
+msgstr "VirusTotal puede compartir los archivos subidos con sus clientes prémium."
 
 #: desktop/src/pages/Scan.tsx:325
 msgid "Uploading…"
@@ -8974,7 +8923,7 @@ msgstr "Automático (idioma del sistema)"
 
 #: desktop/src/pages/SettingsPreferences.tsx:494
 msgid "Restart Now"
-msgstr "Restart Now"
+msgstr "Reiniciar ahora"
 
 #: desktop/src/pages/SettingsPreferences.tsx:497
 #: desktop/src/pages/SettingsPreferences.tsx:500
@@ -9048,7 +8997,7 @@ msgstr "Hoja de estilos personalizada…"
 
 #: desktop/src/pages/SettingsPreferences.tsx:513
 msgid "Open Themes Folder"
-msgstr "Abrir la carpeta de temas"
+msgstr "Abrir carpeta de temas"
 
 #: desktop/src/pages/SettingsPreferences.tsx:514
 msgid "Reload"
@@ -9126,9 +9075,7 @@ msgstr "Tiempo límite de inactividad de actualización (minutos)"
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
-msgstr ""
-"Minutes without output before stopping a manual database update.Active "
-"updates have no total time limit."
+msgstr "Minutos sin salida antes de detener una actualización manual de la base de datos. Las actualizaciones activas no tienen un límite de tiempo total."
 
 #: desktop/src/pages/SettingsPreferences.tsx:560
 #: desktop/src/pages/SettingsPreferences.tsx:561
@@ -9369,10 +9316,7 @@ msgstr "Límites de solicitudes"
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
-msgstr ""
-"Los valores predeterminados corresponden al plan gratuito. Auméntalos si tu "
-"clave de API permite más solicitudes; 0 desactiva un límite y deja la "
-"limitación a VirusTotal."
+msgstr "Los valores predeterminados corresponden al nivel gratuito. Auméntelos si su clave de API permite más solicitudes; 0 desactiva un límite y deja la limitación en manos de VirusTotal."
 
 #: desktop/src/pages/SettingsPreferences.tsx:782
 msgid "Requests per Minute"
@@ -9384,7 +9328,7 @@ msgstr "Solicitudes por día"
 
 #: desktop/src/pages/SettingsPreferences.tsx:785
 msgid "Counted across restarts."
-msgstr "Se cuenta entre reinicios."
+msgstr "Se cuenta también tras reiniciar."
 
 #: desktop/src/pages/SettingsPreferences.tsx:790
 msgid ""
@@ -10350,7 +10294,7 @@ msgstr "Demonio conectado"
 
 #: desktop/src/scannerSummary.ts:24
 msgid "Using clamscan because the daemon is unavailable"
-msgstr "Using clamscan because the daemon is unavailable"
+msgstr "Se usa clamscan porque el daemon no está disponible"
 
 #: desktop/src/scannerSummary.ts:25
 msgid "Using clamscan"

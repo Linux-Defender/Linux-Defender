@@ -2642,9 +2642,7 @@ msgstr "Tarama atlanıyor: pil gücünde çalışılıyor"
 msgid ""
 "FreshClam could not update a custom signature database from {origin}. It "
 "skipped the remaining custom sources."
-msgstr ""
-"FreshClam, {origin} kaynağından özel bir imza veritabanını güncelleyemedi. "
-"Kalan özel kaynaklar atlandı."
+msgstr "FreshClam, {origin} kaynağından özel imza veritabanını güncelleyemedi. Kalan özel kaynakları atladı."
 
 #: crates/linux-defender-core/src/updater.rs:260
 #: crates/linux-defender-core/src/updater.rs:318
@@ -6222,14 +6220,11 @@ msgstr "Güncelleme ilerleme dinleyicisi hazırlanıyor…"
 msgid ""
 "Check the source in database settings. If it is permanently unavailable, you "
 "can remove it and save your changes."
-msgstr ""
-"Kaynağı veritabanı ayarlarından denetleyin. Kalıcı olarak kullanılamıyorsa "
-"kaldırıp değişikliklerinizi kaydedebilirsiniz."
+msgstr "Kaynağı veritabanı ayarlarında denetleyin. Kalıcı olarak kullanılamıyorsa kaldırabilir ve değişikliklerinizi kaydedebilirsiniz."
 
 #: desktop/src/pages/Database.tsx:446
 msgid "Check the source in database settings and try the update again."
-msgstr ""
-"Kaynağı veritabanı ayarlarından denetleyin ve güncellemeyi yeniden deneyin."
+msgstr "Kaynağı veritabanı ayarlarında denetleyin ve güncellemeyi yeniden deneyin."
 
 #: desktop/src/pages/Database.tsx:447
 msgid "Open database settings"

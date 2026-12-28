@@ -152,7 +152,7 @@ msgstr "计划扫描"
 
 #: crates/linux-defender-core/src/audit.rs:699
 msgid "Scheduled scans are enabled"
-msgstr "Scheduled scans are enabled"
+msgstr "已启用定时扫描"
 
 #: crates/linux-defender-core/src/audit.rs:707
 msgid "Scheduled scans are not enabled"
@@ -164,7 +164,7 @@ msgstr "请在“首选项 → 计划”中启用定时扫描"
 
 #: crates/linux-defender-core/src/audit.rs:720
 msgid "No scheduling backend is available on this system"
-msgstr "此系统上没有可用的计时调度后端"
+msgstr "此系统上没有可用的计划调度服务"
 
 #: crates/linux-defender-core/src/audit.rs:725
 msgid "Scheduled scans require a systemd user session or cron"
@@ -172,7 +172,7 @@ msgstr "定时扫描需要 systemd 用户会话或 cron"
 
 #: crates/linux-defender-core/src/audit.rs:927
 msgid "Open Ports"
-msgstr "Open Ports"
+msgstr "开放端口"
 
 #: crates/linux-defender-core/src/audit.rs:933
 msgid "{count} port listening, risky ports: {ports}"
@@ -411,7 +411,7 @@ msgstr "禁用 X11 转发以缩小攻击面"
 
 #: crates/linux-defender-core/src/audit.rs:1499
 msgid "Application firewalls"
-msgstr "Application firewalls"
+msgstr "应用程序防火墙"
 
 #: crates/linux-defender-core/src/audit.rs:1520
 #: crates/linux-defender-core/src/audit.rs:1563
@@ -595,7 +595,7 @@ msgstr "UFW 防火墙（上次管理员检查）"
 #. Translators: {date} is a date and time, {result} the earlier UFW result sentence.
 #: crates/linux-defender-core/src/audit/firewall.rs:123
 msgid "Last check with administrator access on {date}: {result}"
-msgstr "上次使用管理员权限检查于 {date}：{result}"
+msgstr "上次使用管理员权限检查（{date}）：{result}"
 
 #. Translators: UFW is the name of the firewall application.
 #: crates/linux-defender-core/src/audit/firewall.rs:132
@@ -617,7 +617,7 @@ msgstr ""
 
 #: crates/linux-defender-core/src/audit/firewall.rs:330
 msgid "UFW was not found at a trusted system path."
-msgstr "未在可信任的系统路径中找到 UFW。"
+msgstr "未在可信的系统路径中找到 UFW。"
 
 #. Translators: UFW is the name of the firewall application.
 #: crates/linux-defender-core/src/audit/firewall.rs:336
@@ -625,23 +625,21 @@ msgstr "未在可信任的系统路径中找到 UFW。"
 msgid ""
 "Administrator authorization for the UFW status check was denied or "
 "unavailable."
-msgstr ""
-"Administrator authorization for the UFW status check was denied or "
-"unavailable."
+msgstr "检查 UFW 状态所需的管理员授权被拒绝或不可用。"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:358
 msgid "The UFW status check timed out."
-msgstr "UFW 状态检查超时。"
+msgstr "检查 UFW 状态超时。"
 
 #. Translators: UFW is the name of the firewall application.
 #: crates/linux-defender-core/src/audit/firewall.rs:361
 #: crates/linux-defender-core/src/audit/firewall.rs:391
 msgid "The UFW status check returned incomplete or invalid output."
-msgstr "UFW 状态检查返回了不完整或无效的输出。"
+msgstr "检查 UFW 状态返回了不完整或无效的输出。"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:379
 msgid "The UFW status check failed."
-msgstr "The UFW status check failed."
+msgstr "检查 UFW 状态失败。"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:517
 msgid ""
@@ -675,9 +673,7 @@ msgstr "UFW 已启用，但无法验证其默认入站策略。"
 msgid ""
 "UFW is inactive, but another firewall manager is active and protecting the "
 "system."
-msgstr ""
-"UFW is inactive, but another firewall manager is active and protecting the "
-"system."
+msgstr "UFW 未启用，但另一个防火墙管理程序处于活动状态并正在保护系统。"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:554
 msgid "UFW reports inactive."
@@ -687,7 +683,7 @@ msgstr "UFW 报告状态为未启用。"
 msgid ""
 "UFW's service is active, but its default firewall policy could not be "
 "verified without administrator access."
-msgstr "UFW 已启用，但无法验证其默认入站策略。"
+msgstr "UFW 服务已启用，但在没有管理员权限的情况下无法验证其默认防火墙策略。"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:559
 msgid "UFW status could not be inspected safely."
@@ -705,9 +701,7 @@ msgstr "使用管理员权限检查 UFW"
 msgid ""
 "Administrator access may be required to read UFW status. This check does not "
 "change firewall settings."
-msgstr ""
-"Administrator access may be required to read UFW status. This check does not "
-"change firewall settings."
+msgstr "读取 UFW 状态可能需要管理员权限。此检查不会更改防火墙设置。"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:616
 msgid "Firewalld"
@@ -809,21 +803,19 @@ msgstr "无法验证 ip6tables 的 INPUT 策略"
 msgid ""
 "UFW and Firewalld are both active; review which one is meant to control your "
 "firewall rules."
-msgstr ""
-"UFW and Firewalld are both active; review which one is meant to control your "
-"firewall rules."
+msgstr "UFW 和 Firewalld 同时处于活动状态；请确认应由哪一个来控制防火墙规则。"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:934
 msgid "Firewalld is active and managing the firewall."
-msgstr "Firewalld 处于活动状态并管理防火墙。"
+msgstr "Firewalld 处于活动状态，正在管理防火墙。"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:939
 msgid "No active firewall manager was detected."
-msgstr "未检测到活动的防火墙管理器。"
+msgstr "未检测到任何处于活动状态的防火墙管理程序。"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:943
 msgid "Enable UFW or Firewalld to protect the system."
-msgstr "启用 UFW 或 Firewalld 以保护系统。"
+msgstr "请启用 UFW 或 Firewalld 以保护系统。"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:946
 msgid "The active firewall manager could not be verified."
@@ -881,35 +873,31 @@ msgstr "未确认 Plasma Firewall 是否可用；它只是一个管理模块。"
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:188
 msgid "OpenSnitch service"
-msgstr "OpenSnitch service"
+msgstr "OpenSnitch 服务"
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:194
 msgid ""
 "An OpenSnitch system service is active and running. This does not verify "
 "filtering."
-msgstr ""
-"An OpenSnitch system service is active and running. This does not verify "
-"filtering."
+msgstr "一个 OpenSnitch 系统服务处于活动状态并正在运行。这并不能确认过滤功能是否生效。"
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:197
 msgid "An installed OpenSnitch system service is inactive or failed."
-msgstr "已安装的 OpenSnitch 系统服务处于非活动状态或已失败。"
+msgstr "一个已安装的 OpenSnitch 系统服务未运行或运行失败。"
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:200
 msgid "An OpenSnitch system service is changing state; its status is unknown."
-msgstr "OpenSnitch 系统服务正在改变状态；其状态未知。"
+msgstr "一个 OpenSnitch 系统服务正在更改状态；其状态未知。"
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:203
 msgid ""
 "No local OpenSnitch system service was detected. A manually started daemon "
 "was not checked."
-msgstr ""
-"No local OpenSnitch system service was detected. A manually started daemon "
-"was not checked."
+msgstr "未检测到本地 OpenSnitch 系统服务。未检查手动启动的守护进程。"
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:206
@@ -926,14 +914,12 @@ msgstr "OpenSnitch 图形界面"
 msgid ""
 "The OpenSnitch graphical interface is available. Its connection status was "
 "not checked."
-msgstr ""
-"The OpenSnitch graphical interface is available. Its connection status was "
-"not checked."
+msgstr "OpenSnitch 图形界面可用。未检查其连接状态。"
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:225
 msgid "No local OpenSnitch graphical interface launch target was detected."
-msgstr "未检测到本地 OpenSnitch 图形界面启动目标。"
+msgstr "未检测到本地 OpenSnitch 图形界面的启动目标。"
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:228
@@ -1088,9 +1074,7 @@ msgstr ""
 msgid ""
 "An existing file or directory in the current directory takes precedence over "
 "a subcommand of the same name only when no other arguments follow."
-msgstr ""
-"An existing file or directory in the current directory takes precedence over "
-"a subcommand of the same name only when no other arguments follow."
+msgstr "仅当后面没有其他参数时，当前目录中已存在的同名文件或目录才优先于子命令。"
 
 #: crates/linux-defender-core/src/cli.rs:241
 msgid "Commands:"
@@ -2336,9 +2320,7 @@ msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
 "group), or use the ClamAV daemon backend."
-msgstr ""
-"ClamAV 无法读取病毒数据库。请检查数据库文件是否存在以及您是否有读取权限（例如"
-"通过 'clamav' 组），或改用 ClamAV 守护进程后端。"
+msgstr "ClamAV 无法读取病毒数据库。请检查数据库文件是否存在，并确认您拥有读取权限（例如通过加入“clamav”组获得），或使用 ClamAV 守护进程进行扫描。"
 
 #: crates/linux-defender-core/src/scanner.rs:4329
 msgid "No files could be scanned"
@@ -2377,7 +2359,7 @@ msgstr[0] "扫描期间出现 {count} 条非致命警告；部分文件可能未
 
 #: crates/linux-defender-core/src/scheduler.rs:515
 msgid "The AppImage for scheduled scans is missing or cannot be executed."
-msgstr "计划扫描所用的 AppImage 缺失或无法执行。"
+msgstr "用于计划扫描的 AppImage 缺失或无法运行。"
 
 #: crates/linux-defender-core/src/scheduler.rs:1304
 msgid "Scheduled scan cancelled"
@@ -2536,7 +2518,7 @@ msgstr "跳过扫描：当前使用电池供电"
 msgid ""
 "FreshClam could not update a custom signature database from {origin}. It "
 "skipped the remaining custom sources."
-msgstr "FreshClam 无法从 {origin} 更新自定义特征库，已跳过其余自定义来源。"
+msgstr "FreshClam 无法从 {origin} 更新自定义签名数据库，已跳过其余自定义来源。"
 
 #: crates/linux-defender-core/src/updater.rs:260
 #: crates/linux-defender-core/src/updater.rs:318
@@ -2650,7 +2632,7 @@ msgstr ""
 #: crates/linux-defender-core/src/updater.rs:1371
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
-msgstr[0] "Update timed out after {minutes} minute without output"
+msgstr[0] "更新在 {minutes} 分钟内没有输出，已超时"
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
@@ -2782,7 +2764,7 @@ msgstr "API rate limit exceeded"
 msgid ""
 "Daily VirusTotal request limit reached. Try again later or raise the limit "
 "in Preferences."
-msgstr "已达到 VirusTotal 每日请求上限。请稍后重试，或在偏好设置中提高上限。"
+msgstr "已达到每日 VirusTotal 请求上限。请稍后重试，或在首选项中提高上限。"
 
 #: crates/linux-defender-core/src/virustotal.rs:1802
 msgid "Invalid API key"
@@ -2797,18 +2779,14 @@ msgstr "Request timed out after retries"
 msgid ""
 "Could not connect to VirusTotal. If your network requires a proxy, set it in "
 "the system proxy settings or in HTTPS_PROXY."
-msgstr ""
-"无法连接到 VirusTotal。如果您的网络需要代理，请在系统代理设置或 HTTPS_PROXY "
-"中配置。"
+msgstr "无法连接到 VirusTotal。如果您的网络需要代理，请在系统代理设置或 HTTPS_PROXY 中进行设置。"
 
 #. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
 #: crates/linux-defender-core/src/virustotal.rs:1809
 msgid ""
 "The system proxy settings only offer a SOCKS proxy, which VirusTotal lookups "
 "cannot use. Configure an HTTP proxy or set HTTPS_PROXY."
-msgstr ""
-"系统代理设置仅提供 SOCKS 代理，VirusTotal 查询无法使用。请配置 HTTP 代理或设"
-"置 HTTPS_PROXY。"
+msgstr "系统代理设置只提供 SOCKS 代理，VirusTotal 查询无法使用它。请配置 HTTP 代理或设置 HTTPS_PROXY。"
 
 #: crates/linux-defender-core/src/virustotal.rs:1814
 msgid "Request failed"
@@ -3618,7 +3596,7 @@ msgstr "正在关机"
 msgid "The scan has finished. The computer shuts down in {count} second."
 msgid_plural ""
 "The scan has finished. The computer shuts down in {count} seconds."
-msgstr[0] "扫描已完成。计算机将在 {count} 秒后关闭。"
+msgstr[0] "扫描已完成。计算机将在 {count} 秒后关机。"
 
 #: desktop/src/PowerOffDialog.tsx:41
 msgid "Time until shutdown"
@@ -3626,7 +3604,7 @@ msgstr "距离关机的时间"
 
 #: desktop/src/PowerOffDialog.tsx:45
 msgid "Test mode: the computer will not actually shut down."
-msgstr "测试模式：不会真正关闭计算机。"
+msgstr "测试模式：计算机不会真正关机。"
 
 #: desktop/src/PowerOffDialog.tsx:48
 msgid "The scan result is saved before the computer shuts down."
@@ -3672,7 +3650,7 @@ msgstr "正在扫描"
 #: desktop/src/ScanProgressPanel.tsx:40
 msgid "{count} file scanned overall"
 msgid_plural "{count} files scanned overall"
-msgstr[0] "{count} file scanned overall"
+msgstr[0] "总共扫描了 {count} 个文件"
 
 #: desktop/src/ScanProgressPanel.tsx:42
 msgid "Waiting for scan data…"
@@ -3699,7 +3677,7 @@ msgstr "正在检查 YARA 规则：{done}/{total} 个文件"
 
 #: desktop/src/ScanProgressPanel.tsx:50
 msgid "File estimate is approximate; progress is indeterminate."
-msgstr "文件估计是近似值；进度为不定的。"
+msgstr "文件数量只是估计值；无法确定进度。"
 
 #: desktop/src/ScanProgressPanel.tsx:51
 msgid ""
@@ -3888,7 +3866,7 @@ msgstr "深度扫描"
 
 #: desktop/src/appIndex.ts:57 desktop/src/pages/Audit.tsx:732
 msgid "Essentials"
-msgstr "Essentials"
+msgstr "核心检查项"
 
 #: desktop/src/appIndex.ts:58 desktop/src/pages/Audit.tsx:749
 msgid "Hardening checks"
@@ -3896,7 +3874,7 @@ msgstr "Hardening checks"
 
 #: desktop/src/appIndex.ts:59 desktop/src/pages/Audit.tsx:762
 msgid "Acknowledged"
-msgstr "Acknowledged"
+msgstr "已确认"
 
 #: desktop/src/appIndex.ts:62 desktop/src/pages/Network.tsx:513
 msgid "Network snapshot"
@@ -4518,7 +4496,7 @@ msgstr "刷新审计结果"
 
 #: desktop/src/pages/Audit.tsx:654
 msgid "Hide missing optional items"
-msgstr "Hide missing optional items"
+msgstr "隐藏缺失的可选项目"
 
 #: desktop/src/pages/Audit.tsx:655 desktop/src/pages/Overview.tsx:315
 #: desktop/src/pages/SettingsPreferences.tsx:544
@@ -4531,11 +4509,11 @@ msgstr "受保护"
 
 #: desktop/src/pages/Audit.tsx:664
 msgid "Checking your system…"
-msgstr "Checking your system…"
+msgstr "正在检查您的系统……"
 
 #: desktop/src/pages/Audit.tsx:664
 msgid "Action recommended"
-msgstr "Action recommended"
+msgstr "建议采取措施"
 
 #: desktop/src/pages/Audit.tsx:665
 msgid "Essential security checks are passing."
@@ -4543,13 +4521,12 @@ msgstr "Essential security checks are passing."
 
 #: desktop/src/pages/Audit.tsx:665
 msgid "Running the essential security checks."
-msgstr "Running the essential security checks."
+msgstr "正在运行核心安全检查。"
 
 #: desktop/src/pages/Audit.tsx:665
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
-msgstr ""
-"One or more essential checks need your attention. Review Essentials below."
+msgstr "一项或多项核心检查需要您的关注。请查看下方的“核心检查项”。"
 
 #: desktop/src/pages/Audit.tsx:669
 msgid "Issues"
@@ -4628,17 +4605,15 @@ msgstr "Learn more about hardening checks"
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
-msgstr ""
-"These checks were reviewed and acknowledged. They no longer count toward the "
-"Protected status above."
+msgstr "这些检查已被审查并确认。它们不再计入上方显示的“已受保护”状态。"
 
 #: desktop/src/pages/Audit.tsx:768
 msgid "Revoking…"
-msgstr "Revoking…"
+msgstr "正在撤销…"
 
 #: desktop/src/pages/Audit.tsx:768
 msgid "Revoke"
-msgstr "Revoke"
+msgstr "撤销"
 
 #: desktop/src/pages/Audit.tsx:830
 msgid "{count} check"
@@ -4658,7 +4633,7 @@ msgstr "未返回任何审计详情。"
 
 #: desktop/src/pages/Audit.tsx:863
 msgid "All interfaces"
-msgstr "All interfaces"
+msgstr "所有网络接口"
 
 #: desktop/src/pages/Audit.tsx:864
 msgid "IPv6"
@@ -4691,7 +4666,7 @@ msgstr ""
 
 #: desktop/src/pages/Audit.tsx:873
 msgid "Protocol"
-msgstr "Protocol"
+msgstr "协议"
 
 #: desktop/src/pages/Audit.tsx:873 desktop/src/pages/Network.tsx:341
 msgid "Local address"
@@ -4699,11 +4674,11 @@ msgstr "本地地址"
 
 #: desktop/src/pages/Audit.tsx:873
 msgid "Port"
-msgstr "Port"
+msgstr "端口"
 
 #: desktop/src/pages/Audit.tsx:873
 msgid "Binding"
-msgstr "Binding"
+msgstr "绑定范围"
 
 #: desktop/src/pages/Audit.tsx:873 desktop/src/pages/Network.tsx:346
 msgid "Process"
@@ -4743,11 +4718,11 @@ msgstr "Learn more (opens in browser)"
 
 #: desktop/src/pages/Audit.tsx:949
 msgid "Acknowledging…"
-msgstr "Acknowledging…"
+msgstr "正在确认…"
 
 #: desktop/src/pages/Audit.tsx:949
 msgid "Acknowledge"
-msgstr "Acknowledge"
+msgstr "确认"
 
 #: desktop/src/pages/Audit.tsx:951 desktop/src/pages/Components.tsx:468
 #: desktop/src/pages/Logs.tsx:521 desktop/src/pages/Logs.tsx:546
@@ -5050,7 +5025,7 @@ msgstr "Move {item} up"
 #: desktop/src/pages/ConfigPreferences.tsx:360
 #: desktop/src/pages/ConfigPreferences.tsx:467
 msgid "Move up"
-msgstr "Move up"
+msgstr "上移"
 
 #: desktop/src/pages/ConfigPreferences.tsx:361
 #: desktop/src/pages/ConfigPreferences.tsx:468
@@ -5060,7 +5035,7 @@ msgstr "Move {item} down"
 #: desktop/src/pages/ConfigPreferences.tsx:361
 #: desktop/src/pages/ConfigPreferences.tsx:468
 msgid "Move down"
-msgstr "Move down"
+msgstr "下移"
 
 #: desktop/src/pages/ConfigPreferences.tsx:362
 #: desktop/src/pages/ConfigPreferences.tsx:469
@@ -5199,7 +5174,7 @@ msgstr "扫描归档文件"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1034
 msgid "Changes saved."
-msgstr "Changes saved."
+msgstr "更改已保存。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1089
 msgid "This host builds the ClamAV configuration from configuration.nix"
@@ -5486,9 +5461,7 @@ msgstr "防护模式"
 msgid ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
-msgstr ""
-"Block access to infected files instead of only reporting them. Denies file "
-"opens via fanotify."
+msgstr "阻止访问受感染的文件，而不仅仅是报告它们。通过 fanotify 拒绝打开文件。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1192
 msgid "Extra Scanning"
@@ -5498,8 +5471,7 @@ msgstr "附加扫描"
 #: desktop/src/pages/ConfigPreferences.tsx:1192
 msgid ""
 "Also scan newly created or moved files in monitored directories via inotify."
-msgstr ""
-"Also scan newly created or moved files in monitored directories via inotify."
+msgstr "同时通过 inotify 扫描受监控目录中新创建或移动的文件。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1196
 msgid "Deny on Error"
@@ -5518,9 +5490,7 @@ msgstr "禁用 DDD"
 msgid ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
-msgstr ""
-"Disable Dynamic Directory Determination for recursive subdirectory tracking. "
-"Useful if large directory trees hit inotify watch limits."
+msgstr "禁用用于递归跟踪子目录的动态目录确定（DDD）。当大型目录树达到 inotify 监控上限时很有用。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1202
 msgid "Performance Settings"
@@ -5989,12 +5959,11 @@ msgstr "正在准备更新进度监听器…"
 msgid ""
 "Check the source in database settings. If it is permanently unavailable, you "
 "can remove it and save your changes."
-msgstr ""
-"请在数据库设置中检查来源。如果该来源已永久不可用，可以将其移除并保存更改。"
+msgstr "请在数据库设置中检查该来源。如果它已永久不可用，可以移除该来源并保存更改。"
 
 #: desktop/src/pages/Database.tsx:446
 msgid "Check the source in database settings and try the update again."
-msgstr "请在数据库设置中检查来源并重试更新。"
+msgstr "请在数据库设置中检查该来源，然后重试更新。"
 
 #: desktop/src/pages/Database.tsx:447
 msgid "Open database settings"
@@ -6492,11 +6461,11 @@ msgstr "可从网络访问"
 
 #: desktop/src/pages/Network.tsx:262
 msgid "This computer only"
-msgstr "仅本机"
+msgstr "仅限本机"
 
 #: desktop/src/pages/Network.tsx:264
 msgid "Outgoing or connected"
-msgstr "出站或已连接"
+msgstr "传出或已连接"
 
 #. Translators: Preserve the {label} placeholder. It is the translated endpoint label, such as “Local address”.
 #: desktop/src/pages/Network.tsx:287
@@ -7430,7 +7399,7 @@ msgstr "EICAR self-test"
 
 #: desktop/src/pages/Results.tsx:135
 msgid "No threats found"
-msgstr "No threats found"
+msgstr "未发现威胁"
 
 #: desktop/src/pages/Results.tsx:136
 msgid "Threats detected"
@@ -7438,7 +7407,7 @@ msgstr "Threats detected"
 
 #: desktop/src/pages/Results.tsx:137
 msgid "Scan failed"
-msgstr "Scan failed"
+msgstr "扫描失败"
 
 #: desktop/src/pages/Results.tsx:138
 msgid "Scan stopped"
@@ -7798,7 +7767,7 @@ msgstr "Linux Defender 会先在 VirusTotal 上检查文件哈希。"
 
 #: desktop/src/pages/Scan.tsx:312
 msgid "VirusTotal does not know this file. Upload it?"
-msgstr "VirusTotal 不认识此文件。要上传吗？"
+msgstr "VirusTotal 没有此文件的记录。要上传吗？"
 
 #: desktop/src/pages/Scan.tsx:313
 msgid ""
@@ -7812,7 +7781,7 @@ msgstr ""
 
 #: desktop/src/pages/Scan.tsx:316
 msgid "Calculating file hash…"
-msgstr "Calculating file hash…"
+msgstr "正在计算文件哈希…"
 
 #: desktop/src/pages/Scan.tsx:316
 msgid "Checking the VirusTotal file report…"
@@ -7842,7 +7811,7 @@ msgstr "Cancel scan"
 
 #: desktop/src/pages/Scan.tsx:323
 msgid "VirusTotal may share uploaded files with its premium customers."
-msgstr "VirusTotal 可能会与其付费客户共享上传的文件。"
+msgstr "VirusTotal 可能会与其高级订阅客户共享上传的文件。"
 
 #: desktop/src/pages/Scan.tsx:325
 msgid "Uploading…"
@@ -8503,7 +8472,7 @@ msgstr "高对比度"
 
 #: desktop/src/pages/SettingsPreferences.tsx:367
 msgid "Sepia"
-msgstr "棕褐色"
+msgstr "复古棕"
 
 #: desktop/src/pages/SettingsPreferences.tsx:371
 msgid "Automatic (system theme)"
@@ -8511,7 +8480,7 @@ msgstr "自动（系统主题）"
 
 #: desktop/src/pages/SettingsPreferences.tsx:372
 msgid "System"
-msgstr "跟随系统"
+msgstr "系统"
 
 #: desktop/src/pages/SettingsPreferences.tsx:408
 msgid "Unable to read theme stylesheets: {error}"
@@ -8581,7 +8550,7 @@ msgstr "自动（系统语言）"
 
 #: desktop/src/pages/SettingsPreferences.tsx:494
 msgid "Restart Now"
-msgstr "Restart Now"
+msgstr "立即重启"
 
 #: desktop/src/pages/SettingsPreferences.tsx:497
 #: desktop/src/pages/SettingsPreferences.tsx:500
@@ -8726,9 +8695,7 @@ msgstr "更新无输出超时（分钟）"
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
-msgstr ""
-"Minutes without output before stopping a manual database update.Active "
-"updates have no total time limit."
+msgstr "手动更新病毒库时，连续无输出达到此分钟数后停止更新。持续运行的更新没有总时长限制。"
 
 #: desktop/src/pages/SettingsPreferences.tsx:560
 #: desktop/src/pages/SettingsPreferences.tsx:561
@@ -8955,9 +8922,7 @@ msgstr "请求限制"
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
-msgstr ""
-"默认值对应免费套餐。如果您的 API 密钥允许更多请求，可以调高这些值；0 表示关闭"
-"限制，交由 VirusTotal 进行限流。"
+msgstr "默认值对应免费版。如果您的 API 密钥允许更多请求，可以调高这些值；0 表示关闭该限制，由 VirusTotal 自行限流。"
 
 #: desktop/src/pages/SettingsPreferences.tsx:782
 msgid "Requests per Minute"
@@ -8969,7 +8934,7 @@ msgstr "每天请求数"
 
 #: desktop/src/pages/SettingsPreferences.tsx:785
 msgid "Counted across restarts."
-msgstr "跨重启累计计数。"
+msgstr "重启后仍继续计数。"
 
 #: desktop/src/pages/SettingsPreferences.tsx:790
 msgid ""
@@ -9901,7 +9866,7 @@ msgstr "已连接到守护进程"
 
 #: desktop/src/scannerSummary.ts:24
 msgid "Using clamscan because the daemon is unavailable"
-msgstr "Using clamscan because the daemon is unavailable"
+msgstr "守护进程不可用,正在使用 clamscan"
 
 #: desktop/src/scannerSummary.ts:25
 msgid "Using clamscan"

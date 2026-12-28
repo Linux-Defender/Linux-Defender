@@ -2476,7 +2476,7 @@ msgstr[1] ""
 
 #: crates/linux-defender-core/src/scheduler.rs:515
 msgid "The AppImage for scheduled scans is missing or cannot be executed."
-msgstr "Ajastatud skannimise AppImage on puudu või ei ole käivitatav."
+msgstr "Ajastatud kontrollide AppImage-fail puudub või seda ei saa käivitada."
 
 #: crates/linux-defender-core/src/scheduler.rs:1304
 msgid "Scheduled scan cancelled"
@@ -2754,7 +2754,7 @@ msgstr "Töötavat freshclami teenust ei leitud"
 #: crates/linux-defender-core/src/updater.rs:980
 #: crates/linux-defender-core/src/updater.rs:1008
 msgid "Restart requested for the freshclam service ({unit})"
-msgstr "Freshclami teenuse taaskäivitust paluti ({unit})"
+msgstr "Taotleti freshclam-teenuse ({unit}) taaskäivitamist"
 
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
 #: crates/linux-defender-core/src/updater.rs:1340
@@ -8613,7 +8613,7 @@ msgstr "Vali kataloog"
 
 #: desktop/src/pages/SettingsPreferences.tsx:268
 msgid "Open Folder"
-msgstr "Ava kataloog"
+msgstr "Ava kaust"
 
 #: desktop/src/pages/SettingsPreferences.tsx:293
 msgid "Core"
@@ -8791,7 +8791,7 @@ msgstr "Tume"
 
 #: desktop/src/pages/SettingsPreferences.tsx:366
 msgid "High Contrast"
-msgstr "Suur kontrast"
+msgstr "Kõrge kontrast"
 
 #: desktop/src/pages/SettingsPreferences.tsx:367
 msgid "Sepia"
@@ -8923,7 +8923,7 @@ msgstr "Valige värviskeem või laadige oma stiilileht teemade kaustast."
 
 #: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Theme"
-msgstr "Skeem"
+msgstr "Teema"
 
 #: desktop/src/pages/SettingsPreferences.tsx:505
 msgid ""

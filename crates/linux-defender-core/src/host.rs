@@ -34,7 +34,11 @@ const CLAMD_CONFIGS: [&str; 3] = [
     "/etc/clamd.d/scan.conf",
     "/etc/clamd.conf",
 ];
-const FRESHCLAM_CONFIGS: [&str; 2] = ["/etc/clamav/freshclam.conf", "/etc/freshclam.conf"];
+const FRESHCLAM_CONFIGS: [&str; 3] = [
+    "/etc/clamav/freshclam.conf",
+    "/etc/freshclam.conf",
+    "/usr/local/etc/freshclam.conf",
+];
 
 // `find` emits timestamp-only records, but the capture remains bounded rather
 // than allowing an unexpected host directory to allocate unbounded memory.
@@ -2122,6 +2126,9 @@ mod tests {
     fn caller_supplied_freshclam_config_is_limited_to_distro_paths() {
         assert!(is_allowed_freshclam_conf_path("/etc/clamav/freshclam.conf"));
         assert!(is_allowed_freshclam_conf_path("/etc/freshclam.conf"));
+        assert!(is_allowed_freshclam_conf_path(
+            "/usr/local/etc/freshclam.conf"
+        ));
         assert!(!is_allowed_freshclam_conf_path("/tmp/evil.conf"));
         assert!(!is_allowed_freshclam_conf_path(
             "/etc/freshclam.conf/../../tmp/evil.conf"

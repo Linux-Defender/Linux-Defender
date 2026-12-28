@@ -154,7 +154,7 @@ msgstr "Ütemezett vizsgálatok"
 
 #: crates/linux-defender-core/src/audit.rs:699
 msgid "Scheduled scans are enabled"
-msgstr "Scheduled scans are enabled"
+msgstr "Az ütemezett vizsgálatok engedélyezve vannak"
 
 #: crates/linux-defender-core/src/audit.rs:707
 msgid "Scheduled scans are not enabled"
@@ -166,7 +166,7 @@ msgstr "Engedélyezze az ütemezett vizsgálatokat itt: Beállítások → Ütem
 
 #: crates/linux-defender-core/src/audit.rs:720
 msgid "No scheduling backend is available on this system"
-msgstr "Ezen a rendszeren nincs elérhető időzítő backend"
+msgstr "Ezen a rendszeren nem áll rendelkezésre ütemező szolgáltatás"
 
 #: crates/linux-defender-core/src/audit.rs:725
 msgid "Scheduled scans require a systemd user session or cron"
@@ -176,7 +176,7 @@ msgstr ""
 
 #: crates/linux-defender-core/src/audit.rs:927
 msgid "Open Ports"
-msgstr "Open Ports"
+msgstr "Nyitott portok"
 
 #: crates/linux-defender-core/src/audit.rs:933
 msgid "{count} port listening, risky ports: {ports}"
@@ -422,7 +422,7 @@ msgstr "Tiltsa le az X11-továbbítást a támadási felület csökkentéséhez"
 
 #: crates/linux-defender-core/src/audit.rs:1499
 msgid "Application firewalls"
-msgstr "Application firewalls"
+msgstr "Alkalmazástűzfalak"
 
 #: crates/linux-defender-core/src/audit.rs:1520
 #: crates/linux-defender-core/src/audit.rs:1563
@@ -612,16 +612,14 @@ msgstr "UFW tűzfal (utolsó rendszergazdai ellenőrzés)"
 #. Translators: {date} is a date and time, {result} the earlier UFW result sentence.
 #: crates/linux-defender-core/src/audit/firewall.rs:123
 msgid "Last check with administrator access on {date}: {result}"
-msgstr "Utolsó ellenőrzés rendszergazdai hozzáféréssel ekkor: {date}: {result}"
+msgstr "Utolsó ellenőrzés rendszergazdai hozzáféréssel ({date}): {result}"
 
 #. Translators: UFW is the name of the firewall application.
 #: crates/linux-defender-core/src/audit/firewall.rs:132
 msgid ""
 "This saved result does not count toward the current status until UFW is "
 "checked again with administrator access."
-msgstr ""
-"Ez a mentett eredmény nem számít bele a jelenlegi állapotba, amíg az UFW-t "
-"újra nem ellenőrzi rendszergazdai hozzáféréssel."
+msgstr "Ez a mentett eredmény nem számít bele a jelenlegi állapotba, amíg az UFW-t újra nem ellenőrzik rendszergazdai hozzáféréssel."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:210
 msgid "Firewall manager overlap"
@@ -645,23 +643,21 @@ msgstr "Az UFW nem található megbízható rendszerútvonalon."
 msgid ""
 "Administrator authorization for the UFW status check was denied or "
 "unavailable."
-msgstr ""
-"Administrator authorization for the UFW status check was denied or "
-"unavailable."
+msgstr "Az UFW állapotának ellenőrzéséhez szükséges rendszergazdai engedélyt megtagadták, vagy az nem állt rendelkezésre."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:358
 msgid "The UFW status check timed out."
-msgstr "Az UFW státusz ellenőrzés időtúllépést okozott."
+msgstr "Az UFW állapotának ellenőrzése túllépte az időkorlátot."
 
 #. Translators: UFW is the name of the firewall application.
 #: crates/linux-defender-core/src/audit/firewall.rs:361
 #: crates/linux-defender-core/src/audit/firewall.rs:391
 msgid "The UFW status check returned incomplete or invalid output."
-msgstr "Az UFW státusz ellenőrzése hiányos vagy érvénytelen kimenetet adott."
+msgstr "Az UFW állapotának ellenőrzése hiányos vagy érvénytelen kimenetet adott."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:379
 msgid "The UFW status check failed."
-msgstr "The UFW status check failed."
+msgstr "Az UFW állapotának ellenőrzése sikertelen."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:517
 msgid ""
@@ -701,9 +697,7 @@ msgstr ""
 msgid ""
 "UFW is inactive, but another firewall manager is active and protecting the "
 "system."
-msgstr ""
-"UFW is inactive, but another firewall manager is active and protecting the "
-"system."
+msgstr "Az UFW inaktív, de egy másik tűzfalkezelő aktív, és védi a rendszert."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:554
 msgid "UFW reports inactive."
@@ -713,8 +707,7 @@ msgstr "Az UFW inaktív állapotot jelez."
 msgid ""
 "UFW's service is active, but its default firewall policy could not be "
 "verified without administrator access."
-msgstr ""
-"Az UFW aktív, de az alapértelmezett bejövő házirendje nem volt ellenőrizhető."
+msgstr "Az UFW szolgáltatása aktív, de az alapértelmezett tűzfalszabályzatot rendszergazdai hozzáférés nélkül nem lehetett ellenőrizni."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:559
 msgid "UFW status could not be inspected safely."
@@ -726,15 +719,13 @@ msgstr "UFW tűzfal"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:576
 msgid "Check UFW with administrator access"
-msgstr "UFW ellenőrzése adminisztrátori hozzáféréssel"
+msgstr "UFW ellenőrzése rendszergazdai hozzáféréssel"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:578
 msgid ""
 "Administrator access may be required to read UFW status. This check does not "
 "change firewall settings."
-msgstr ""
-"Administrator access may be required to read UFW status. This check does not "
-"change firewall settings."
+msgstr "Az UFW állapotának lekérdezéséhez rendszergazdai hozzáférésre lehet szükség. Az ellenőrzés nem módosítja a tűzfal beállításait."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:616
 msgid "Firewalld"
@@ -847,21 +838,19 @@ msgstr "Az ip6tables INPUT házirendje nem volt ellenőrizhető"
 msgid ""
 "UFW and Firewalld are both active; review which one is meant to control your "
 "firewall rules."
-msgstr ""
-"UFW and Firewalld are both active; review which one is meant to control your "
-"firewall rules."
+msgstr "Az UFW és a Firewalld egyszerre aktív; ellenőrizze, melyiknek kell felügyelnie a tűzfalszabályokat."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:934
 msgid "Firewalld is active and managing the firewall."
-msgstr "Firewalld aktív és vezéreli a tűzfalat."
+msgstr "A Firewalld aktív, és kezeli a tűzfalat."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:939
 msgid "No active firewall manager was detected."
-msgstr "Nem található aktív tűzfalkezelő."
+msgstr "Nem észlelhető aktív tűzfalkezelő."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:943
 msgid "Enable UFW or Firewalld to protect the system."
-msgstr "Engedélyezze az UFW-t vagy Firewalld-t a rendszer védelméhez."
+msgstr "Engedélyezze az UFW-t vagy a Firewalld-ot a rendszer védelméhez."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:946
 msgid "The active firewall manager could not be verified."
@@ -923,16 +912,14 @@ msgstr "A Plasma Firewall nem volt megerősíthető; csupán kezelőmodul."
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:188
 msgid "OpenSnitch service"
-msgstr "OpenSnitch service"
+msgstr "OpenSnitch szolgáltatás"
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:194
 msgid ""
 "An OpenSnitch system service is active and running. This does not verify "
 "filtering."
-msgstr ""
-"An OpenSnitch system service is active and running. This does not verify "
-"filtering."
+msgstr "Egy OpenSnitch rendszerszolgáltatás aktív és fut. Ez nem igazolja a szűrést."
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:197
@@ -943,17 +930,14 @@ msgstr ""
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:200
 msgid "An OpenSnitch system service is changing state; its status is unknown."
-msgstr ""
-"Az OpenSnitch rendszerszolgáltatása állapotváltozáson; státusza ismeretlen."
+msgstr "Egy OpenSnitch rendszerszolgáltatás állapota változik; jelenlegi állapota ismeretlen."
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:203
 msgid ""
 "No local OpenSnitch system service was detected. A manually started daemon "
 "was not checked."
-msgstr ""
-"No local OpenSnitch system service was detected. A manually started daemon "
-"was not checked."
+msgstr "Nem észleltünk helyi OpenSnitch rendszerszolgáltatást. A kézzel indított démonokat nem ellenőriztük."
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:206
@@ -971,14 +955,12 @@ msgstr "OpenSnitch grafikus felület"
 msgid ""
 "The OpenSnitch graphical interface is available. Its connection status was "
 "not checked."
-msgstr ""
-"The OpenSnitch graphical interface is available. Its connection status was "
-"not checked."
+msgstr "Az OpenSnitch grafikus felülete elérhető. A kapcsolatának állapotát nem ellenőriztük."
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:225
 msgid "No local OpenSnitch graphical interface launch target was detected."
-msgstr "Nem található helyi OpenSnitch grafikus felület indítási cél."
+msgstr "Nem észleltünk helyi indítási lehetőséget az OpenSnitch grafikus felületéhez."
 
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:228
@@ -995,7 +977,7 @@ msgstr "OpenSnitch megnyitása"
 #. Translators: Keep the product name OpenSnitch unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:250
 msgid "OpenSnitch graphical interface is not available."
-msgstr "Az OpenSnitch grafikus felület nem elérhető."
+msgstr "Az OpenSnitch grafikus felülete nem érhető el."
 
 #. Translators: Keep the product name OpenSnitch and the {error} placeholder unchanged.
 #: crates/linux-defender-core/src/audit/opensnitch.rs:271
@@ -1146,9 +1128,7 @@ msgstr ""
 msgid ""
 "An existing file or directory in the current directory takes precedence over "
 "a subcommand of the same name only when no other arguments follow."
-msgstr ""
-"An existing file or directory in the current directory takes precedence over "
-"a subcommand of the same name only when no other arguments follow."
+msgstr "Az aktuális könyvtárban létező fájl vagy mappa csak akkor élvez elsőbbséget az azonos nevű alparanccsal szemben, ha nem követi további argumentum."
 
 #: crates/linux-defender-core/src/cli.rs:241
 msgid "Commands:"
@@ -2459,10 +2439,7 @@ msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
 "group), or use the ClamAV daemon backend."
-msgstr ""
-"A ClamAV nem tudta beolvasni a vírusadatbázisát. Ellenőrizze, hogy az "
-"adatbázisfájlok léteznek-e, és van-e olvasási hozzáférése (például a(z) "
-"'clamav' csoporton keresztül), vagy használja a ClamAV démon hátterét."
+msgstr "A ClamAV nem tudta beolvasni a vírusadatbázisát. Ellenőrizze, hogy az adatbázisfájlok léteznek-e, és van-e olvasási jogosultsága (például a „clamav” csoport tagjaként), vagy használja a ClamAV démonját a vizsgálathoz."
 
 #: crates/linux-defender-core/src/scanner.rs:4329
 msgid "No files could be scanned"
@@ -2508,8 +2485,7 @@ msgstr[1] ""
 
 #: crates/linux-defender-core/src/scheduler.rs:515
 msgid "The AppImage for scheduled scans is missing or cannot be executed."
-msgstr ""
-"Az ütemezett vizsgálatokhoz tartozó AppImage hiányzik vagy nem futtatható."
+msgstr "Az ütemezett vizsgálatokhoz szükséges AppImage hiányzik vagy nem futtatható."
 
 #: crates/linux-defender-core/src/scheduler.rs:1304
 msgid "Scheduled scan cancelled"
@@ -2683,9 +2659,7 @@ msgstr "Vizsgálat kihagyása: akkumulátoros üzemmódban fut"
 msgid ""
 "FreshClam could not update a custom signature database from {origin}. It "
 "skipped the remaining custom sources."
-msgstr ""
-"A FreshClam nem tudott frissíteni egy egyéni aláírás-adatbázist ebből a "
-"forrásból: {origin}. A többi egyéni forrás kimaradt."
+msgstr "A FreshClam nem tudta frissíteni az egyéni szignatúraadatbázist innen: {origin}. A többi egyéni forrást kihagyta."
 
 #: crates/linux-defender-core/src/updater.rs:260
 #: crates/linux-defender-core/src/updater.rs:318
@@ -2795,7 +2769,7 @@ msgstr "A futó freshclam szolgáltatás nem található"
 #: crates/linux-defender-core/src/updater.rs:980
 #: crates/linux-defender-core/src/updater.rs:1008
 msgid "Restart requested for the freshclam service ({unit})"
-msgstr "Újraindítás kérve a freshclam szolgáltatáshoz ({unit})"
+msgstr "A freshclam szolgáltatás ({unit}) újraindítása kérve"
 
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
 #: crates/linux-defender-core/src/updater.rs:1340
@@ -2808,8 +2782,8 @@ msgstr ""
 #: crates/linux-defender-core/src/updater.rs:1371
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
-msgstr[0] "Update timed out after {minutes} minute without output"
-msgstr[1] "Update timed out after {minutes} minutes without output"
+msgstr[0] "A frissítés időkorlátja lejárt {minutes} perc kimenet nélkül"
+msgstr[1] "A frissítés időkorlátja lejárt {minutes} perc kimenet nélkül"
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
@@ -2945,9 +2919,7 @@ msgstr "API rate limit exceeded"
 msgid ""
 "Daily VirusTotal request limit reached. Try again later or raise the limit "
 "in Preferences."
-msgstr ""
-"Elérte a napi VirusTotal-kéréskorlátot. Próbálja újra később, vagy növelje a "
-"korlátot a Beállításokban."
+msgstr "Elérte a napi VirusTotal-kéréskorlátot. Próbálja újra később, vagy emelje meg a korlátot a Beállításokban."
 
 #: crates/linux-defender-core/src/virustotal.rs:1802
 msgid "Invalid API key"
@@ -2962,19 +2934,14 @@ msgstr "Request timed out after retries"
 msgid ""
 "Could not connect to VirusTotal. If your network requires a proxy, set it in "
 "the system proxy settings or in HTTPS_PROXY."
-msgstr ""
-"Nem sikerült csatlakozni a VirusTotalhoz. Ha a hálózata proxyt igényel, "
-"állítsa be a rendszer proxybeállításaiban vagy a HTTPS_PROXY változóban."
+msgstr "Nem sikerült kapcsolódni a VirusTotalhoz. Ha a hálózat proxyt igényel, állítsa be a rendszer proxybeállításaiban vagy a HTTPS_PROXY változóban."
 
 #. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
 #: crates/linux-defender-core/src/virustotal.rs:1809
 msgid ""
 "The system proxy settings only offer a SOCKS proxy, which VirusTotal lookups "
 "cannot use. Configure an HTTP proxy or set HTTPS_PROXY."
-msgstr ""
-"A rendszer proxybeállításai csak SOCKS-proxyt kínálnak, amelyet a VirusTotal-"
-"lekérdezések nem tudnak használni. Állítson be HTTP-proxyt, vagy adja meg a "
-"HTTPS_PROXY változót."
+msgstr "A rendszer proxybeállításai csak SOCKS proxyt kínálnak, amelyet a VirusTotal-lekérdezések nem tudnak használni. Állítson be HTTP proxyt, vagy adja meg a HTTPS_PROXY változót."
 
 #: crates/linux-defender-core/src/virustotal.rs:1814
 msgid "Request failed"
@@ -3813,7 +3780,7 @@ msgstr[1] ""
 
 #: desktop/src/PowerOffDialog.tsx:41
 msgid "Time until shutdown"
-msgstr "Hátralévő idő a leállításig"
+msgstr "Idő a leállításig"
 
 #: desktop/src/PowerOffDialog.tsx:45
 msgid "Test mode: the computer will not actually shut down."
@@ -3851,7 +3818,7 @@ msgstr "Leállítás…"
 
 #: desktop/src/ScanProgressPanel.tsx:33
 msgid "Target {index}/{count}: {path}"
-msgstr "Célpont {index}/{count}: {path}"
+msgstr "Cél {index}/{count}: {path}"
 
 #: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Overview.tsx:231
 #: desktop/src/pages/Results.tsx:175 desktop/src/pages/Scan.tsx:996
@@ -3865,8 +3832,8 @@ msgstr "Vizsgálat folyamatban"
 #: desktop/src/ScanProgressPanel.tsx:40
 msgid "{count} file scanned overall"
 msgid_plural "{count} files scanned overall"
-msgstr[0] "{count} file scanned overall"
-msgstr[1] "{count} fájl ellenőrizve"
+msgstr[0] "Összesen {count} fájl vizsgálva"
+msgstr[1] "Összesen {count} fájl vizsgálva"
 
 #: desktop/src/ScanProgressPanel.tsx:42
 msgid "Waiting for scan data…"
@@ -3895,7 +3862,7 @@ msgstr "YARA-szabályok ellenőrzése: {done} / {total} fájl"
 
 #: desktop/src/ScanProgressPanel.tsx:50
 msgid "File estimate is approximate; progress is indeterminate."
-msgstr "A fájlbecslés csak közelítő; a haladás nem határozható meg."
+msgstr "A fájlok becsült száma hozzávetőleges; a folyamat előrehaladása nem határozható meg."
 
 #: desktop/src/ScanProgressPanel.tsx:51
 msgid ""
@@ -4088,7 +4055,7 @@ msgstr "Mély vizsgálatok"
 
 #: desktop/src/appIndex.ts:57 desktop/src/pages/Audit.tsx:732
 msgid "Essentials"
-msgstr "Essentials"
+msgstr "Legfontosabb ellenőrzések"
 
 #: desktop/src/appIndex.ts:58 desktop/src/pages/Audit.tsx:749
 msgid "Hardening checks"
@@ -4096,7 +4063,7 @@ msgstr "Hardening checks"
 
 #: desktop/src/appIndex.ts:59 desktop/src/pages/Audit.tsx:762
 msgid "Acknowledged"
-msgstr "Acknowledged"
+msgstr "Nyugtázva"
 
 #: desktop/src/appIndex.ts:62 desktop/src/pages/Network.tsx:513
 msgid "Network snapshot"
@@ -4736,7 +4703,7 @@ msgstr "Ellenőrzés frissítése"
 
 #: desktop/src/pages/Audit.tsx:654
 msgid "Hide missing optional items"
-msgstr "Hide missing optional items"
+msgstr "Hiányzó opcionális elemek elrejtése"
 
 #: desktop/src/pages/Audit.tsx:655 desktop/src/pages/Overview.tsx:315
 #: desktop/src/pages/SettingsPreferences.tsx:544
@@ -4749,11 +4716,11 @@ msgstr "Védett"
 
 #: desktop/src/pages/Audit.tsx:664
 msgid "Checking your system…"
-msgstr "Checking your system…"
+msgstr "A rendszer ellenőrzése…"
 
 #: desktop/src/pages/Audit.tsx:664
 msgid "Action recommended"
-msgstr "Action recommended"
+msgstr "Beavatkozás javasolt"
 
 #: desktop/src/pages/Audit.tsx:665
 msgid "Essential security checks are passing."
@@ -4761,13 +4728,12 @@ msgstr "Essential security checks are passing."
 
 #: desktop/src/pages/Audit.tsx:665
 msgid "Running the essential security checks."
-msgstr "Running the essential security checks."
+msgstr "A legfontosabb biztonsági ellenőrzések futnak."
 
 #: desktop/src/pages/Audit.tsx:665
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
-msgstr ""
-"One or more essential checks need your attention. Review Essentials below."
+msgstr "Egy vagy több fontos ellenőrzés figyelmet igényel. Nézze meg a „Legfontosabb ellenőrzések” részt lent."
 
 #: desktop/src/pages/Audit.tsx:669
 msgid "Issues"
@@ -4846,17 +4812,15 @@ msgstr "Learn more about hardening checks"
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
-msgstr ""
-"These checks were reviewed and acknowledged. They no longer count toward the "
-"Protected status above."
+msgstr "Ezeket az ellenőrzéseket átnézték és nyugtázták. Már nem számítanak be a fent látható „Védett” állapotba."
 
 #: desktop/src/pages/Audit.tsx:768
 msgid "Revoking…"
-msgstr "Revoking…"
+msgstr "Visszavonás…"
 
 #: desktop/src/pages/Audit.tsx:768
 msgid "Revoke"
-msgstr "Revoke"
+msgstr "Visszavonás"
 
 #: desktop/src/pages/Audit.tsx:830
 msgid "{count} check"
@@ -4877,7 +4841,7 @@ msgstr "Nem érkeztek ellenőrzési részletek."
 
 #: desktop/src/pages/Audit.tsx:863
 msgid "All interfaces"
-msgstr "All interfaces"
+msgstr "Összes interfész"
 
 #: desktop/src/pages/Audit.tsx:864
 msgid "IPv6"
@@ -4911,7 +4875,7 @@ msgstr ""
 
 #: desktop/src/pages/Audit.tsx:873
 msgid "Protocol"
-msgstr "Protocol"
+msgstr "Protokoll"
 
 #: desktop/src/pages/Audit.tsx:873 desktop/src/pages/Network.tsx:341
 msgid "Local address"
@@ -4923,7 +4887,7 @@ msgstr "Port"
 
 #: desktop/src/pages/Audit.tsx:873
 msgid "Binding"
-msgstr "Binding"
+msgstr "Kötés"
 
 #: desktop/src/pages/Audit.tsx:873 desktop/src/pages/Network.tsx:346
 msgid "Process"
@@ -4963,11 +4927,11 @@ msgstr "Learn more (opens in browser)"
 
 #: desktop/src/pages/Audit.tsx:949
 msgid "Acknowledging…"
-msgstr "Acknowledging…"
+msgstr "Nyugtázás…"
 
 #: desktop/src/pages/Audit.tsx:949
 msgid "Acknowledge"
-msgstr "Acknowledge"
+msgstr "Nyugtázás"
 
 #: desktop/src/pages/Audit.tsx:951 desktop/src/pages/Components.tsx:468
 #: desktop/src/pages/Logs.tsx:521 desktop/src/pages/Logs.tsx:546
@@ -5274,7 +5238,7 @@ msgstr "Move {item} up"
 #: desktop/src/pages/ConfigPreferences.tsx:360
 #: desktop/src/pages/ConfigPreferences.tsx:467
 msgid "Move up"
-msgstr "Move up"
+msgstr "Mozgatás felfelé"
 
 #: desktop/src/pages/ConfigPreferences.tsx:361
 #: desktop/src/pages/ConfigPreferences.tsx:468
@@ -5284,7 +5248,7 @@ msgstr "Move {item} down"
 #: desktop/src/pages/ConfigPreferences.tsx:361
 #: desktop/src/pages/ConfigPreferences.tsx:468
 msgid "Move down"
-msgstr "Move down"
+msgstr "Mozgatás lefelé"
 
 #: desktop/src/pages/ConfigPreferences.tsx:362
 #: desktop/src/pages/ConfigPreferences.tsx:469
@@ -5426,7 +5390,7 @@ msgstr "Archív fájlok vizsgálata"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1034
 msgid "Changes saved."
-msgstr "Changes saved."
+msgstr "Módosítások mentve."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1089
 msgid "This host builds the ClamAV configuration from configuration.nix"
@@ -5719,9 +5683,7 @@ msgstr "Megelőzési mód"
 msgid ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
-msgstr ""
-"Block access to infected files instead of only reporting them. Denies file "
-"opens via fanotify."
+msgstr "A fertőzött fájlokhoz való hozzáférés blokkolása a puszta jelentés helyett. A fanotify segítségével megtagadja a fájlok megnyitását."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1192
 msgid "Extra Scanning"
@@ -5731,8 +5693,7 @@ msgstr "Extra vizsgálat"
 #: desktop/src/pages/ConfigPreferences.tsx:1192
 msgid ""
 "Also scan newly created or moved files in monitored directories via inotify."
-msgstr ""
-"Also scan newly created or moved files in monitored directories via inotify."
+msgstr "Az újonnan létrehozott vagy áthelyezett fájlok vizsgálata is a figyelt könyvtárakban az inotify segítségével."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1196
 msgid "Deny on Error"
@@ -5752,9 +5713,7 @@ msgstr "DDD letiltása"
 msgid ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
-msgstr ""
-"Disable Dynamic Directory Determination for recursive subdirectory tracking. "
-"Useful if large directory trees hit inotify watch limits."
+msgstr "A dinamikus könyvtármeghatározás (DDD) letiltása az alkönyvtárak rekurzív követéséhez. Hasznos, ha nagy könyvtárfák elérik az inotify figyelési korlátait."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1202
 msgid "Performance Settings"
@@ -6249,15 +6208,11 @@ msgstr "Frissítési folyamatfigyelő előkészítése…"
 msgid ""
 "Check the source in database settings. If it is permanently unavailable, you "
 "can remove it and save your changes."
-msgstr ""
-"Ellenőrizze a forrást az adatbázis-beállításokban. Ha véglegesen "
-"elérhetetlen, eltávolíthatja, és mentheti a módosításokat."
+msgstr "Ellenőrizze a forrást az adatbázis beállításaiban. Ha végleg elérhetetlenné vált, eltávolíthatja, majd mentheti a módosításokat."
 
 #: desktop/src/pages/Database.tsx:446
 msgid "Check the source in database settings and try the update again."
-msgstr ""
-"Ellenőrizze a forrást az adatbázis-beállításokban, és próbálja újra a "
-"frissítést."
+msgstr "Ellenőrizze a forrást az adatbázis beállításaiban, majd próbálja meg újra a frissítést."
 
 #: desktop/src/pages/Database.tsx:447
 msgid "Open database settings"
@@ -6764,11 +6719,11 @@ msgstr "A hálózatról elérhető"
 
 #: desktop/src/pages/Network.tsx:262
 msgid "This computer only"
-msgstr "Csak ezen a számítógépen"
+msgstr "Csak ez a számítógép"
 
 #: desktop/src/pages/Network.tsx:264
 msgid "Outgoing or connected"
-msgstr "Kimenő vagy csatlakozott"
+msgstr "Kimenő vagy kapcsolódó"
 
 #. Translators: Preserve the {label} placeholder. It is the translated endpoint label, such as “Local address”.
 #: desktop/src/pages/Network.tsx:287
@@ -7733,7 +7688,7 @@ msgstr "EICAR self-test"
 
 #: desktop/src/pages/Results.tsx:135
 msgid "No threats found"
-msgstr "No threats found"
+msgstr "Nem található fenyegetés"
 
 #: desktop/src/pages/Results.tsx:136
 msgid "Threats detected"
@@ -7741,7 +7696,7 @@ msgstr "Threats detected"
 
 #: desktop/src/pages/Results.tsx:137
 msgid "Scan failed"
-msgstr "Scan failed"
+msgstr "A vizsgálat sikertelen"
 
 #: desktop/src/pages/Results.tsx:138
 msgid "Scan stopped"
@@ -8138,7 +8093,7 @@ msgstr ""
 
 #: desktop/src/pages/Scan.tsx:316
 msgid "Calculating file hash…"
-msgstr "Calculating file hash…"
+msgstr "Fájl-hash kiszámítása…"
 
 #: desktop/src/pages/Scan.tsx:316
 msgid "Checking the VirusTotal file report…"
@@ -8168,7 +8123,7 @@ msgstr "Cancel scan"
 
 #: desktop/src/pages/Scan.tsx:323
 msgid "VirusTotal may share uploaded files with its premium customers."
-msgstr "A VirusTotal megoszthatja a feltöltött fájlokat prémium ügyfeleivel."
+msgstr "A VirusTotal megoszthatja a feltöltött fájlokat a prémium ügyfeleivel."
 
 #: desktop/src/pages/Scan.tsx:325
 msgid "Uploading…"
@@ -8938,7 +8893,7 @@ msgstr "Automatikus (rendszer nyelve)"
 
 #: desktop/src/pages/SettingsPreferences.tsx:494
 msgid "Restart Now"
-msgstr "Restart Now"
+msgstr "Újraindítás most"
 
 #: desktop/src/pages/SettingsPreferences.tsx:497
 #: desktop/src/pages/SettingsPreferences.tsx:500
@@ -9088,9 +9043,7 @@ msgstr "Frissítés tétlenségi időkorlátja (perc)"
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
-msgstr ""
-"Minutes without output before stopping a manual database update.Active "
-"updates have no total time limit."
+msgstr "Ennyi kimenet nélküli perc után áll le a kézi adatbázis-frissítés. Az aktív frissítéseknek nincs teljes időkorlátjuk."
 
 #: desktop/src/pages/SettingsPreferences.tsx:560
 #: desktop/src/pages/SettingsPreferences.tsx:561
@@ -9324,10 +9277,7 @@ msgstr "Kéréskorlátok"
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
-msgstr ""
-"Az alapértelmezett értékek az ingyenes csomagnak felelnek meg. Növelje őket, "
-"ha az API-kulcsa több kérést engedélyez; a 0 kikapcsolja a korlátot, és a "
-"szabályozást a VirusTotalra bízza."
+msgstr "Az alapértékek az ingyenes csomagnak felelnek meg. Emelje meg őket, ha az API-kulcsa több kérést enged; a 0 kikapcsolja a korlátot, és a szabályozást a VirusTotalra bízza."
 
 #: desktop/src/pages/SettingsPreferences.tsx:782
 msgid "Requests per Minute"
@@ -9339,7 +9289,7 @@ msgstr "Kérések naponta"
 
 #: desktop/src/pages/SettingsPreferences.tsx:785
 msgid "Counted across restarts."
-msgstr "Újraindítások között is számít."
+msgstr "Újraindítás után is számolódik."
 
 #: desktop/src/pages/SettingsPreferences.tsx:790
 msgid ""
@@ -10302,7 +10252,7 @@ msgstr "A démon csatlakoztatva"
 
 #: desktop/src/scannerSummary.ts:24
 msgid "Using clamscan because the daemon is unavailable"
-msgstr "Using clamscan because the daemon is unavailable"
+msgstr "A clamscan van használatban, mert a démon nem érhető el"
 
 #: desktop/src/scannerSummary.ts:25
 msgid "Using clamscan"

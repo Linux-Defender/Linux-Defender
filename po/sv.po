@@ -601,21 +601,19 @@ msgstr "Brandvägg"
 
 #: crates/linux-defender-core/src/audit/firewall.rs:114
 msgid "UFW Firewall (last administrator check)"
-msgstr "UFW-brandvägg (senaste kontrollen med administratörsrättigheter)"
+msgstr "UFW-brandvägg (senaste administratörskontroll)"
 
 #. Translators: {date} is a date and time, {result} the earlier UFW result sentence.
 #: crates/linux-defender-core/src/audit/firewall.rs:123
 msgid "Last check with administrator access on {date}: {result}"
-msgstr "Senaste kontrollen med administratörsrättigheter {date}: {result}"
+msgstr "Senaste kontroll med administratörsbehörighet {date}: {result}"
 
 #. Translators: UFW is the name of the firewall application.
 #: crates/linux-defender-core/src/audit/firewall.rs:132
 msgid ""
 "This saved result does not count toward the current status until UFW is "
 "checked again with administrator access."
-msgstr ""
-"Det här sparade resultatet räknas inte in i aktuell status förrän UFW "
-"kontrolleras igen med administratörsrättigheter."
+msgstr "Detta sparade resultat räknas inte in i aktuell status förrän UFW har kontrollerats igen med administratörsbehörighet."
 
 #: crates/linux-defender-core/src/audit/firewall.rs:210
 msgid "Firewall manager overlap"
@@ -2499,8 +2497,7 @@ msgstr[1] ""
 
 #: crates/linux-defender-core/src/scheduler.rs:515
 msgid "The AppImage for scheduled scans is missing or cannot be executed."
-msgstr ""
-"AppImage-filen för schemalagda genomsökningar saknas eller kan inte köras."
+msgstr "AppImage-filen för schemalagda genomsökningar saknas eller går inte att köra."
 
 #: crates/linux-defender-core/src/scheduler.rs:1304
 msgid "Scheduled scan cancelled"
@@ -2779,13 +2776,13 @@ msgstr ""
 #. Translators: Keep `freshclam` unchanged.
 #: crates/linux-defender-core/src/updater.rs:963
 msgid "Could not find the running freshclam service"
-msgstr "Kunde inte hitta den körande freshclam-tjänsten"
+msgstr "Den körande freshclam-tjänsten hittades inte"
 
 #. Translators: Keep `freshclam` unchanged; preserve `{unit}` as the systemd service name.
 #: crates/linux-defender-core/src/updater.rs:980
 #: crates/linux-defender-core/src/updater.rs:1008
 msgid "Restart requested for the freshclam service ({unit})"
-msgstr "Omstart begärd för freshclam-tjänsten ({unit})"
+msgstr "Omstart av freshclam-tjänsten ({unit}) begärd"
 
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
 #: crates/linux-defender-core/src/updater.rs:1340
@@ -2939,9 +2936,7 @@ msgstr "API:s begäransgräns överskriden"
 msgid ""
 "Daily VirusTotal request limit reached. Try again later or raise the limit "
 "in Preferences."
-msgstr ""
-"Daglig begäransgräns för VirusTotal har nåtts. Försök igen senare eller höj "
-"gränsen i Inställningar."
+msgstr "Den dagliga gränsen för VirusTotal-förfrågningar har nåtts. Försök igen senare eller höj gränsen i Inställningar."
 
 #: crates/linux-defender-core/src/virustotal.rs:1802
 msgid "Invalid API key"
@@ -2956,18 +2951,14 @@ msgstr "Begäran förföll efter omförsök"
 msgid ""
 "Could not connect to VirusTotal. If your network requires a proxy, set it in "
 "the system proxy settings or in HTTPS_PROXY."
-msgstr ""
-"Kunde inte ansluta till VirusTotal. Om ditt nätverk kräver en proxy, ange "
-"den i systemproxyinställningarna eller i HTTPS_PROXY."
+msgstr "Det gick inte att ansluta till VirusTotal. Om ditt nätverk kräver en proxy anger du den i systemets proxyinställningar eller i HTTPS_PROXY."
 
 #. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
 #: crates/linux-defender-core/src/virustotal.rs:1809
 msgid ""
 "The system proxy settings only offer a SOCKS proxy, which VirusTotal lookups "
 "cannot use. Configure an HTTP proxy or set HTTPS_PROXY."
-msgstr ""
-"Systemproxyinställningarna erbjuder endast en SOCKS-proxy, vilket VirusTotal-"
-"sökningar inte kan använda. Konfigurera en HTTP-proxy eller ange HTTPS_PROXY."
+msgstr "Systemets proxyinställningar erbjuder bara en SOCKS-proxy, som VirusTotal-uppslag inte kan använda. Konfigurera en HTTP-proxy eller ange HTTPS_PROXY."
 
 #: crates/linux-defender-core/src/virustotal.rs:1814
 msgid "Request failed"
@@ -8102,7 +8093,7 @@ msgstr "Linux Defender kontrollerar filhashen på VirusTotal först."
 
 #: desktop/src/pages/Scan.tsx:312
 msgid "VirusTotal does not know this file. Upload it?"
-msgstr "VirusTotal känner inte till denna fil. Vill du ladda upp den?"
+msgstr "VirusTotal känner inte till den här filen. Vill du ladda upp den?"
 
 #: desktop/src/pages/Scan.tsx:313
 msgid ""
@@ -8116,7 +8107,7 @@ msgstr ""
 
 #: desktop/src/pages/Scan.tsx:316
 msgid "Calculating file hash…"
-msgstr "Beräknar filhash…"
+msgstr "Beräknar filens kontrollsumma…"
 
 #: desktop/src/pages/Scan.tsx:316
 msgid "Checking the VirusTotal file report…"
@@ -9302,11 +9293,11 @@ msgstr ""
 
 #: desktop/src/pages/SettingsPreferences.tsx:782
 msgid "Requests per Minute"
-msgstr "Begäranden per minut"
+msgstr "Förfrågningar per minut"
 
 #: desktop/src/pages/SettingsPreferences.tsx:785
 msgid "Requests per Day"
-msgstr "Begäranden per dag"
+msgstr "Förfrågningar per dag"
 
 #: desktop/src/pages/SettingsPreferences.tsx:785
 msgid "Counted across restarts."
@@ -10271,7 +10262,7 @@ msgstr "Tjänsten är ansluten"
 
 #: desktop/src/scannerSummary.ts:24
 msgid "Using clamscan because the daemon is unavailable"
-msgstr "Using clamscan because the daemon is unavailable"
+msgstr "Använder clamscan eftersom daemonen inte är tillgänglig"
 
 #: desktop/src/scannerSummary.ts:25
 msgid "Using clamscan"

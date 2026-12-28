@@ -2564,7 +2564,7 @@ msgstr "バッテリー駆動のためスキャンをスキップします"
 msgid ""
 "FreshClam could not update a custom signature database from {origin}. It "
 "skipped the remaining custom sources."
-msgstr ""
+msgstr "FreshClam は {origin} から独自のシグネチャデータベースを更新できず、残りの独自ソースをスキップしました。"
 
 #: crates/linux-defender-core/src/updater.rs:260
 #: crates/linux-defender-core/src/updater.rs:318
@@ -3535,7 +3535,7 @@ msgstr ""
 
 #: desktop/src/HelperTrustErrorDialog.tsx:46
 msgid "Update Helper"
-msgstr ""
+msgstr "ヘルパーを更新"
 
 #: desktop/src/HelperTrustErrorDialog.tsx:59
 msgid "Protected settings are blocked"
@@ -3549,7 +3549,7 @@ msgstr "ヘルパーは管理者の承認を得て、保護された ClamAV 設�
 
 #: desktop/src/HelperTrustErrorDialog.tsx:68
 msgid "Installed helper version: {installed}. Expected version: {expected}."
-msgstr ""
+msgstr "ヘルパーのバージョン: {installed}（必要: {expected}）。"
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
 #: desktop/src/HelperTrustErrorDialog.tsx:74
@@ -5921,15 +5921,15 @@ msgstr "更新の進捗を受信する準備中…"
 msgid ""
 "Check the source in database settings. If it is permanently unavailable, you "
 "can remove it and save your changes."
-msgstr ""
+msgstr "データベース設定で取得元を確認してください。今後も利用できない場合は削除して保存できます。"
 
 #: desktop/src/pages/Database.tsx:446
 msgid "Check the source in database settings and try the update again."
-msgstr ""
+msgstr "データベース設定で取得元を確認し、再度更新してください。"
 
 #: desktop/src/pages/Database.tsx:447
 msgid "Open database settings"
-msgstr ""
+msgstr "データベース設定を開く"
 
 #: desktop/src/pages/Database.tsx:450
 msgid "No update has been requested in this session."
@@ -9754,7 +9754,7 @@ msgstr "デーモンに接続済み"
 
 #: desktop/src/scannerSummary.ts:24
 msgid "Using clamscan because the daemon is unavailable"
-msgstr ""
+msgstr "デーモンが利用できないため clamscan を使用しています"
 
 #: desktop/src/scannerSummary.ts:25
 msgid "Using clamscan"

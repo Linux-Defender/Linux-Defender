@@ -14,18 +14,18 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 2140 translated messages. | 177 |
-| es | 2140 translated messages. | 178 |
+| de | 2140 translated messages. | 161 |
+| es | 2140 translated messages. | 162 |
 | et | 2140 translated messages. | 80 |
-| fr | 2140 translated messages. | 178 |
-| hu | 2140 translated messages. | 178 |
-| it | 2140 translated messages. | 178 |
-| ja (draft, not shipped) | 1402 translated messages, 738 untranslated messages. | n/a |
-| nb | 2140 translated messages. | 178 |
-| pt_BR | 2140 translated messages. | 178 |
-| vi | 2140 translated messages. | 185 |
-| zh_CN | 2140 translated messages. | 178 |
-| sv | 2140 translated messages. | 85 |
+| fr | 2140 translated messages. | 162 |
+| hu | 2140 translated messages. | 162 |
+| it | 2140 translated messages. | 162 |
+| ja (draft, not shipped) | 1409 translated messages, 731 untranslated messages. | n/a |
+| nb | 2140 translated messages. | 162 |
+| pt_BR | 2140 translated messages. | 162 |
+| vi | 2140 translated messages. | 170 |
+| zh_CN | 2140 translated messages. | 162 |
+| sv | 2140 translated messages. | 84 |
 | tr | 2140 translated messages. | 1 |
 
 ## de
@@ -39,12 +39,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
-- `Administrator access may be required to read UFW status. This check does not change firewall settings.`
-- `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
-- `Also scan newly created or moved files in monitored directories via inotify.`
-- `An OpenSnitch system service is active and running. This does not verify filtering.`
-- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
@@ -58,7 +53,6 @@ expected state, not a gap in a shipped language.
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
-- `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
@@ -70,7 +64,13 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 137 more
+- `CrowdSec is active with community threat intelligence`
+- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
+- `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- … 121 more
 
 ## es
 
@@ -83,12 +83,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
-- `Administrator access may be required to read UFW status. This check does not change firewall settings.`
-- `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
-- `Also scan newly created or moved files in monitored directories via inotify.`
-- `An OpenSnitch system service is active and running. This does not verify filtering.`
-- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
@@ -102,7 +97,6 @@ expected state, not a gap in a shipped language.
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
-- `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
@@ -114,7 +108,13 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 138 more
+- `CrowdSec is active with community threat intelligence`
+- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
+- `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- … 122 more
 
 ## et
 
@@ -171,12 +171,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
-- `Administrator access may be required to read UFW status. This check does not change firewall settings.`
-- `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
-- `Also scan newly created or moved files in monitored directories via inotify.`
-- `An OpenSnitch system service is active and running. This does not verify filtering.`
-- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
@@ -190,7 +185,6 @@ expected state, not a gap in a shipped language.
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
-- `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
@@ -202,7 +196,13 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 138 more
+- `CrowdSec is active with community threat intelligence`
+- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
+- `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- … 122 more
 
 ## hu
 
@@ -215,12 +215,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
-- `Administrator access may be required to read UFW status. This check does not change firewall settings.`
-- `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
-- `Also scan newly created or moved files in monitored directories via inotify.`
-- `An OpenSnitch system service is active and running. This does not verify filtering.`
-- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
@@ -234,7 +229,6 @@ expected state, not a gap in a shipped language.
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
-- `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
@@ -246,7 +240,13 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 138 more
+- `CrowdSec is active with community threat intelligence`
+- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
+- `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- … 122 more
 
 ## it
 
@@ -259,12 +259,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
-- `Administrator access may be required to read UFW status. This check does not change firewall settings.`
-- `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
-- `Also scan newly created or moved files in monitored directories via inotify.`
-- `An OpenSnitch system service is active and running. This does not verify filtering.`
-- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
@@ -278,7 +273,6 @@ expected state, not a gap in a shipped language.
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
-- `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
@@ -290,7 +284,13 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 138 more
+- `CrowdSec is active with community threat intelligence`
+- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
+- `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- … 122 more
 
 ## nb
 
@@ -303,12 +303,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
-- `Administrator access may be required to read UFW status. This check does not change firewall settings.`
-- `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
-- `Also scan newly created or moved files in monitored directories via inotify.`
-- `An OpenSnitch system service is active and running. This does not verify filtering.`
-- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
@@ -322,7 +317,6 @@ expected state, not a gap in a shipped language.
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
-- `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
@@ -334,7 +328,13 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 138 more
+- `CrowdSec is active with community threat intelligence`
+- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
+- `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- … 122 more
 
 ## pt_BR
 
@@ -347,12 +347,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
-- `Administrator access may be required to read UFW status. This check does not change firewall settings.`
-- `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
-- `Also scan newly created or moved files in monitored directories via inotify.`
-- `An OpenSnitch system service is active and running. This does not verify filtering.`
-- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
@@ -366,7 +361,6 @@ expected state, not a gap in a shipped language.
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
-- `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
@@ -378,7 +372,13 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 138 more
+- `CrowdSec is active with community threat intelligence`
+- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
+- `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- … 122 more
 
 ## vi
 
@@ -391,12 +391,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
-- `Administrator access may be required to read UFW status. This check does not change firewall settings.`
-- `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
-- `Also scan newly created or moved files in monitored directories via inotify.`
-- `An OpenSnitch system service is active and running. This does not verify filtering.`
-- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
@@ -412,7 +407,6 @@ expected state, not a gap in a shipped language.
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
-- `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
@@ -422,7 +416,13 @@ expected state, not a gap in a shipped language.
 - `Connection error. Please check your network connection.`
 - `Connection timed out. Please check your network connection.`
 - `Contributor Covenant 2.1 and its enforcement process.`
-- … 145 more
+- `Could not copy example rules: {error}`
+- `Could not save the automatic hash check preference: {error}`
+- `Could not save the limited scan preference: {error}`
+- `Could not save the shut-down preference: {error}`
+- `CrowdSec is active with community threat intelligence`
+- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- … 130 more
 
 ## zh_CN
 
@@ -435,12 +435,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
-- `Administrator access may be required to read UFW status. This check does not change firewall settings.`
-- `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
-- `Also scan newly created or moved files in monitored directories via inotify.`
-- `An OpenSnitch system service is active and running. This does not verify filtering.`
-- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
@@ -454,7 +449,6 @@ expected state, not a gap in a shipped language.
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
-- `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
 - `Check virus definitions, update them through FreshClam, and review the update log.`
@@ -466,7 +460,13 @@ expected state, not a gap in a shipped language.
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
 - `Could not save the shut-down preference: {error}`
-- … 138 more
+- `CrowdSec is active with community threat intelligence`
+- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
+- `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- … 122 more
 
 ## sv
 
@@ -510,7 +510,7 @@ expected state, not a gap in a shipped language.
 - `No scanned files needed an automatic hash check.`
 - `One starting point for every Linux desktop and package format.`
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
-- … 45 more
+- … 44 more
 
 ## tr
 
@@ -518,7 +518,7 @@ expected state, not a gap in a shipped language.
 
 ## Draft catalogs
 
-- `ja` — 1402 translated messages, 738 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1409 translated messages, 731 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

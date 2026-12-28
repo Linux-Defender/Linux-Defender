@@ -22,6 +22,8 @@ use url::Url;
 use walkdir::WalkDir;
 
 pub const VT_API_BASE: &str = "https://www.virustotal.com/api/v3";
+/// The only origin that may receive API-keyed or upload requests.
+const VT_ORIGIN: &str = "https://www.virustotal.com";
 /// Path prefix of the one-time large-file upload URLs.
 const VT_UPLOAD_PATH_PREFIX: &str = "/_ah/upload/";
 pub const VT_MAX_FILE_SIZE: u64 = 650 * 1024 * 1024;
@@ -51,6 +53,12 @@ const CONNECTION_FAILED: &str = "Could not connect to VirusTotal. If your networ
 const PROXY_UNSUPPORTED: &str = "The system proxy settings only offer a SOCKS proxy, which VirusTotal lookups cannot use. Configure an HTTP proxy or set HTTPS_PROXY.";
 /// Upper bound for asking the desktop which proxy to use (PAC scripts, the portal).
 const PROXY_LOOKUP_TIMEOUT: Duration = Duration::from_secs(10);
+
+/// Scheme, host and port of `url`, with the default port left out.
+fn url_origin(raw: &str) -> Option<String> {
+    let origin = Url::parse(raw).ok()?.origin();
+    origin.is_tuple().then(|| origin.ascii_serialization())
+}
 
 /// Keyed VirusTotal requests must target the exact official API origin. The
 /// API key is never attached to subdomains, custom ports, userinfo URLs, or
@@ -607,10 +615,12 @@ pub trait HttpTransport: Send + Sync {
 
 struct ReqwestTransport {
     api_key: HeaderValue,
+    /// Requests to any other scheme, host or port are refused before the proxy
+    /// lookup and before the key can be attached.
+    origin: String,
     /// HTTPS_PROXY or ALL_PROXY is set; reqwest then routes every request itself.
     environment_proxy: bool,
-    /// Desktop proxy decision per scheme, host and port, so an upload URL on another
-    /// host gets its own answer.
+    /// Desktop proxy decision per scheme, host and port.
     routes: Mutex<HashMap<String, ProxyRoute>>,
     /// One client per route: `None` connects directly or uses the environment.
     clients: Mutex<HashMap<Option<String>, Client>>,
@@ -623,6 +633,7 @@ impl ReqwestTransport {
         let api_key = HeaderValue::from_str(api_key.trim()).map_err(|_| "Invalid API key")?;
         let transport = Self {
             api_key,
+            origin: VT_ORIGIN.to_owned(),
             environment_proxy: environment_proxy_configured(),
             routes: Mutex::new(HashMap::new()),
             clients: Mutex::new(HashMap::new()),
@@ -631,6 +642,14 @@ impl ReqwestTransport {
             .client(None)
             .map_err(|_| "Unable to initialize VirusTotal connection")?;
         Ok(transport)
+    }
+
+    fn ensure_origin(&self, url: &str) -> Result<(), TransportError> {
+        if url_origin(url).as_deref() == Some(self.origin.as_str()) {
+            Ok(())
+        } else {
+            Err(TransportError::Other)
+        }
     }
 
     // reqwest applies HTTPS_PROXY, ALL_PROXY and NO_PROXY itself. Without them, follow
@@ -710,11 +729,15 @@ fn classify_transport_error(error: reqwest::Error, method: HttpMethod) -> Transp
 
 impl HttpTransport for ReqwestTransport {
     fn prepare(&self, url: &str, limit: Duration) -> Result<(), TransportError> {
+        // Refuse a foreign origin before any proxy lookup, so a rejected URL
+        // cannot spend proxy/network work or later rate-limit quota.
+        self.ensure_origin(url)?;
         self.client_for(url, limit).map(|_| ())
     }
 
     fn execute(&self, request: HttpRequest) -> Result<HttpResponse, TransportError> {
         let started = Instant::now();
+        self.ensure_origin(&request.url)?;
         let client = self.client_for(&request.url, request.timeout)?;
         // The proxy lookup spends part of the request's time budget.
         let timeout = request
@@ -3925,6 +3948,7 @@ mod proxy_tests {
 
         let transport = ReqwestTransport {
             api_key: HeaderValue::from_static("key"),
+            origin: VT_ORIGIN.to_owned(),
             environment_proxy: false,
             routes: Mutex::new(HashMap::from([(
                 "https://www.virustotal.com".to_owned(),
@@ -3947,6 +3971,55 @@ mod proxy_tests {
 
         let result = request_failure_result("/tmp/a", "", RequestFailure::ProxyUnsupported);
         assert_eq!(result.error_message.as_deref(), Some(PROXY_UNSUPPORTED));
+    }
+
+    #[test]
+    fn the_key_is_never_sent_to_another_origin() {
+        let transport = ReqwestTransport {
+            api_key: HeaderValue::from_static("key"),
+            origin: VT_ORIGIN.to_owned(),
+            environment_proxy: false,
+            routes: Mutex::new(HashMap::new()),
+            clients: Mutex::new(HashMap::new()),
+        };
+        assert_eq!(
+            url_origin("https://www.virustotal.com/api/v3/files").as_deref(),
+            Some(VT_ORIGIN)
+        );
+        // Plain HTTP has a different origin, so prepare and execute refuse it too.
+        assert_ne!(
+            url_origin("http://www.virustotal.com/_ah/upload/x").as_deref(),
+            Some(VT_ORIGIN)
+        );
+        for include_api_key in [false, true] {
+            for url in [
+                "https://upload.example/_ah/upload/x",
+                "https://www.virustotal.com:8443/_ah/upload/x",
+                "https://www.virustotal.com.example/_ah/upload/x",
+                "http://www.virustotal.com/_ah/upload/x",
+                "not a url",
+            ] {
+                let request = HttpRequest {
+                    method: HttpMethod::Post,
+                    url: url.into(),
+                    timeout: Duration::from_secs(1),
+                    body: HttpBody::Empty,
+                    include_api_key,
+                };
+                assert_eq!(
+                    transport.prepare(url, Duration::from_secs(1)).unwrap_err(),
+                    TransportError::Other,
+                    "prepare {url}"
+                );
+                assert_eq!(
+                    transport.execute(request).unwrap_err(),
+                    TransportError::Other,
+                    "execute {url}"
+                );
+            }
+        }
+        assert!(transport.routes.lock().unwrap().is_empty());
+        assert!(transport.clients.lock().unwrap().is_empty());
     }
 
     #[test]
