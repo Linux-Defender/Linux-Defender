@@ -1,3 +1,54 @@
+## 2026-12-28 Publish 0.8.4, verify 20 assets, re-pin AUR and deploy website
+
+The signed tag `v0.8.4` was created by successful `sign-release-tag.yml` run
+[52278880800](https://github.com/Linux-Defender/Linux-Defender/actions/runs/52278880800):
+annotated tag object `7d42fb34d569e2c89d9cbbfcdc31a4e24d13acab` peels to commit
+`fa6958240f76f908df7d429169a3bbd41659d311`, and `git tag -v v0.8.4` reports a
+good signature from `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. The explicitly
+dispatched `release.yml` run
+[52278991992](https://github.com/Linux-Defender/Linux-Defender/actions/runs/52278991992)
+completed successfully and published
+[v0.8.4](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.4)
+at `2026-12-28T11:19:34Z`. `gh release view v0.8.4` and the GitHub API
+`/releases/latest` report `v0.8.4`, draft false, prerelease false and exactly
+20 non-zero assets. `v0.8.3` remains immutable at tag object
+`a3a313206f93c5d6dfd3616954c28473a91d8f5a` / commit
+`3eba17ab98df95d568d04d497a39afdf28e9c62a`.
+
+Asset verification passed the exact names and sizes, `sha256sum -c
+SHA256SUMS` 19/19, detached GPG signatures for both AppImages and both RPM
+helper `.asc` files against the release fingerprint, embedded `_gpgbuilder`
+signatures plus member MD5/SHA-1/size checks and control metadata/payload ELF
+architectures for all four DEBs, Flatpak bundle import/metadata and matching
+ELF architectures for x86_64 and aarch64, both Snap bundles (`0.8.4`,
+confinement classic, matching ELF architecture), AppImage zsync SHA-1/length
+match, the x86_64 AppImage `--version` smoke (`linux-defender 0.8.4`),
+CycloneDX 1.7 SBOM JSON (759 components), `gh attestation verify` for all 20
+assets, and release body equality with `RELEASE_NOTES.md` minus the title; no
+nonexistent store listing is claimed. AUR recipes were then re-pinned with
+`scripts/pin-aur-release.py v0.8.4` in commit
+[5615b26c](https://github.com/Linux-Defender/Linux-Defender/commit/5615b26c45f7bb18762e12b45091e516ed30eb)
+(`chore(aur): pin 0.8.4 source archive`) to tag commit `fa695824` and archive
+SHA-256 `72c454505f6c716e0934eaef0cd0622ecfc7c4a74f452540e465a6a6b4346c7e`;
+`python3 scripts/check-packaging-consistency.py` reports seven formats
+version-matched, rebranded and wired. All push workflows on the release-prep
+commit `fa695824` completed green, all push workflows on `5615b26c` completed
+green, and the manual post-publish `deploy-website.yml` dispatch
+[52286441960](https://github.com/Linux-Defender/Linux-Defender/actions/runs/52286441960)
+succeeded. Live checks at `2026-12-28T11:50:32Z` returned HTTP 200 for the
+home, docs, installation, download, FAQ, signing, release-notes, release blog
+post, blog index and RSS surfaces; the home header links `v0.8.4`, the pages
+say 0.8.4 is the latest published release with 20 assets, and the 0.8.4
+release post is first in the blog index, release-notes page and RSS feed with
+its local cover. The README `Release` badge reports `Release - passing` from
+the `workflow_dispatch` release run.
+
+Boundary unchanged: no live privileged/Polkit action, real package install,
+service change, desktop pointer/tray click, external submission, store upload
+or real malware sample was run; aarch64 packages were inspected rather than
+executed on this x86_64 host; external store submissions remain unsubmitted
+human actions.
+
 ## 2026-12-28 Release blog consistency, guarded shared template and 0.8.4 content refresh
 
 Normalized all seven release posts from 0.7.5 through 0.8.4 to the shared

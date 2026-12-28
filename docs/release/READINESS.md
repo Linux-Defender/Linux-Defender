@@ -6,6 +6,58 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-28, for the next model)
 
+### Update 2026-12-28 (0.8.4 published, 20 assets verified, AUR re-pinned and website deployed)
+
+- `sign-release-tag.yml` run
+  [52278880800](https://github.com/Linux-Defender/Linux-Defender/actions/runs/52278880800)
+  created the signed tag `v0.8.4`: annotated tag object
+  `7d42fb34d569e2c89d9cbbfcdc31a4e24d13acab`, peeled commit
+  `fa6958240f76f908df7d429169a3bbd41659d311`, `git tag -v v0.8.4` good against
+  fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. The explicitly
+  dispatched `release.yml` run
+  [52278991992](https://github.com/Linux-Defender/Linux-Defender/actions/runs/52278991992)
+  completed successfully and published
+  [v0.8.4](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.4)
+  at `2026-12-28T11:19:34Z`. `gh release view v0.8.4` and the GitHub API
+  `/releases/latest` both confirm `v0.8.4`, draft false, prerelease false and
+  exactly 20 non-zero assets; the signed `v0.8.3` release remains immutable at
+  tag object `a3a313206f93c5d6dfd3616954c28473a91d8f5a` / commit
+  `3eba17ab98df95d568d04d497a39afdf28e9c62a`.
+- Asset verification passed exact names and sizes, `sha256sum -c SHA256SUMS`
+  19/19, detached GPG signatures for both AppImages and both RPM helper `.asc`
+  files, embedded `_gpgbuilder` clearsignatures plus member MD5/SHA-1/size
+  checks and control metadata/payload ELF architectures for all four DEBs,
+  Flatpak bundle import and metadata plus matching ELF architectures for
+  x86_64 and aarch64, both Snap bundles (`0.8.4`, classic, matching ELF
+  architecture), AppImage zsync SHA-1/length match, the x86_64 AppImage
+  `--version` smoke (`linux-defender 0.8.4`), the CycloneDX 1.7 SBOM JSON (759
+  components), `gh attestation verify` for all 20 assets, and release body
+  equality with `RELEASE_NOTES.md` minus the title. No nonexistent store
+  listing is claimed.
+- AUR re-pin commit
+  [5615b26c](https://github.com/Linux-Defender/Linux-Defender/commit/5615b26c45f7bb18762e12bdb45091e516ed30eb)
+  (`chore(aur): pin 0.8.4 source archive`) pins both recipes to tag commit
+  `fa695824` and the archive SHA-256
+  `72c454505f6c716e0934eaef0cd0622ecfc7c4a74f452540e465a6a6b4346c7e`;
+  `python3 scripts/check-packaging-consistency.py` reports seven formats
+  version-matched, rebranded and wired. All push workflows on the release-prep
+  commit `fa695824` completed green, all push workflows on `5615b26c` completed
+  green, and the manual post-publish `deploy-website.yml` run
+  [52286441960](https://github.com/Linux-Defender/Linux-Defender/actions/runs/52286441960)
+  succeeded.
+- Live site checks at `2026-12-28T11:50:32Z` returned HTTP 200 and verified the
+  home, docs, installation, download, FAQ, signing, release-notes, release blog
+  post, blog index and RSS feed: the header release link is `v0.8.4`, the
+  installation/download/FAQ/signing pages carry current 0.8.4 guidance with 20
+  assets, and the 0.8.4 post is first in the blog index, release-notes page and
+  RSS with its local cover. The README `Release` badge reports
+  `Release - passing` from the `workflow_dispatch` release run.
+- Boundary unchanged: no live privileged/Polkit action, real package install,
+  service change, desktop pointer/tray click, external submission, store upload
+  or real malware sample was run; aarch64 packages were inspected rather than
+  executed on this x86_64 host. `v0.8.3` remains immutable and external store
+  submissions remain unsubmitted human actions.
+
 ### Update 2026-12-28 (ClamUI PR #682/#689 merged and Dependabot refresh ported; pin `72dd8ab4`)
 
 - The pre-release freshness check saw ClamUI `master` move `7d64cfb3` →
