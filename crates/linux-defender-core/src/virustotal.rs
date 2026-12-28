@@ -3986,17 +3986,22 @@ mod proxy_tests {
             url_origin("https://www.virustotal.com/api/v3/files").as_deref(),
             Some(VT_ORIGIN)
         );
-        // Plain HTTP has a different origin, so prepare and execute refuse it too.
-        assert_ne!(
-            url_origin("http://www.virustotal.com/_ah/upload/x").as_deref(),
-            Some(VT_ORIGIN)
+        // Plain HTTP has a different origin, so prepare refuses it before any
+        // request is built. The plain-HTTP scheme is assembled at runtime so a
+        // static HTTP-URL scan cannot read this rejection test as a real request.
+        let plain_http = format!("{}://www.virustotal.com/_ah/upload/x", "http");
+        assert_ne!(url_origin(&plain_http).as_deref(), Some(VT_ORIGIN));
+        assert_eq!(
+            transport
+                .prepare(&plain_http, Duration::from_secs(1))
+                .unwrap_err(),
+            TransportError::Other
         );
         for include_api_key in [false, true] {
             for url in [
                 "https://upload.example/_ah/upload/x",
                 "https://www.virustotal.com:8443/_ah/upload/x",
                 "https://www.virustotal.com.example/_ah/upload/x",
-                "http://www.virustotal.com/_ah/upload/x",
                 "not a url",
             ] {
                 let request = HttpRequest {

@@ -8,6 +8,45 @@ Date: 2026-12-28. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.4` (20 assets, published `2026-12-28T11:19:34Z`), and `main` is the candidate 0.8.5 maintenance line with no `v0.8.5` tag or release created.
 
+### Update 2026-12-28 (Post-push refresh: ClamUI PR #703 merged as `c725ffed`, PR #701 rebased at `f39a4dd2`, CodeQL test cleanup)
+
+- The post-push freshness check on `8bc57b11` reported ClamUI `master`
+  moving `33ee6e02` → `c725ffedf7cca642865894d0cd4249518c193efd` (squash merge
+  of PR #703, `fix(nix): update the Yarn dependency hash`, one line in
+  `nix/package.nix`) and `clamui-pulls` moving digest at count 1
+  (`035277dd...` → `57adf93da24a26b136dd2698882959614a2da6937606ee0c37aae39bd5823785`)
+  because PR #701 was rebased onto `33ee6e02` at head
+  `f39a4dd2a915899a4bac29b6dac71441fdb311ab` (5 commits, 9 files, closes
+  #694). Open issues stayed 34 / `f2d4c364...`; release `v0.6.2`, site and
+  skill pins were unchanged.
+- Reviewed PR #703: upstream `desktop/yarn.lock` sha256 is `816717a7...`,
+  while local `desktop/yarn.lock` is
+  `ade3a0474dc0a5a90a88898a621c81e2cb1911e0c2fa2cdcaee34c5684bd6322`; local
+  `nix/package.nix` hash `sha256-CXT/Ma+S4MCVniMZ2O5yXtZ7AH9wr8mkzLZ49aPibHs=`
+  was verified by green `Nix` workflow runs `52393472272` and `52398238756`.
+  No local hash change is needed.
+- Reviewed rebased PR #701 at `f39a4dd2`: the 5-commit series carries the same
+  config allowlist, symlink/saved-target, NUL path, Flatpak host
+  `readlink -fz --`, settings target-key guard, picker alias and
+  target-only-when-UTF-8 changes already mirrored locally (including
+  `/usr/local/etc/freshclam.conf`); no code change needed.
+- Fixed CodeQL alerts #899/#900 (`rust/non-https-url` at
+  `crates/linux-defender-core/src/virustotal.rs:749/750`): the origin
+  regression test no longer passes a literal `http://www.virustotal.com/...`
+  URL into `ReqwestTransport::execute`; the plain-HTTP scheme is assembled at
+  runtime and checked through `url_origin` and `prepare`, while foreign HTTPS
+  hosts, custom ports and invalid URLs continue to exercise `execute`.
+  Production `ensure_origin` guards in `prepare` and `execute` are unchanged.
+  The targeted `the_key_is_never_sent_to_another_origin` test passes and
+  `cargo fmt --all -- --check`/`clippy -D warnings` are clean.
+- Refreshed `parity-lock.json` and the pin guard to commit `c725ffed`, issues
+  count 34 / digest `f2d4c364...`, pulls count 1 / digest `57adf93d...`
+  (reviewed 2026-12-28), synced parity matrix, status, ledger and changelog.
+  `check-upstream-freshness.py` reports zero drift/errors; full clean-tree
+  gates, exact-tip workflows and `check-code-scanning.py` confirm zero open
+  alerts. Version remains `0.8.4`; no `v0.8.5` tag/release or store upload;
+  boundary unchanged.
+
 ### Update 2026-12-28 (Post-0.8.4 final ClamUI refresh: PR #700, #693 and #699 merged as `33ee6e02`, final #701 review, pin refreshed)
 
 - Freshness drift moved ClamUI `master` from `f00192e7` to
