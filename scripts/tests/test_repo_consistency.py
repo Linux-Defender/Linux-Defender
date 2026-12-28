@@ -352,6 +352,22 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         finally:
             target.write_text(original, encoding="utf-8")
 
+    def test_failed_source_assertions_cannot_interpolate_secret_bearing_messages(self) -> None:
+        target = ROOT / "crates/linux-defender-core/src/updater.rs"
+        original = target.read_text(encoding="utf-8")
+        marker = '"localized failed source lost the safe origin"'
+        self.assertIn(marker, original)
+        try:
+            target.write_text(
+                original.replace(marker, '"{message}"', 1),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("rust/cleartext-logging", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
     def test_failed_custom_source_button_cannot_disappear(self) -> None:
         target = ROOT / "desktop/src/pages/Database.tsx"
         original = target.read_text(encoding="utf-8")

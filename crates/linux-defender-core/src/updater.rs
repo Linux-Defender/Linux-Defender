@@ -1830,9 +1830,12 @@ mod tests {
     #[test]
     fn proxy_credentials_are_masked_without_hiding_the_host() {
         let masked = super::redact_proxy_lines("Using proxy: alice:s3cret@proxy.example:8080");
-        assert!(!masked.contains("s3cret"), "{masked}");
-        assert!(!masked.contains("alice"), "{masked}");
-        assert!(masked.contains("proxy.example:8080"), "{masked}");
+        assert!(!masked.contains("s3cret"), "proxy password leaked");
+        assert!(!masked.contains("alice"), "proxy username leaked");
+        assert!(
+            masked.contains("proxy.example:8080"),
+            "proxy host was removed with the credentials"
+        );
     }
 
     #[test]
@@ -1847,10 +1850,16 @@ mod tests {
         let message = result.error_message.unwrap_or_default();
         assert!(
             message.contains("graphical polkit authentication agent"),
-            "{message}"
+            "missing polkit agent guidance was lost"
         );
-        assert!(message.contains("polkit-gnome"), "{message}");
-        assert!(!message.contains("/dev/tty"), "{message}");
+        assert!(
+            message.contains("polkit-gnome"),
+            "installable polkit agent guidance was lost"
+        );
+        assert!(
+            !message.contains("/dev/tty"),
+            "raw controlling-terminal path leaked"
+        );
     }
 
     #[test]
@@ -2010,8 +2019,14 @@ mod tests {
         assert_eq!(parsed.fingerprint, crate::common::sha256_hex(&url));
         assert_eq!(parsed.http_status, Some(410));
         let parsed_json = serde_json::to_string(&parsed).unwrap();
-        assert!(!parsed_json.contains(secret), "{parsed_json}");
-        assert!(!parsed_json.contains("hidden"), "{parsed_json}");
+        assert!(
+            !parsed_json.contains(secret),
+            "serialized failed source leaked the feed secret"
+        );
+        assert!(
+            !parsed_json.contains("hidden"),
+            "serialized failed source leaked the query token"
+        );
 
         // The URL and the abort marker may arrive on different streams.
         let mut result =
@@ -2093,10 +2108,22 @@ mod tests {
             assert_eq!(parsed.origin, expected);
             assert_eq!(parsed.fingerprint, crate::common::sha256_hex(url));
             let json = serde_json::to_string(&parsed).unwrap();
-            assert!(!json.contains("s3cret"), "{json}");
-            assert!(!json.contains("topsecret"), "{json}");
-            assert!(!json.contains("alice"), "{json}");
-            assert!(!json.contains("private"), "{json}");
+            assert!(
+                !json.contains("s3cret"),
+                "serialized failed source leaked the URL password"
+            );
+            assert!(
+                !json.contains("topsecret"),
+                "serialized failed source leaked the query token"
+            );
+            assert!(
+                !json.contains("alice"),
+                "serialized failed source leaked the URL username"
+            );
+            assert!(
+                !json.contains("private"),
+                "serialized failed source leaked the local path"
+            );
         }
 
         let (host, file) = failed_custom_database(
@@ -2126,12 +2153,18 @@ mod tests {
         let mut result = super::interpret_result(abort.into(), failure, 1);
         localize_result(&ctx, &mut result);
         let message = result.error_message.unwrap_or_default();
-        assert!(message.contains("https://example.org"), "{message}");
+        assert!(
+            message.contains("https://example.org"),
+            "localized failed source lost the safe origin"
+        );
         assert!(
             message.contains("skipped the remaining custom sources"),
-            "{message}"
+            "localized failed source lost the skipped-sources notice"
         );
-        assert!(!message.contains(secret), "{message}");
+        assert!(
+            !message.contains(secret),
+            "localized failed source leaked the feed secret"
+        );
 
         let empty = UpdateResult::error("failed");
         let value = serde_json::to_value(&empty).unwrap();

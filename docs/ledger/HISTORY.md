@@ -1,3 +1,22 @@
+## 2026-12-28 Clear CodeQL assertion-sink alerts from failed custom-source tests
+
+The pushed 0.8.4 preparation commit `dcfc3667` triggered three CodeQL
+`rust/cleartext-logging` alerts (#896, #897, #898) in
+`crates/linux-defender-core/src/updater.rs`: the new failed custom-source tests
+passed the localized `message` into `assert!` failure output, and CodeQL treats
+Rust assertion output as a log sink. Replaced those and the other
+secret/redaction/JSON assertion messages in the same test module with static
+failure text while keeping the actual safe-origin, skipped-source, redaction and
+serialization assertions intact. Added a fail-closed `check-repo-consistency.py`
+rule that rejects interpolation of `message`, `masked`, `json` or `parsed_json`
+in `updater.rs` assertions, with a negative mutation test in
+`test_repo_consistency.py`. Proof: `updater::tests` 26 passed,
+`check-repo-consistency.py` and its 22 tests, cargo fmt/check and the full
+static/build/test/audit gates; post-push CodeQL re-analysis and
+`check-code-scanning.py` confirm zero open alerts. No production code, UI,
+catalog, packaging, screenshot, pin or release changed; no `v0.8.4` tag or
+release exists and `v0.8.3` remains the latest published release.
+
 ## 2026-12-27 Failed custom signature source warning and Open database settings jump
 
 Ported the upstream ClamUI custom-feed affordance that was still missing from the

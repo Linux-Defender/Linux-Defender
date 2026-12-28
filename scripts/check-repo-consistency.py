@@ -409,6 +409,20 @@ def main() -> int:
         ):
             if required not in updater:
                 failures.append(f"updater.rs lost failed custom-source contract: {required}")
+        # CodeQL's rust/cleartext-logging rule treats Rust assertion failure
+        # output as a log sink. Never interpolate a failed-source message or
+        # serialized result into an assert! format string; assert on the value
+        # and keep the failure message static.
+        secret_bearing_assertion = re.compile(
+            r'"(?:[^"\\]|\\.)*\{(?:message|masked|json|parsed_json)[^}]*\}"'
+        )
+        leaked_assertion = secret_bearing_assertion.search(updater)
+        if leaked_assertion:
+            failures.append(
+                "updater.rs interpolates potentially secret-bearing data into assertion "
+                f"output ({leaked_assertion.group(0)}); CodeQL treats assertion failure "
+                "messages as log sinks (rust/cleartext-logging), so keep them static"
+            )
 
         failed_source_ui = read("desktop/src/pages/Database.tsx")
         for required in (

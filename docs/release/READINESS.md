@@ -6,6 +6,26 @@ Date: 2026-12-27. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-26, for the next model)
 
+### Update 2026-12-28 (Clear three CodeQL assertion-sink alerts from failed custom-source tests)
+
+- GitHub code-scanning alerts #896, #897 and #898 (`rust/cleartext-logging`)
+  pointed at `crates/linux-defender-core/src/updater.rs:2129/2132/2134`: the
+  new failed-source tests interpolated the localized `message` into `assert!`
+  failure output, which CodeQL treats as a logging sink. Replaced every
+  secret-bearing assertion message in the failed-source/redaction tests with a
+  static statement; the assertions still check the safe origin, skipped-source
+  notice, serialized JSON and absence of the feed secret, password, username,
+  query token and local path.
+- `scripts/check-repo-consistency.py` now fails closed if `updater.rs` formats a
+  `message`, `masked`, `json` or `parsed_json` value into assertion output
+  (requires static failure messages for these security tests), with a new
+  negative mutation test in `scripts/tests/test_repo_consistency.py`; all
+  `updater::tests` pass (26). The post-push exact-SHA workflows, CodeQL
+  re-analysis and `check-code-scanning.py` / `deep-audit.sh --no-report` close
+  the alerts and record the final proof. No production behavior changed; no
+  `v0.8.4` tag or release was created and `v0.8.3` remains the latest published
+  release; boundary unchanged.
+
 ### Update 2026-12-27 (Failed custom-feed warning opens highlighted database settings)
 
 - Ported the last missing upstream ClamUI affordance: a failed custom
