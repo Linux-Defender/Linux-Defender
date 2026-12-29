@@ -6,7 +6,62 @@ Date: 2026-12-29. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-29, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.4` (20 assets, published `2026-12-28T11:19:34Z`), and `main` is the candidate 0.8.5 maintenance line with no `v0.8.5` tag or release created.
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93` and this publication record.
+
+### Update 2026-12-29 (Published 0.8.5: signed tag, 20-asset verification, AUR re-pin and live website deploy)
+
+- Published `v0.8.5` as the latest GitHub release: `sign-release-tag.yml` run
+  [52457020248](https://github.com/Linux-Defender/Linux-Defender/actions/runs/52457020248)
+  created signed annotated tag object
+  `8160002c5cb723a81d5c0d8bfa929b8c68e14bf0`, peeled commit
+  `0647850d6c4b37b94d25a186659c0107fa589967`; `git tag -v v0.8.5` reports a
+  good signature against fingerprint
+  `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. The explicitly dispatched
+  `release.yml` run
+  [52457501147](https://github.com/Linux-Defender/Linux-Defender/actions/runs/52457501147)
+  completed successfully, created the draft set and published
+  [v0.8.5](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.5)
+  at `2026-12-29T05:54:22Z`. `gh release view v0.8.5` and the GitHub API
+  `/releases/latest` both confirm `v0.8.5`, draft false, prerelease false and
+  exactly 20 non-zero assets; `v0.8.4` remains immutable at tag object
+  `7d42fb34d569e2c89d9cbbfcdc31a4e24d13acab` / commit
+  `fa6958240f76f908df7d429169a3bbd41659d311`.
+- Asset verification passed exact names and sizes, `sha256sum -c SHA256SUMS`
+  19/19, detached GPG signatures for both AppImages and both RPM helper `.asc`
+  files, embedded `_gpgbuilder` clearsignatures plus member MD5/SHA-1/size
+  checks and control metadata/payload ELF architectures for all four DEBs,
+  Flatpak bundle import and metadata plus matching ELF architectures for
+  x86_64 and aarch64, Snap metadata (`0.8.5`, classic, matching ELF
+  architecture) for both snaps, RPM helper payload ELF architecture, AppImage
+  zsync SHA-1/length match, the x86_64 AppImage `--version` smoke
+  (`linux-defender 0.8.5`), the CycloneDX 1.7 SBOM JSON (759 components),
+  `gh attestation verify` for all 20 assets, and release body equality with
+  `RELEASE_NOTES.md` minus the title. No nonexistent store listing is claimed.
+- AUR re-pin commit
+  [e4fc3a93](https://github.com/Linux-Defender/Linux-Defender/commit/e4fc3a93ce30f6e1aacde6b00ed3df56d62d2f44)
+  (`chore(aur): pin 0.8.5 source archive`) pins both recipes to tag commit
+  `0647850d` and the archive SHA-256
+  `bb8cf6f3f793dddd2a59cd7b1a76333adc41b8a805121d703a47e303fa9a06e1`;
+  `python3 scripts/check-packaging-consistency.py` reports seven formats
+  version-matched, rebranded and wired. All push workflows on the release-prep
+  commit `0647850d` and the re-pin commit `e4fc3a93` completed green, and the
+  manual post-publish `deploy-website.yml` run
+  [52462631251](https://github.com/Linux-Defender/Linux-Defender/actions/runs/52462631251)
+  succeeded (including its configured IndexNow notification, HTTP 200).
+- Live site checks at `2026-12-29T06:16:04Z` returned HTTP 200 and verified the
+  home, docs, installation, download, FAQ, signing, release-notes, release blog
+  post, local blog cover, blog index and RSS feed: the header release link is
+  `v0.8.5`, the installation/download/FAQ/signing pages carry current 0.8.5
+  guidance with 20 assets, the 0.8.5 post is first in the Featured posts group,
+  release-notes page and RSS with its local SVG cover returning HTTP 200, and
+  the README `Release` badge reports `passing` from the `workflow_dispatch`
+  release run. `CHANGELOG.md`, `docs/release/NOTES-0.8.5.md` and
+  `docs/ledger/REQUESTS.md` record the publication.
+- Boundary unchanged: no live privileged/Polkit action, real package install,
+  service change, desktop pointer/tray click, store upload, VirusTotal/urlscan
+  submission or real malware sample was run; aarch64 packages were inspected
+  rather than executed on this x86_64 host; Flathub/Snap/AUR submissions remain
+  human-owned and unsubmitted.
 
 ### Update 2026-12-29 (Candidate 0.8.5 release prep: version surfaces, Flatpak legacy diagnosis, ClamUI recheck and release guards)
 

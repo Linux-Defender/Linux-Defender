@@ -63,10 +63,13 @@ from this draft after re-reading `CHANGELOG.md`; readiness proof stays in
 ## Store channels
 
 Flatpak has no Flathub listing yet, Snap has no Snap Store publication, and
-the AUR source recipes remain unsubmitted. The AUR recipes carry `pkgver=0.8.5`
-with the immutable 0.8.4 source commit and checksum until
-`scripts/pin-aur-release.py v0.8.5` re-pins them after publication. Nix builds
-from the repository flake and is not a separate signed release asset. Flatpak
+the AUR source recipes remain unsubmitted. The AUR recipes carry the 0.8.5
+package version and were re-pinned to the signed `v0.8.5` tag commit
+`0647850d` with archive SHA-256
+`bb8cf6f3f793dddd2a59cd7b1a76333adc41b8a805121d703a47e303fa9a06e1` by
+`scripts/pin-aur-release.py v0.8.5` (commit `e4fc3a93`) after the release
+existed; they remain unsubmitted to the AUR. Nix continues to build from the
+flake at the repository root rather than a signed release asset. Flatpak
 bundles and classic Snap packages are built and verified by CI and checksummed
 but not GPG-signed by the release key.
 
@@ -83,11 +86,14 @@ without the helper, and nothing installs or starts when the app opens or exits.
 
 ## Release boundary
 
-The candidate is prepared for the maintainer's release word, but no `v0.8.5`
-tag or GitHub release, store upload or live privileged action was created by
-this preparation. Live Polkit prompts, package installation, host service
-changes, desktop/tray pointer clicks, external submissions and real malware
-samples remain manual boundaries documented in
+The 0.8.5 release was published at `2026-12-29T05:54:22Z` from the reviewed
+signed tag `v0.8.5` (annotated tag object
+`8160002c5cb723a81d5c0d8bfa929b8c68e14bf0`, commit
+`0647850d6c4b37b94d25a186659c0107fa589967`) through the signed-tag workflow,
+draft verification and GitHub release publication without moving or modifying
+`v0.8.4`. Live Polkit prompts, package installation, host service changes,
+desktop/tray pointer clicks, external submissions and real malware samples
+remain manual boundaries documented in
 [RELEASING.md](../../RELEASING.md#live-verification-boundaries). Flathub
 submission is a human-owned external action under Flathub's AI policy; no
 listing exists yet.
