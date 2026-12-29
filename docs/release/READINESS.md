@@ -42,6 +42,7 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
   (exit 0 and exit 1 with the corrected SRI). `v0.8.5` remains the published
   latest release with 20 assets; no `v0.8.6` version bump, tag/release or store
   upload was created; boundary unchanged.
+  Post-push: commit `8b0cc6b8281fbcf6784600bf3df7a00ae5fe8f78` is on `origin/main`; all 16 exact-tip runs are green (including Nix run `52491479177` with `Check fetchYarnDeps hash` success, CodeQL, Consistency Audit and Packages), `check-cloud-actions.py` reports 11/11 main workflows green and `release-readiness.py --check-ci` is READY. Upstream Freshness run `52491535367` succeeded on the same tip and automatically closed issue #77 at `2026-12-29T09:30:17Z` with its clean-run comment; no open local issues remain.
 
 ### Update 2026-12-29 (Published 0.8.5: signed tag, 20-asset verification, AUR re-pin and live website deploy)
 
