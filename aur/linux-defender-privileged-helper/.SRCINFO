@@ -14,7 +14,7 @@ pkgbase = linux-defender-privileged-helper
 	makedepends = openssl
 	depends = glibc
 	depends = polkit
-	source = linux-defender-privileged-helper-0.8.5-fa6958240f76f908df7d429169a3bbd41659d311.tar.gz::https://github.com/Linux-Defender/Linux-Defender/archive/fa6958240f76f908df7d429169a3bbd41659d311.tar.gz
-	sha256sums = 72c454505f6c716e0934eaef0cd0622ecfc7c4a74f452540e465a6a6b4346c7e
+	source = linux-defender-privileged-helper-0.8.5-0647850d6c4b37b94d25a186659c0107fa589967.tar.gz::https://github.com/Linux-Defender/Linux-Defender/archive/0647850d6c4b37b94d25a186659c0107fa589967.tar.gz
+	sha256sums = bb8cf6f3f793dddd2a59cd7b1a76333adc41b8a805121d703a47e303fa9a06e1
 
 pkgname = linux-defender-privileged-helper
