@@ -1792,6 +1792,9 @@ describe("URL inspection", () => {
     assert.match(combinedDetails, /VirusTotal/);
     assert.match(combinedDetails, /Status: clean/);
     assert.match(combinedDetails, /Analysis complete — no detections reported/);
+    assert.match(combinedDetails, /Checked URL: https:\/\/example\.org\//);
+    assert.match(combinedDetails, /Source: urlscan\.io remote browser visit and submission receipt — not an antivirus verdict/);
+    assert.match(combinedDetails, /Source: VirusTotal multi-engine URL reputation analysis and blocklists/);
     assert.match(combinedDetails, /0 of 90 URL engines reported suspicious or malicious/);
     assert.match(combinedDetails, /URL SHA-256: 8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0/);
     assert.match(combinedDetails, /Duration: 0\.8 s/);
@@ -1854,6 +1857,10 @@ describe("URL inspection", () => {
           sha256: "8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0",
           detections: 3,
           total_engines: 90,
+          detection_details: [
+            { engine_name: "EngineOne", category: "malicious", result: "phishing" },
+            { engine_name: "EngineTwo", category: "suspicious", result: "suspicious" },
+          ],
           analysis_url: "https://www.virustotal.com/gui/url/vt-url-1",
           duration: 2.1,
         }),
@@ -1870,7 +1877,11 @@ describe("URL inspection", () => {
     assert.match(text, /Could not submit: urlscan unavailable/);
     assert.match(text, /Status: detected/);
     assert.match(text, /VirusTotal reported detections/);
+    assert.match(text, /Checked URL: https:\/\/example\.org\//);
+    assert.match(text, /Source: VirusTotal multi-engine URL reputation analysis and blocklists/);
     assert.match(text, /3 of 90 URL engines reported suspicious or malicious/);
+    assert.match(text, /Engines reporting findings: EngineOne, EngineTwo/);
+    assert.match(text, /2 engine details/);
     assert.equal(await grid.getByRole("button", { name: "Open urlscan result" }).count(), 0);
     assert.equal(await grid.getByRole("button", { name: "Open VirusTotal analysis" }).count(), 1);
     await app.close();

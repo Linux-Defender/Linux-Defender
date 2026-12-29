@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
-  activeProviders, combinedVerdict, missingProviders, modeProviders, urlInspectionTimeWarning,
+  activeProviders, combinedVerdict, missingProviders, modeProviders, providerSourceLabel,
+  urlInspectionTimeWarning, virusTotalDetectionEngines,
   type UrlscanSubmission, type VirusTotalSubmission,
 } from "../src/urlInspection";
 
@@ -8,8 +9,8 @@ const sha256 = "8198d1bac40a1033653a78e48800cefc9e6b974ff075c66e5548b5c1e145a2b0
 const us: UrlscanSubmission = {
   uuid: "u", url: "https://example.org/", visibility: "private", result_url: "https://urlscan.io/result/u/", sha256, duration: 0.8,
 };
-const vt = (status: VirusTotalSubmission["status"], detections = 0): VirusTotalSubmission => ({
-  status, url: "https://example.org/", sha256, detections, total_engines: 60, duration: 1.4,
+const vt = (status: VirusTotalSubmission["status"], detections = 0, detectionDetails: VirusTotalSubmission["detection_details"] = []): VirusTotalSubmission => ({
+  status, url: "https://example.org/", sha256, detections, total_engines: 60, detection_details: detectionDetails, duration: 1.4,
 });
 const both = ["urlscan", "virustotal"] as const;
 
@@ -88,5 +89,25 @@ describe("combined URL inspection", () => {
     expect(combinedVerdict(null, clean, ["virustotal"])).toBe("clean");
     expect(combinedVerdict(us, null, ["virustotal"])).toBe("partial");
     expect(combinedVerdict(null, null, ["virustotal"])).toBe("unavailable");
+  });
+});
+
+describe("URL inspection source provenance", () => {
+  test("names the urlscan receipt separately from VirusTotal multi-engine analysis", () => {
+    expect(providerSourceLabel("urlscan")).toContain("submission receipt");
+    expect(providerSourceLabel("urlscan")).toContain("not an antivirus verdict");
+    expect(providerSourceLabel("virustotal")).toContain("multi-engine");
+    expect(providerSourceLabel("virustotal")).toContain("reputation");
+  });
+
+  test("lists unique VT engines that reported findings and keeps the checked URL", () => {
+    const result = vt("detected", 2, [
+      { engine_name: "EngineOne", category: "malicious", result: "phishing" },
+      { engine_name: "EngineTwo", category: "suspicious", result: "suspicious" },
+      { engine_name: "EngineOne", category: "malicious", result: "phishing" },
+    ]);
+    expect(virusTotalDetectionEngines(result)).toEqual(["EngineOne", "EngineTwo"]);
+    expect(result.url).toBe("https://example.org/");
+    expect(combinedVerdict(us, result, both)).toBe("detected");
   });
 });

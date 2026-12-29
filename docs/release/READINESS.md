@@ -6,7 +6,33 @@ Date: 2026-12-29. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-29, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening.
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update adds LinuxSecurity/SourceForge review dispositions, local scan engine/location provenance, and URL source/VirusTotal engine details (2,151-message catalog).
+
+### Update 2026-12-29 (External scanner guidance review: engine/location provenance and URL source/engine details)
+
+- Reviewed the LinuxSecurity malware-scanning feature and the three SourceForge projects supplied by the owner.
+  LMD reporting advice (“identify which scanning engine was used and where searches were
+  conducted”) was the actionable gap; LMD itself stays out (host ClamAV boundary; LMD 2.0.1 can
+  reuse ClamAV through `scan_clamscan=auto` and is not an independent verdict). SourceForge
+  project/file pages returned HTTP 403 to the unauthenticated client, so no archive was
+  downloaded or reviewed; `c-icap` (ICAP proxy infrastructure), `shortcutvirusremover` (legacy
+  Windows USB shortcut repair) and Linux SecureGuard (metadata-claimed privileged automatic IP
+  blocking) were not adopted. Full record: `docs/upstream/EXTERNAL-SCANNERS-REVIEW.md`.
+- Added scan provenance: core `ScanResult.engines` and aggregate `targets` alongside `backend`;
+  Results **Engines**/**Scanned locations** (copy/export carry metadata); CLI text `Engines:`/
+  `Target:` and JSON `backend`/`engines`/`targets`; saved history remains privacy-safe (target
+  count/backend suffix only). URL cards show **Checked URL**, **Source** (VirusTotal multi-engine
+  URL reputation analysis versus urlscan.io submission receipt — not an antivirus verdict), and
+  expandable VirusTotal engine result/category details; `combinedVerdict` unchanged.
+- Synced live docs, MDX mirrors, CLI/scan-backend references, UI inventory, parity matrix/status,
+  changelog and ledgers; regenerated POT/catalogs (2,151 messages; Japanese draft 1,409/2,151),
+  translation review and doc map (242 documents). Proof: full featureless core suite, 231 Bun
+  tests + typecheck/build, full Playwright flows, 14/14 screenshot recapture with `results_view`
+  changed/reviewed and manifest/verified refreshed (AppStream re-pinned in the follow-up pin
+  commit), URL boundary/scan layout/doc/translation/static gates on the committed tree. No version bump, tag, release or
+  store upload; published `v0.8.5` remains immutable; boundary unchanged: no live privileged/
+  Polkit action, real package install, service change, desktop pointer/tray click, external
+  submission, store upload or real malware sample.
 
 ### Update 2026-12-29 (Lazaret review at `b3827bed`: sidecar-lock hardening ported, all 32 commits dispositioned)
 

@@ -13,6 +13,11 @@ export type UrlscanSubmission = {
   sha256: string;
   duration: number;
 };
+export type UrlEngineDetection = {
+  engine_name: string;
+  category: string;
+  result?: string | null;
+};
 export type VirusTotalSubmission = {
   status: "clean" | "detected" | "pending" | "rate_limited" | "error";
   url: string;
@@ -20,6 +25,7 @@ export type VirusTotalSubmission = {
   analysis_id?: string;
   detections: number;
   total_engines: number;
+  detection_details?: UrlEngineDetection[];
   analysis_url?: string;
   error_message?: string;
   duration: number;
@@ -87,4 +93,32 @@ export function combinedVerdict(
   // did not answer, so automatic mode never overclaims completeness.
   if (providers.includes("urlscan") && !urlscan) return "partial";
   return "clean";
+}
+
+/** What kind of check each service performs, kept explicit so a submission
+ * receipt is never mistaken for an antivirus verdict. */
+export function providerSourceLabel(provider: UrlProvider): string {
+  if (provider === "urlscan") {
+    return _(
+      // Translators: "urlscan.io" is a product name; the em dash is a prose break.
+      "urlscan.io remote browser visit and submission receipt — not an antivirus verdict",
+    );
+  }
+  return _(
+    // Translators: "VirusTotal" is a product name; "blocklists" is a normal noun.
+    "VirusTotal multi-engine URL reputation analysis and blocklists",
+  );
+}
+
+/** Engine names that reported a suspicious or malicious verdict. */
+export function virusTotalDetectionEngines(result: VirusTotalSubmission): string[] {
+  const seen = new Set<string>();
+  const engines: string[] = [];
+  for (const detail of result.detection_details ?? []) {
+    const name = detail.engine_name.trim();
+    if (!name || seen.has(name)) continue;
+    seen.add(name);
+    engines.push(name);
+  }
+  return engines;
 }

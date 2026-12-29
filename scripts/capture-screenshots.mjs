@@ -37,6 +37,9 @@ const shots = [
 const mockScanResult = {
   id: "capture-eicar",
   status: "infected",
+  path: "/home/kira/Downloads/eicar.txt",
+  backend: "clamscan",
+  engines: ["clamav"],
   targets: ["/home/kira/Downloads/eicar.txt"],
   stdout: "/home/kira/Downloads/eicar.txt: Eicar-Test-Signature FOUND",
   stderr: "",

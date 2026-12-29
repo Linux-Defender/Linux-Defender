@@ -276,7 +276,10 @@ accessibility work while adopting safe upstream ideas additively.
 - **Results** (`pages/Results.tsx`): scan and VirusTotal panels, quarantine/exclude
   actions, copy/export, fullscreen log, verdict/status badges, and scan diagnostics
   metrics naming skipped excluded paths, the matched exclusion rules in a disclosure,
-  and skipped symlinks when no follow option is enabled. EICAR self-test
+  and skipped symlinks when no follow option is enabled. Every local result shows **Engines** (ClamAV, plus
+  YARA-X when the optional pass ran) and **Scanned locations** (the exact selected targets) in a
+  `.summary-list.scan-provenance`; copy/export and CLI text/JSON carry the same backend, engines and targets.
+  EICAR self-test
   results show the **EICAR self-test** title/detail badge, hide all quarantine and
   exclude actions, and arrive through the in-memory `resultStore.ts` transient slot
   even when the page mounts lazily; they are never persisted to session storage.
@@ -383,7 +386,8 @@ accessibility work while adopting safe upstream ideas additively.
 - Automatic best-available Website URL inspection (urlscan + VirusTotal when configured,
   partial result with inline add-key guidance when one key is missing, locked/unavailable keyring warnings and per-service failure cards while the other service still runs, optional Advanced
   single-service override) with one confirmation, conservative **Combined assessment**,
-  one detailed result card per service (status, visibility/engine counts, errors, **URL SHA-256**,
+  one detailed result card per service (status, **Checked URL**, **Source**,
+  visibility/engine counts, expandable VirusTotal engine result/category details, errors, **URL SHA-256**,
   **Copy Hash**, **Duration**, direct **Open urlscan result** / **Open VirusTotal analysis** buttons,
   and slow-check warnings on the page and confirmation) and two-way key-page deep links.
 - System security audit with read-only checks and optional privileged deep scans.

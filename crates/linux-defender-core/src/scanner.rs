@@ -152,6 +152,12 @@ pub struct ScanResult {
     pub warning_message: Option<String>,
     pub nonfatal_warnings: Vec<String>,
     pub backend: String,
+    /// Engines that actually ran for this target, in execution order.
+    /// Stable tokens: "clamav" for the local ClamAV backend and "yara-x" for
+    /// the optional YARA-X pass. Kept in-memory only; history saves no raw
+    /// paths or engine list.
+    #[serde(default)]
+    pub engines: Vec<String>,
 }
 
 impl ScanResult {
@@ -177,6 +183,7 @@ impl ScanResult {
             warning_message: None,
             nonfatal_warnings: Vec::new(),
             backend: backend.into(),
+            engines: vec!["clamav".into()],
         }
     }
 
@@ -201,6 +208,7 @@ impl ScanResult {
             warning_message: None,
             nonfatal_warnings: Vec::new(),
             backend: backend.into(),
+            engines: vec!["clamav".into()],
         }
     }
 }
@@ -495,6 +503,7 @@ impl DaemonResultAccumulator {
                 warning_message: None,
                 nonfatal_warnings: Vec::new(),
                 backend: "daemon".into(),
+                engines: vec!["clamav".into()],
             },
             saw_infected: false,
             saw_error: false,
@@ -1099,6 +1108,7 @@ fn scan_target(
                 warning_message: None,
                 nonfatal_warnings: Vec::new(),
                 backend: backend.into(),
+                engines: vec!["clamav".into()],
             };
             apply_skip_summary(&mut result, &count, options);
             return result;
@@ -1190,6 +1200,9 @@ fn run_yara_pass(
             return;
         }
     };
+    if !result.engines.iter().any(|engine| engine == "yara-x") {
+        result.engines.push("yara-x".into());
+    }
     let files = count
         .file_paths
         .into_iter()
@@ -1611,6 +1624,7 @@ fn run_daemon_stdin_file(
                 warning_message: Some(format!("Skipped unreadable scan input: {error}")),
                 nonfatal_warnings: Vec::new(),
                 backend: "daemon".into(),
+                engines: vec!["clamav".into()],
             };
             result.skipped_files.push(wire_path.into());
             result.skipped_count = 1;
@@ -1897,6 +1911,7 @@ fn oversized_stream_result(
         warning_message: None,
         nonfatal_warnings: vec![message],
         backend: "daemon".into(),
+        engines: vec!["clamav".into()],
     }
 }
 
@@ -4054,10 +4069,27 @@ fn aggregate_result(
         .map(|result| result.skipped_symlink_count)
         .sum::<u64>();
     let excluded_rules = merged_excluded_rules(results.iter());
+    let targets = results
+        .iter()
+        .map(|result| result.path.clone())
+        .collect::<Vec<_>>();
+    let mut engines: Vec<String> = Vec::new();
+    for engine in results.iter().flat_map(|result| result.engines.iter()) {
+        if !engines.contains(engine) {
+            engines.push(engine.clone());
+        }
+    }
+    let backend = results
+        .first()
+        .map(|result| result.backend.clone())
+        .unwrap_or_default();
     json!({
         "id": id,
         "timestamp": crate::common::now_iso(),
         "path": target_path,
+        "targets": targets,
+        "engines": engines,
+        "backend": backend,
         "target_count": target_count,
         "status": status.as_str(),
         "scanned_files": results.iter().map(|result| result.scanned_files).sum::<u64>(),
@@ -5940,9 +5972,14 @@ mod tests {
             },
         ];
         second.skipped_symlink_count = 2;
+        first.engines = vec!["clamav".into(), "yara-x".into()];
+        second.engines = vec!["clamav".into()];
         let aggregate = aggregate_result("id", vec![first, second], Duration::ZERO, false);
         assert_eq!(aggregate["excluded_count"], 3);
         assert_eq!(aggregate["skipped_symlink_count"], 3);
+        assert_eq!(aggregate["engines"], json!(["clamav", "yara-x"]));
+        assert_eq!(aggregate["backend"], "clamscan");
+        assert_eq!(aggregate["targets"], json!(["/a", "/b"]));
         assert_eq!(
             aggregate["excluded_rules"],
             json!([

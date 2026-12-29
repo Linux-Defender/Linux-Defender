@@ -68,7 +68,9 @@ fails if one changes without review.
 ## What it does
 
 - **Scan** files and folders, or a website URL. Live per-target progress, an
-  explicit overall count, and a scan log you can filter.
+  explicit overall count, and a scan log you can filter. Local results name the
+  executed engines and scanned locations; URL cards name the checked URL,
+  provider source, and VirusTotal engine finding details.
 - **Quarantine** detections with restore and delete, so a false positive is not
   data loss.
 - **Schedule** scans, keep a history, and read protection trends over time.

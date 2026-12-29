@@ -8,6 +8,7 @@ import { _, ngettext, scanStatusLabel } from "../i18n";
 import { copyText, navigate, onEvent, openExternal, request, saveText } from "../api";
 import { announceQuarantineChange } from "../quarantineEvents";
 import { formatScanOutput } from "../scanOutput";
+import { scanEngineSummary, scanTargetLocations } from "../scanProvenance";
 import { scanLogChunks } from "../scanLog";
 import { ScanLogViewport } from "../ScanLogViewport";
 import { errorMessage } from "../errorMessage";
@@ -26,7 +27,7 @@ import {
 
 type Threat = { file_path: string; threat_name: string; category?: string; severity?: string; engine?: string };
 type ExcludedRule = { rule: string; kind: string; count: number };
-type ScanResult = { id?: string; status: string; path?: string; stdout?: string; stderr?: string; scanned_files?: number; scanned_dirs?: number; infected_count?: number; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; excluded_count?: number; excluded_rules?: ExcludedRule[]; skipped_symlink_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; self_test?: boolean; per_target_results?: ScanResult[] };
+type ScanResult = { id?: string; status: string; path?: string; backend?: string; engines?: string[]; targets?: string[]; stdout?: string; stderr?: string; scanned_files?: number; scanned_dirs?: number; infected_count?: number; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; excluded_count?: number; excluded_rules?: ExcludedRule[]; skipped_symlink_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; self_test?: boolean; per_target_results?: ScanResult[] };
 type VTDetection = { engine_name: string; category: string; result?: string | null };
 type VTResult = { status: string; file_path: string; sha256?: string; detections?: number; total_engines?: number; detection_details?: VTDetection[]; scan_date?: string; permalink?: string; error_message?: string; duration?: number };
 type Confirmation = { kind: "single"; threat: Threat } | { kind: "all"; threats: Threat[] } | null;
@@ -48,6 +49,8 @@ function isScanResult(value: unknown): value is ScanResult {
     && (!("skipped_files" in record) || Array.isArray(record.skipped_files))
     && (!("excluded_rules" in record) || Array.isArray(record.excluded_rules))
     && (!("nonfatal_warnings" in record) || Array.isArray(record.nonfatal_warnings))
+    && (!("engines" in record) || Array.isArray(record.engines))
+    && (!("targets" in record) || Array.isArray(record.targets))
     && (!("per_target_results" in record) || Array.isArray(record.per_target_results));
 }
 function isVTResult(value: unknown): value is VTResult {
@@ -139,9 +142,13 @@ function resultHeroTitle(status: string, selfTest = false): string {
   return _("Scan result");
 }
 
-function resultHeroDetail(status: string, selfTest = false, handled = false): string {
+function resultHeroDetail(status: string, selfTest = false, handled = false, engines = "ClamAV"): string {
   if (selfTest) return _("The temporary EICAR test file was detected as expected. It is not a real threat, is not saved to history, and cannot be quarantined.");
-  if (status === "clean") return _("ClamAV checked the selected targets and found nothing to report.");
+  if (status === "clean") return _(
+    // Translators: {engines} lists scanning products such as ClamAV or YARA-X and stays unchanged.
+    "{engines} checked the selected targets and found nothing to report.",
+    { engines },
+  );
   if (status === "infected") {
     if (handled) return _("All detected threats have been quarantined or excluded.");
     return _("Review the detections below and choose what to quarantine or exclude.");
@@ -167,12 +174,17 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
   const ruleMatches = selfTest ? 0 : threats.length - clamavThreats.length;
   const visibleThreats = threats.slice(0, shown);
   const logChunks = useMemo(() => scanLogChunks(result), [result]);
+  const enginesLabel = scanEngineSummary(result);
+  const targetLocations = scanTargetLocations(result);
   const status = result.status === "infected" ? "warning" : result.status === "clean" ? "success" : result.status === "error" ? "error" : "";
 
   const fullOutput = () => {
     const cached = outputCache.current;
     if (cached?.result === result) return cached.output;
-    const output = formatScanOutput(result, _("Scan target"));
+    const output = formatScanOutput(result, _("Scan target"), {
+      enginesLabel: _("Engines"),
+      targetsLabel: _("Scanned locations"),
+    });
     outputCache.current = { result, output };
     return output;
   };
@@ -249,7 +261,7 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
         <Icon name={statusIconFor(result.status)} />
         <div>
           <strong>{resultHeroTitle(result.status, selfTest)}</strong>
-          <p>{resultHeroDetail(result.status, selfTest, allThreatsHandled)}</p>
+          <p>{resultHeroDetail(result.status, selfTest, allThreatsHandled, enginesLabel)}</p>
           {result.path ? <code className="path-value">{result.path}</code> : null}
         </div>
       </div>
@@ -268,6 +280,12 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
         {(result.skipped_count ?? 0) > 0 && <div><dt>{_("Not accessible")}</dt><dd>{result.skipped_count}</dd></div>}
         {(result.excluded_count ?? 0) > 0 && <div><dt>{_("Excluded by rules")}</dt><dd>{(result.excluded_count ?? 0).toLocaleString()}</dd></div>}
         {(result.skipped_symlink_count ?? 0) > 0 && <div><dt>{_("Skipped symlinks")}</dt><dd>{(result.skipped_symlink_count ?? 0).toLocaleString()}</dd></div>}
+      </dl>
+      <dl className="summary-list scan-provenance">
+        <div><dt>{_("Engines")}</dt><dd>{enginesLabel}</dd></div>
+        <div><dt>{_("Scanned locations")}</dt><dd>{targetLocations.length > 0
+          ? <ul className="compact-list">{targetLocations.map((target) => <li key={target}><code className="path-value">{target}</code></li>)}</ul>
+          : _("Target details not retained")}</dd></div>
       </dl>
       {(result.excluded_count ?? 0) > 0 && <p className="notice warning">{ngettext("{count} path was excluded by scan rules and was not scanned. Review Scan exclusions in Preferences to include it next time.", "{count} paths were excluded by scan rules and were not scanned. Review Scan exclusions in Preferences to include them next time.", result.excluded_count ?? 0, { count: result.excluded_count ?? 0 })}</p>}
       {(result.skipped_symlink_count ?? 0) > 0 && <p className="notice warning">{ngettext("{count} symbolic link was skipped and not scanned. Enable Follow file symlinks or Follow directory symlinks in a scan profile only when you trust the link target.", "{count} symbolic links were skipped and not scanned. Enable Follow file symlinks or Follow directory symlinks in a scan profile only when you trust the link target.", result.skipped_symlink_count ?? 0, { count: result.skipped_symlink_count ?? 0 })}</p>}

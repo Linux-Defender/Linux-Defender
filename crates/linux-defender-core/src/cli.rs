@@ -696,7 +696,9 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
             "scanned_files": result["scanned_files"].as_u64().unwrap_or(0),
             "infected_count": infected_count,
             "duration_seconds": round_hundredths(duration),
-            "targets": result["paths"].clone(),
+            "backend": result["backend"].clone(),
+            "engines": result["engines"].clone(),
+            "targets": result["targets"].clone(),
             "threats": threats.iter().map(|threat| {
                 let mut item = json!({
                     "file": threat["file_path"].clone(),
@@ -711,7 +713,38 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
             }).collect::<Vec<_>>(),
         });
         if output["targets"].is_null() {
+            output["targets"] = result["paths"].clone();
+        }
+        if output["targets"].is_null() {
             output["targets"] = output_targets;
+        }
+        if output["backend"].is_null() {
+            output["backend"] = result["per_target_results"]
+                .as_array()
+                .and_then(|results| results.first())
+                .and_then(|target| target.get("backend"))
+                .cloned()
+                .unwrap_or(Value::Null);
+        }
+        if output["engines"].is_null() {
+            output["engines"] = result
+                .get("per_target_results")
+                .and_then(Value::as_array)
+                .map(|results| {
+                    let mut engines: Vec<Value> = Vec::new();
+                    for engine in results
+                        .iter()
+                        .filter_map(|target| target.get("engines"))
+                        .filter_map(Value::as_array)
+                        .flatten()
+                    {
+                        if !engines.contains(engine) {
+                            engines.push(engine.clone());
+                        }
+                    }
+                    Value::Array(engines)
+                })
+                .unwrap_or_else(|| json!(["clamav"]));
         }
         if let Some((quarantined, failures)) = &quarantine_info {
             output["quarantined"] = json!(quarantined);
@@ -920,6 +953,68 @@ fn print_scan_text(
     let count = result["scanned_files"].as_u64().unwrap_or(0);
     let count_display = count.to_string();
     let duration = format!("{duration:.1}");
+    let backend = result["backend"]
+        .as_str()
+        .or_else(|| {
+            result["per_target_results"]
+                .as_array()
+                .and_then(|results| results.first())
+                .and_then(|target| target.get("backend"))
+                .and_then(Value::as_str)
+        })
+        .unwrap_or("clamscan");
+    let mut engine_names: Vec<String> = result["engines"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .map(|engine| match engine {
+            "clamav" if backend == "daemon" => "ClamAV (clamd)".to_owned(),
+            "clamav" => "ClamAV (clamscan)".to_owned(),
+            "yara-x" => "YARA-X".to_owned(),
+            other => other.to_owned(),
+        })
+        .collect();
+    if engine_names.is_empty() {
+        engine_names.push(if backend == "daemon" {
+            "ClamAV (clamd)".to_owned()
+        } else {
+            "ClamAV (clamscan)".to_owned()
+        });
+    }
+    let engine_display = engine_names.join(", ");
+    println!(
+        "{}",
+        trf(
+            Some(ctx),
+            // Translators: Product names in the value stay unchanged.
+            "Engines: {engines}",
+            &[("{engines}", &engine_display)]
+        )
+    );
+    let mut targets: Vec<String> = result["targets"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .map(sanitize_line)
+        .collect();
+    if targets.is_empty() {
+        if let Some(path) = result["path"].as_str().filter(|path| !path.is_empty()) {
+            targets.push(sanitize_line(path));
+        }
+    }
+    for target in targets {
+        println!(
+            "{}",
+            trf(
+                Some(ctx),
+                // Translators: The value is a literal filesystem path kept unchanged.
+                "Target: {path}",
+                &[("{path}", &target)]
+            )
+        );
+    }
     println!(
         "{}",
         trnf(

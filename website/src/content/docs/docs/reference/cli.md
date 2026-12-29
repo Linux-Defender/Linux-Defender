@@ -36,4 +36,6 @@ linux-defender status --json
 
 `linux-defender yara status` prints the engine and rule-package JSON, `yara update [--tier core|extended|full] [--force]` downloads and verifies a package, and `yara scan [--rules FILE] [--json] PATH...` scans directly. The scan command exits `0` clean, `1` when a rule matched, `2` when it could not check everything, and `130` when cancelled. See [Scan with YARA rules](/Linux-Defender/docs/guides/yara/).
 
+`linux-defender scan --json` reports `backend`, `engines`, and `targets` alongside status, counts, threats, and per-target results; text output prints `Engines:` and `Target:` before the counts. Per-target results also include additive `engines` fields, and older stored results without them fall back to ClamAV only.
+
 To scan a filename that starts with a dash **headlessly**, put the delimiter after the subcommand, as in `linux-defender scan -- --example.txt`. The pre-rename `clamui` executable names remain accepted as compatibility aliases.

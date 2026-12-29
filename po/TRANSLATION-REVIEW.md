@@ -14,19 +14,19 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 2140 translated messages. | 161 |
-| es | 2140 translated messages. | 162 |
-| et | 2140 translated messages. | 80 |
-| fr | 2140 translated messages. | 162 |
-| hu | 2140 translated messages. | 162 |
-| it | 2140 translated messages. | 162 |
-| ja (draft, not shipped) | 1409 translated messages, 731 untranslated messages. | n/a |
-| nb | 2140 translated messages. | 162 |
-| pt_BR | 2140 translated messages. | 162 |
-| vi | 2140 translated messages. | 170 |
-| zh_CN | 2140 translated messages. | 162 |
-| sv | 2140 translated messages. | 84 |
-| tr | 2140 translated messages. | 1 |
+| de | 2151 translated messages. | 162 |
+| es | 2151 translated messages. | 163 |
+| et | 2151 translated messages. | 81 |
+| fr | 2151 translated messages. | 163 |
+| hu | 2151 translated messages. | 163 |
+| it | 2151 translated messages. | 163 |
+| ja (draft, not shipped) | 1409 translated messages, 742 untranslated messages. | n/a |
+| nb | 2151 translated messages. | 163 |
+| pt_BR | 2151 translated messages. | 163 |
+| vi | 2151 translated messages. | 171 |
+| zh_CN | 2151 translated messages. | 163 |
+| sv | 2151 translated messages. | 85 |
+| tr | 2151 translated messages. | 2 |
 
 ## de
 
@@ -70,7 +70,7 @@ expected state, not a gap in a shipped language.
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 121 more
+- … 122 more
 
 ## es
 
@@ -114,7 +114,7 @@ expected state, not a gap in a shipped language.
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 122 more
+- … 123 more
 
 ## et
 
@@ -158,7 +158,7 @@ expected state, not a gap in a shipped language.
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
 - `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
 - `Practical answers for scanning, detections, performance, and external drives.`
-- … 40 more
+- … 41 more
 
 ## fr
 
@@ -202,7 +202,7 @@ expected state, not a gap in a shipped language.
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 122 more
+- … 123 more
 
 ## hu
 
@@ -246,7 +246,7 @@ expected state, not a gap in a shipped language.
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 122 more
+- … 123 more
 
 ## it
 
@@ -290,7 +290,7 @@ expected state, not a gap in a shipped language.
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 122 more
+- … 123 more
 
 ## nb
 
@@ -334,7 +334,7 @@ expected state, not a gap in a shipped language.
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 122 more
+- … 123 more
 
 ## pt_BR
 
@@ -378,7 +378,7 @@ expected state, not a gap in a shipped language.
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 122 more
+- … 123 more
 
 ## vi
 
@@ -422,7 +422,7 @@ expected state, not a gap in a shipped language.
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- … 130 more
+- … 131 more
 
 ## zh_CN
 
@@ -466,7 +466,7 @@ expected state, not a gap in a shipped language.
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 122 more
+- … 123 more
 
 ## sv
 
@@ -510,15 +510,16 @@ expected state, not a gap in a shipped language.
 - `No scanned files needed an automatic hash check.`
 - `One starting point for every Linux desktop and package format.`
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
-- … 44 more
+- … 45 more
 
 ## tr
 
 - `linux-defender {name} — {summary}\n`
+- `{engines} checked the selected targets and found nothing to report.`
 
 ## Draft catalogs
 
-- `ja` — 1409 translated messages, 731 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1409 translated messages, 742 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

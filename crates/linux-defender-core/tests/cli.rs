@@ -755,6 +755,8 @@ printf 'Scanned files: 1\nScanned directories: 0\nInfected files: 0\nTotal error
         serde_json::from_slice(&output.stdout).expect("literal target scan JSON");
     assert_eq!(result["status"], "clean");
     assert_eq!(result["scanned_files"], 1);
+    assert_eq!(result["backend"], "clamscan");
+    assert_eq!(result["engines"], serde_json::json!(["clamav"]));
     assert_eq!(
         result["targets"],
         serde_json::json!([target.canonicalize().expect("canonical target")])

@@ -993,7 +993,10 @@ export default function Scan({ active = true }: { active?: boolean }) {
   };
   const copyDetails = async (scanResult: ScanResult) => {
     try {
-      await copyText(formatScanOutput(scanResult, _("Scan target")));
+      await copyText(formatScanOutput(scanResult, _("Scan target"), {
+        enginesLabel: _("Engines"),
+        targetsLabel: _("Scanned locations"),
+      }));
     } catch (reason) {
       setNotice({ kind: "error", message: _("Scan error"), detail: errorMessage(reason) });
     }

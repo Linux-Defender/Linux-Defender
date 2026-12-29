@@ -16,6 +16,7 @@ export const features: Feature[] = [
       "Standalone and optional daemon backends",
       "Cumulative scan progress with a moving determinate bar or visible indeterminate fallback",
       "No second bundled engine or private database copy",
+      "Results show the executed engine and scanned locations, with copy/export metadata and privacy-safe history",
     ],
   },
   {
@@ -38,6 +39,7 @@ export const features: Feature[] = [
       "One confirmation runs both VirusTotal and urlscan when both keys exist",
       "SHA-256 hashes, copy actions, durations, and direct report links on results",
       "urlscan visibility selection, partial missing-key guidance, and slow-check warnings",
+      "Checked URL, provider source (VirusTotal multi-engine analysis vs urlscan receipt), and VirusTotal engine finding details",
       "Opt-in automatic file-hash checks with adaptive limits, live checked-of-total progress, shared-content lookup reuse, one shared Scan/Preferences switch, and per-file details",
     ],
     highlight: true,

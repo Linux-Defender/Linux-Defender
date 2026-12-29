@@ -1,5 +1,9 @@
+import { scanEngineLabel, scanEngines, scanTargetLocations } from "./scanProvenance";
+
 export type ScanOutputTarget = {
   path?: string;
+  backend?: string;
+  engines?: string[];
   error_message?: string | null;
   stdout?: string;
   stderr?: string;
@@ -8,13 +12,33 @@ export type ScanOutputTarget = {
 };
 
 export type ScanOutputResult = ScanOutputTarget & {
+  targets?: string[];
   per_target_results?: ScanOutputTarget[];
 };
 
-export function formatScanOutput(result: ScanOutputResult, targetLabel: string): string {
+export type ScanOutputMetadata = {
+  enginesLabel: string;
+  targetsLabel: string;
+};
+
+export function formatScanOutput(
+  result: ScanOutputResult,
+  targetLabel: string,
+  metadata?: ScanOutputMetadata,
+): string {
+  const provenance: string[] = [];
+  if (metadata) {
+    const engines = scanEngines(result)
+      .map((engine) => scanEngineLabel(engine, result.backend))
+      .join(", ");
+    const targets = scanTargetLocations(result);
+    if (engines) provenance.push(`${metadata.enginesLabel}: ${engines}`);
+    if (targets.length > 0) provenance.push(`${metadata.targetsLabel}: ${targets.join(", ")}`);
+  }
   const targets = result.per_target_results ?? [];
   if (targets.length > 0) {
     return [
+      ...provenance,
       result.error_message,
       ...targets.map((target) => [
         `=== ${target.path || targetLabel} ===`,
@@ -28,6 +52,7 @@ export function formatScanOutput(result: ScanOutputResult, targetLabel: string):
   }
 
   return [
+    ...provenance,
     result.error_message,
     result.stdout,
     result.stderr,

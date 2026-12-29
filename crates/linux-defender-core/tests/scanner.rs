@@ -1688,6 +1688,12 @@ fn enabled_yara_rules_add_rule_matches_and_preserve_target_progress() {
 
     assert_eq!(result["status"], "infected");
     assert_eq!(result["infected_count"], 2);
+    assert_eq!(result["backend"], "clamscan");
+    assert_eq!(result["engines"], json!(["clamav", "yara-x"]));
+    assert_eq!(
+        result["per_target_results"][0]["engines"],
+        json!(["clamav", "yara-x"])
+    );
     let details = result["threat_details"].as_array().expect("threat details");
     let yara = details
         .iter()
@@ -1755,6 +1761,7 @@ fn scheduled_scans_ignore_enabled_yara_rules() {
 
     assert_eq!(result["status"], "clean");
     assert_eq!(result["infected_count"], 0);
+    assert_eq!(result["engines"], json!(["clamav"]));
     assert!(result["threat_details"].as_array().unwrap().is_empty());
     assert!(!result["nonfatal_warnings"]
         .as_array()

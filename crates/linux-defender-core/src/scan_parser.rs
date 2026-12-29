@@ -556,6 +556,7 @@ fn interpret(scan: ScanEvidence<'_>) -> ScanResult {
             BackendEvidence::Daemon { .. } => "daemon",
         }
         .into(),
+        engines: vec!["clamav".into()],
     }
 }
 

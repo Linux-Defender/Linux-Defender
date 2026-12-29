@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-28 19:56-0500\n"
+"POT-Creation-Date: 2026-12-29 07:17-0500\n"
 "PO-Revision-Date: 2026-10-20 10:21+0200\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: German\n"
@@ -1115,13 +1115,13 @@ msgstr "Die Dienstanfrage lieferte unvollständige oder ungültige Ausgabe."
 #: crates/linux-defender-core/src/cli.rs:593
 #: crates/linux-defender-core/src/cli.rs:625
 #: crates/linux-defender-core/src/cli.rs:665
-#: crates/linux-defender-core/src/cli.rs:1446
-#: crates/linux-defender-core/src/cli.rs:1488
-#: crates/linux-defender-core/src/cli.rs:2206
-#: crates/linux-defender-core/src/cli.rs:2278
-#: crates/linux-defender-core/src/cli.rs:2381
-#: crates/linux-defender-core/src/cli.rs:2392
-#: crates/linux-defender-core/src/cli.rs:2397
+#: crates/linux-defender-core/src/cli.rs:1541
+#: crates/linux-defender-core/src/cli.rs:1583
+#: crates/linux-defender-core/src/cli.rs:2301
+#: crates/linux-defender-core/src/cli.rs:2373
+#: crates/linux-defender-core/src/cli.rs:2476
+#: crates/linux-defender-core/src/cli.rs:2487
+#: crates/linux-defender-core/src/cli.rs:2492
 msgid "error"
 msgstr "Fehler"
 
@@ -1297,8 +1297,8 @@ msgid "--profile requires NAME"
 msgstr "--profile requires NAME"
 
 #: crates/linux-defender-core/src/cli.rs:542
-#: crates/linux-defender-core/src/cli.rs:1959
-#: crates/linux-defender-core/src/cli.rs:2207
+#: crates/linux-defender-core/src/cli.rs:2054
+#: crates/linux-defender-core/src/cli.rs:2302
 msgid "unrecognized argument: {argument}"
 msgstr "Nicht erkanntes Argument: {argument}"
 
@@ -1308,7 +1308,7 @@ msgid "the following arguments are required: PATH"
 msgstr "the following arguments are required: PATH"
 
 #: crates/linux-defender-core/src/cli.rs:572
-#: crates/linux-defender-core/src/cli.rs:2285
+#: crates/linux-defender-core/src/cli.rs:2380
 msgid "No valid paths to scan"
 msgstr "Keine gültigen Pfade zum Scannen"
 
@@ -1329,7 +1329,7 @@ msgid "Scanning: {path}"
 msgstr "Scanne: {path}"
 
 #. Translators: Keep `linux-defender`, uppercase metavariables, brackets, and all `--` flags unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:754
+#: crates/linux-defender-core/src/cli.rs:787
 msgid ""
 "Usage: linux-defender scan PATH [PATH ...] [--no-recursive] [--profile NAME] "
 "[--quarantine] [--json] [--verbose]"
@@ -1338,7 +1338,7 @@ msgstr ""
 "NAME] [--quarantine] [--json] [--verbose]"
 
 #. Translators: Preserve the numeric exit-code meanings.
-#: crates/linux-defender-core/src/cli.rs:762
+#: crates/linux-defender-core/src/cli.rs:795
 msgid ""
 "Scan one or more files or directories with ClamAV.\n"
 "Exit codes: 0 = clean, 1 = threats found, 2 = error, 130 = cancelled."
@@ -1346,29 +1346,39 @@ msgstr ""
 "Scan one or more files or directories with ClamAV.\n"
 "Exit codes: 0 = clean, 1 = threats found, 2 = error, 130 = cancelled."
 
-#: crates/linux-defender-core/src/cli.rs:780
-#: crates/linux-defender-core/src/cli.rs:2273
+#: crates/linux-defender-core/src/cli.rs:813
+#: crates/linux-defender-core/src/cli.rs:2368
 msgid "Path not found: {path}"
 msgstr "Pfad nicht gefunden: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:823
+#: crates/linux-defender-core/src/cli.rs:856
 msgid "Profile not found: {name}"
 msgstr "Profil nicht gefunden: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:925
-#: crates/linux-defender-core/src/cli.rs:2346
+#. Translators: Product names in the value stay unchanged.
+#: crates/linux-defender-core/src/cli.rs:988
+msgid "Engines: {engines}"
+msgstr "Engines: {engines}"
+
+#. Translators: The value is a literal filesystem path kept unchanged.
+#: crates/linux-defender-core/src/cli.rs:1010
+msgid "Target: {path}"
+msgstr "Target: {path}"
+
+#: crates/linux-defender-core/src/cli.rs:1020
+#: crates/linux-defender-core/src/cli.rs:2441
 msgid "Scanned {count} file in {duration:.1f}s"
 msgid_plural "Scanned {count} files in {duration:.1f}s"
 msgstr[0] "{count} Datei in {duration:.1f}s gescannt"
 msgstr[1] "{count} Dateien in {duration:.1f}s gescannt"
 
-#: crates/linux-defender-core/src/cli.rs:937
-#: crates/linux-defender-core/src/cli.rs:2355
-#: crates/linux-defender-core/src/scanner.rs:4309
+#: crates/linux-defender-core/src/cli.rs:1032
+#: crates/linux-defender-core/src/cli.rs:2450
+#: crates/linux-defender-core/src/scanner.rs:4341
 msgid "Scan cancelled by user"
 msgstr "Scan vom Benutzer abgebrochen"
 
-#: crates/linux-defender-core/src/cli.rs:944
+#: crates/linux-defender-core/src/cli.rs:1039
 msgid ""
 "\n"
 "Threat found: {count}"
@@ -1383,7 +1393,7 @@ msgstr[1] ""
 "Bedrohungen gefunden: {count}"
 
 #. Translators: YARA is a product name; keep it unchanged.
-#: crates/linux-defender-core/src/cli.rs:973
+#: crates/linux-defender-core/src/cli.rs:1068
 msgid ""
 "\n"
 "Left in place: {count} YARA rule match. Check it before you move it to "
@@ -1401,7 +1411,7 @@ msgstr[1] ""
 "Nicht verschoben: {count} YARA-Regeltreffer. Prüfe sie, bevor du sie in die "
 "Quarantäne verschiebst."
 
-#: crates/linux-defender-core/src/cli.rs:987
+#: crates/linux-defender-core/src/cli.rs:1082
 msgid ""
 "\n"
 "Quarantined: {count} file"
@@ -1415,7 +1425,7 @@ msgstr[1] ""
 "\n"
 "Unter Quarantäne gestellt: {count} Dateien"
 
-#: crates/linux-defender-core/src/cli.rs:997
+#: crates/linux-defender-core/src/cli.rs:1092
 msgid ""
 "\n"
 "Failed to quarantine:"
@@ -1423,13 +1433,13 @@ msgstr ""
 "\n"
 "Quarantäne fehlgeschlagen:"
 
-#: crates/linux-defender-core/src/cli.rs:1009
+#: crates/linux-defender-core/src/cli.rs:1104
 #: crates/linux-defender-core/src/logs.rs:1764
 msgid "Threats Detected"
 msgstr "Bedrohungen erkannt"
 
-#: crates/linux-defender-core/src/cli.rs:1015
-#: crates/linux-defender-core/src/cli.rs:2358
+#: crates/linux-defender-core/src/cli.rs:1110
+#: crates/linux-defender-core/src/cli.rs:2453
 msgid ""
 "\n"
 "Scan completed with errors:"
@@ -1437,322 +1447,322 @@ msgstr ""
 "\n"
 "Scan mit Fehlern abgeschlossen:"
 
-#: crates/linux-defender-core/src/cli.rs:1020
-#: crates/linux-defender-core/src/cli.rs:2363
+#: crates/linux-defender-core/src/cli.rs:1115
+#: crates/linux-defender-core/src/cli.rs:2458
 msgid "No threats found."
 msgstr "Keine Bedrohungen gefunden."
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1029
-#: crates/linux-defender-core/src/cli.rs:1051
+#: crates/linux-defender-core/src/cli.rs:1124
+#: crates/linux-defender-core/src/cli.rs:1146
 msgid "Usage: linux-defender quarantine <list|restore|delete> [args]"
 msgstr "Verwendung: linux-defender quarantine <list|restore|delete> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1039
+#: crates/linux-defender-core/src/cli.rs:1134
 msgid "Usage: linux-defender quarantine list [--json]"
 msgstr "Verwendung: linux-defender quarantine list [--json]"
 
 #. Translators: Keep `linux-defender`, `restore`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1043
+#: crates/linux-defender-core/src/cli.rs:1138
 msgid "Usage: linux-defender quarantine restore ID"
 msgstr "Verwendung: linux-defender quarantine restore ID"
 
 #. Translators: Keep `linux-defender`, `delete`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1047
+#: crates/linux-defender-core/src/cli.rs:1142
 msgid "Usage: linux-defender quarantine delete ID"
 msgstr "Verwendung: linux-defender quarantine delete ID"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1064
+#: crates/linux-defender-core/src/cli.rs:1159
 msgid "quarantine list accepts only --json"
 msgstr "quarantine list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1085
+#: crates/linux-defender-core/src/cli.rs:1180
 msgid "No quarantined files."
 msgstr "Keine Dateien in Quarantäne."
 
-#: crates/linux-defender-core/src/cli.rs:1102
+#: crates/linux-defender-core/src/cli.rs:1197
 #: crates/linux-defender-core/src/logs.rs:1409
 msgid "ID"
 msgstr "ID"
 
-#: crates/linux-defender-core/src/cli.rs:1103
+#: crates/linux-defender-core/src/cli.rs:1198
 #: crates/linux-defender-core/src/logs.rs:1432
 msgid "File"
 msgstr "Datei"
 
-#: crates/linux-defender-core/src/cli.rs:1104
+#: crates/linux-defender-core/src/cli.rs:1199
 msgid "Threat"
 msgstr "Bedrohung"
 
-#: crates/linux-defender-core/src/cli.rs:1105
-#: crates/linux-defender-core/src/cli.rs:2015
+#: crates/linux-defender-core/src/cli.rs:1200
+#: crates/linux-defender-core/src/cli.rs:2110
 msgid "Date"
 msgstr "Datum"
 
-#: crates/linux-defender-core/src/cli.rs:1106
+#: crates/linux-defender-core/src/cli.rs:1201
 msgid "Size"
 msgstr "Größe"
 
-#: crates/linux-defender-core/src/cli.rs:1121
+#: crates/linux-defender-core/src/cli.rs:1216
 msgid "{count} entry ({size} total)"
 msgid_plural "{count} entries ({size} total)"
 msgstr[0] "{count} Eintrag ({size} insgesamt)"
 msgstr[1] "{count} Einträge ({size} insgesamt)"
 
 #. Translators: Keep `quarantine`, command-valued `{action}`, and `ID` unchanged.
-#: crates/linux-defender-core/src/cli.rs:1139
-#: crates/linux-defender-core/src/cli.rs:1153
+#: crates/linux-defender-core/src/cli.rs:1234
+#: crates/linux-defender-core/src/cli.rs:1248
 msgid "quarantine {action} requires ID"
 msgstr "quarantine {action} erfordert ID"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1169
+#: crates/linux-defender-core/src/cli.rs:1264
 msgid "ID must be an integer"
 msgstr "ID must be an integer"
 
-#: crates/linux-defender-core/src/cli.rs:1200
+#: crates/linux-defender-core/src/cli.rs:1295
 msgid "Restored"
 msgstr "Wiederhergestellt"
 
-#: crates/linux-defender-core/src/cli.rs:1202
+#: crates/linux-defender-core/src/cli.rs:1297
 msgid "Deleted"
 msgstr "Gelöscht"
 
-#: crates/linux-defender-core/src/cli.rs:1209
+#: crates/linux-defender-core/src/cli.rs:1304
 msgid "{verb}: {path}"
 msgstr "{verb}: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1219
+#: crates/linux-defender-core/src/cli.rs:1314
 msgid "Restore failed"
 msgstr "Wiederherstellung fehlgeschlagen"
 
-#: crates/linux-defender-core/src/cli.rs:1221
+#: crates/linux-defender-core/src/cli.rs:1316
 msgid "Delete failed"
 msgstr "Löschen fehlgeschlagen"
 
-#: crates/linux-defender-core/src/cli.rs:1228
+#: crates/linux-defender-core/src/cli.rs:1323
 msgid "{prefix}: {error}"
 msgstr "{prefix}: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1242
+#: crates/linux-defender-core/src/cli.rs:1337
 msgid "unknown quarantine action"
 msgstr "unknown quarantine action"
 
-#: crates/linux-defender-core/src/cli.rs:1309
-#: crates/linux-defender-core/src/quarantine.rs:590
-#: crates/linux-defender-core/src/quarantine.rs:628
+#: crates/linux-defender-core/src/cli.rs:1404
+#: crates/linux-defender-core/src/quarantine.rs:614
+#: crates/linux-defender-core/src/quarantine.rs:652
 msgid "Quarantine entry not found: {id}"
 msgstr "Quarantäne-Eintrag nicht gefunden: {id}"
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1322
-#: crates/linux-defender-core/src/cli.rs:1348
+#: crates/linux-defender-core/src/cli.rs:1417
+#: crates/linux-defender-core/src/cli.rs:1443
 msgid "Usage: linux-defender profile <list|show|export|import> [args]"
 msgstr "Verwendung: linux-defender profile <list|show|export|import> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1332
+#: crates/linux-defender-core/src/cli.rs:1427
 msgid "Usage: linux-defender profile list [--json]"
 msgstr "Verwendung: linux-defender profile list [--json]"
 
 #. Translators: Keep `linux-defender`, `show`, `NAME`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1336
+#: crates/linux-defender-core/src/cli.rs:1431
 msgid "Usage: linux-defender profile show NAME [--json]"
 msgstr "Verwendung: linux-defender profile show NAME [--json]"
 
 #. Translators: Keep `linux-defender`, `export`, `NAME`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1340
+#: crates/linux-defender-core/src/cli.rs:1435
 msgid "Usage: linux-defender profile export NAME FILE"
 msgstr "Verwendung: linux-defender profile export NAME FILE"
 
 #. Translators: Keep `linux-defender`, `import`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1344
+#: crates/linux-defender-core/src/cli.rs:1439
 msgid "Usage: linux-defender profile import FILE"
 msgstr "Verwendung: linux-defender profile import FILE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1361
+#: crates/linux-defender-core/src/cli.rs:1456
 msgid "profile list accepts only --json"
 msgstr "profile list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1381
+#: crates/linux-defender-core/src/cli.rs:1476
 msgid "No scan profiles configured."
 msgstr "Keine Scan-Profile konfiguriert."
 
-#: crates/linux-defender-core/src/cli.rs:1397
+#: crates/linux-defender-core/src/cli.rs:1492
 msgid " (+{n} more)"
 msgstr " (+{n} weitere)"
 
-#: crates/linux-defender-core/src/cli.rs:1402
+#: crates/linux-defender-core/src/cli.rs:1497
 msgid "(none)"
 msgstr "(keine)"
 
-#: crates/linux-defender-core/src/cli.rs:1407
-#: crates/linux-defender-core/src/cli.rs:1613
+#: crates/linux-defender-core/src/cli.rs:1502
+#: crates/linux-defender-core/src/cli.rs:1708
 msgid "yes"
 msgstr "ja"
 
-#: crates/linux-defender-core/src/cli.rs:1409
-#: crates/linux-defender-core/src/cli.rs:1615
+#: crates/linux-defender-core/src/cli.rs:1504
+#: crates/linux-defender-core/src/cli.rs:1710
 msgid "no"
 msgstr "nein"
 
-#: crates/linux-defender-core/src/cli.rs:1417
+#: crates/linux-defender-core/src/cli.rs:1512
 msgid "Name"
 msgstr "Name"
 
-#: crates/linux-defender-core/src/cli.rs:1418
+#: crates/linux-defender-core/src/cli.rs:1513
 msgid "Targets"
 msgstr "Ziele"
 
-#: crates/linux-defender-core/src/cli.rs:1419
+#: crates/linux-defender-core/src/cli.rs:1514
 msgid "Default"
 msgstr "Standard"
 
-#: crates/linux-defender-core/src/cli.rs:1420
+#: crates/linux-defender-core/src/cli.rs:1515
 msgid "Updated"
 msgstr "Aktualisiert"
 
-#: crates/linux-defender-core/src/cli.rs:1428
+#: crates/linux-defender-core/src/cli.rs:1523
 msgid "{count} profile"
 msgid_plural "{count} profiles"
 msgstr[0] "{count} Profil"
 msgstr[1] "{count} Profile"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1465
-#: crates/linux-defender-core/src/cli.rs:1477
+#: crates/linux-defender-core/src/cli.rs:1560
+#: crates/linux-defender-core/src/cli.rs:1572
 msgid "profile export requires NAME and FILE"
 msgstr "profile export requires NAME and FILE"
 
 #. Translators: Preserve `{name}` as the profile name and `{path}` as its destination; quotation marks may be localized.
-#: crates/linux-defender-core/src/cli.rs:1503
+#: crates/linux-defender-core/src/cli.rs:1598
 msgid "Exported '{name}' to {path}"
 msgstr "'{name}' nach {path} exportiert"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1523
-#: crates/linux-defender-core/src/cli.rs:1535
+#: crates/linux-defender-core/src/cli.rs:1618
+#: crates/linux-defender-core/src/cli.rs:1630
 msgid "profile import requires FILE"
 msgstr "profile import requires FILE"
 
-#: crates/linux-defender-core/src/cli.rs:1548
+#: crates/linux-defender-core/src/cli.rs:1643
 msgid "Imported profile: {name}"
 msgstr "Profil importiert: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1558
+#: crates/linux-defender-core/src/cli.rs:1653
 msgid "unknown profile action"
 msgstr "unknown profile action"
 
 #. Translators: Preserve command-valued `{usage}`, `NAME`, and the `--json` CLI flag.
-#: crates/linux-defender-core/src/cli.rs:1572
-#: crates/linux-defender-core/src/cli.rs:1585
+#: crates/linux-defender-core/src/cli.rs:1667
+#: crates/linux-defender-core/src/cli.rs:1680
 msgid "{usage} requires NAME and optional --json"
 msgstr "{usage} erfordert NAME und optional --json"
 
-#: crates/linux-defender-core/src/cli.rs:1608
+#: crates/linux-defender-core/src/cli.rs:1703
 msgid "Name:        {name}"
 msgstr "Name:        {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1611
+#: crates/linux-defender-core/src/cli.rs:1706
 msgid "ID:          {id}"
 msgstr "ID:          {id}"
 
-#: crates/linux-defender-core/src/cli.rs:1619
+#: crates/linux-defender-core/src/cli.rs:1714
 msgid "Default:     {value}"
 msgstr "Standard:    {value}"
 
-#: crates/linux-defender-core/src/cli.rs:1628
+#: crates/linux-defender-core/src/cli.rs:1723
 msgid "Description: {description}"
 msgstr "Beschreibung: {description}"
 
-#: crates/linux-defender-core/src/cli.rs:1638
+#: crates/linux-defender-core/src/cli.rs:1733
 msgid "Created:     {created}"
 msgstr "Erstellt:     {created}"
 
-#: crates/linux-defender-core/src/cli.rs:1647
+#: crates/linux-defender-core/src/cli.rs:1742
 msgid "Updated:     {updated}"
 msgstr "Aktualisiert: {updated}"
 
-#: crates/linux-defender-core/src/cli.rs:1653
+#: crates/linux-defender-core/src/cli.rs:1748
 msgid "Targets:"
 msgstr "Ziele:"
 
-#: crates/linux-defender-core/src/cli.rs:1662
+#: crates/linux-defender-core/src/cli.rs:1757
 msgid "  (none)"
 msgstr "  (keine)"
 
-#: crates/linux-defender-core/src/cli.rs:1673
+#: crates/linux-defender-core/src/cli.rs:1768
 msgid "Exclusions:"
 msgstr "Ausschlüsse:"
 
-#: crates/linux-defender-core/src/cli.rs:1678
+#: crates/linux-defender-core/src/cli.rs:1773
 msgid "  path:    {path}"
 msgstr "  Pfad:    {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1685
+#: crates/linux-defender-core/src/cli.rs:1780
 msgid "  pattern: {pattern}"
 msgstr "  Muster:  {pattern}"
 
-#: crates/linux-defender-core/src/cli.rs:1697
+#: crates/linux-defender-core/src/cli.rs:1792
 msgid "Options:"
 msgstr "Optionen:"
 
 #. Translators: Keep `linux-defender` and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1711
+#: crates/linux-defender-core/src/cli.rs:1806
 msgid "Usage: linux-defender status [--json]"
 msgstr "Verwendung: linux-defender status [--json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1722
+#: crates/linux-defender-core/src/cli.rs:1817
 msgid "status accepts only --json"
 msgstr "status accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1772
+#: crates/linux-defender-core/src/cli.rs:1867
 msgid "ClamAV"
 msgstr "ClamAV"
 
-#: crates/linux-defender-core/src/cli.rs:1777
+#: crates/linux-defender-core/src/cli.rs:1872
 msgid "  Version:  {version}"
 msgstr "  Version:  {version}"
 
-#: crates/linux-defender-core/src/cli.rs:1784
+#: crates/linux-defender-core/src/cli.rs:1879
 msgid "  Status:   not available"
 msgstr "  Status:   nicht verfügbar"
 
-#: crates/linux-defender-core/src/cli.rs:1788
+#: crates/linux-defender-core/src/cli.rs:1883
 msgid "  Error:    {error}"
 msgstr "  Fehler:   {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1794
+#: crates/linux-defender-core/src/cli.rs:1889
 msgid "  Backend:  {backend}"
 msgstr "  Backend:  {backend}"
 
-#: crates/linux-defender-core/src/cli.rs:1803
+#: crates/linux-defender-core/src/cli.rs:1898
 msgid "  Daemon:   {daemon}"
 msgstr "  Daemon:   {daemon}"
 
-#: crates/linux-defender-core/src/cli.rs:1805
+#: crates/linux-defender-core/src/cli.rs:1900
 msgid "Quarantine"
 msgstr "Quarantäne"
 
-#: crates/linux-defender-core/src/cli.rs:1809
-#: crates/linux-defender-core/src/cli.rs:1828
+#: crates/linux-defender-core/src/cli.rs:1904
+#: crates/linux-defender-core/src/cli.rs:1923
 msgid "  Entries:  {count}"
 msgstr "  Einträge: {count}"
 
-#: crates/linux-defender-core/src/cli.rs:1818
+#: crates/linux-defender-core/src/cli.rs:1913
 msgid "  Size:     {size}"
 msgstr "  Größe:    {size}"
 
-#: crates/linux-defender-core/src/cli.rs:1820
+#: crates/linux-defender-core/src/cli.rs:1915
 msgid "Scan History"
 msgstr "Scan-Verlauf"
 
 #. Translators: Keep `linux-defender`, all `--` flags, `N`, and type choices unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1841
+#: crates/linux-defender-core/src/cli.rs:1936
 msgid ""
 "Usage: linux-defender history [--limit N] [--type scan|update|virustotal|"
 "urlscan] [--json]"
@@ -1761,55 +1771,55 @@ msgstr ""
 "urlscan] [--json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1861
+#: crates/linux-defender-core/src/cli.rs:1956
 msgid "--limit requires N"
 msgstr "--limit requires N"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1872
-#: crates/linux-defender-core/src/cli.rs:1886
-#: crates/linux-defender-core/src/cli.rs:1900
+#: crates/linux-defender-core/src/cli.rs:1967
+#: crates/linux-defender-core/src/cli.rs:1981
+#: crates/linux-defender-core/src/cli.rs:1995
 msgid "--limit must be a positive integer"
 msgstr "--limit must be a positive integer"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1913
+#: crates/linux-defender-core/src/cli.rs:2008
 msgid "--type requires TYPE"
 msgstr "--type requires TYPE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1922
-#: crates/linux-defender-core/src/cli.rs:1935
-#: crates/linux-defender-core/src/cli.rs:1948
+#: crates/linux-defender-core/src/cli.rs:2017
+#: crates/linux-defender-core/src/cli.rs:2030
+#: crates/linux-defender-core/src/cli.rs:2043
 msgid "--type must be scan, update, virustotal, or urlscan"
 msgstr "--type must be scan, update, virustotal, or urlscan"
 
-#: crates/linux-defender-core/src/cli.rs:1978
+#: crates/linux-defender-core/src/cli.rs:2073
 msgid "Failed to load history: {error}"
 msgstr "Verlauf konnte nicht geladen werden: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1993
+#: crates/linux-defender-core/src/cli.rs:2088
 msgid "No scan history found."
 msgstr "Kein Scan-Verlauf gefunden."
 
-#: crates/linux-defender-core/src/cli.rs:2016
+#: crates/linux-defender-core/src/cli.rs:2111
 #: crates/linux-defender-core/src/logs.rs:1419
 msgid "Type"
 msgstr "Typ"
 
-#: crates/linux-defender-core/src/cli.rs:2017
+#: crates/linux-defender-core/src/cli.rs:2112
 #: crates/linux-defender-core/src/logs.rs:1424
 msgid "Status"
 msgstr "Status"
 
-#: crates/linux-defender-core/src/cli.rs:2018
+#: crates/linux-defender-core/src/cli.rs:2113
 #: crates/linux-defender-core/src/logs.rs:1455
 msgid "Summary"
 msgstr "Zusammenfassung"
 
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
-#: crates/linux-defender-core/src/cli.rs:2036
+#: crates/linux-defender-core/src/cli.rs:2131
 msgid "Showing {shown} of {total} entry. Use --limit to see more."
 msgid_plural "Showing {shown} of {total} entries. Use --limit to see more."
 msgstr[0] ""
@@ -1820,17 +1830,17 @@ msgstr[1] ""
 "mehr zu sehen."
 
 #. Translators: Keep `linux-defender install-privileged-helper` unchanged; it is the CLI command.
-#: crates/linux-defender-core/src/cli.rs:2071
+#: crates/linux-defender-core/src/cli.rs:2166
 msgid "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 msgstr "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:2088
+#: crates/linux-defender-core/src/cli.rs:2183
 msgid "install-privileged-helper accepts only --prefix PATH"
 msgstr "install-privileged-helper accepts only --prefix PATH"
 
 #. Translators: Keep `linux-defender yara`, the subcommands and the options unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:2109
+#: crates/linux-defender-core/src/cli.rs:2204
 msgid ""
 "Usage: linux-defender yara status\n"
 "       linux-defender yara update [--tier core|extended|full] [--force]\n"
@@ -2416,12 +2426,12 @@ msgstr "Ungültiges Pfadformat für {kind}: {path}"
 msgid "Could not generate unique name for '{name}'"
 msgstr "Eindeutiger Name für „{name}“ konnte nicht erzeugt werden"
 
-#: crates/linux-defender-core/src/quarantine.rs:541
+#: crates/linux-defender-core/src/quarantine.rs:565
 msgid "Quarantine metadata was written but could not be read"
 msgstr ""
 "Quarantäne-Metadaten wurden geschrieben, konnten aber nicht gelesen werden"
 
-#: crates/linux-defender-core/src/quarantine.rs:564
+#: crates/linux-defender-core/src/quarantine.rs:588
 msgid ""
 "Failed to record quarantine entry in database. File has been restored to "
 "original location."
@@ -2430,7 +2440,7 @@ msgstr ""
 "wurde an ihren ursprünglichen Ort zurückgesetzt."
 
 #. Translators: Preserve `{error}` as a localized failure description and `{path}` as a user-provided file path.
-#: crates/linux-defender-core/src/quarantine.rs:567
+#: crates/linux-defender-core/src/quarantine.rs:591
 msgid ""
 "Failed to record quarantine entry in database. Rollback also failed: "
 "{error}. File may be orphaned at: {path}"
@@ -2439,7 +2449,7 @@ msgstr ""
 "Rollback ist ebenfalls fehlgeschlagen: {error}. Datei könnte verwaist sein "
 "unter: {path}"
 
-#: crates/linux-defender-core/src/quarantine.rs:616
+#: crates/linux-defender-core/src/quarantine.rs:640
 msgid ""
 "File restored successfully, but the database entry could not be removed. It "
 "may still appear in the list until cleaned up."
@@ -2448,7 +2458,7 @@ msgstr ""
 "nicht entfernt werden. Er kann bis zur Bereinigung weiterhin in der Liste "
 "erscheinen."
 
-#: crates/linux-defender-core/src/quarantine.rs:657
+#: crates/linux-defender-core/src/quarantine.rs:681
 msgid ""
 "File deleted successfully, but the database entry could not be removed. It "
 "may still appear in the list until cleaned up."
@@ -2458,23 +2468,23 @@ msgstr ""
 "erscheinen."
 
 #. Translators: Preserve `{path}` as a user-provided file path and `{error}` as the filesystem diagnostic.
-#: crates/linux-defender-core/src/quarantine.rs:2003
+#: crates/linux-defender-core/src/quarantine.rs:2027
 msgid "Cannot quarantine {path}: {error}"
 msgstr "{path} kann nicht unter Quarantäne gestellt werden: {error}"
 
 #. Translators: The em dash separates the integrity failure from its consequence.
-#: crates/linux-defender-core/src/quarantine.rs:2021
+#: crates/linux-defender-core/src/quarantine.rs:2045
 msgid "File hash mismatch — file may be corrupted"
 msgstr ""
 "Datei-Prüfsumme stimmt nicht überein – die Datei ist möglicherweise "
 "beschädigt"
 
-#: crates/linux-defender-core/src/scanner.rs:684
+#: crates/linux-defender-core/src/scanner.rs:693
 msgid "No ClamAV database files were found in standard host locations"
 msgstr ""
 "An den Standardorten des Hosts wurden keine ClamAV-Datenbankdateien gefunden"
 
-#: crates/linux-defender-core/src/scanner.rs:792
+#: crates/linux-defender-core/src/scanner.rs:801
 msgid ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
@@ -2483,7 +2493,7 @@ msgstr ""
 "the scan backend preference to automatic or clamscan."
 
 #. Translators: Keep the Linux group name 'clamav' unchanged.
-#: crates/linux-defender-core/src/scanner.rs:4316
+#: crates/linux-defender-core/src/scanner.rs:4348
 msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
@@ -2493,35 +2503,35 @@ msgstr ""
 "Datenbankdateien vorhanden sind und Sie Lesezugriff haben (zum Beispiel über "
 "die Gruppe „clamav“), oder verwenden Sie den ClamAV-Daemon für den Scan."
 
-#: crates/linux-defender-core/src/scanner.rs:4329
+#: crates/linux-defender-core/src/scanner.rs:4361
 msgid "No files could be scanned"
 msgstr "Keine Dateien konnten gescannt werden"
 
-#: crates/linux-defender-core/src/scanner.rs:4335
+#: crates/linux-defender-core/src/scanner.rs:4367
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "Scan-Ziel existiert nicht oder enthält ein ungültiges NUL-Byte"
 
-#: crates/linux-defender-core/src/scanner.rs:4342
+#: crates/linux-defender-core/src/scanner.rs:4374
 msgid "Scan target is not a regular file or directory"
 msgstr "Scan-Ziel ist keine reguläre Datei oder kein Verzeichnis"
 
-#: crates/linux-defender-core/src/scanner.rs:4351
+#: crates/linux-defender-core/src/scanner.rs:4383
 msgid "Threats were detected, but details are unavailable."
 msgstr "Bedrohungen wurden erkannt, aber es sind keine Details verfügbar."
 
-#: crates/linux-defender-core/src/scanner.rs:4363
+#: crates/linux-defender-core/src/scanner.rs:4395
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "Auf {count} Datei konnte nicht zugegriffen werden"
 msgstr[1] "Auf {count} Dateien konnte nicht zugegriffen werden"
 
-#: crates/linux-defender-core/src/scanner.rs:4376
+#: crates/linux-defender-core/src/scanner.rs:4408
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "{count} Datei konnte nicht gelesen werden"
 msgstr[1] "{count} Dateien konnten nicht gelesen werden"
 
-#: crates/linux-defender-core/src/scanner.rs:4395
+#: crates/linux-defender-core/src/scanner.rs:4427
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -3276,7 +3286,7 @@ msgstr "Übersicht"
 
 #: desktop/src/App.tsx:125 desktop/src/App.tsx:1354 desktop/src/appIndex.ts:92
 #: desktop/src/pages/Logs.tsx:94 desktop/src/pages/Logs.tsx:503
-#: desktop/src/pages/Scan.tsx:1032 desktop/src/pages/Scan.tsx:1034
+#: desktop/src/pages/Scan.tsx:1035 desktop/src/pages/Scan.tsx:1037
 msgid "Scan"
 msgstr "Scan"
 
@@ -3291,7 +3301,7 @@ msgid "Logs"
 msgstr "Protokolle"
 
 #: desktop/src/App.tsx:131 desktop/src/appIndex.ts:95
-#: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:1076
+#: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:1079
 msgid "Components"
 msgstr "Komponenten"
 
@@ -3320,7 +3330,7 @@ msgid "Profiles"
 msgstr "Profile"
 
 #: desktop/src/App.tsx:145 desktop/src/appIndex.ts:100
-#: desktop/src/pages/Results.tsx:510 desktop/src/pages/Results.tsx:511
+#: desktop/src/pages/Results.tsx:528 desktop/src/pages/Results.tsx:529
 msgid "Results"
 msgstr "Ergebnisse"
 
@@ -3576,11 +3586,11 @@ msgstr "Auswahl merken"
 #: desktop/src/pages/Database.tsx:458 desktop/src/pages/Logs.tsx:545
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/Results.tsx:296 desktop/src/pages/Scan.tsx:326
-#: desktop/src/pages/Scan.tsx:1165
+#: desktop/src/pages/Results.tsx:314 desktop/src/pages/Scan.tsx:326
+#: desktop/src/pages/Scan.tsx:1168
 #: desktop/src/pages/SettingsPreferences.tsx:748
 #: desktop/src/pages/SettingsPreferences.tsx:905
-#: desktop/src/pages/Urlscan.tsx:509
+#: desktop/src/pages/Urlscan.tsx:539
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -3695,8 +3705,8 @@ msgstr "Konfigurationspfad in die Zwischenablage kopiert"
 msgid "Could not copy configuration path."
 msgstr "Konfigurationspfad konnte nicht in die Zwischenablage kopiert werden."
 
-#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:285
-#: desktop/src/pages/Results.tsx:315 desktop/src/pages/Results.tsx:347
+#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:303
+#: desktop/src/pages/Results.tsx:333 desktop/src/pages/Results.tsx:365
 msgid "Copy Path"
 msgstr "Pfad kopieren"
 
@@ -3901,7 +3911,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "Ziel {index}/{count}: {path}"
 
 #: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Overview.tsx:231
-#: desktop/src/pages/Results.tsx:175 desktop/src/pages/Scan.tsx:996
+#: desktop/src/pages/Results.tsx:184 desktop/src/pages/Scan.tsx:996
 msgid "Scan target"
 msgstr "Scan-Ziel"
 
@@ -3923,13 +3933,13 @@ msgstr "Warten auf Scandaten …"
 msgid "Scan progress"
 msgstr "Scan-Fortschritt"
 
-#: desktop/src/ScanProgressPanel.tsx:46 desktop/src/pages/Scan.tsx:1104
+#: desktop/src/ScanProgressPanel.tsx:46 desktop/src/pages/Scan.tsx:1107
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] "{count} Datei gescannt"
 msgstr[1] "{count} Dateien gescannt"
 
-#: desktop/src/ScanProgressPanel.tsx:46 desktop/src/pages/Scan.tsx:1104
+#: desktop/src/ScanProgressPanel.tsx:46 desktop/src/pages/Scan.tsx:1107
 #: desktop/src/pages/Statistics.tsx:52
 msgid "{count} threat"
 msgid_plural "{count} threats"
@@ -3952,7 +3962,7 @@ msgstr ""
 "Die Dateischätzung ist ungefähr; der Fortschritt kann sich beimweiteren "
 "Scannen anpassen."
 
-#: desktop/src/ScanProgressPanel.tsx:52 desktop/src/pages/Results.tsx:285
+#: desktop/src/ScanProgressPanel.tsx:52 desktop/src/pages/Results.tsx:303
 msgid "Rule match (YARA)"
 msgstr "Regeltreffer (YARA)"
 
@@ -3981,7 +3991,7 @@ msgid "Jump to {section}"
 msgstr "Jump to {section}"
 
 #: desktop/src/UiErrorBoundary.tsx:33 desktop/src/i18n.ts:106
-#: desktop/src/pages/Overview.tsx:39 desktop/src/pages/Results.tsx:97
+#: desktop/src/pages/Overview.tsx:39 desktop/src/pages/Results.tsx:100
 #: desktop/src/pages/Statistics.tsx:38 desktop/src/protection.ts:244
 msgid "Error"
 msgstr "Fehler"
@@ -4030,7 +4040,7 @@ msgstr "Schutzstatus"
 
 #: desktop/src/appIndex.ts:13 desktop/src/appIndex.ts:22
 #: desktop/src/appIndex.ts:48 desktop/src/pages/Overview.tsx:223
-#: desktop/src/pages/Scan.tsx:1104 desktop/src/pages/Statistics.tsx:152
+#: desktop/src/pages/Scan.tsx:1107 desktop/src/pages/Statistics.tsx:152
 msgid "Latest scan"
 msgstr "Letzter Scan"
 
@@ -4047,25 +4057,25 @@ msgstr "Schutzprüfungen"
 msgid "Quick Actions"
 msgstr "Schnellaktionen"
 
-#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:1047
+#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:1050
 msgid "Scan overview"
 msgstr "Scan overview"
 
 #: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1241
-#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:1090
+#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:1093
 msgid "Scan Targets"
 msgstr "Scan-Ziele"
 
 #: desktop/src/appIndex.ts:23 desktop/src/appIndex.ts:68
-#: desktop/src/pages/Results.tsx:376 desktop/src/pages/Scan.tsx:1110
+#: desktop/src/pages/Results.tsx:394 desktop/src/pages/Scan.tsx:1113
 msgid "Automatic VirusTotal hash check"
 msgstr "Automatic VirusTotal hash check"
 
-#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:1130
+#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:1133
 msgid "Shut Down When Done"
 msgstr "Shut Down When Done"
 
-#: desktop/src/appIndex.ts:25 desktop/src/pages/Scan.tsx:1153
+#: desktop/src/appIndex.ts:25 desktop/src/pages/Scan.tsx:1156
 msgid "Full System Check"
 msgstr "Full System Check"
 
@@ -4154,19 +4164,19 @@ msgstr "Network snapshot"
 msgid "Filters and sockets"
 msgstr "Filters and sockets"
 
-#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:257
+#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:269
 msgid "Scan Results"
 msgstr "Scan-Ergebnisse"
 
-#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:280
+#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:298
 msgid "Detected Threats"
 msgstr "Erkannte Bedrohungen"
 
-#: desktop/src/appIndex.ts:69 desktop/src/pages/Results.tsx:315
+#: desktop/src/appIndex.ts:69 desktop/src/pages/Results.tsx:333
 msgid "VirusTotal Results"
 msgstr "VirusTotal-Ergebnisse"
 
-#: desktop/src/appIndex.ts:70 desktop/src/pages/Results.tsx:318
+#: desktop/src/appIndex.ts:70 desktop/src/pages/Results.tsx:336
 msgid "Detection Details"
 msgstr "Erkennungsdetails"
 
@@ -4550,7 +4560,7 @@ msgid "Report vulnerabilities privately and use Linux Defender securely."
 msgstr "Report vulnerabilities privately and use Linux Defender securely."
 
 #: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:139
-#: desktop/src/pages/Overview.tsx:37 desktop/src/pages/Results.tsx:95
+#: desktop/src/pages/Overview.tsx:37 desktop/src/pages/Results.tsx:98
 #: desktop/src/pages/Statistics.tsx:36
 msgid "Clean"
 msgstr "Sauber"
@@ -4656,7 +4666,7 @@ msgid "Fail"
 msgstr "Nicht bestanden"
 
 #: desktop/src/pages/Audit.tsx:114 desktop/src/pages/Logs.tsx:147
-#: desktop/src/pages/Results.tsx:384 desktop/src/virusTotalAuto.ts:219
+#: desktop/src/pages/Results.tsx:402 desktop/src/virusTotalAuto.ts:219
 msgid "Skipped"
 msgstr "Übersprungen"
 
@@ -4934,7 +4944,7 @@ msgstr "IPv4"
 
 #: desktop/src/pages/Audit.tsx:865 desktop/src/pages/Database.tsx:113
 #: desktop/src/pages/Database.tsx:351 desktop/src/pages/Database.tsx:377
-#: desktop/src/pages/Overview.tsx:59 desktop/src/pages/Scan.tsx:1044
+#: desktop/src/pages/Overview.tsx:59 desktop/src/pages/Scan.tsx:1047
 msgid "Unavailable"
 msgstr "Nicht verfügbar"
 
@@ -5016,7 +5026,7 @@ msgstr "Bestätigen"
 
 #: desktop/src/pages/Audit.tsx:951 desktop/src/pages/Components.tsx:468
 #: desktop/src/pages/Logs.tsx:521 desktop/src/pages/Logs.tsx:546
-#: desktop/src/pages/Scan.tsx:1104 desktop/src/pages/Scan.tsx:1168
+#: desktop/src/pages/Scan.tsx:1107 desktop/src/pages/Scan.tsx:1171
 #: desktop/src/pages/SettingsPreferences.tsx:903
 msgid "Copy"
 msgstr "Kopieren"
@@ -5148,7 +5158,7 @@ msgstr ""
 "Administratorautorisierung an und laufen nur auf deine Auswahl."
 
 #: desktop/src/pages/Components.tsx:346 desktop/src/pages/Database.tsx:337
-#: desktop/src/pages/Scan.tsx:1035
+#: desktop/src/pages/Scan.tsx:1038
 msgid "Refresh status"
 msgstr "Status aktualisieren"
 
@@ -5339,7 +5349,7 @@ msgstr "Remove {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:353
 #: desktop/src/pages/ConfigPreferences.tsx:486
 #: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Profiles.tsx:110
-#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:1091
+#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:1094
 #: desktop/src/pages/SettingsPreferences.tsx:574
 msgid "Remove"
 msgstr "Entfernen"
@@ -6057,7 +6067,7 @@ msgstr "Aktualität konnte nicht ermittelt werden"
 msgid "Virus database available"
 msgstr "Virendatenbank verfügbar"
 
-#: desktop/src/pages/Database.tsx:134 desktop/src/pages/Urlscan.tsx:381
+#: desktop/src/pages/Database.tsx:134 desktop/src/pages/Urlscan.tsx:408
 msgid "Status: {status}"
 msgstr "Status: {status}"
 
@@ -6202,7 +6212,7 @@ msgid "FreshClam"
 msgstr "FreshClam"
 
 #: desktop/src/pages/Database.tsx:351 desktop/src/pages/Database.tsx:377
-#: desktop/src/pages/Overview.tsx:59 desktop/src/pages/Scan.tsx:1044
+#: desktop/src/pages/Overview.tsx:59 desktop/src/pages/Scan.tsx:1047
 msgid "Available"
 msgstr "Verfügbar"
 
@@ -6498,38 +6508,38 @@ msgid "Update"
 msgstr "Aktualisierung"
 
 #: desktop/src/pages/Logs.tsx:96 desktop/src/pages/Logs.tsx:503
-#: desktop/src/pages/Preferences.tsx:55 desktop/src/pages/Urlscan.tsx:85
-#: desktop/src/pages/Urlscan.tsx:380 desktop/src/pages/Urlscan.tsx:410
-#: desktop/src/pages/Urlscan.tsx:444 desktop/src/pages/Urlscan.tsx:456
+#: desktop/src/pages/Preferences.tsx:55 desktop/src/pages/Urlscan.tsx:110
+#: desktop/src/pages/Urlscan.tsx:407 desktop/src/pages/Urlscan.tsx:440
+#: desktop/src/pages/Urlscan.tsx:474 desktop/src/pages/Urlscan.tsx:486
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
 #: desktop/src/pages/Logs.tsx:97 desktop/src/pages/Logs.tsx:503
-#: desktop/src/pages/Preferences.tsx:56 desktop/src/pages/Urlscan.tsx:85
-#: desktop/src/pages/Urlscan.tsx:360 desktop/src/pages/Urlscan.tsx:410
-#: desktop/src/pages/Urlscan.tsx:443 desktop/src/pages/Urlscan.tsx:456
+#: desktop/src/pages/Preferences.tsx:56 desktop/src/pages/Urlscan.tsx:110
+#: desktop/src/pages/Urlscan.tsx:385 desktop/src/pages/Urlscan.tsx:440
+#: desktop/src/pages/Urlscan.tsx:473 desktop/src/pages/Urlscan.tsx:486
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
-#: desktop/src/pages/Logs.tsx:140 desktop/src/pages/Results.tsx:96
+#: desktop/src/pages/Logs.tsx:140 desktop/src/pages/Results.tsx:99
 msgid "Detected"
 msgstr "Erkannt"
 
-#: desktop/src/pages/Logs.tsx:141 desktop/src/pages/Results.tsx:98
-#: desktop/src/pages/Results.tsx:387 desktop/src/virusTotalAuto.ts:215
+#: desktop/src/pages/Logs.tsx:141 desktop/src/pages/Results.tsx:101
+#: desktop/src/pages/Results.tsx:405 desktop/src/virusTotalAuto.ts:215
 msgid "Pending"
 msgstr "Ausstehend"
 
-#: desktop/src/pages/Logs.tsx:142 desktop/src/pages/Results.tsx:99
+#: desktop/src/pages/Logs.tsx:142 desktop/src/pages/Results.tsx:102
 msgid "Rate limited"
 msgstr "Ratenbegrenzung erreicht"
 
-#: desktop/src/pages/Logs.tsx:143 desktop/src/pages/Results.tsx:100
-#: desktop/src/pages/Results.tsx:386 desktop/src/virusTotalAuto.ts:246
+#: desktop/src/pages/Logs.tsx:143 desktop/src/pages/Results.tsx:103
+#: desktop/src/pages/Results.tsx:404 desktop/src/virusTotalAuto.ts:246
 msgid "Not found"
 msgstr "Nicht gefunden"
 
-#: desktop/src/pages/Logs.tsx:144 desktop/src/pages/Results.tsx:101
+#: desktop/src/pages/Logs.tsx:144 desktop/src/pages/Results.tsx:104
 msgid "File too large"
 msgstr "Datei zu groß"
 
@@ -6693,12 +6703,12 @@ msgid "Export CSV"
 msgstr "CSV exportieren"
 
 #: desktop/src/pages/Logs.tsx:498 desktop/src/pages/Logs.tsx:524
-#: desktop/src/pages/Results.tsx:315 desktop/src/pages/Results.tsx:392
+#: desktop/src/pages/Results.tsx:333 desktop/src/pages/Results.tsx:410
 msgid "Export JSON"
 msgstr "JSON exportieren"
 
 #: desktop/src/pages/Logs.tsx:499 desktop/src/pages/Logs.tsx:545
-#: desktop/src/pages/Scan.tsx:1090
+#: desktop/src/pages/Scan.tsx:1093
 msgid "Clear All"
 msgstr "Alle löschen"
 
@@ -6751,7 +6761,7 @@ msgid "Export Text"
 msgstr "Text exportieren"
 
 #: desktop/src/pages/Logs.tsx:525 desktop/src/pages/Logs.tsx:536
-#: desktop/src/pages/Results.tsx:260 desktop/src/pages/Scan.tsx:1104
+#: desktop/src/pages/Results.tsx:272 desktop/src/pages/Scan.tsx:1107
 msgid "Fullscreen"
 msgstr "Vollbild"
 
@@ -7083,24 +7093,24 @@ msgstr "Ihr Schutz auf einen Blick."
 msgid "Last Scan"
 msgstr "Letzter Scan"
 
-#: desktop/src/pages/Overview.tsx:211 desktop/src/pages/Scan.tsx:1097
+#: desktop/src/pages/Overview.tsx:211 desktop/src/pages/Scan.tsx:1100
 msgid "Start Scan"
 msgstr "Scan starten"
 
-#: desktop/src/pages/Overview.tsx:230 desktop/src/pages/Results.tsx:315
-#: desktop/src/pages/Results.tsx:329
+#: desktop/src/pages/Overview.tsx:230 desktop/src/pages/Results.tsx:333
+#: desktop/src/pages/Results.tsx:347
 msgid "Last scanned"
 msgstr "Zuletzt gescannt"
 
-#: desktop/src/pages/Overview.tsx:232 desktop/src/pages/Results.tsx:265
+#: desktop/src/pages/Overview.tsx:232 desktop/src/pages/Results.tsx:277
 msgid "Files scanned"
 msgstr "Gescannte Dateien"
 
-#: desktop/src/pages/Overview.tsx:233 desktop/src/pages/Results.tsx:267
+#: desktop/src/pages/Overview.tsx:233 desktop/src/pages/Results.tsx:279
 msgid "Threats found"
 msgstr "Gefundene Bedrohungen"
 
-#: desktop/src/pages/Overview.tsx:240 desktop/src/pages/Scan.tsx:1104
+#: desktop/src/pages/Overview.tsx:240 desktop/src/pages/Scan.tsx:1107
 #: desktop/src/pages/Statistics.tsx:161
 msgid "View Results"
 msgstr "Ergebnisse anzeigen"
@@ -7240,7 +7250,7 @@ msgstr "Namen von Standardprofilen sind geschützt"
 msgid "Description"
 msgstr "Beschreibung"
 
-#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:1091
+#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:1094
 msgid "No targets added"
 msgstr "Keine Ziele hinzugefügt"
 
@@ -7303,8 +7313,8 @@ msgstr "Profil importiert"
 msgid "Profile export did not return data"
 msgstr "Profil-Export hat keine Daten zurückgegeben"
 
-#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:307
-#: desktop/src/pages/Results.tsx:365
+#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:325
+#: desktop/src/pages/Results.tsx:383
 msgid "JSON Files"
 msgstr "JSON-Dateien"
 
@@ -7626,7 +7636,7 @@ msgstr "Keine Einträge auf dieser Seite."
 msgid "Unknown Threat"
 msgstr "Unbekannte Bedrohung"
 
-#: desktop/src/pages/Quarantine.tsx:451 desktop/src/pages/Results.tsx:285
+#: desktop/src/pages/Quarantine.tsx:451 desktop/src/pages/Results.tsx:303
 msgid "Quarantined"
 msgstr "In Quarantäne"
 
@@ -7714,112 +7724,112 @@ msgstr ""
 msgid "Restore Anyway"
 msgstr "Trotzdem wiederherstellen"
 
-#: desktop/src/pages/Results.tsx:70
+#: desktop/src/pages/Results.tsx:73
 msgid "Critical"
 msgstr "Kritisch"
 
-#: desktop/src/pages/Results.tsx:71
+#: desktop/src/pages/Results.tsx:74
 msgid "High"
 msgstr "Hoch"
 
-#: desktop/src/pages/Results.tsx:72
+#: desktop/src/pages/Results.tsx:75
 msgid "Medium"
 msgstr "Mittel"
 
-#: desktop/src/pages/Results.tsx:73
+#: desktop/src/pages/Results.tsx:76
 msgid "Low"
 msgstr "Niedrig"
 
-#: desktop/src/pages/Results.tsx:74
+#: desktop/src/pages/Results.tsx:77
 msgid "Ransomware"
 msgstr "Erpressersoftware"
 
-#: desktop/src/pages/Results.tsx:75
+#: desktop/src/pages/Results.tsx:78
 msgid "Rootkit"
 msgstr "Rootkit"
 
-#: desktop/src/pages/Results.tsx:76
+#: desktop/src/pages/Results.tsx:79
 msgid "Trojan"
 msgstr "Trojaner"
 
-#: desktop/src/pages/Results.tsx:77
+#: desktop/src/pages/Results.tsx:80
 msgid "Worm"
 msgstr "Wurm"
 
-#: desktop/src/pages/Results.tsx:78
+#: desktop/src/pages/Results.tsx:81
 msgid "Backdoor"
 msgstr "Hintertür"
 
-#: desktop/src/pages/Results.tsx:79
+#: desktop/src/pages/Results.tsx:82
 msgid "Exploit"
 msgstr "Exploit"
 
-#: desktop/src/pages/Results.tsx:80
+#: desktop/src/pages/Results.tsx:83
 msgid "Adware"
 msgstr "Adware"
 
-#: desktop/src/pages/Results.tsx:81
+#: desktop/src/pages/Results.tsx:84
 msgid "Spyware"
 msgstr "Spyware"
 
-#: desktop/src/pages/Results.tsx:82
+#: desktop/src/pages/Results.tsx:85
 msgid "Test"
 msgstr "Test"
 
-#: desktop/src/pages/Results.tsx:83
+#: desktop/src/pages/Results.tsx:86
 msgid "Macro"
 msgstr "Makro"
 
-#: desktop/src/pages/Results.tsx:84
+#: desktop/src/pages/Results.tsx:87
 msgid "Phishing"
 msgstr "Phishing"
 
-#: desktop/src/pages/Results.tsx:85
+#: desktop/src/pages/Results.tsx:88
 msgid "Heuristic"
 msgstr "Heuristik"
 
-#: desktop/src/pages/Results.tsx:86
+#: desktop/src/pages/Results.tsx:89
 msgid "PUA"
 msgstr "Potenziell unerwünschte Anwendung"
 
-#: desktop/src/pages/Results.tsx:87
+#: desktop/src/pages/Results.tsx:90
 msgid "Virus"
 msgstr "Virus"
 
-#: desktop/src/pages/Results.tsx:107
+#: desktop/src/pages/Results.tsx:110 desktop/src/pages/Urlscan.tsx:84
 msgid "Malicious"
 msgstr "Schädlich"
 
-#: desktop/src/pages/Results.tsx:108
+#: desktop/src/pages/Results.tsx:111 desktop/src/pages/Urlscan.tsx:85
 msgid "Suspicious"
 msgstr "Verdächtig"
 
-#: desktop/src/pages/Results.tsx:134 desktop/src/pages/Results.tsx:257
-#: desktop/src/pages/Scan.tsx:1104
+#: desktop/src/pages/Results.tsx:137 desktop/src/pages/Results.tsx:269
+#: desktop/src/pages/Scan.tsx:1107
 msgid "EICAR self-test"
 msgstr "EICAR self-test"
 
-#: desktop/src/pages/Results.tsx:135
+#: desktop/src/pages/Results.tsx:138
 msgid "No threats found"
 msgstr "Keine Bedrohungen gefunden"
 
-#: desktop/src/pages/Results.tsx:136
+#: desktop/src/pages/Results.tsx:139
 msgid "Threats detected"
 msgstr "Threats detected"
 
-#: desktop/src/pages/Results.tsx:137
+#: desktop/src/pages/Results.tsx:140
 msgid "Scan failed"
 msgstr "Scan fehlgeschlagen"
 
-#: desktop/src/pages/Results.tsx:138
+#: desktop/src/pages/Results.tsx:141
 msgid "Scan stopped"
 msgstr "Scan stopped"
 
-#: desktop/src/pages/Results.tsx:139
+#: desktop/src/pages/Results.tsx:142
 msgid "Scan result"
 msgstr "Scan result"
 
-#: desktop/src/pages/Results.tsx:143
+#: desktop/src/pages/Results.tsx:146
 msgid ""
 "The temporary EICAR test file was detected as expected. It is not a real "
 "threat, is not saved to history, and cannot be quarantined."
@@ -7827,21 +7837,22 @@ msgstr ""
 "The temporary EICAR test file was detected as expected. It is not a real "
 "threat, is not saved to history, and cannot be quarantined."
 
-#: desktop/src/pages/Results.tsx:144
-msgid "ClamAV checked the selected targets and found nothing to report."
-msgstr "ClamAV checked the selected targets and found nothing to report."
+#. Translators: {engines} lists scanning products such as ClamAV or YARA-X and stays unchanged.
+#: desktop/src/pages/Results.tsx:147
+msgid "{engines} checked the selected targets and found nothing to report."
+msgstr "{engines} checked the selected targets and found nothing to report."
 
-#: desktop/src/pages/Results.tsx:146
+#: desktop/src/pages/Results.tsx:153
 msgid "All detected threats have been quarantined or excluded."
 msgstr ""
 "Alle erkannten Bedrohungen wurden in Quarantäne verschoben oder "
 "ausgeschlossen."
 
-#: desktop/src/pages/Results.tsx:147
+#: desktop/src/pages/Results.tsx:154
 msgid "Review the detections below and choose what to quarantine or exclude."
 msgstr "Review the detections below and choose what to quarantine or exclude."
 
-#: desktop/src/pages/Results.tsx:149
+#: desktop/src/pages/Results.tsx:156
 msgid ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
@@ -7849,53 +7860,67 @@ msgstr ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
 
-#: desktop/src/pages/Results.tsx:150
+#: desktop/src/pages/Results.tsx:157
 msgid "The scan stopped before it finished; results may be incomplete."
 msgstr "The scan stopped before it finished; results may be incomplete."
 
-#: desktop/src/pages/Results.tsx:151
+#: desktop/src/pages/Results.tsx:158
 msgid "Review the details below."
 msgstr "Review the details below."
 
-#: desktop/src/pages/Results.tsx:181
+#: desktop/src/pages/Results.tsx:185 desktop/src/pages/Results.tsx:285
+#: desktop/src/pages/Scan.tsx:997
+msgid "Engines"
+msgstr "Engines"
+
+#: desktop/src/pages/Results.tsx:186 desktop/src/pages/Results.tsx:286
+#: desktop/src/pages/Scan.tsx:998
+msgid "Scanned locations"
+msgstr "Scanned locations"
+
+#: desktop/src/pages/Results.tsx:193
 msgid "No scan output is available"
 msgstr "Keine Scan-Ausgabe verfügbar"
 
-#: desktop/src/pages/Results.tsx:183
+#: desktop/src/pages/Results.tsx:195
 msgid "Text Files"
 msgstr "Textdateien"
 
-#: desktop/src/pages/Results.tsx:247
+#: desktop/src/pages/Results.tsx:259
 msgid ""
 "Some results were omitted to fit session storage; rescan for the full list."
 msgstr ""
 "Some results were omitted to fit session storage; rescan for the full list."
 
-#: desktop/src/pages/Results.tsx:259 desktop/src/pages/Results.tsx:425
+#: desktop/src/pages/Results.tsx:271 desktop/src/pages/Results.tsx:443
 msgid "Copy or Export"
 msgstr "Kopieren oder exportieren"
 
-#: desktop/src/pages/Results.tsx:261
+#: desktop/src/pages/Results.tsx:273
 msgid "Quarantine All"
 msgstr "Alle in Quarantäne verschieben"
 
-#: desktop/src/pages/Results.tsx:266
+#: desktop/src/pages/Results.tsx:278
 msgid "Directories"
 msgstr "Verzeichnisse"
 
-#: desktop/src/pages/Results.tsx:268
+#: desktop/src/pages/Results.tsx:280
 msgid "Not accessible"
 msgstr "Nicht zugänglich"
 
-#: desktop/src/pages/Results.tsx:269
+#: desktop/src/pages/Results.tsx:281
 msgid "Excluded by rules"
 msgstr "Durch Regeln ausgeschlossen"
 
-#: desktop/src/pages/Results.tsx:270
+#: desktop/src/pages/Results.tsx:282
 msgid "Skipped symlinks"
 msgstr "Übersprungene Symlinks"
 
-#: desktop/src/pages/Results.tsx:272
+#: desktop/src/pages/Results.tsx:288 desktop/src/protection.ts:134
+msgid "Target details not retained"
+msgstr "Target details not retained"
+
+#: desktop/src/pages/Results.tsx:290
 msgid ""
 "{count} path was excluded by scan rules and was not scanned. Review Scan "
 "exclusions in Preferences to include it next time."
@@ -7911,7 +7936,7 @@ msgstr[1] ""
 "Prüfen Sie die Scan-Ausschlüsse in den Einstellungen, um sie beim nächsten "
 "Mal einzubeziehen."
 
-#: desktop/src/pages/Results.tsx:273
+#: desktop/src/pages/Results.tsx:291
 msgid ""
 "{count} symbolic link was skipped and not scanned. Enable Follow file "
 "symlinks or Follow directory symlinks in a scan profile only when you trust "
@@ -7929,7 +7954,7 @@ msgstr[1] ""
 "Sie das Folgen von Datei- oder Verzeichnis-Symlinks in einem Scanprofil nur, "
 "wenn Sie dem Linkziel vertrauen."
 
-#: desktop/src/pages/Results.tsx:280
+#: desktop/src/pages/Results.tsx:298
 msgid ""
 "{count} file matched a YARA rule. Rule matches are indicators, not confirmed "
 "malware, and can be false positives. Check each file before you move it to "
@@ -7949,139 +7974,140 @@ msgstr[1] ""
 "Datei, bevor Sie sie in Quarantäne verschieben; „Alle in Quarantäne "
 "verschieben“ lässt sie aus."
 
-#: desktop/src/pages/Results.tsx:280
+#: desktop/src/pages/Results.tsx:298
 msgid "Large result set: displaying threats in batches."
 msgstr "Große Ergebnismenge: Bedrohungen werden stapelweise angezeigt."
 
-#: desktop/src/pages/Results.tsx:285
+#: desktop/src/pages/Results.tsx:303
 msgid "Excluded"
 msgstr "Ausgeschlossen"
 
-#: desktop/src/pages/Results.tsx:285
+#: desktop/src/pages/Results.tsx:303
 msgid "Exclude"
 msgstr "Ausschließen"
 
-#: desktop/src/pages/Results.tsx:286 desktop/src/pages/Results.tsx:318
-#: desktop/src/pages/Results.tsx:412
+#: desktop/src/pages/Results.tsx:304 desktop/src/pages/Results.tsx:336
+#: desktop/src/pages/Results.tsx:430
 msgid "Show {count} more"
 msgstr "{count} weitere anzeigen"
 
-#: desktop/src/pages/Results.tsx:288
+#: desktop/src/pages/Results.tsx:306
 msgid "Files Not Accessible"
 msgstr "Nicht zugängliche Dateien"
 
-#: desktop/src/pages/Results.tsx:288
+#: desktop/src/pages/Results.tsx:306
 msgid "Additional inaccessible files are omitted from this view."
 msgstr ""
 "Weitere nicht zugängliche Dateien werden in dieser Ansicht nicht angezeigt."
 
-#: desktop/src/pages/Results.tsx:289
+#: desktop/src/pages/Results.tsx:307
 msgid "Excluded paths by rule"
 msgstr "Ausgeschlossene Pfade nach Regel"
 
-#: desktop/src/pages/Results.tsx:289
+#: desktop/src/pages/Results.tsx:307
 msgid "directory"
 msgstr "Verzeichnis"
 
-#: desktop/src/pages/Results.tsx:289
+#: desktop/src/pages/Results.tsx:307
 msgid "pattern"
 msgstr "Muster"
 
-#: desktop/src/pages/Results.tsx:290 desktop/src/pages/Results.tsx:291
-#: desktop/src/pages/Scan.tsx:1104 desktop/src/pages/Scan.tsx:1168
+#: desktop/src/pages/Results.tsx:308 desktop/src/pages/Results.tsx:309
+#: desktop/src/pages/Scan.tsx:1107 desktop/src/pages/Scan.tsx:1171
 msgid "Scan details"
 msgstr "Scan-Details"
 
-#: desktop/src/pages/Results.tsx:292
+#: desktop/src/pages/Results.tsx:310
 msgid "Quarantine File"
 msgstr "Datei in Quarantäne verschieben"
 
-#: desktop/src/pages/Results.tsx:292
+#: desktop/src/pages/Results.tsx:310
 msgid "Quarantine All Threats"
 msgstr "Alle Bedrohungen in Quarantäne verschieben"
 
 #. Translators: Preserve the {path} placeholder; it is a file path, not translatable. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Results.tsx:292
+#: desktop/src/pages/Results.tsx:310
 msgid "Move '{path}' to quarantine?"
 msgstr "„{path}“ in Quarantäne verschieben?"
 
-#: desktop/src/pages/Results.tsx:296
+#: desktop/src/pages/Results.tsx:314
 msgid "Move {count} detected file to quarantine?"
 msgid_plural "Move {count} detected files to quarantine?"
 msgstr[0] "{count} erkannte Datei in Quarantäne verschieben?"
 msgstr[1] "{count} erkannte Dateien in Quarantäne verschieben?"
 
-#: desktop/src/pages/Results.tsx:296
+#: desktop/src/pages/Results.tsx:314
 msgid "This removes each original file from its current location."
 msgstr ""
 "Dadurch wird jede Originaldatei von ihrem aktuellen Speicherort entfernt."
 
-#: desktop/src/pages/Results.tsx:296
+#: desktop/src/pages/Results.tsx:314
 msgid "Quarantining…"
 msgstr "Wird in Quarantäne verschoben …"
 
-#: desktop/src/pages/Results.tsx:315 desktop/src/pages/Results.tsx:333
+#: desktop/src/pages/Results.tsx:333 desktop/src/pages/Results.tsx:351
 #: desktop/src/pages/Scan.tsx:447
 msgid "SHA-256"
 msgstr "SHA-256"
 
-#: desktop/src/pages/Results.tsx:315 desktop/src/pages/Results.tsx:328
-#: desktop/src/pages/Results.tsx:385
+#: desktop/src/pages/Results.tsx:333 desktop/src/pages/Results.tsx:346
+#: desktop/src/pages/Results.tsx:403
 msgid "Detections"
 msgstr "Erkennungen"
 
-#: desktop/src/pages/Results.tsx:315 desktop/src/pages/Results.tsx:392
+#: desktop/src/pages/Results.tsx:333 desktop/src/pages/Results.tsx:410
 msgid "Copy JSON"
 msgstr "JSON kopieren"
 
-#: desktop/src/pages/Results.tsx:315 desktop/src/pages/Results.tsx:348
-#: desktop/src/pages/Scan.tsx:451 desktop/src/pages/Urlscan.tsx:371
-#: desktop/src/pages/Urlscan.tsx:392 desktop/src/pages/Urlscan.tsx:433
-#: desktop/src/pages/Urlscan.tsx:434
+#: desktop/src/pages/Results.tsx:333 desktop/src/pages/Results.tsx:366
+#: desktop/src/pages/Scan.tsx:451 desktop/src/pages/Urlscan.tsx:398
+#: desktop/src/pages/Urlscan.tsx:422 desktop/src/pages/Urlscan.tsx:463
+#: desktop/src/pages/Urlscan.tsx:464
 msgid "Copy Hash"
 msgstr "Hash kopieren"
 
-#: desktop/src/pages/Results.tsx:315 desktop/src/pages/Results.tsx:349
+#: desktop/src/pages/Results.tsx:333 desktop/src/pages/Results.tsx:367
 #: desktop/src/pages/Scan.tsx:452
 msgid "View on VirusTotal"
 msgstr "Auf VirusTotal anzeigen"
 
-#: desktop/src/pages/Results.tsx:318
+#: desktop/src/pages/Results.tsx:336
 msgid "Large result set: displaying detections in batches."
 msgstr "Große Ergebnismenge: Erkennungen werden stapelweise angezeigt."
 
-#: desktop/src/pages/Results.tsx:318 desktop/src/pages/Results.tsx:340
+#: desktop/src/pages/Results.tsx:336 desktop/src/pages/Results.tsx:358
+#: desktop/src/pages/Urlscan.tsx:100
 msgid "No result"
 msgstr "Kein Ergebnis"
 
-#: desktop/src/pages/Results.tsx:336
+#: desktop/src/pages/Results.tsx:354 desktop/src/pages/Urlscan.tsx:96
 msgid "{count} engine detail"
 msgid_plural "{count} engine details"
 msgstr[0] "{count} engine detail"
 msgstr[1] "{count} engine details"
 
-#: desktop/src/pages/Results.tsx:378
+#: desktop/src/pages/Results.tsx:396
 msgid "Limit reached"
 msgstr "Limit reached"
 
-#: desktop/src/pages/Results.tsx:382
+#: desktop/src/pages/Results.tsx:400
 msgid "Eligible files"
 msgstr "Eligible files"
 
-#: desktop/src/pages/Results.tsx:383
+#: desktop/src/pages/Results.tsx:401
 msgid "Checked"
 msgstr "Checked"
 
-#: desktop/src/pages/Results.tsx:388
+#: desktop/src/pages/Results.tsx:406
 msgid "Errors"
 msgstr "Errors"
 
-#: desktop/src/pages/Results.tsx:393 desktop/src/pages/Scan.tsx:1104
-#: desktop/src/pages/Scan.tsx:1113
+#: desktop/src/pages/Results.tsx:411 desktop/src/pages/Scan.tsx:1107
+#: desktop/src/pages/Scan.tsx:1116
 msgid "VirusTotal preferences"
 msgstr "VirusTotal preferences"
 
-#: desktop/src/pages/Results.tsx:397
+#: desktop/src/pages/Results.tsx:415
 msgid ""
 "The scan hit an automatic hash limit; remaining eligible files were skipped. "
 "Review the profile limits or exclusions if you need broader coverage."
@@ -8089,7 +8115,7 @@ msgstr ""
 "The scan hit an automatic hash limit; remaining eligible files were skipped. "
 "Review the profile limits or exclusions if you need broader coverage."
 
-#: desktop/src/pages/Results.tsx:398
+#: desktop/src/pages/Results.tsx:416
 msgid ""
 "The automatic hash check was cancelled before every eligible file was "
 "checked."
@@ -8097,38 +8123,38 @@ msgstr ""
 "The automatic hash check was cancelled before every eligible file was "
 "checked."
 
-#: desktop/src/pages/Results.tsx:400
+#: desktop/src/pages/Results.tsx:418
 msgid "Skipped by reason ({count})"
 msgid_plural "Skipped by reason ({count})"
 msgstr[0] "Skipped by reason ({count})"
 msgstr[1] "Skipped by reason ({count})"
 
-#: desktop/src/pages/Results.tsx:409
+#: desktop/src/pages/Results.tsx:427
 msgid "Checked files"
 msgstr "Checked files"
 
-#: desktop/src/pages/Results.tsx:410
+#: desktop/src/pages/Results.tsx:428
 msgid "Large result set: displaying files in batches."
 msgstr "Large result set: displaying files in batches."
 
-#: desktop/src/pages/Results.tsx:414 desktop/src/virusTotalAuto.ts:325
+#: desktop/src/pages/Results.tsx:432 desktop/src/virusTotalAuto.ts:325
 msgid "No eligible scanned files were found for automatic hash checks."
 msgstr "No eligible scanned files were found for automatic hash checks."
 
-#: desktop/src/pages/Results.tsx:511
+#: desktop/src/pages/Results.tsx:529
 msgid "Review scan findings and take action on detected threats."
 msgstr ""
 "Scan-Ergebnisse prüfen und Maßnahmen gegen erkannte Bedrohungen ergreifen."
 
-#: desktop/src/pages/Results.tsx:511
+#: desktop/src/pages/Results.tsx:529
 msgid "Back to Scan"
 msgstr "Zurück zum Scan"
 
-#: desktop/src/pages/Results.tsx:513
+#: desktop/src/pages/Results.tsx:531
 msgid "No results yet"
 msgstr "Noch keine Ergebnisse"
 
-#: desktop/src/pages/Results.tsx:513
+#: desktop/src/pages/Results.tsx:531
 msgid "Start a scan to see its results here."
 msgstr "Starten Sie einen Scan, um die Ergebnisse hier anzuzeigen."
 
@@ -8162,7 +8188,7 @@ msgstr[1] "Scan abgeschlossen – {count} Bedrohungen erkannt"
 msgid "Scan cancelled — partial results are available"
 msgstr "Scan abgebrochen – unvollständige Ergebnisse sind verfügbar"
 
-#: desktop/src/pages/Scan.tsx:169 desktop/src/pages/Scan.tsx:998
+#: desktop/src/pages/Scan.tsx:169 desktop/src/pages/Scan.tsx:1001
 msgid "Scan error"
 msgstr "Scan-Fehler"
 
@@ -8171,7 +8197,7 @@ msgid "Unknown error"
 msgstr "Unbekannter Fehler"
 
 #: desktop/src/pages/Scan.tsx:233 desktop/src/pages/Scan.tsx:433
-#: desktop/src/pages/Urlscan.tsx:345
+#: desktop/src/pages/Urlscan.tsx:370
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
@@ -8228,12 +8254,12 @@ msgid "Upload progress"
 msgstr "Upload progress"
 
 #: desktop/src/pages/Scan.tsx:318 desktop/src/pages/Scan.tsx:440
-#: desktop/src/pages/Urlscan.tsx:393 desktop/src/pages/Urlscan.tsx:434
+#: desktop/src/pages/Urlscan.tsx:423 desktop/src/pages/Urlscan.tsx:464
 msgid "Open VirusTotal analysis"
 msgstr "Open VirusTotal analysis"
 
 #: desktop/src/pages/Scan.tsx:319 desktop/src/pages/Scan.tsx:441
-#: desktop/src/pages/Urlscan.tsx:435
+#: desktop/src/pages/Urlscan.tsx:465
 msgid "Cancel scan"
 msgstr "Cancel scan"
 
@@ -8253,7 +8279,7 @@ msgstr "Hochladen"
 msgid "API key available"
 msgstr "API-Schlüssel verfügbar"
 
-#: desktop/src/pages/Scan.tsx:330 desktop/src/pages/Scan.tsx:1099
+#: desktop/src/pages/Scan.tsx:330 desktop/src/pages/Scan.tsx:1102
 msgid "Scan with VirusTotal"
 msgstr "Mit VirusTotal scannen"
 
@@ -8426,8 +8452,8 @@ msgstr "The scan had already finished; no cancellation was needed."
 msgid "Cancelling scan…"
 msgstr "Scan wird abgebrochen …"
 
-#: desktop/src/pages/Scan.tsx:939 desktop/src/pages/Urlscan.tsx:279
-#: desktop/src/pages/Urlscan.tsx:281
+#: desktop/src/pages/Scan.tsx:939 desktop/src/pages/Urlscan.tsx:304
+#: desktop/src/pages/Urlscan.tsx:306
 msgid "Unable to cancel scan"
 msgstr "Scan kann nicht abgebrochen werden"
 
@@ -8435,76 +8461,76 @@ msgstr "Scan kann nicht abgebrochen werden"
 msgid "Running EICAR test…"
 msgstr "EICAR-Test wird ausgeführt …"
 
-#: desktop/src/pages/Scan.tsx:1025
+#: desktop/src/pages/Scan.tsx:1028
 msgid "Add one file to scan it with VirusTotal."
 msgstr "Fügen Sie eine Datei hinzu, um sie mit VirusTotal zu scannen."
 
-#: desktop/src/pages/Scan.tsx:1027
+#: desktop/src/pages/Scan.tsx:1030
 msgid "VirusTotal scans files, not folders. Choose one file to use it."
 msgstr ""
 "VirusTotal scannt Dateien, keine Ordner. Wählen Sie eine Datei, um es zu "
 "nutzen."
 
-#: desktop/src/pages/Scan.tsx:1029
+#: desktop/src/pages/Scan.tsx:1032
 msgid ""
 "VirusTotal scans one file at a time. Remove the other targets to use it."
 msgstr ""
 "VirusTotal scannt jeweils nur eine Datei. Entfernen Sie die anderen Ziele, "
 "um es zu nutzen."
 
-#: desktop/src/pages/Scan.tsx:1034
+#: desktop/src/pages/Scan.tsx:1037
 msgid "Backend"
 msgstr "Backend"
 
-#: desktop/src/pages/Scan.tsx:1035
+#: desktop/src/pages/Scan.tsx:1038
 msgid "Manage Profiles"
 msgstr "Profile verwalten"
 
-#: desktop/src/pages/Scan.tsx:1040 desktop/src/pages/Scan.tsx:1080
+#: desktop/src/pages/Scan.tsx:1043 desktop/src/pages/Scan.tsx:1083
 msgid "Profile"
 msgstr "Profil"
 
-#: desktop/src/pages/Scan.tsx:1040 desktop/src/pages/Scan.tsx:1086
+#: desktop/src/pages/Scan.tsx:1043 desktop/src/pages/Scan.tsx:1089
 msgid "No Profile (Manual)"
 msgstr "Kein Profil (manuell)"
 
-#: desktop/src/pages/Scan.tsx:1043
+#: desktop/src/pages/Scan.tsx:1046
 msgid "Virus database"
 msgstr "Virus database"
 
-#: desktop/src/pages/Scan.tsx:1053
+#: desktop/src/pages/Scan.tsx:1056
 msgid "Scan type"
 msgstr "Scan type"
 
-#: desktop/src/pages/Scan.tsx:1071
+#: desktop/src/pages/Scan.tsx:1074
 msgid "Files & Folders"
 msgstr "Files & Folders"
 
-#: desktop/src/pages/Scan.tsx:1072 desktop/src/pages/Urlscan.tsx:416
+#: desktop/src/pages/Scan.tsx:1075 desktop/src/pages/Urlscan.tsx:446
 msgid "Website URL"
 msgstr "Website URL"
 
-#: desktop/src/pages/Scan.tsx:1075 desktop/src/pages/Scan.tsx:1104
+#: desktop/src/pages/Scan.tsx:1078 desktop/src/pages/Scan.tsx:1107
 msgid "Details"
 msgstr "Details"
 
-#: desktop/src/pages/Scan.tsx:1076 desktop/src/scannerSummary.ts:29
+#: desktop/src/pages/Scan.tsx:1079 desktop/src/scannerSummary.ts:29
 msgid "Scanner unavailable"
 msgstr "Scanner nicht verfügbar"
 
-#: desktop/src/pages/Scan.tsx:1090
+#: desktop/src/pages/Scan.tsx:1093
 msgid "Drop local files or folders here, or add them below."
 msgstr "Lokale Dateien oder Ordner hier ablegen oder unten hinzufügen."
 
-#: desktop/src/pages/Scan.tsx:1098
+#: desktop/src/pages/Scan.tsx:1101
 msgid "Run EICAR Test"
 msgstr "EICAR-Test ausführen"
 
-#: desktop/src/pages/Scan.tsx:1100
+#: desktop/src/pages/Scan.tsx:1103
 msgid "Scan a folder with VirusTotal"
 msgstr "Scan a folder with VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:1111
+#: desktop/src/pages/Scan.tsx:1114
 msgid ""
 "After a completed scan, check every eligible file hash with VirusTotal using "
 "the active profile's limits and exclusions. Hash-only: files are never "
@@ -8514,12 +8540,12 @@ msgstr ""
 "the active profile's limits and exclusions. Hash-only: files are never "
 "uploaded. Skipped files are counted in the result."
 
-#: desktop/src/pages/Scan.tsx:1118
+#: desktop/src/pages/Scan.tsx:1121
 #: desktop/src/pages/SettingsPreferences.tsx:773
 msgid "Automatic hash check"
 msgstr "Automatische Hash-Prüfung"
 
-#: desktop/src/pages/Scan.tsx:1131
+#: desktop/src/pages/Scan.tsx:1134
 msgid ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
@@ -8527,15 +8553,15 @@ msgstr ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
 
-#: desktop/src/pages/Scan.tsx:1136
+#: desktop/src/pages/Scan.tsx:1139
 msgid "Shut down after a clean scan"
 msgstr "Shut down after a clean scan"
 
-#: desktop/src/pages/Scan.tsx:1137
+#: desktop/src/pages/Scan.tsx:1140
 msgid "Applies to this scan and is saved for the next one."
 msgstr "Applies to this scan and is saved for the next one."
 
-#: desktop/src/pages/Scan.tsx:1142
+#: desktop/src/pages/Scan.tsx:1145
 msgid ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
@@ -8543,49 +8569,49 @@ msgstr ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
 
-#: desktop/src/pages/Scan.tsx:1143
+#: desktop/src/pages/Scan.tsx:1146
 msgid "Threats, errors, or a cancelled scan leave the computer on."
 msgstr "Threats, errors, or a cancelled scan leave the computer on."
 
-#: desktop/src/pages/Scan.tsx:1144
+#: desktop/src/pages/Scan.tsx:1147
 msgid "You can cancel the one-minute countdown from the dialog."
 msgstr "You can cancel the one-minute countdown from the dialog."
 
-#: desktop/src/pages/Scan.tsx:1146
+#: desktop/src/pages/Scan.tsx:1149
 msgid "The last scan found no threats: the countdown starts after this scan."
 msgstr "The last scan found no threats: the countdown starts after this scan."
 
-#: desktop/src/pages/Scan.tsx:1146
+#: desktop/src/pages/Scan.tsx:1149
 msgid "The last scan did not start the shut-down countdown."
 msgstr "The last scan did not start the shut-down countdown."
 
-#: desktop/src/pages/Scan.tsx:1154
+#: desktop/src/pages/Scan.tsx:1157
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 msgstr ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 
-#: desktop/src/pages/Scan.tsx:1158
+#: desktop/src/pages/Scan.tsx:1161
 msgid "Runs the three checks in sequence with administrator authorization."
 msgstr "Runs the three checks in sequence with administrator authorization."
 
-#: desktop/src/pages/Scan.tsx:1159
+#: desktop/src/pages/Scan.tsx:1162
 msgid "Takes several minutes; the results stay in Security Audit."
 msgstr "Takes several minutes; the results stay in Security Audit."
 
-#: desktop/src/pages/Scan.tsx:1161
+#: desktop/src/pages/Scan.tsx:1164
 msgid "Open Security Audit"
 msgstr "Open Security Audit"
 
-#: desktop/src/pages/Scan.tsx:1165
+#: desktop/src/pages/Scan.tsx:1168
 msgid "Virus database is not available"
 msgstr "Virendatenbank ist nicht verfügbar"
 
-#: desktop/src/pages/Scan.tsx:1165
+#: desktop/src/pages/Scan.tsx:1168
 msgid "Update the database before starting a scan."
 msgstr "Aktualisieren Sie die Datenbank, bevor Sie einen Scan starten."
 
-#: desktop/src/pages/Scan.tsx:1165
+#: desktop/src/pages/Scan.tsx:1168
 msgid "Open Database Updates"
 msgstr "Datenbankaktualisierungen öffnen"
 
@@ -8804,6 +8830,7 @@ msgid "Not downloaded"
 msgstr "Nicht heruntergeladen"
 
 #: desktop/src/pages/SettingsPreferences.tsx:339
+#: desktop/src/scanProvenance.ts:45
 msgid "YARA-X"
 msgstr "YARA-X"
 
@@ -9330,7 +9357,7 @@ msgid "Save Key"
 msgstr "Schlüssel speichern"
 
 #: desktop/src/pages/SettingsPreferences.tsx:741
-#: desktop/src/pages/Urlscan.tsx:491
+#: desktop/src/pages/Urlscan.tsx:521
 msgid "Get an API key"
 msgstr "Get an API key"
 
@@ -9832,7 +9859,11 @@ msgstr "VirusTotal rate limit reached"
 msgid "VirusTotal analysis failed"
 msgstr "VirusTotal analysis failed"
 
-#: desktop/src/pages/Urlscan.tsx:88
+#: desktop/src/pages/Urlscan.tsx:94
+msgid "Engines reporting findings"
+msgstr "Engines reporting findings"
+
+#: desktop/src/pages/Urlscan.tsx:113
 msgid ""
 "urlscan.io will be skipped because its API key is not configured; the result "
 "will be partial."
@@ -9840,7 +9871,7 @@ msgstr ""
 "urlscan.io wird übersprungen, weil sein API-Schlüssel nicht konfiguriert "
 "ist; das Ergebnis wird teilweise sein."
 
-#: desktop/src/pages/Urlscan.tsx:89
+#: desktop/src/pages/Urlscan.tsx:114
 msgid ""
 "VirusTotal will be skipped because its API key is not configured; the result "
 "will be partial."
@@ -9848,31 +9879,31 @@ msgstr ""
 "VirusTotal wird übersprungen, weil sein API-Schlüssel nicht konfiguriert "
 "ist; das Ergebnis wird teilweise sein."
 
-#: desktop/src/pages/Urlscan.tsx:189
+#: desktop/src/pages/Urlscan.tsx:214
 msgid "Unable to save the API key: {error}"
 msgstr "Unable to save the API key: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:209
+#: desktop/src/pages/Urlscan.tsx:234
 msgid "Unable to delete the API key: {error}"
 msgstr "Unable to delete the API key: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:240
+#: desktop/src/pages/Urlscan.tsx:265
 msgid "Submitted to urlscan.io"
 msgstr "Submitted to urlscan.io"
 
-#: desktop/src/pages/Urlscan.tsx:252
+#: desktop/src/pages/Urlscan.tsx:277
 msgid "Submitted to VirusTotal"
 msgstr "Submitted to VirusTotal"
 
-#: desktop/src/pages/Urlscan.tsx:261
+#: desktop/src/pages/Urlscan.tsx:286
 msgid "URL submitted to both services"
 msgstr "URL submitted to both services"
 
-#: desktop/src/pages/Urlscan.tsx:261
+#: desktop/src/pages/Urlscan.tsx:286
 msgid "URL submitted successfully"
 msgstr "URL submitted successfully"
 
-#: desktop/src/pages/Urlscan.tsx:286
+#: desktop/src/pages/Urlscan.tsx:311
 msgid ""
 "Private scans are visible only to you unless you share the result; urlscan "
 "retains them for a limited period."
@@ -9880,7 +9911,7 @@ msgstr ""
 "Private scans are visible only to you unless you share the result; urlscan "
 "retains them for a limited period."
 
-#: desktop/src/pages/Urlscan.tsx:288
+#: desktop/src/pages/Urlscan.tsx:313
 msgid ""
 "Unlisted scans are not in public search, but vetted urlscan Pro researchers "
 "can see them."
@@ -9888,7 +9919,7 @@ msgstr ""
 "Unlisted scans are not in public search, but vetted urlscan Pro researchers "
 "can see them."
 
-#: desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Urlscan.tsx:314
 msgid ""
 "Public scans are visible in urlscan search and may expose the submitted URL "
 "to others."
@@ -9896,19 +9927,19 @@ msgstr ""
 "Public scans are visible in urlscan search and may expose the submitted URL "
 "to others."
 
-#: desktop/src/pages/Urlscan.tsx:290
+#: desktop/src/pages/Urlscan.tsx:315
 msgid "Service accounts"
 msgstr "Service accounts"
 
-#: desktop/src/pages/Urlscan.tsx:290
+#: desktop/src/pages/Urlscan.tsx:315
 msgid "urlscan.io account"
 msgstr "urlscan.io account"
 
-#: desktop/src/pages/Urlscan.tsx:290
+#: desktop/src/pages/Urlscan.tsx:315
 msgid "VirusTotal account"
 msgstr "VirusTotal account"
 
-#: desktop/src/pages/Urlscan.tsx:292
+#: desktop/src/pages/Urlscan.tsx:317
 msgid ""
 "urlscan visits the website in a remote browser and records its page "
 "activity. This is not a local file scan or an antivirus verdict."
@@ -9916,7 +9947,7 @@ msgstr ""
 "urlscan visits the website in a remote browser and records its page "
 "activity. This is not a local file scan or an antivirus verdict."
 
-#: desktop/src/pages/Urlscan.tsx:293
+#: desktop/src/pages/Urlscan.tsx:318
 msgid ""
 "VirusTotal checks the URL with multiple security engines and blocklists. "
 "This is a remote reputation analysis, not a local file scan."
@@ -9924,90 +9955,100 @@ msgstr ""
 "VirusTotal checks the URL with multiple security engines and blocklists. "
 "This is a remote reputation analysis, not a local file scan."
 
-#: desktop/src/pages/Urlscan.tsx:297
+#: desktop/src/pages/Urlscan.tsx:322
 msgid "Confirm submission to both services"
 msgstr "Confirm submission to both services"
 
-#: desktop/src/pages/Urlscan.tsx:299
+#: desktop/src/pages/Urlscan.tsx:324
 msgid "Confirm urlscan submission"
 msgstr "Confirm urlscan submission"
 
-#: desktop/src/pages/Urlscan.tsx:300
+#: desktop/src/pages/Urlscan.tsx:325
 msgid "Confirm VirusTotal URL submission"
 msgstr "Confirm VirusTotal URL submission"
 
-#: desktop/src/pages/Urlscan.tsx:312
+#: desktop/src/pages/Urlscan.tsx:337
 msgid "Enter your urlscan API key before submitting a URL."
 msgstr ""
 "Geben Sie Ihren urlscan-API-Schlüssel ein, bevor Sie eine URL übermitteln."
 
-#: desktop/src/pages/Urlscan.tsx:313
+#: desktop/src/pages/Urlscan.tsx:338
 msgid "Enter your VirusTotal API key before submitting a URL."
 msgstr ""
 "Geben Sie Ihren VirusTotal-API-Schlüssel ein, bevor Sie eine URL übermitteln."
 
-#: desktop/src/pages/Urlscan.tsx:320
+#: desktop/src/pages/Urlscan.tsx:345
 msgid "Enter an API key for at least one service before submitting a URL."
 msgstr ""
 "Geben Sie einen API-Schlüssel für mindestens einen Dienst ein, bevor Sie "
 "eine URL übermitteln."
 
-#: desktop/src/pages/Urlscan.tsx:337
+#: desktop/src/pages/Urlscan.tsx:362
 msgid "Opened the urlscan.io website in your browser"
 msgstr "urlscan.io-Website im Browser geöffnet"
 
-#: desktop/src/pages/Urlscan.tsx:338
+#: desktop/src/pages/Urlscan.tsx:363
 msgid "Opened the VirusTotal upload page in your browser"
 msgstr "VirusTotal-Uploadseite im Browser geöffnet"
 
-#: desktop/src/pages/Urlscan.tsx:344
+#: desktop/src/pages/Urlscan.tsx:369
 msgid "Configure a urlscan API key in Preferences before submitting a URL."
 msgstr ""
 "Konfigurieren Sie in den Einstellungen einen urlscan-API-Schlüssel, bevor "
 "Sie eine URL übermitteln."
 
-#: desktop/src/pages/Urlscan.tsx:357 desktop/src/pages/Urlscan.tsx:381
+#: desktop/src/pages/Urlscan.tsx:382 desktop/src/pages/Urlscan.tsx:408
 msgid "Could not submit: {error}"
 msgstr "Could not submit: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:357
+#: desktop/src/pages/Urlscan.tsx:382
 msgid "Result available for review"
 msgstr "Result available for review"
 
-#: desktop/src/pages/Urlscan.tsx:357 desktop/src/pages/Urlscan.tsx:377
+#: desktop/src/pages/Urlscan.tsx:382 desktop/src/pages/Urlscan.tsx:404
 msgid "Not submitted"
 msgstr "Not submitted"
 
-#: desktop/src/pages/Urlscan.tsx:364 desktop/src/pages/Urlscan.tsx:433
+#: desktop/src/pages/Urlscan.tsx:389 desktop/src/pages/Urlscan.tsx:463
 msgid "Submission accepted"
 msgstr "Submission accepted"
 
-#: desktop/src/pages/Urlscan.tsx:366 desktop/src/pages/Urlscan.tsx:387
-#: desktop/src/pages/Urlscan.tsx:433 desktop/src/pages/Urlscan.tsx:434
+#: desktop/src/pages/Urlscan.tsx:390 desktop/src/pages/Urlscan.tsx:412
+#: desktop/src/pages/Urlscan.tsx:463 desktop/src/pages/Urlscan.tsx:464
+msgid "Checked URL"
+msgstr "Checked URL"
+
+#: desktop/src/pages/Urlscan.tsx:391 desktop/src/pages/Urlscan.tsx:413
+#: desktop/src/pages/Urlscan.tsx:463 desktop/src/pages/Urlscan.tsx:464
+msgid "Source"
+msgstr "Source"
+
+#: desktop/src/pages/Urlscan.tsx:393 desktop/src/pages/Urlscan.tsx:417
+#: desktop/src/pages/Urlscan.tsx:463 desktop/src/pages/Urlscan.tsx:464
 msgid "URL SHA-256"
 msgstr "URL SHA-256"
 
-#: desktop/src/pages/Urlscan.tsx:370 desktop/src/pages/Urlscan.tsx:412
+#: desktop/src/pages/Urlscan.tsx:397 desktop/src/pages/Urlscan.tsx:442
 msgid "Add urlscan API key"
 msgstr "urlscan-API-Schlüssel hinzufügen"
 
-#: desktop/src/pages/Urlscan.tsx:372 desktop/src/pages/Urlscan.tsx:433
+#: desktop/src/pages/Urlscan.tsx:399 desktop/src/pages/Urlscan.tsx:463
 msgid "Open urlscan result"
 msgstr "Open urlscan result"
 
-#: desktop/src/pages/Urlscan.tsx:385 desktop/src/pages/Urlscan.tsx:434
+#: desktop/src/pages/Urlscan.tsx:414 desktop/src/pages/Urlscan.tsx:464
 msgid "{detections} of {total} URL engines reported suspicious or malicious"
 msgstr "{detections} of {total} URL engines reported suspicious or malicious"
 
-#: desktop/src/pages/Urlscan.tsx:391 desktop/src/pages/Urlscan.tsx:412
+#: desktop/src/pages/Urlscan.tsx:421 desktop/src/pages/Urlscan.tsx:442
 msgid "Add VirusTotal API key"
 msgstr "VirusTotal-API-Schlüssel hinzufügen"
 
-#: desktop/src/pages/Urlscan.tsx:399
+#: desktop/src/pages/Urlscan.tsx:429
 msgid "Website URL inspection"
 msgstr "Website URL inspection"
 
-#: desktop/src/pages/Urlscan.tsx:400
+#: desktop/src/pages/Urlscan.tsx:430
 msgid ""
 "Both services run automatically after one confirmation when their API keys "
 "are configured. Missing keys are shown below and the result is marked "
@@ -10017,19 +10058,19 @@ msgstr ""
 "ihre API-Schlüssel konfiguriert sind. Fehlende Schlüssel werden unten "
 "angezeigt und das Ergebnis als teilweise markiert."
 
-#: desktop/src/pages/Urlscan.tsx:403
+#: desktop/src/pages/Urlscan.tsx:433
 msgid "Submit a website for inspection"
 msgstr "Submit a website for inspection"
 
-#: desktop/src/pages/Urlscan.tsx:406
+#: desktop/src/pages/Urlscan.tsx:436
 msgid "URL inspection services"
 msgstr "URL-Prüfdienste"
 
-#: desktop/src/pages/Urlscan.tsx:417
+#: desktop/src/pages/Urlscan.tsx:447
 msgid "Result visibility"
 msgstr "Result visibility"
 
-#: desktop/src/pages/Urlscan.tsx:419
+#: desktop/src/pages/Urlscan.tsx:449
 msgid ""
 "urlscan receives the complete URL, including its query string, and visits "
 "it. Never submit login links, session tokens, private/internal URLs, or "
@@ -10039,7 +10080,7 @@ msgstr ""
 "it. Never submit login links, session tokens, private/internal URLs, or "
 "confidential information."
 
-#: desktop/src/pages/Urlscan.tsx:420
+#: desktop/src/pages/Urlscan.tsx:450
 msgid ""
 "VirusTotal adds submitted and queried URLs to its dataset, where they may be "
 "shared with its community and security partners. Never submit login links, "
@@ -10049,35 +10090,35 @@ msgstr ""
 "shared with its community and security partners. Never submit login links, "
 "session tokens, private/internal URLs, or confidential information."
 
-#: desktop/src/pages/Urlscan.tsx:422
+#: desktop/src/pages/Urlscan.tsx:452
 msgid "urlscan could not submit this URL"
 msgstr "urlscan could not submit this URL"
 
-#: desktop/src/pages/Urlscan.tsx:422
+#: desktop/src/pages/Urlscan.tsx:452
 msgid "VirusTotal could not check this URL"
 msgstr "VirusTotal could not check this URL"
 
-#: desktop/src/pages/Urlscan.tsx:427
+#: desktop/src/pages/Urlscan.tsx:457
 msgid "Combined assessment — Partial"
 msgstr "Kombinierte Bewertung — Teilweise"
 
-#: desktop/src/pages/Urlscan.tsx:427
+#: desktop/src/pages/Urlscan.tsx:457
 msgid "Combined assessment"
 msgstr "Combined assessment"
 
-#: desktop/src/pages/Urlscan.tsx:435 desktop/src/pages/Urlscan.tsx:509
+#: desktop/src/pages/Urlscan.tsx:465 desktop/src/pages/Urlscan.tsx:539
 msgid "Submitting…"
 msgstr "Submitting…"
 
-#: desktop/src/pages/Urlscan.tsx:435
+#: desktop/src/pages/Urlscan.tsx:465
 msgid "Review submission"
 msgstr "Review submission"
 
-#: desktop/src/pages/Urlscan.tsx:439
+#: desktop/src/pages/Urlscan.tsx:469
 msgid "Advanced: choose one service"
 msgstr "Erweitert: einen Dienst auswählen"
 
-#: desktop/src/pages/Urlscan.tsx:440
+#: desktop/src/pages/Urlscan.tsx:470
 msgid ""
 "Automatic mode uses every configured service. Choose one service only for a "
 "deliberate single-provider check."
@@ -10085,85 +10126,85 @@ msgstr ""
 "Der automatische Modus verwendet jeden konfigurierten Dienst. Wählen Sie "
 "einen Dienst nur für eine bewusste Prüfung mit einem einzelnen Anbieter."
 
-#: desktop/src/pages/Urlscan.tsx:441
+#: desktop/src/pages/Urlscan.tsx:471
 msgid "URL scan service"
 msgstr "URL scan service"
 
-#: desktop/src/pages/Urlscan.tsx:442
+#: desktop/src/pages/Urlscan.tsx:472
 msgid "Both services"
 msgstr "Both services"
 
-#: desktop/src/pages/Urlscan.tsx:450
+#: desktop/src/pages/Urlscan.tsx:480
 msgid "Manage them here or in Preferences."
 msgstr "Verwalte sie hier oder in den Einstellungen."
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:457
+#: desktop/src/pages/Urlscan.tsx:487
 msgid "urlscan.io API key"
 msgstr "urlscan.io API key"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:457 desktop/src/pages/Urlscan.tsx:460
+#: desktop/src/pages/Urlscan.tsx:487 desktop/src/pages/Urlscan.tsx:490
 msgid "VirusTotal API key"
 msgstr "VirusTotal API key"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:465
+#: desktop/src/pages/Urlscan.tsx:495
 msgid "Save key (urlscan.io)"
 msgstr "Save key (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:468
+#: desktop/src/pages/Urlscan.tsx:498
 msgid "Save key (VirusTotal)"
 msgstr "Save key (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:471
+#: desktop/src/pages/Urlscan.tsx:501
 msgid "Save key"
 msgstr "Save key"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:471
+#: desktop/src/pages/Urlscan.tsx:501
 msgid "Delete key (urlscan.io)"
 msgstr "Delete key (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:474
+#: desktop/src/pages/Urlscan.tsx:504
 msgid "Delete key (VirusTotal)"
 msgstr "Delete key (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:477
+#: desktop/src/pages/Urlscan.tsx:507
 msgid "Delete key"
 msgstr "Delete key"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:478
+#: desktop/src/pages/Urlscan.tsx:508
 msgid "Manage in Preferences (urlscan.io)"
 msgstr "Manage in Preferences (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:481
+#: desktop/src/pages/Urlscan.tsx:511
 msgid "Manage in Preferences (VirusTotal)"
 msgstr "Manage in Preferences (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:484
+#: desktop/src/pages/Urlscan.tsx:514
 msgid "Manage in Preferences"
 msgstr "Manage in Preferences"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:485
+#: desktop/src/pages/Urlscan.tsx:515
 msgid "Get an API key (urlscan.io)"
 msgstr "Get an API key (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:488
+#: desktop/src/pages/Urlscan.tsx:518
 msgid "Get an API key (VirusTotal)"
 msgstr "Get an API key (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:495
+#: desktop/src/pages/Urlscan.tsx:525
 msgid "Refresh key status"
 msgstr "Refresh key status"
 
-#: desktop/src/pages/Urlscan.tsx:500
+#: desktop/src/pages/Urlscan.tsx:530
 msgid ""
 "urlscan will visit this URL and store page activity. The service receives "
 "the full URL, including its query string."
@@ -10171,7 +10212,7 @@ msgstr ""
 "urlscan will visit this URL and store page activity. The service receives "
 "the full URL, including its query string."
 
-#: desktop/src/pages/Urlscan.tsx:501
+#: desktop/src/pages/Urlscan.tsx:531
 msgid ""
 "VirusTotal will submit this URL for analysis and add it to its dataset, "
 "where it may be shared with its community and security partners."
@@ -10179,15 +10220,15 @@ msgstr ""
 "VirusTotal will submit this URL for analysis and add it to its dataset, "
 "where it may be shared with its community and security partners."
 
-#: desktop/src/pages/Urlscan.tsx:506
+#: desktop/src/pages/Urlscan.tsx:536
 msgid "URL"
 msgstr "URL"
 
-#: desktop/src/pages/Urlscan.tsx:506
+#: desktop/src/pages/Urlscan.tsx:536
 msgid "Visibility"
 msgstr "Visibility"
 
-#: desktop/src/pages/Urlscan.tsx:509
+#: desktop/src/pages/Urlscan.tsx:539
 msgid "Submit URL"
 msgstr "Submit URL"
 
@@ -10219,10 +10260,6 @@ msgstr "Umfassender systemweiter Scan aller zugänglichen Verzeichnisse"
 #: desktop/src/profilePresentation.ts:38
 msgid "Scan of the user's home directory and personal files"
 msgstr "Scan des Home-Verzeichnisses und persönlicher Dateien"
-
-#: desktop/src/protection.ts:134
-msgid "Target details not retained"
-msgstr "Target details not retained"
 
 #: desktop/src/protection.ts:135
 msgid "No target recorded"
@@ -10373,6 +10410,14 @@ msgstr "Nicht konfiguriert"
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
 
+#: desktop/src/scanProvenance.ts:41
+msgid "ClamAV (clamd)"
+msgstr "ClamAV (clamd)"
+
+#: desktop/src/scanProvenance.ts:42
+msgid "ClamAV (clamscan)"
+msgstr "ClamAV (clamscan)"
+
 #: desktop/src/scannerSummary.ts:20
 msgid "Checking scanner status…"
 msgstr "Scannerstatus wird geprüft …"
@@ -10394,7 +10439,7 @@ msgid "Scanner available"
 msgstr "Scanner verfügbar"
 
 #. Translators: "VirusTotal" and "urlscan.io" are product names; keep them unchanged. The em dash is a prose break.
-#: desktop/src/urlInspection.ts:30
+#: desktop/src/urlInspection.ts:36
 msgid ""
 "URL checks can take a while — especially VirusTotal analysis and urlscan "
 "processing. Keep Linux Defender open while a check runs; a cancelled or "
@@ -10403,6 +10448,18 @@ msgstr ""
 "URL checks can take a while — especially VirusTotal analysis and urlscan "
 "processing. Keep Linux Defender open while a check runs; a cancelled or "
 "pending check is never a clean result."
+
+#. Translators: "urlscan.io" is a product name; the em dash is a prose break.
+#: desktop/src/urlInspection.ts:102
+msgid ""
+"urlscan.io remote browser visit and submission receipt — not an antivirus "
+"verdict"
+msgstr "urlscan.io remote browser visit and submission receipt — not an antivirus verdict"
+
+#. Translators: "VirusTotal" is a product name; "blocklists" is a normal noun.
+#: desktop/src/urlInspection.ts:107
+msgid "VirusTotal multi-engine URL reputation analysis and blocklists"
+msgstr "VirusTotal multi-engine URL reputation analysis and blocklists"
 
 #: desktop/src/virusTotalAuto.ts:206
 msgid "Off"
@@ -10636,6 +10693,9 @@ msgstr ""
 #: desktop/src/virusTotalAuto.ts:361
 msgid "When enabled, every scan waits for the hash check before finishing."
 msgstr "When enabled, every scan waits for the hash check before finishing."
+
+#~ msgid "ClamAV checked the selected targets and found nothing to report."
+#~ msgstr "ClamAV checked the selected targets and found nothing to report."
 
 #~ msgid "Wait for the hash check before finishing"
 #~ msgstr "Vor dem Abschluss auf die Hash-Prüfung warten"

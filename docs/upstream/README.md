@@ -16,6 +16,7 @@ revival record: see [`../revival/clamtk/`](../revival/clamtk/README.md), not thi
 | [CHANGELOG.md](CHANGELOG.md) | Upstream ClamUI release history, preserved for code provenance. Not a Linux Defender release log. |
 | [FRESHNESS.md](FRESHNESS.md) | What the weekly freshness check watches (skills, repository heads, releases, sites and the ClamAV engine), how a drift becomes one issue, and how to refresh a pin after review. |
 | [LENSPECT.md](LENSPECT.md) | Lenspect (GPL-3.0) behavior review, license boundary, and what we implemented independently. |
+| [EXTERNAL-SCANNERS-REVIEW.md](EXTERNAL-SCANNERS-REVIEW.md) | LinuxSecurity scanning-engine/location reporting guidance, LMD, and SourceForge c-icap, shortcutvirusremover and Linux SecureGuard review dispositions. |
 
 ## Where our side lives
 
