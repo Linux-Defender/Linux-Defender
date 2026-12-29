@@ -18,7 +18,7 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 | `packaging-sync.yml` | Weekly | All seven package formats, version/app-id agreement, and the AUR reference in `packaging-lock.json`. |
 | `signature-database.yml` | Weekly | Host ClamAV database age, EICAR detection, and the product-default URLhaus export. |
 | `zizmor.yml` | Weekly | Workflow/action security audit: unpinned actions, over-broad permissions, template injection, credential persistence; weekly schedule catches newly known-vulnerable actions. |
-| `nix.yml` | Weekly | The flake: builds the package and asserts the helper, policy and desktop entry it ships, then evaluates the three NixOS module configurations. The NixOS VM test needs KVM, so it runs where `nix flake check` does. |
+| `nix.yml` | Weekly | The flake and its Yarn dependency hash: `scripts/check-nix-yarn-hash.sh` verifies `fetchYarnDeps` against `desktop/yarn.lock` from the pinned nixpkgs, then the workflow builds the package, asserts the helper, policy and desktop entry it ships, and evaluates the three NixOS module configurations. The NixOS VM test needs KVM, so it runs where `nix flake check` does. |
 | `osv-scan.yml` | Weekly | Every lockfile (Rust application and fuzz, all three Bun workspaces) through OSV-Scanner, the engine behind the GitHub advisory page. |
 | `upstream-freshness.yml` | Weekly | Imported skill hashes; every reviewed repository head, release tag/notes/assets, pinned site/docs/blog fingerprint and open issue/PR tracker snapshot in `parity-lock.json`; and the ClamAV engine release. One issue is opened on drift and closed automatically once a run is clean. See [upstream freshness](../upstream/FRESHNESS.md). |
 
@@ -109,7 +109,9 @@ step below. The updater is configured for noise control rather than speed:
 
   `check-repo-state.py` accepts that one `dependabot/<ecosystem>/**` namespace in CI
   (nothing else) so the refreshed branch can pass the full audit, and
-  `check-dependabot-config.py` rejects a group the updater cannot resolve.
+  `check-dependabot-config.py` rejects a group the updater cannot resolve. When
+  the refresh changes `desktop/yarn.lock`, it also dispatches `nix.yml` with the
+  expected commit so the pinned `fetchYarnDeps` hash cannot drift silently.
 
 ## Not automatable: third-party indexes
 

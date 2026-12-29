@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Ported ClamUI through `6a759970` (PR #704): `scripts/check-nix-yarn-hash.sh` now verifies the Nix `fetchYarnDeps` hash against `desktop/yarn.lock` from the pinned nixpkgs, `nix.yml` runs that check, verifies a dispatched `expected_sha`, and covers the script in both path filters, while `dependabot-refresh.yml` dispatches `nix.yml` whenever the lockfile changes. Refreshed `parity-lock.json` and the pin guard to `6a759970`, reviewed the issue #564 Yarn-hash comment and PR #701 merge-head `e5bdd44a` (9 changed-file blobs byte-identical to reviewed `f39a4dd2`), dispositioned all 34 open ClamUI issues and the one open PR, and added fail-closed repo-consistency/workflow guards with mutation tests. No app version bump, tag or release; published `v0.8.5` remains immutable.
+
 ## [0.8.5] - 2026-12-29
 
 ### Changed

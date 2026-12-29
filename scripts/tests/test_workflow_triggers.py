@@ -623,6 +623,20 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("nix.yml: push path filter omits required input flake.lock", result.stderr)
 
+    def test_nix_filters_require_yarn_hash_script(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/nix.yml"
+        text = path.read_text(encoding="utf-8")
+        marker = '      - "scripts/check-nix-yarn-hash.sh"\n'
+        self.assertIn(marker, text)
+        path.write_text(text.replace(marker, "", 1), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(
+            "nix.yml: push path filter omits required input scripts/check-nix-yarn-hash.sh",
+            result.stderr,
+        )
+
     def test_flatpak_and_snap_keep_release_tag_triggers(self) -> None:
         for name in ("build-flatpak.yml", "build-snap.yml"):
             root = self.fixture()

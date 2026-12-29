@@ -30,6 +30,7 @@ on:
       - "icons/**"
       - "po/**"
       - "scripts/check-nix-packaging.py"
+      - "scripts/check-nix-yarn-hash.sh"
       - ".github/workflows/nix.yml"
   pull_request:
     branches: [main]
@@ -50,10 +51,15 @@ on:
       - "icons/**"
       - "po/**"
       - "scripts/check-nix-packaging.py"
+      - "scripts/check-nix-yarn-hash.sh"
       - ".github/workflows/nix.yml"
   schedule:
     - cron: "41 6 * * 1"
   workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Expected commit SHA (optional)
+        type: string
   # Callable from `Build All Packages`, so a dispatched package build covers
   # every format instead of skipping the flake.
   workflow_call:
@@ -71,6 +77,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
+      - name: Verify dispatched commit
+        if: inputs.expected_sha != ''
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          ACTUAL_SHA: ${{ github.sha }}
+        run: test "$EXPECTED_SHA" = "$ACTUAL_SHA"
+
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -78,6 +91,11 @@ jobs:
 
       - name: Install Nix
         uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+
+      # Fails with the correct hash in the message when desktop/yarn.lock
+      # changed without nix/package.nix.
+      - name: Check fetchYarnDeps hash
+        run: bash scripts/check-nix-yarn-hash.sh
 
       # The frontend dependency hash and the fileset are the parts most likely
       # to rot, so the package is built rather than only evaluated.

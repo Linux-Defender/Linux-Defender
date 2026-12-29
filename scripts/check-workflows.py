@@ -49,7 +49,7 @@ PATH_FILTER_REQUIREMENTS = {
         ("push", "pull_request"),
         _COMMON_BUILD_PATHS | {
             "nix/**", "flake.nix", "flake.lock", "scripts/check-nix-packaging.py",
-            ".github/workflows/nix.yml",
+            "scripts/check-nix-yarn-hash.sh", ".github/workflows/nix.yml",
         },
     ),
     "website.yml": (

@@ -38,6 +38,9 @@ INFORMATIONAL = {
     "scripts/check-packaging-freshness.py": ".github/workflows/packaging-sync.yml",
     "scripts/check-signature-feeds.py": ".github/workflows/signature-database.yml",
     "scripts/check-upstream-freshness.py": ".github/workflows/upstream-freshness.yml",
+    # Needs Nix with flakes and the pinned nixpkgs prefetch-yarn-deps tool;
+    # the workflow is the blocking gate for the yarn.lock -> fetchYarnDeps hash.
+    "scripts/check-nix-yarn-hash.sh": ".github/workflows/nix.yml",
     # A read-only host report: CI runners may not have the host engine at all.
     "scripts/check-clamav-host.sh": None,
     # The cloud gate asks GitHub for the status of the *pushed* commit. It runs

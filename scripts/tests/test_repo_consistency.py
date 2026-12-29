@@ -581,6 +581,48 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         finally:
             target.write_text(original, encoding="utf-8")
 
+    def test_nix_yarn_hash_check_cannot_disappear(self) -> None:
+        target = ROOT / ".github/workflows/nix.yml"
+        original = target.read_text(encoding="utf-8")
+        marker = "        run: bash scripts/check-nix-yarn-hash.sh\n"
+        self.assertIn(marker, original)
+        try:
+            target.write_text(original.replace(marker, "", 1), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("nix.yml no longer runs scripts/check-nix-yarn-hash.sh", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_nix_dispatched_sha_guard_cannot_disappear(self) -> None:
+        target = ROOT / ".github/workflows/nix.yml"
+        original = target.read_text(encoding="utf-8")
+        marker = "      - name: Verify dispatched commit\n"
+        self.assertIn(marker, original)
+        try:
+            target.write_text(original.replace(marker, "      - name: Check commit sha\n", 1), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("nix.yml lost the dispatched expected_sha guard", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_dependabot_refresh_nix_dispatch_cannot_disappear(self) -> None:
+        target = ROOT / ".github/workflows/dependabot-refresh.yml"
+        original = target.read_text(encoding="utf-8")
+        marker = '          if ! git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- desktop/yarn.lock; then\n'
+        self.assertIn(marker, original)
+        try:
+            target.write_text(original.replace(marker, '          if false; then\n', 1), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(
+                "dependabot-refresh.yml no longer dispatches nix.yml when desktop/yarn.lock changes",
+                result.stderr,
+            )
+        finally:
+            target.write_text(original, encoding="utf-8")
+
 
 if __name__ == "__main__":
     unittest.main()

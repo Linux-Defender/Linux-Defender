@@ -6,7 +6,42 @@ Date: 2026-12-29. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-29, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93` and this publication record.
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb` and the post-0.8.5 ClamUI pin refresh.
+
+### Update 2026-12-29 (Post-0.8.5 ClamUI refresh: PR #704 Nix Yarn hash check, issue #564, PR #701 merge-head and pin `6a759970`)
+
+- Refreshed upstream review after the post-0.8.5 freshness drift: ClamUI
+  `master` moved `c725ffed` → `6a759970d5b45afb825532fc5700ed9519281b6c`
+  (squash merge of PR #704, `ci(nix): check the Yarn dependency hash against
+  desktop/yarn.lock`), `clamui-issues` stayed 34 with digest
+  `f2d4c364...` → `fe2f3392...` after issue #564 gained a contributor comment
+  about the stale Yarn dependency hash and a maintainer reply, and
+  `clamui-pulls` stayed 1 with digest `57adf93d...` → `4b1b85a1...` after PR
+  #701 merged master twice at head
+  `e5bdd44a2440c3837a6715cdb9260e2e8925f529`. All 9 PR #701 changed-file blobs
+  at `e5bdd44a` are byte-identical to reviewed `f39a4dd2`; release `v0.6.2`,
+  pinned sites, skills and other sources are unchanged.
+- Ported PR #704: added `scripts/check-nix-yarn-hash.sh` using the pinned
+  nixpkgs `prefetch-yarn-deps` and SRI conversion, ran it in `nix.yml`, added
+  `expected_sha` dispatch verification, added the script to both Nix path
+  filters, and made `dependabot-refresh.yml` dispatch `nix.yml` when
+  `desktop/yarn.lock` changes. Local `nix/package.nix` hash
+  `sha256-CXT/Ma+S4MCVniMZ2O5yXtZ7AH9wr8mkzLZ49aPibHs=` was already correct for
+  local `desktop/yarn.lock` (`ade3a047...`) and is unchanged.
+- Guarded the port with `check-repo-consistency.py` (hash step, dispatch guard,
+  expected `expected_sha` guard and ClamUI pin `6a759970`),
+  `check-workflows.py` path-filter requirements, `check-gate-wiring.py`
+  informational mapping, and mutation tests in `test_repo_consistency.py` and
+  `test_workflow_triggers.py`. Updated `docs/documentation/SCRIPTS.md` and
+  `WATCHERS.md`, `parity-lock.json`, parity matrix/status, ledger and changelog.
+- Proof: `check-repo-consistency.py`, `check-workflows.py`,
+  `check-gate-wiring.py`, `check-scripts-index.py`, `check-nix-packaging.py`,
+  36 repo-consistency tests, 40 workflow-trigger tests and
+  `check-upstream-freshness.py` (zero drift/errors); the hash script's matching
+  and stale-hash paths were also exercised locally with a stubbed Nix CLI
+  (exit 0 and exit 1 with the corrected SRI). `v0.8.5` remains the published
+  latest release with 20 assets; no `v0.8.6` version bump, tag/release or store
+  upload was created; boundary unchanged.
 
 ### Update 2026-12-29 (Published 0.8.5: signed tag, 20-asset verification, AUR re-pin and live website deploy)
 

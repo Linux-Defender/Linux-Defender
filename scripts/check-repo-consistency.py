@@ -332,6 +332,19 @@ def main() -> int:
     for expected in ("refs/heads/main", '.base.ref == "main"'):
         if expected not in refresh:
             failures.append(f"dependabot-refresh.yml no longer targets main: {expected}")
+    nix_workflow = read(".github/workflows/nix.yml")
+    if "bash scripts/check-nix-yarn-hash.sh" not in nix_workflow:
+        failures.append("nix.yml no longer runs scripts/check-nix-yarn-hash.sh")
+    if "expected_sha:" not in nix_workflow or "Verify dispatched commit" not in nix_workflow:
+        failures.append("nix.yml lost the dispatched expected_sha guard used by Dependabot refresh")
+    if not re.search(
+        r'if ! git diff --quiet "\$BASE_SHA" "\$HEAD_SHA" -- desktop/yarn\.lock; then\n'
+        r'(?:.*\n)*?\s+gh workflow run nix\.yml',
+        refresh,
+    ):
+        failures.append(
+            "dependabot-refresh.yml no longer dispatches nix.yml when desktop/yarn.lock changes"
+        )
 
     # A workflow must not reason about a trigger it no longer declares. This is
     # how `dependabot-refresh.yml` kept a dead `EVENT_NAME == pull_request_target`
@@ -659,8 +672,8 @@ def main() -> int:
                 if "/blog/2026-12-29-linux-defender-0-8-5/index.html" not in read("website/lighthouserc.cjs"):
                     failures.append("Lighthouse coverage lost the current 0.8.5 release blog post")
             lock = read("parity-lock.json")
-            if '"commit": "c725ffedf7cca642865894d0cd4249518c193efd"' not in lock:
-                failures.append("parity-lock.json lost the reviewed ClamUI commit c725ffed")
+            if '"commit": "6a759970d5b45afb825532fc5700ed9519281b6c"' not in lock:
+                failures.append("parity-lock.json lost the reviewed ClamUI commit 6a759970")
         troubleshooting = read("website/src/content/docs/docs/troubleshooting.md")
         if "Open database settings" not in troubleshooting or "without exposing API keys" not in troubleshooting:
             failures.append("troubleshooting.md lost the failed custom-source jump guidance")
