@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Linux Defender 0.8.4\n"
+"Project-Id-Version: Linux Defender 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-28 20:43-0500\n"
+"POT-Creation-Date: 2026-12-28 19:56-0500\n"
 "PO-Revision-Date: 2026-12-06 07:11+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"

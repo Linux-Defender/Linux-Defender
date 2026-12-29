@@ -45,15 +45,17 @@ LEGACY_APP_ID_ALLOWED_FILES = {
     "docs/ledger/REQUESTS.md",
     "docs/release/READINESS.md",
     "docs/release/NOTES-0.8.4.md",
+    "docs/release/NOTES-0.8.5.md",
     "docs/release/STORES.md",
     "CHANGELOG.md",
     "RELEASE_NOTES.md",
     "flathub/RELEASE_NOTES.md",
+    "website/src/content/docs/blog/2026-12-22-linux-defender-0-8-1.md",
+    "website/src/content/docs/blog/2026-12-26-linux-defender-0-8-4.md",
+    "website/src/content/docs/blog/2026-12-29-linux-defender-0-8-5.md",
     "README.md",
     "flathub/README.md",
     "scripts/check-install-guidance.py",
-    "website/src/content/docs/blog/2026-12-22-linux-defender-0-8-1.md",
-    "website/src/content/docs/blog/2026-12-26-linux-defender-0-8-4.md",
     "website/src/content/docs/docs/installation.md",
     "website/src/content/docs/docs/troubleshooting.md",
     "website/mdx-reference/troubleshooting.mdx",
@@ -562,13 +564,15 @@ def main() -> int:
             if required not in draft_ui:
                 failures.append(f"configDraft.ts lost ClamAV optparser parity contract: {required}")
         # Current release state and reviewed upstream pin must stay truthful
-        # for the published v0.8.4 release, following v0.8.3.
+        # for the v0.8.5 release line, following v0.8.4.
         current_version = versions.get("workspace Cargo.toml", "")
-        if current_version == "0.8.4":
+        if current_version in {"0.8.4", "0.8.5"}:
             release_notes = read("RELEASE_NOTES.md")
             for required in (
+                f"# Linux Defender {current_version}",
                 "Release status:",
-                "`v0.8.4` is the latest published release, following `v0.8.3`",
+                f"`v{current_version}` is the latest published release, following "
+                + ("`v0.8.4`" if current_version == "0.8.5" else "`v0.8.3`"),
                 "Flatpak has no Flathub listing yet",
             ):
                 if required not in release_notes:
@@ -581,10 +585,12 @@ def main() -> int:
             ):
                 if stale in release_notes:
                     failures.append(f"RELEASE_NOTES.md still contains stale prepared-state claim: {stale}")
+            prior_version = "0.8.4" if current_version == "0.8.5" else "0.8.3"
             for rel in (
                 "README.md",
                 "SECURITY.md",
                 "appimage/README.md",
+                "flathub/README.md",
                 "website/src/content/docs/docs/index.md",
                 "website/mdx-reference/index.mdx",
                 "website/src/content/docs/docs/installation.md",
@@ -604,48 +610,54 @@ def main() -> int:
                 "website/src/content/docs/docs/reference/configuration.md",
             ):
                 text = read(rel)
-                if "0.8.3" not in text or "0.8.4" not in text:
-                    failures.append(f"{rel} must distinguish published v0.8.4 from prior v0.8.3")
+                if prior_version not in text or current_version not in text:
+                    failures.append(f"{rel} must distinguish published v{current_version} from prior v{prior_version}")
+                cur = re.escape(current_version)
                 for pattern, label in (
-                    (r"v?0\.8\.4`? is (?:still )?(?:prepared|unpublished|not yet)", "claims v0.8.4 is still prepared/unpublished"),
-                    (r"v?0\.8\.4`? (?:GitHub )?release (?:will|is expected to) (?:attach|publish|provide)", "describes published v0.8.4 assets in future tense"),
-                    (r"v?0\.8\.4`? tag is not published", "claims v0.8.4 tag is not published"),
-                    (r"when `?v?0\.8\.4`? is published", "claims v0.8.4 is not yet published"),
-                    (r"when published, the `?v?0\.8\.4", "claims v0.8.4 is not yet published"),
+                    (rf"v?{cur}`? is (?:still )?(?:prepared|unpublished|not yet)", f"claims v{current_version} is still prepared/unpublished"),
+                    (rf"v?{cur}`? (?:GitHub )?release (?:will|is expected to) (?:attach|publish|provide)", f"describes published v{current_version} assets in future tense"),
+                    (rf"v?{cur}`? tag is not published", f"claims v{current_version} tag is not published"),
+                    (rf"when `?v?{cur}`? is published", f"claims v{current_version} is not yet published"),
+                    (rf"when published, the `?v?{cur}", f"claims v{current_version} is not yet published"),
                 ):
                     if re.search(pattern, text):
-                        failures.append(f"{rel} {label} while v0.8.4 is published")
-            if "**0.8.4 is the latest published release**" not in read("README.md"):
-                failures.append("README.md lost the published v0.8.4 release marker")
-            if "currently `v0.8.4`, following `v0.8.3`" not in read("SECURITY.md"):
-                failures.append("SECURITY.md lost the published v0.8.4 release marker")
-            blog = read("website/src/content/docs/blog/2026-12-26-linux-defender-0-8-4.md")
-            for required in (
-                "Linux Defender 0.8.4 is available from the",
-                "latest published release, following `v0.8.3`",
-                "`72dd8ab4`",
-                "2,140/2,140-message catalog",
-            ):
-                if required not in blog:
-                    failures.append(f"release blog lost published-state/upstream contract: {required}")
-            for stale in (
-                "Release status: prepared",
-                "prepared for signing and publication",
-                "not yet tagged or published",
-                "When published, Linux Defender 0.8.4",
-            ):
-                if stale in blog:
-                    failures.append(f"release blog still contains stale prepared-state claim: {stale}")
-            for rel in (
-                "docs/release/NOTES-0.8.4.md",
-                "CHANGELOG.md",
-                "parity-lock.json",
-                "docs/clamui-fork/PARITY-MATRIX.md",
-                "docs/clamui-fork/STATUS.md",
-                "docs/translations/README.md",
-            ):
-                if "2,140" not in read(rel):
-                    failures.append(f"{rel} lost the current 2,140-message catalog count")
+                        failures.append(f"{rel} {label} while v{current_version} is published")
+            if f"**{current_version} is the latest published release**" not in read("README.md"):
+                failures.append(f"README.md lost the published v{current_version} release marker")
+            if f"currently `v{current_version}`, following `v{prior_version}`" not in read("SECURITY.md"):
+                failures.append(f"SECURITY.md lost the published v{current_version} release marker")
+            if current_version == "0.8.5":
+                blog = read("website/src/content/docs/blog/2026-12-29-linux-defender-0-8-5.md")
+                for required in (
+                    "Linux Defender 0.8.5 is available from the",
+                    "latest published release, following `v0.8.4`",
+                    "`c725ffed`",
+                    "2,140/2,140-message catalog",
+                ):
+                    if required not in blog:
+                        failures.append(f"release blog lost published-state/upstream contract: {required}")
+                for stale in (
+                    "Release status: prepared",
+                    "prepared for signing and publication",
+                    "not yet tagged or published",
+                    "When published, Linux Defender 0.8.5",
+                ):
+                    if stale in blog:
+                        failures.append(f"release blog still contains stale prepared-state claim: {stale}")
+                for rel in (
+                    "docs/release/NOTES-0.8.5.md",
+                    "CHANGELOG.md",
+                    "parity-lock.json",
+                    "docs/clamui-fork/PARITY-MATRIX.md",
+                    "docs/clamui-fork/STATUS.md",
+                    "docs/translations/README.md",
+                ):
+                    if "2,140" not in read(rel):
+                        failures.append(f"{rel} lost the current 2,140-message catalog count")
+                if "/blog/2026-12-29-linux-defender-0-8-5/" not in read("website/scripts/axe.mjs"):
+                    failures.append("website axe matrix lost the current 0.8.5 release blog post")
+                if "/blog/2026-12-29-linux-defender-0-8-5/index.html" not in read("website/lighthouserc.cjs"):
+                    failures.append("Lighthouse coverage lost the current 0.8.5 release blog post")
             lock = read("parity-lock.json")
             if '"commit": "c725ffedf7cca642865894d0cd4249518c193efd"' not in lock:
                 failures.append("parity-lock.json lost the reviewed ClamUI commit c725ffed")

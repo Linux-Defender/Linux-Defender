@@ -1,7 +1,7 @@
 # Linux Defender 0.8.4 — release notes source
 
 Source notes for the 0.8.4 Flathub-identity, AppImage-scheduler, failed-source
-recovery and ClamUI-parity release. `v0.8.4` is the latest published release,
+recovery and ClamUI-parity release. `v0.8.4` was the latest published release at that checkpoint,
 following `v0.8.3`. The canonical release body is
 [RELEASE_NOTES.md](../../RELEASE_NOTES.md), prepared from this draft after
 re-reading `CHANGELOG.md`; readiness proof stays in [READINESS.md](READINESS.md).

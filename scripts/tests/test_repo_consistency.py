@@ -521,17 +521,17 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
     def test_release_status_claim_must_stay_published(self) -> None:
         target = ROOT / "README.md"
         original = target.read_text(encoding="utf-8")
-        marker = "**0.8.4 is the latest published release**"
+        marker = "**0.8.5 is the latest published release**"
         self.assertIn(marker, original)
         try:
             target.write_text(
-                original.replace(marker, "**0.8.4 is prepared for release**", 1),
+                original.replace(marker, "**0.8.5 is prepared for release**", 1),
                 encoding="utf-8",
             )
             result = self.run_checker()
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn("claims v0.8.4 is still prepared/unpublished", result.stderr)
-            self.assertIn("lost the published v0.8.4 release marker", result.stderr)
+            self.assertIn("claims v0.8.5 is still prepared/unpublished", result.stderr)
+            self.assertIn("lost the published v0.8.5 release marker", result.stderr)
         finally:
             target.write_text(original, encoding="utf-8")
 

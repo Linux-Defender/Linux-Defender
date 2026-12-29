@@ -1506,14 +1506,13 @@ no `v0.8.5` tag/release or store upload; boundary unchanged: no live
 privileged/Polkit action, package install, service change, desktop pointer/tray
 click, external submission, store upload or real malware sample.
 
-## 2026-12-29 Post-0.8.4 recheck: ClamUI unchanged at `c725ffed`
+## 2026-12-29 0.8.5 release prep recheck: ClamUI unchanged at `c725ffed`
 
-The 2026-12-29 post-0.8.4 freshness pass rechecked ClamUI `master`, both
-trackers, the release and pinned site/skill sources: no drift and no fetch
-errors. `master` stays at `c725ffedf7cca642865894d0cd4249518c193efd` (PR #703),
-open issues stay at 34 / digest
-`f2d4c3648dddd055432c6bded4b981e6cef8828098ecaa336f581fcc7e85a6ce`, and open
-pulls stay at 1 / digest
+The 0.8.5 release-prep freshness pass rechecked ClamUI `master`, both trackers,
+release and pinned site/skill sources: no drift and no fetch errors. `master`
+stays at `c725ffedf7cca642865894d0cd4249518c193efd` (PR #703), open issues stay
+at 34 / digest `f2d4c3648dddd055432c6bded4b981e6cef8828098ecaa336f581fcc7e85a6ce`,
+and open pulls stay at 1 / digest
 `57adf93da24a26b136dd2698882959614a2da6937606ee0c37aae39bd5823785` (PR #701 head
 `f39a4dd2a915899a4bac29b6dac71441fdb311ab`). Release `v0.6.2`, site and skill
 pins remain unchanged.
@@ -1525,9 +1524,8 @@ pins remain unchanged.
 | Local workflow run `52408986312`; upstream run `52395820092` | Run `52408986312` was **Upstream Freshness** at head `3d3931f0`, before upstream moved past the reviewed pin, so green did not certify a later commit. Upstream run `52395820092` was a **REUSE** pull-request check for `fix/vt-upload-url-696`, not a missing security workflow. |
 
 `parity-lock.json` records the 2026-12-29 recheck at the same pins/digests;
-`check-upstream-freshness.py` reports zero drift/errors. Version remains 0.8.4.
-A temporary 0.8.5 release-prep change was withdrawn at the maintainer's
-direction, so no 0.8.5 version surfaces, release notes, blog post, tag, release
-or store upload exist. Boundary unchanged: no live privileged/Polkit action,
-package install, service change, desktop/tray click, external submission, store
-upload or malware sample.
+`check-upstream-freshness.py` reports zero drift/errors. Version surfaces and
+release docs are prepared as 0.8.5 with the published `v0.8.4` records kept
+immutable; no `v0.8.5` tag/release or store upload was created. Boundary
+unchanged: no live privileged/Polkit action, package install, service change,
+desktop/tray click, external submission, store upload or malware sample.

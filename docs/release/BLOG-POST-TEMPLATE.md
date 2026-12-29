@@ -9,7 +9,8 @@ the [0.8.0 post](../../website/src/content/docs/blog/2026-12-22-linux-defender-0
 the [0.8.1 post](../../website/src/content/docs/blog/2026-12-22-linux-defender-0-8-1.md),
 the [0.8.2 post](../../website/src/content/docs/blog/2026-12-25-linux-defender-0-8-2.md),
 the [0.8.3 post](../../website/src/content/docs/blog/2026-12-26-linux-defender-0-8-3.md)
-and the [0.8.4 post](../../website/src/content/docs/blog/2026-12-26-linux-defender-0-8-4.md).
+the [0.8.4 post](../../website/src/content/docs/blog/2026-12-26-linux-defender-0-8-4.md),
+and the [0.8.5 post](../../website/src/content/docs/blog/2026-12-29-linux-defender-0-8-5.md).
 Keep the same frontmatter, intro links, section order, shared Upgrading and
 Verification blocks, and verification-block paragraph order across every
 release; change the version, date, release-specific prose and cover, not the

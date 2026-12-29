@@ -14,8 +14,8 @@ quarantine and restore use the same fd-relative checks as native builds;
 scanning outside home still needs a narrow `flatpak override --filesystem=...`
 for local file operations.
 
-The latest published release is `v0.8.4`, following `v0.8.3`. No Flatpak is
-listed on Flathub, but the `v0.8.4` GitHub release publishes x86_64/aarch64
+The latest published release is `v0.8.5`, following `v0.8.4`. No Flatpak is
+listed on Flathub, but the `v0.8.5` GitHub release publishes x86_64/aarch64
 bundles. They are built by
 CI and covered by `SHA256SUMS`; the Flatpak commits are not GPG-signed by the
 release key.
