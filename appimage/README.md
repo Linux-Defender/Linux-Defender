@@ -19,7 +19,7 @@ the runtime and desktop, not by a Python helper.
 
 The CI matrix builds and smoke-tests both architectures on native runners.
 
-The latest published release is `v0.8.5`, following `v0.8.4`; the `v0.8.5`
+The latest published release is `v0.8.4`, following `v0.8.3`; the `v0.8.4`
 GitHub release attaches both the x86_64 and aarch64 AppImages, each
 with its detached GPG `.sig` and `.zsync` metadata. Use the release asset URL
 with AppImageUpdate for delta updates, and verify the detached `.sig` against

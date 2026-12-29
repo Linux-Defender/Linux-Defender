@@ -83,8 +83,8 @@ fails if one changes without review.
 
 ## Development status
 
-**0.8.5 is the latest published release** (Rust core, Tauri desktop runtime,
-React/TypeScript UI), following `v0.8.4`. Its
+**0.8.4 is the latest published release** (Rust core, Tauri desktop runtime,
+React/TypeScript UI), following `v0.8.3`. Its
 [release](https://github.com/Linux-Defender/Linux-Defender/releases) attaches:
 
 - signed amd64 and arm64 Debian app and helper packages, and signed x86_64/aarch64 RPM helper packages
@@ -96,8 +96,8 @@ React/TypeScript UI), following `v0.8.4`. Its
 Release and distribution boundaries:
 
 - The AppImage matrix builds native x86_64 and aarch64 images; both are
-  attached to `v0.8.5`.
-- Snap bundles build for amd64 and arm64 and are attached to `v0.8.5`, with no
+  attached to `v0.8.4`.
+- Snap bundles build for amd64 and arm64 and are attached to `v0.8.4`, with no
   Snap Store listing. AUR recipes remain unsubmitted, and no Flathub listing
   exists yet. The
   [release checklist](RELEASING.md#live-verification-boundaries) names these
@@ -201,7 +201,7 @@ notice with no personal data, and `.gitkeep` is intentionally empty.
 - [Upstream research](docs/upstream/README.md) — [repository inventory](docs/upstream/REPOSITORIES.md), [ClamUI changelog](docs/upstream/CHANGELOG.md), [freshness pin policy](docs/upstream/FRESHNESS.md), and [Lenspect review](docs/upstream/LENSPECT.md).
 - [Fork status](docs/clamui-fork/STATUS.md), [parity matrix](docs/clamui-fork/PARITY-MATRIX.md), and [rebrand audit](docs/clamui-fork/REBRAND.md) — what was ported, deferred, or superseded.
 - [Revival decisions](docs/revival/README.md) and the [request ledger](docs/ledger/REQUESTS.md) — every ask, the file that carries it, the check that proves it, and what is still open.
-- [Final revival and release-readiness report](docs/release/READINESS.md), [0.8.5 release notes](docs/release/NOTES-0.8.5.md), and [store submission guide](docs/release/STORES.md).
+- [Final revival and release-readiness report](docs/release/READINESS.md), [0.8.4 release notes](docs/release/NOTES-0.8.4.md), and [store submission guide](docs/release/STORES.md).
 - [Security policy](SECURITY.md) — private reporting and the retained upstream notices.
 - [Accessibility](ACCESSIBILITY.md) — WCAG 2.2 AA goal, automated desktop and website axe checks, known limitations and how to report a barrier.
 

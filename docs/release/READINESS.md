@@ -6,61 +6,31 @@ Date: 2026-12-29. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-29, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.4` (20 assets, published `2026-12-28T11:19:34Z`), and `main` is the candidate 0.8.5 maintenance line with no `v0.8.5` tag or release created.
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.4` (20 assets, published `2026-12-28T11:19:34Z`). `main` is the post-0.8.4 maintenance line; a temporary 0.8.5 release-prep change was withdrawn at the maintainer's direction, so there is no 0.8.5 release prep, `v0.8.5` tag or `v0.8.5` release.
 
-### Update 2026-12-29 (Candidate 0.8.5 release prep: version surfaces, Flatpak legacy diagnosis, ClamUI recheck and release guards)
+### Update 2026-12-29 (Post-0.8.4 audit correction: withdrew premature 0.8.5 prep, kept Flatpak/MCP/harness fixes, rechecked ClamUI)
 
-- Bumped every live 0.8.5 version surface: `Cargo.toml`,
-  `desktop/src-tauri/Cargo.toml`, `desktop/src-tauri/tauri.conf.json`,
-  `desktop/package.json`, `ai/mcp/linux-defender-assist/package.json`,
-  `ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json`,
-  `website/src/content/latest-release.ts`,
-  `website/src/layouts/Base.astro`, workspace entries in `Cargo.lock` and
-  `fuzz/Cargo.lock`, both AUR recipes/`.SRCINFO`, the AppStream 0.8.5 release
-  entry, PO/POT `Project-Id-Version`, and active harness mock app/helper/
-  system-info versions. Historical 0.8.4 records, the published `v0.8.4`
-  archive pin and third-party lock entries were left intact. The AUR source
-  commit/checksum stay immutable at `fa695824` (v0.8.4) until post-release
-  `scripts/pin-aur-release.py v0.8.5`; both `pkgver` values track the
-  workspace.
-- Diagnosed the Flatpak About report of 0.8.3: the retired Flatpak ID
-  `io.github.linuxdefender.linuxdefender` (used before 0.8.4) can remain
-  installed beside the current `io.github.linux_defender.linux-defender`.
-  Both launchers are named Linux Defender, so About shows the version of the
-  app actually running. Added explicit coexistence and optional cleanup
-  guidance (`flatpak uninstall io.github.linuxdefender.linuxdefender`, then
-  `flatpak run io.github.linux_defender.linux-defender`) to README,
-  flathub/README, installation, FAQ, troubleshooting and their MDX mirrors;
-  `scripts/check-install-guidance.py` now fails closed if that guidance is
-  dropped.
-- Rechecked live ClamUI at `c725ffedf7cca642865894d0cd4249518c193efd`
-  (PR #703) and both trackers: `master` unchanged; 34 open issues digest
-  `f2d4c364...`; 1 open PR #701 head `f39a4dd2` digest `57adf93d...`; release
-  `v0.6.2`; zero drift/errors. Local workflow run `52408986312` was
-  **Upstream Freshness** on old head `3d3931f0`, before upstream moved, so its
-  green result did not claim the later pin; upstream run `52395820092` was a
-  **REUSE** pull-request check, not evidence of a missing security build.
-  PR #703 needs no local hash change because local `desktop/yarn.lock`
-  differs, and the rebased PR #701 series remains already mirrored locally.
-  `parity-lock.json` records the 2026-12-29 recheck at the same pin/digests.
-- Refreshed the 0.8.5 release records and website: `RELEASE_NOTES.md`,
-  `flathub/RELEASE_NOTES.md`, `docs/release/NOTES-0.8.5.md` (20-asset set,
-  privileged helper and release-automation boundary), new 0.8.5 release blog
-  post/cover and release-notes index entry, `CHANGELOG.md`, README/SECURITY and
-  live docs. Hardened the stale-phrase guard to 187 entries and added the
-  2026-12-29 release post to website axe/Lighthouse targets and the
-  repo-consistency guard; MCP server version reads `package.json` rather than
-  a hardcoded const; active harness mocks and tests match 0.8.5.
-- Proof: full static gates, 33 repo-consistency tests + 5 stale-phrase tests,
-  release blog/copy/root-doc/website-version/install/doc-link/doc-index/
-  workflow/dead-file/packaging/translation/POT/support/cross-layer/source
-  checks, AUR/nix/host/payload/format checks, desktop Bun tests 225 pass,
-  desktop typecheck + production build, website `astro check` + 58-page
-  build/link check, MCP build/test, full Rust workspace tests, website/desktop
-  accessibility and full audit/deep-audit runs recorded in the final command
-  log. The candidate remains staged for the maintainer's release word: no
-  `v0.8.5` tag/release, store upload or live privileged action was created;
-  published `v0.8.4` remains immutable.
+- Withdrew the temporary 0.8.5 release-prep surfaces: restored the workspace, Tauri, desktop, MCP, plugin, website, AUR, AppStream, PO/POT, harness and release-doc version surfaces to the published 0.8.4 line; removed the premature `NOTES-0.8.5.md`, 0.8.5 release blog post/cover and release-notes index entry; restored `RELEASE_NOTES.md`, `flathub/RELEASE_NOTES.md` and historical 0.8.4 records. No 0.8.5 version preparation, tag, release or store upload remains.
+- Kept the substantive post-0.8.4 fixes: retired-ID/current-ID Flatpak coexistence and optional cleanup guidance
+  (`flatpak uninstall io.github.linuxdefender.linuxdefender`, then
+  `flatpak run io.github.linux_defender.linux-defender`) in README, flathub/README,
+  installation, FAQ, troubleshooting and the MDX mirrors, guarded by
+  `scripts/check-install-guidance.py`; MCP server version read from
+  `package.json` instead of a stale literal; active desktop harness versions
+  aligned to 0.8.4 and guarded by `scripts/check-repo-consistency.py` with
+  negative tests for MCP and harness version drift.
+- Rechecked ClamUI at `c725ffed` on 2026-12-29: 34 open issues / `f2d4c364...`,
+  1 open PR #701 head `f39a4dd2` / `57adf93d...`, release `v0.6.2`, zero
+  drift/errors; no local code change needed for PR #703 (local yarn hash
+  differs) or rebased PR #701 (already mirrored). `parity-lock.json` records the
+  2026-12-29 review date at the same pin.
+- Proof: full `update-all.sh --check`, `check-all.sh`, `audit-consistency.sh`,
+  release-readiness, freshness, translation and targeted guard tests, desktop
+  tests/typecheck/build, website check/build/accessibility, MCP build/test,
+  full Rust workspace tests and exact-tip CI on the committed correction.
+  Published `v0.8.4` remains immutable; boundary unchanged: no live
+  privileged/Polkit action, real package install, service change, desktop
+  pointer/tray click, external submission, store upload or real malware sample.
 
 ### Update 2026-12-28 (Post-push refresh: ClamUI PR #703 merged as `c725ffed`, PR #701 rebased at `f39a4dd2`, CodeQL test cleanup)
 
@@ -100,8 +70,8 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
   `52407720149` succeeded on `3d3931f0`, the code-scanning API shows zero open
   alerts, and local `check-code-scanning.py` reports
   `Code scanning OK: no open alert on 3d3931f0`. Full clean-tree gates and
-  exact-tip workflows confirm the same. Version remained `0.8.4` at that checkpoint; no `v0.8.5`
-  tag/release or store upload was created then; boundary unchanged.
+  exact-tip workflows confirm the same. Version remains `0.8.4`; no `v0.8.5`
+  tag/release or store upload; boundary unchanged.
 
 ### Update 2026-12-28 (Post-0.8.4 final ClamUI refresh: PR #700, #693 and #699 merged as `33ee6e02`, final #701 review, pin refreshed)
 
@@ -150,7 +120,7 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
   count 34 / digest `f2d4c364...`, pulls count 1 / digest `035277dd...` (all
   reviewed 2026-12-28), and synced parity matrix, status, ledger, changelog and
   translation docs. `check-upstream-freshness.py` reports zero drift/errors.
-  Version remained `0.8.4` at that checkpoint; no `v0.8.5` tag/release or store upload was created then; boundary
+  Version remains `0.8.4`; no `v0.8.5` tag/release or store upload; boundary
   unchanged.
 
 ### Update 2026-12-28 (Post-0.8.4 ClamUI follow-up: PR #702 merged as `f00192e7`, blog posts/covers ported, pin refreshed)
@@ -193,7 +163,7 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
   settings guard 1/1, runtime 82/82, VirusTotal integration 18/18 and unit
   29/29, desktop typecheck + Bun 225/225, `check-upstream-freshness.py` zero
   drift/errors, full clean-tree gates and exact-HEAD workflows on the final
-  commit. Version remained `0.8.4` at that checkpoint; no `v0.8.5` tag/release or store upload was created then;
+  commit. Version remains `0.8.4`; no `v0.8.5` tag/release or store upload;
   boundary unchanged.
 
 ### Update 2026-12-28 (Post-0.8.4 ClamUI follow-up: PR #698 merged, PRs #699/#700 reviewed, upload query hardening and tracker refresh)
@@ -231,7 +201,7 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
   and official API URL unit tests, full clean-tree gates (`update-all.sh
   --check`, `check-all.sh`, `audit-consistency.sh`, `release-readiness.py
   --check-ci`, `deep-audit.sh`) and exact-HEAD workflows on the final commit.
-  Version remained `0.8.4` at that checkpoint; no `v0.8.5` tag/release or store upload was created then; boundary
+  Version remains `0.8.4`; no `v0.8.5` tag/release or store upload; boundary
   unchanged.
 
 ### Update 2026-12-28 (Post-0.8.4 ClamUI follow-up: PR #698 merged, PRs #699–#701 reviewed, config core allowlist, upload query and open_path hardening)
@@ -290,7 +260,8 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
   3/3, settings guard 1/1, runtime 82/82, VirusTotal integration 18/18, full clean-tree gates
   (`update-all.sh --check`, `check-all.sh`, `audit-consistency.sh`,
   `release-readiness.py --check-ci`, `deep-audit.sh`) and exact-HEAD workflows
-  on the final commit. Version remained `0.8.4` at that checkpoint; no `v0.8.5` tag/release or store upload was created then; boundary unchanged.
+  on the final commit. Version remains `0.8.4`; no `v0.8.5` tag/release or store
+  upload; boundary unchanged.
 
 ### Update 2026-12-28 (Post-0.8.4 ClamUI security reports #694–#697 hardened, PR #698 reviewed, tracker refresh)
 
@@ -330,8 +301,8 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
 - Proof on the edited tree: `cargo test -p linux-defender --bin linux-defender`
   81 passed, `cargo test -p linux-defender-core --test virustotal` 18 passed,
   VT URL-rule unit tests pass, `check-upstream-freshness.py` zero drift/errors;
-  full clean-tree gates rerun on the final commit. Version remained `0.8.4` at that checkpoint;
-  no `v0.8.5` tag/release or store upload was created then; boundary unchanged.
+  full clean-tree gates rerun on the final commit. Version remains `0.8.4`;
+  no `v0.8.5` tag/release or store upload; boundary unchanged.
 
 ### Update 2026-12-28 (Post-0.8.4 ClamUI PR #693 review, issue #76 closure, plural-header guard and 0.8.5 release-state audit)
 
@@ -376,7 +347,7 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
   clean. Full clean-tree `update-all.sh --check`, `check-all.sh`,
   `audit-consistency.sh`, `release-readiness.py --check-ci` and
   `deep-audit.sh` are rerun on the final committed tree.
-- Version remained `0.8.4` at that checkpoint; no `v0.8.5` tag or release was created then and no store
+- Version remains `0.8.4`; no `v0.8.5` tag or release was created and no store
   upload occurred. Boundary unchanged: no live privileged/Polkit action, real
   package install, service change, desktop pointer/tray click, external
   submission, store upload or real malware sample was run; aarch64 packages

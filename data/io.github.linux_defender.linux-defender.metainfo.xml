@@ -121,17 +121,6 @@
     </keywords>
 
     <releases>
-        <release version="0.8.5" date="2026-12-29">
-            <description>
-                <p>Linux Defender 0.8.5 is a security-hardening and ClamUI-parity maintenance release on top of 0.8.4. It hardens local configuration and file-opening boundaries, keeps VirusTotal uploads on the official HTTPS origin, syncs ClamUI security fixes and blog/translation work, and keeps the host-ClamAV boundary and 20-asset release set intact.</p>
-                <ul>
-                    <li>Configuration grants are separate from general path grants; config actions accept only regular <code>.conf</code> files that are known ClamAV locations, the configured path, or a file picked for the config purpose, with symlink-target and saved-target checks and Flatpak host path resolution.</li>
-                    <li><code>open_path</code> opens only approved directories under app-owned config/data roots, native-selected session directories, or the startup YARA rules folder; files and symlink escapes are rejected.</li>
-                    <li>VirusTotal large uploads require exact HTTPS <code>www.virustotal.com</code>, default port, no userinfo/query/fragment and the upload path; keyed API requests require exact <code>/api/v3/</code>.</li>
-                    <li>Documented diagnosis and cleanup for a coexisting legacy 0.8.3 Flatpak launcher, synced active mock/MCP versions, reviewed ClamUI parity through <code>c725ffed</code>, and strengthened release/blog/install guards.</li>
-                </ul>
-            </description>
-        </release>
         <release version="0.8.4" date="2026-12-26">
             <description>
                 <p>Linux Defender 0.8.4 moves the app to the Flathub-compliant <code>io.github.linux_defender.linux-defender</code> application ID, fixes AppImage scheduled scans to use the persistent image path instead of a transient mount, and keeps the host-ClamAV boundary and 20-asset release set intact.</p>

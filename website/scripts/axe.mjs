@@ -37,7 +37,6 @@ const pages = [
   "/docs/contributing/architecture/",
   "/blog/",
   "/blog/feed/",
-  "/blog/2026-12-29-linux-defender-0-8-5/",
   "/blog/2026-12-26-linux-defender-0-8-4/",
   "/blog/2026-12-28-what-to-scan-on-a-linux-desktop/",
   "/blog/2026-12-28-real-time-protection-on-linux-clamonacc/",

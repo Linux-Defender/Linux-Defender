@@ -9,7 +9,7 @@ a person rather than a forgotten chore.
 | --- | --- | --- | --- |
 | AUR | `aur/PKGBUILD` + `.SRCINFO`, helper package, pinned source commit and SHA-256 | An AUR account and the `ssh://aur@aur.archlinux.org/linux-defender.git` push | `Build AUR` green; after the release exists, `pin-aur-release.py vX.Y.Z` pins both recipes to the released tag commit and `check-packaging-consistency.py` verifies the source tarball SHA-256 |
 | Flathub | `flathub/io.github.linux_defender.linux-defender.yml` (plus `.local.yml`), `bun-sources.json`, `cargo-sources.json`, metainfo, screenshots | A human-maintainer Flathub submission PR and the app-id grant | `Build Flatpak` green; `appstreamcli validate --no-net` passes; sources regenerated from the locks; the app ID maps to `https://github.com/linux-defender/linux-defender` under Flathub's GitHub rule |
-| Snap | `snap/snapcraft.yaml` | A Snap Store account, name registration and upload | `Build Snap` green on amd64 and arm64; the release workflow attaches both snap assets (`v0.8.5` includes both classic Snaps) |
+| Snap | `snap/snapcraft.yaml` | A Snap Store account, name registration and upload | `Build Snap` green on amd64 and arm64; the release workflow attaches both snap assets (`v0.8.4` includes both classic Snaps) |
 
 ## AUR
 
@@ -17,7 +17,7 @@ a person rather than a forgotten chore.
 # once, after the release tag exists and the recipe is re-pinned to it
 git clone ssh://aur@aur.archlinux.org/linux-defender.git /tmp/aur-app
 cp aur/PKGBUILD aur/.SRCINFO /tmp/aur-app/
-cd /tmp/aur-app && makepkg --printsrcinfo > .SRCINFO && git add -A && git commit -m "0.8.5" && git push
+cd /tmp/aur-app && makepkg --printsrcinfo > .SRCINFO && git add -A && git commit -m "0.8.4" && git push
 ```
 
 The privileged-helper package follows the same steps with
@@ -65,7 +65,7 @@ are a convenience mirror, not an upload.
 snap login
 snapcraft register linux-defender   # first time only
 snapcraft pack
-snapcraft upload --release=stable linux-defender_0.8.5_amd64.snap
+snapcraft upload --release=stable linux-defender_0.8.4_amd64.snap
 ```
 
 The snap uses classic confinement because it executes host ClamAV and host

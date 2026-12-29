@@ -27,7 +27,7 @@ const startupState = {
   paths: [],
   virustotal: false,
   tray_available: true,
-  version: "0.8.5",
+  version: "0.8.4",
   active_jobs: [],
   system_titlebar: false,
   system_titlebar_default: false,
@@ -40,7 +40,7 @@ const startupState = {
 const onboarding = new URLSearchParams(window.location.search).get("scenario") === "onboarding";
 
 const helperStatus = {
-  version: "0.8.5",
+  version: "0.8.4",
   installed: !onboarding,
   installable: true,
   needs_onboarding: onboarding,
@@ -215,7 +215,7 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
     platform: "linux",
     architecture: "x86_64",
     is_flatpak: false,
-    app_version: "0.8.5",
+    app_version: "0.8.4",
     rust_runtime: "1.90",
     tauri_runtime: "2",
   }),
