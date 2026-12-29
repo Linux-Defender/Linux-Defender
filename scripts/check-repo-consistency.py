@@ -9,6 +9,7 @@ forgotten.
 """
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -703,6 +704,25 @@ def main() -> int:
             "the close-requested handler must honour the intent so a confirmed "
             "tray quit actually quits instead of minimising"
         )
+
+    try:
+        lock_doc = json.loads(read("parity-lock.json"))
+        lazaret = lock_doc.get("sources", {}).get("lazaret", {})
+        if lazaret.get("source") != "wvhulle/lazaret":
+            failures.append("parity-lock.json lost the wvhulle/lazaret mirror source")
+        if lazaret.get("commit") != "b3827bedab04940958e36d290a0a17bfb7493191":
+            failures.append("parity-lock.json lost the reviewed Lazaret commit b3827bed")
+        lazaret_release = lazaret.get("release")
+        if (
+            not isinstance(lazaret_release, dict)
+            or lazaret_release.get("tag") is not None
+            or lazaret_release.get("digest") is not None
+        ):
+            failures.append(
+                "the Lazaret GitHub mirror must stay release-less; Codeberg owns its releases"
+            )
+    except Exception as exc:
+        failures.append(f"parity-lock.json cannot be parsed for the Lazaret pin: {exc}")
 
     if failures:
         print("Repository consistency failures:", file=sys.stderr)

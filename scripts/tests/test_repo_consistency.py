@@ -607,6 +607,34 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         finally:
             target.write_text(original, encoding="utf-8")
 
+    def test_lazaret_mirror_pin_and_release_less_state_are_guarded(self) -> None:
+        target = ROOT / "parity-lock.json"
+        original = target.read_text(encoding="utf-8")
+        commit = '"commit": "b3827bedab04940958e36d290a0a17bfb7493191"'
+        self.assertIn(commit, original)
+        try:
+            target.write_text(
+                original.replace(commit, '"commit": "0000000000000000000000000000000000000000"', 1),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("lost the reviewed Lazaret commit b3827bed", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+        release_less = '"tag": null,\n        "digest": null'
+        self.assertIn(release_less, original)
+        try:
+            target.write_text(
+                original.replace(release_less, '"tag": "v0.4.0",\n        "digest": null', 1),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("GitHub mirror must stay release-less", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
     def test_dependabot_refresh_nix_dispatch_cannot_disappear(self) -> None:
         target = ROOT / ".github/workflows/dependabot-refresh.yml"
         original = target.read_text(encoding="utf-8")

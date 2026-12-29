@@ -428,8 +428,6 @@ impl QuarantineManager {
             ).map_err(|error| format!("Unable to migrate quarantine state: {error}"))?;
         }
         self.reconcile_pending(&mut connection)?;
-        self.secure_database_files()
-            .map_err(|error| error.to_string())?;
         *initialized = true;
         Ok(())
     }
@@ -453,20 +451,48 @@ impl QuarantineManager {
         let wal = sidecar_path(&self.db_path, b"-wal");
         let shm = sidecar_path(&self.db_path, b"-shm");
         for path in [&self.db_path, &wal, &shm] {
-            match open_path(path, libc::O_RDONLY | libc::O_NOFOLLOW, 0) {
-                Ok(file) => {
-                    fchmod(file.as_raw_fd(), DB_MODE)?;
-                }
-                Err(error) if error.kind() == io::ErrorKind::NotFound => {}
+            let metadata = match fs::symlink_metadata(path) {
+                Ok(metadata) => metadata,
+                Err(error) if error.kind() == io::ErrorKind::NotFound => continue,
                 Err(error) => return Err(error),
+            };
+            // Refuse symlinks and other non-files before SQLite can follow one
+            // out of the data directory. Checking metadata first also keeps the
+            // common case from opening and closing a live SQLite sidecar: POSIX
+            // locks are per process and close-on-any-fd, so reopening `-wal` or
+            // `-shm` while another connection is live drops that connection's
+            // shared-memory lock and can make the next WAL commit die with
+            // SIGBUS after another reader resets the file underneath it.
+            if !metadata.file_type().is_file() {
+                return Err(io::Error::new(
+                    io::ErrorKind::PermissionDenied,
+                    "quarantine database file is not a regular file",
+                ));
             }
+            if metadata.mode() & 0o777 == DB_MODE {
+                continue;
+            }
+            let file = open_path(path, libc::O_RDONLY | libc::O_NOFOLLOW, 0)?;
+            let opened = file.metadata()?;
+            if !opened.file_type().is_file()
+                || opened.dev() != metadata.dev()
+                || opened.ino() != metadata.ino()
+            {
+                return Err(io::Error::new(
+                    io::ErrorKind::PermissionDenied,
+                    "quarantine database file changed while tightening permissions",
+                ));
+            }
+            fchmod(file.as_raw_fd(), DB_MODE)?;
         }
         Ok(())
     }
 
     fn connection(&self) -> AppResult<Connection> {
         // SQLite resolves sidecar paths itself; refuse a symlinked journal
-        // before it can follow one outside the data directory.
+        // before it can follow one outside the data directory. Existing files
+        // already at `DB_MODE` are checked without opening them, so a second
+        // connection cannot drop an open connection's POSIX shared-memory lock.
         self.secure_database_files()
             .map_err(|error| format!("Unsafe quarantine database sidecar: {error}"))?;
         let connection = Connection::open_with_flags(
@@ -482,8 +508,6 @@ impl QuarantineManager {
         connection
             .execute_batch("PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON;")
             .map_err(|error| error.to_string())?;
-        self.secure_database_files()
-            .map_err(|error| format!("Unsafe quarantine database sidecar: {error}"))?;
         Ok(connection)
     }
 
@@ -2061,7 +2085,7 @@ fn restore_error_status(error: &io::Error) -> Status {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::os::unix::fs::symlink;
+    use std::os::unix::fs::{symlink, PermissionsExt};
 
     #[test]
     fn legacy_quarantine_directory_is_mapped_into_the_migrated_tree() {
@@ -2129,6 +2153,88 @@ mod tests {
         unlink_name(parent.directory.as_raw_fd(), &parent.name).unwrap();
         assert!(!moved_ancestor.join("quarantine/payload").exists());
         assert_eq!(fs::read(victim).unwrap(), b"must not be deleted");
+    }
+
+    fn posix_locks_on_inode(locked_inode: u64) -> Vec<String> {
+        let inode_text = locked_inode.to_string();
+        fs::read_to_string("/proc/locks")
+            .expect("the kernel lock table")
+            .lines()
+            .filter(|lock_line| {
+                lock_line.contains("POSIX")
+                    && lock_line
+                        .split_whitespace()
+                        .nth(5)
+                        .and_then(|device_and_inode| device_and_inode.rsplit(':').next())
+                        == Some(inode_text.as_str())
+            })
+            .map(str::to_owned)
+            .collect()
+    }
+
+    #[test]
+    fn open_connections_keep_their_shared_memory_lock_and_private_database_modes() {
+        let root = tempfile::tempdir().unwrap();
+        let manager = QuarantineManager {
+            db_path: root.path().join("quarantine.db"),
+            quarantine_dir: root.path().join("quarantine"),
+        };
+        let state = QuarantineDatabaseState::default();
+        manager.initialize_database(&state).unwrap();
+        let first = manager.connection().unwrap();
+        first
+            .execute_batch("CREATE TABLE lock_probe (probe_value INTEGER);")
+            .unwrap();
+        let second = manager.connection().unwrap();
+        first
+            .execute_batch("INSERT INTO lock_probe VALUES (1);")
+            .unwrap();
+        for path in [
+            manager.db_path.clone(),
+            sidecar_path(&manager.db_path, b"-wal"),
+            sidecar_path(&manager.db_path, b"-shm"),
+        ] {
+            assert_eq!(
+                fs::metadata(&path).unwrap().mode() & 0o777,
+                DB_MODE,
+                "{} must stay private",
+                path.display()
+            );
+        }
+        let shared_memory_inode = fs::metadata(sidecar_path(&manager.db_path, b"-shm"))
+            .unwrap()
+            .ino();
+        assert!(
+            !posix_locks_on_inode(shared_memory_inode).is_empty(),
+            "opening another connection dropped the live shared-memory lock"
+        );
+        drop(second);
+        drop(first);
+    }
+
+    #[test]
+    fn sidecar_permissions_are_tightened_and_symlinks_are_refused_before_open() {
+        let root = tempfile::tempdir().unwrap();
+        let manager = QuarantineManager {
+            db_path: root.path().join("quarantine.db"),
+            quarantine_dir: root.path().join("quarantine"),
+        };
+        let state = QuarantineDatabaseState::default();
+        manager.initialize_database(&state).unwrap();
+        let wal = sidecar_path(&manager.db_path, b"-wal");
+        fs::write(&wal, b"old wal").unwrap();
+        fs::set_permissions(&wal, fs::Permissions::from_mode(0o644)).unwrap();
+        manager.secure_database_files().unwrap();
+        assert_eq!(fs::metadata(&wal).unwrap().mode() & 0o777, DB_MODE);
+
+        let victim = root.path().join("victim");
+        fs::write(&victim, b"untouched").unwrap();
+        let shm = sidecar_path(&manager.db_path, b"-shm");
+        fs::remove_file(&shm).ok();
+        symlink(&victim, &shm).unwrap();
+        let error = manager.secure_database_files().unwrap_err();
+        assert_eq!(error.kind(), io::ErrorKind::PermissionDenied);
+        assert_eq!(fs::read(&victim).unwrap(), b"untouched");
     }
 
     #[test]

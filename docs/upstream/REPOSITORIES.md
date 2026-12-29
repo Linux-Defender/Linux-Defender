@@ -2,8 +2,8 @@
 
 Reviewed 2026-11-30 with HTTP status checks. This is the canonical inventory of
 **external** repositories and sites referenced by the revival research. It
-covers ClamUI, ClamTk, Lenspect, the ClamTk desktop-integration plugins, and
-other signature-format references, so it lives here in [`upstream/`](README.md)
+covers ClamUI, Lazaret, ClamTk, Lenspect, the ClamTk desktop-integration
+plugins, and other signature-format references, so it lives here in [`upstream/`](README.md)
 alongside the parity reviews rather than in the ClamUI-fork-only folder.
 
 Only entries that resolve are listed. Earlier drafts named
@@ -21,6 +21,8 @@ link-checked inventory.
 | ClamUI (upstream) | <https://github.com/linx-systems/clamui> | Active | The Rust/Tauri/React product this repository forked. `master` is the source branch; MIT. |
 | ClamUI website and docs | <https://clamui.com/docs/> | Active | Upstream documentation site (not a GitHub repository). Linux Defender publishes its own docs on its own site. |
 | Our ClamUI contribution fork | <https://github.com/Linux-Defender/clamui> | Active | Used only to send unbranded fixes upstream (for example PR #318); not a second application. |
+| Lazaret (source of record) | <https://codeberg.org/wvhulle/lazaret> | Active (MIT; latest release `v0.4.0`, one open issue `#7`, no open PRs) | GTK4/Rust Relm4 hard fork of ClamUI. Canonical source, issue tracker and releases live on Codeberg; reviewed as an MIT parity reference and for safe ports such as the SQLite sidecar-lock hardening. Its Nix, Diesel, zbus/admin D-Bus and panel-status changes are dispositioned in the parity matrix and are not copied blindly. |
+| Lazaret (GitHub mirror) | <https://github.com/wvhulle/lazaret> | Active mirror (MIT; pinned at `b3827bed`; issues disabled, no releases, no Actions) | Read-only GitHub mirror watched by `Upstream Freshness` for commit drift. Codeberg remains the authoritative source, release and tracker location. |
 | Lenspect | <https://github.com/vmkspv/lenspect> | Active (GPL-3.0) | Sister antivirus frontend. Behavior was reviewed independently; no GPL code was copied into this MIT repository. See [LENSPECT.md](../upstream/LENSPECT.md). |
 | ClamTk (upstream) | <https://github.com/dave-theunsub/clamtk> | URL active / project unmaintained (last push 2024-03-30, `retired` topic) | Perl/Tk frontend; its behavior parity is the source of the revival checklist. See [CLAMTK-RESEARCH.md](../revival/clamtk/RESEARCH.md) and [CLAMTK-ISSUES.md](../revival/clamtk/ISSUES.md). |
 | ClamTk community fork | <https://github.com/clamtk/clamtk> | URL active / last push 2026-01-06 (quiescent) | Community continuation referenced in ClamTk issue discussions; behavior reference only. |
@@ -43,7 +45,7 @@ link-checked inventory.
 
 ## Repository ownership and licensing
 
-- **MIT**: ClamUI and this repository. Preserve original notices when adopting upstream work.
+- **MIT**: ClamUI, Lazaret and this repository. Preserve original notices when adopting upstream work.
 - **GPL-3.0**: Lenspect and the modern asmerovski/KlamAV rewrite. Their behavior may be implemented independently, but their code must not be copied into Linux Defender without an explicit licensing decision.
 - **GPL-2.0**: ClamAV Bytecode Compiler. Reference only; no code or build dependency was adopted.
 - **Perl/Artistic/GPL mix**: ClamTk and its plugins. Treat as behavior reference only; the Perl reference tree was retired after parity was captured. The four desktop plugins are GPL-1-or-later **or** Artistic, with BSD-style translation files (`clamtk-gnome` is GPL/Artistic without the BSD translation clause). No plugin code was copied; matching behaviors were implemented independently under MIT.

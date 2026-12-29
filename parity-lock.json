@@ -11,6 +11,16 @@
         "reviewedAt": "2026-12-17"
       }
     },
+    "lazaret": {
+      "source": "wvhulle/lazaret",
+      "commit": "b3827bedab04940958e36d290a0a17bfb7493191",
+      "reviewedAt": "2026-12-29",
+      "release": {
+        "tag": null,
+        "digest": null,
+        "reviewedAt": "2026-12-29"
+      }
+    },
     "lenspect": {
       "source": "vmkspv/lenspect",
       "commit": "a5507a6c8ec1bdf1f2222e7397d053ff365b3d70",

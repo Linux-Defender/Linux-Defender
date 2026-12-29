@@ -6,7 +6,42 @@ Date: 2026-12-29. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-29, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb` and the post-0.8.5 ClamUI pin refresh.
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening.
+
+### Update 2026-12-29 (Lazaret review at `b3827bed`: sidecar-lock hardening ported, all 32 commits dispositioned)
+
+- Verified the live GitHub mirror and authoritative Codeberg `main` both resolve
+  to `b3827bedab04940958e36d290a0a17bfb7493191`. Codeberg reports latest release
+  `v0.4.0` (2026-11-10; `lazaret-x86_64.flatpak`, `.minisig`, `.sha256`), one
+  open issue `#7 What a nice fork!` and zero open pull requests; the GitHub
+  mirror has issues disabled, no releases and no Actions. MIT license; no GPL
+  code exists to copy.
+- Ported `318b7a09` into `crates/linux-defender-core/src/quarantine.rs`:
+  `secure_database_files()` checks `symlink_metadata` first, refuses symlinks
+  and non-regular files, skips already-`0600` sidecars without opening them,
+  opens non-private files with `O_NOFOLLOW`, verifies `(dev, ino)` identity and
+  then applies `fchmod(DB_MODE)`; post-connection calls were removed so opening
+  another connection cannot drop the live `-shm` POSIX lock. Tests
+  `open_connections_keep_their_shared_memory_lock_and_private_database_modes`
+  and `sidecar_permissions_are_tightened_and_symlinks_are_refused_before_open`
+  cover the lock, modes, tightening and symlink refusal; mutation testing
+  against the old post-open open/close reproduced the lock failure.
+- Reviewed all 32 commits in `9829dde..b3827bed`; every commit has a recorded
+  disposition in `docs/clamui-fork/PARITY-MATRIX.md`. ClamAV Nix defaults and
+  docs-out-of-source were already covered; Nix packaging, Diesel migrations,
+  zbus 6.8, typed admin D-Bus, session-bus panel status, inotify log polling,
+  UPower/rustix/journald/clap and GTK page-frame refactors were intentionally
+  not adopted or deferred with recorded reasons; no silent drops.
+- Added the release-less `wvhulle/lazaret` GitHub mirror pin at `b3827bed` to
+  `parity-lock.json`, guarded the source/commit/release-less state in
+  `check-repo-consistency.py` with two mutation-test cases (37 repo-consistency
+  tests), listed both Codeberg source-of-record and GitHub mirror in
+  `docs/upstream/REPOSITORIES.md`, and documented the GitHub-only watch in
+  `docs/upstream/FRESHNESS.md`. Synced matrix/status/ledger/changelog and proof
+  is rerun after push. No app version bump, tag, release or store upload;
+  published `v0.8.5` remains immutable; boundary unchanged: no live
+  privileged/Polkit action, real package install, service change, desktop
+  pointer/tray click, external submission, store upload or real malware sample.
 
 ### Update 2026-12-29 (Post-0.8.5 ClamUI refresh: PR #704 Nix Yarn hash check, issue #564, PR #701 merge-head and pin `6a759970`)
 

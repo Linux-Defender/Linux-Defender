@@ -17,6 +17,8 @@ review request, never an automatic merge.
 | Open issues / PRs | `parity-lock.json` `trackers[]` (`sha256`, `count`) | New, edited or closed upstream reports and new commits on open pull requests can appear without moving the default-branch head. |
 | Runtime release | `parity-lock.json` `releases[]` | The host ClamAV engine is not vendored, but the supported engine version and published assets still matter. |
 
+The Lazaret GitHub mirror (`wvhulle/lazaret`) is pinned as a release-less source at its reviewed commit `b3827bedab04940958e36d290a0a17bfb7493191`; its release-less GitHub state is expected. Lazaret's authoritative Codeberg repository, `v0.4.0` release and trackers are reviewed manually and recorded in [`REPOSITORIES.md`](REPOSITORIES.md) and the parity matrix because this checker only queries GitHub surfaces.
+
 The app, blog, site and work trackers are covered on purpose: ClamUI's release
 notes and asset set are pinned separately from its `master` head, and
 `https://clamui.com/`, its docs pages and the blog index are pinned as
