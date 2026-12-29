@@ -1200,14 +1200,14 @@ fn run_yara_pass(
             return;
         }
     };
-    if !result.engines.iter().any(|engine| engine == "yara-x") {
-        result.engines.push("yara-x".into());
-    }
     let files = count
         .file_paths
         .into_iter()
         .chain(count.stream_paths)
         .collect::<Vec<_>>();
+    if files.is_empty() {
+        return;
+    }
     let total = files.len() as u64;
     // Files ClamAV already flagged keep counting once.
     let mut infected = result
@@ -1256,6 +1256,12 @@ fn run_yara_pass(
         last_emit = Instant::now();
         emit_scan_progress(ctx, job, raw_path, &result.backend, event);
     });
+    // Only claim the second engine when it actually examined a file. A target
+    // with no readable files must not inflate provenance with a pass that
+    // scanned nothing.
+    if outcome.scanned > 0 && !result.engines.iter().any(|engine| engine == "yara-x") {
+        result.engines.push("yara-x".into());
+    }
     // The YARA counters belong to this pass only; keep the base shape clean
     // for any later target's progress events.
     progress.yara_files_scanned = None;

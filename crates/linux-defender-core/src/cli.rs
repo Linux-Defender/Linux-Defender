@@ -691,13 +691,14 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
     };
 
     if json_output {
+        let engines = scan_output_engines(&result);
         let mut output = json!({
             "status": if cancelled { "cancelled" } else if infected { "infected" } else if has_errors { "error" } else { "clean" },
             "scanned_files": result["scanned_files"].as_u64().unwrap_or(0),
             "infected_count": infected_count,
             "duration_seconds": round_hundredths(duration),
             "backend": result["backend"].clone(),
-            "engines": result["engines"].clone(),
+            "engines": engines,
             "targets": result["targets"].clone(),
             "threats": threats.iter().map(|threat| {
                 let mut item = json!({
@@ -725,26 +726,6 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
                 .and_then(|target| target.get("backend"))
                 .cloned()
                 .unwrap_or(Value::Null);
-        }
-        if output["engines"].is_null() {
-            output["engines"] = result
-                .get("per_target_results")
-                .and_then(Value::as_array)
-                .map(|results| {
-                    let mut engines: Vec<Value> = Vec::new();
-                    for engine in results
-                        .iter()
-                        .filter_map(|target| target.get("engines"))
-                        .filter_map(Value::as_array)
-                        .flatten()
-                    {
-                        if !engines.contains(engine) {
-                            engines.push(engine.clone());
-                        }
-                    }
-                    Value::Array(engines)
-                })
-                .unwrap_or_else(|| json!(["clamav"]));
         }
         if let Some((quarantined, failures)) = &quarantine_info {
             output["quarantined"] = json!(quarantined);
@@ -939,6 +920,45 @@ fn quarantine_threats(ctx: &Context, threats: &[Value]) -> (u64, Vec<Value>) {
         }
     }
     (quarantined, failures)
+}
+
+/// Engines for a scan JSON report. Current scanner results carry the ordered
+/// list directly; legacy results without it (or with an empty list) fall back
+/// to the per-target lists and finally to ClamAV only, matching the text
+/// output and the desktop provenance helper.
+fn scan_output_engines(result: &Value) -> Vec<Value> {
+    let direct = result
+        .get("engines")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter(|engine| engine.as_str().is_some_and(|name| !name.trim().is_empty()))
+        .cloned()
+        .collect::<Vec<_>>();
+    if !direct.is_empty() {
+        return direct;
+    }
+    let mut engines: Vec<Value> = Vec::new();
+    for engine in result
+        .get("per_target_results")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|target| target.get("engines"))
+        .filter_map(Value::as_array)
+        .flatten()
+    {
+        if engine.as_str().is_none_or(|name| name.trim().is_empty()) {
+            continue;
+        }
+        if !engines.contains(engine) {
+            engines.push(engine.clone());
+        }
+    }
+    if engines.is_empty() {
+        engines.push(json!("clamav"));
+    }
+    engines
 }
 
 fn print_scan_text(
@@ -2571,7 +2591,41 @@ fn round_hundredths(value: f64) -> f64 {
 
 #[cfg(test)]
 mod tests {
-    use super::format_timestamp;
+    use super::{format_timestamp, scan_output_engines};
+    use serde_json::json;
+
+    #[test]
+    fn scan_json_engines_fall_back_to_clamav_for_legacy_and_empty_results() {
+        let legacy = json!({
+            "status": "clean",
+            "backend": "daemon",
+            "per_target_results": [{"path": "/a", "backend": "daemon"}]
+        });
+        assert_eq!(scan_output_engines(&legacy), vec![json!("clamav")]);
+
+        let explicit_empty = json!({"engines": [], "per_target_results": []});
+        assert_eq!(scan_output_engines(&explicit_empty), vec![json!("clamav")]);
+
+        let blanks = json!({"engines": [""], "per_target_results": [{"engines": ["  "]}]});
+        assert_eq!(scan_output_engines(&blanks), vec![json!("clamav")]);
+
+        let legacy_targets = json!({
+            "per_target_results": [
+                {"engines": ["clamav", "yara-x"]},
+                {"engines": ["clamav"]}
+            ]
+        });
+        assert_eq!(
+            scan_output_engines(&legacy_targets),
+            vec![json!("clamav"), json!("yara-x")]
+        );
+
+        let modern = json!({"engines": ["clamav", "yara-x"]});
+        assert_eq!(
+            scan_output_engines(&modern),
+            vec![json!("clamav"), json!("yara-x")]
+        );
+    }
 
     #[test]
     fn listed_timestamps_use_one_zone_whatever_offset_was_stored() {

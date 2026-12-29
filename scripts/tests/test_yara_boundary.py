@@ -49,6 +49,7 @@ class YaraBoundaryTests(unittest.TestCase):
         (core / "scanner.rs").write_text(
             "MAX_LOCAL_YARA_FILES MAX_LOCAL_YARA_FILE_BYTES MAX_LOCAL_YARA_TOTAL_BYTES provision_default_yara\n"
             "crate::yara::active_rules(ctx); if request.scheduled {}\n"
+            "if outcome.scanned > 0 {}\n"
         )
         (core / "yara.rs").write_text(
             "// https://api.github.com/repos/YARAHQ/yara-forge/releases/latest\n"
@@ -106,7 +107,10 @@ class YaraBoundaryTests(unittest.TestCase):
         example = example_dir / "linux-defender-examples.yar.example"
         example.write_text('rule ok { strings: $a = "x" condition: $a }\n')
         docs = root / "website/src/content/docs/docs/reference/scan-backends.md"
-        docs.write_text("linux-defender-examples.yar.example; ClamAV subset and host database are required.\n")
+        docs.write_text(
+            "linux-defender-examples.yar.example; ClamAV subset and host database are required.\n"
+            "The optional YARA-X pass follows ClamAV regardless of the ClamAV backend.\n"
+        )
         source = desktop / "suggestedYara.ts"
         source.write_text(
             source.read_text(encoding="utf-8")
@@ -139,6 +143,41 @@ class YaraBoundaryTests(unittest.TestCase):
             )
             failures = guard.check(root)
             self.assertTrue(any("MAX_LOCAL_YARA_FILES" in f for f in failures))
+
+    def test_yara_daemon_doc_and_engine_claim_guards_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            self.assertEqual(guard.check(root), [])
+            docs = root / "website/src/content/docs/docs/reference/scan-backends.md"
+            original = docs.read_text(encoding="utf-8")
+            docs.write_text(
+                original.replace(
+                    "regardless of the ClamAV backend",
+                    "never runs in daemon scans",
+                )
+            )
+            failures = guard.check(root)
+            self.assertTrue(
+                any("must not claim YARA-X skips daemon scans" in f for f in failures),
+                failures,
+            )
+            self.assertTrue(
+                any("must state YARA-X follows ClamAV on every manual backend" in f for f in failures),
+                failures,
+            )
+
+            self._fixture(Path(tmp) / "second")
+            root = Path(tmp) / "second"
+            scanner = root / "crates/linux-defender-core/src/scanner.rs"
+            scanner.write_text(
+                scanner.read_text(encoding="utf-8").replace("outcome.scanned > 0", "true")
+            )
+            failures = guard.check(root)
+            self.assertTrue(
+                any("must claim yara-x only after the pass actually scanned files" in f for f in failures),
+                failures,
+            )
 
     def test_yara_x_feature_defaults_and_gate_fail_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

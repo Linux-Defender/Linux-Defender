@@ -6,7 +6,31 @@ Date: 2026-12-29. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-29, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update adds LinuxSecurity/SourceForge review dispositions, local scan engine/location provenance, and URL source/VirusTotal engine details (2,151-message catalog).
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs); the preceding update adds LinuxSecurity/SourceForge review dispositions, local scan engine/location provenance, and URL source/VirusTotal engine details (2,151-message catalog).
+
+### Update 2026-12-29 (Post-0.8.5 full verification audit: YARA-X engine provenance, CLI legacy fallback and record repairs)
+
+- Re-verified everything since `v0.8.5`, including the Lazaret port's
+  public API/payload preservation and its 32-commit review: no functions lost.
+- Fixed YARA-X provenance: `run_yara_pass()` returns before emitting progress
+  when no files are available, and `yara-x` is appended to `engines` only when
+  `outcome.scanned > 0`. YARA-X runs after ClamAV on manual/device scans for
+  all ClamAV backends including daemon, while scheduled scans stay ClamAV-only;
+  `scan-backends.md` and its MDX mirror now state that boundary, and
+  `check-yara-boundary.py` plus tests 12/12 fail closed on the old daemon claim
+  and on early engine claiming. Added daemon-YARA and empty-target provenance
+  integration tests (4/4 targeted YARA scanner tests).
+- Fixed CLI JSON legacy/empty engine lists via `scan_output_engines()`, which
+  preserves current lists and falls back to ordered unique per-target engines
+  then `["clamav"]`; added a five-shape unit test. Repaired the orphaned
+  `docs/translations/README.md` sentence and refreshed stale
+  `screenshots/verified.json` `ui_commit` metadata (digest unchanged).
+  Screenshot provenance, doc-link (243 files) and stale-phrase gates passed;
+  full clean-tree static/audit gates and exact-tip workflows are rerun on the
+  commit. No version bump, tag, release or store upload; published `v0.8.5`
+  remains immutable; boundary unchanged: no live privileged/Polkit action,
+  real package install, service change, desktop pointer/tray click, external
+  submission, store upload or real malware sample.
 
 ### Update 2026-12-29 (External scanner guidance review: engine/location provenance and URL source/engine details)
 

@@ -11,9 +11,9 @@ Status and instructions for the **Linux Defender** gettext catalogs.
   `de es et fr hu it nb pt_BR sv tr vi zh_CN` — twelve translations beside the
   English source. `po/LINGUAS` names every one of them, plus the Japanese
   draft `ja` in `po/DRAFT_LINGUAS`: 1,409 of 2,151 messages (66%), tracked but
-  not shipped. The published `v0.8.5` release shipped the 2,140-message catalog;
-  `main` adds the scan-provenance and URL provenance strings (2,151 messages).
-  never shipped until complete.
+  never shipped until complete. The published `v0.8.5` release shipped the
+  2,140-message catalog; `main` adds the scan-provenance and URL provenance
+  strings (2,151 messages).
 - **Automated status: green.** `update-pot.sh --check`, `check-potfiles.sh`,
   `check-gettext-sources.py` (7 guard tests), `check-translations.sh` (including
   the per-locale `Plural-Forms` header guard), `msgfmt -c`, and `msgcmp` all pass. Every active

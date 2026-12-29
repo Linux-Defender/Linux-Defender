@@ -74,6 +74,15 @@ def check(root: Path = ROOT) -> list[str]:
             failures.append(f"{rel} must explain the ClamAV YARA subset")
         if "database" not in text:
             failures.append(f"{rel} must state YARA does not replace the host database")
+        if rel.endswith("scan-backends.md"):
+            if "never runs in daemon" in text:
+                failures.append(
+                    "scan-backends doc must not claim YARA-X skips daemon scans"
+                )
+            if "regardless of the clamav backend" not in text:
+                failures.append(
+                    "scan-backends doc must state YARA-X follows ClamAV on every manual backend"
+                )
 
     suggested = root / "desktop/src/suggestedYara.ts"
     if suggested.exists():
@@ -150,6 +159,10 @@ def check(root: Path = ROOT) -> list[str]:
             failures.append("scanner does not load active YARA-X rules")
         if "if request.scheduled" not in scanner_text:
             failures.append("scanner must skip YARA-X for scheduled scans")
+        if "outcome.scanned > 0" not in scanner_text:
+            failures.append(
+                "scanner must claim yara-x only after the pass actually scanned files"
+            )
     else:
         failures.append("scanner.rs is missing")
 
