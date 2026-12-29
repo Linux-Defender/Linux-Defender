@@ -44,6 +44,8 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
   upload was created; boundary unchanged.
   Post-push: commit `8b0cc6b8281fbcf6784600bf3df7a00ae5fe8f78` is on `origin/main`; all 16 exact-tip runs are green (including Nix run `52491479177` with `Check fetchYarnDeps hash` success, CodeQL, Consistency Audit and Packages), `check-cloud-actions.py` reports 11/11 main workflows green and `release-readiness.py --check-ci` is READY. Upstream Freshness run `52491535367` succeeded on the same tip and automatically closed issue #77 at `2026-12-29T09:30:17Z` with its clean-run comment; no open local issues remain.
 
+**Post-push recheck (2026-12-29, later): ClamUI head remains `6a759970d5b45afb825532fc5700ed9519281b6c`, trackers remain 34 open issues / 1 open PR, and `check-upstream-freshness.py` reports zero drift/errors. PR #701 still heads `e5bdd44a2440c3837a6715cdb9260e2e8925f529` (open, mergeable/BLOCKED). Its current Actions completed with core tests, Pull Request Checks (DCO/PR title), CodeQL, CodeQL Code Quality, Lint, REUSE, Secret Scan, Dependency Review, Workflow Audit, Translations, all 3 Fuzz jobs, Desktop Accessibility/axe-core, Mutation Testing and all Packages builds passing; the `Test` workflow's `Tauri desktop build` job was cancelled after 30m in `Install native build dependencies` while core tests passed. All 10 exact-tip runs on pinned upstream master `6a759970` are green (including Test, Nix, Packages, Workflow Audit and CodeQL). No new code change or local port is needed.**
+
 ### Update 2026-12-29 (Published 0.8.5: signed tag, 20-asset verification, AUR re-pin and live website deploy)
 
 - Published `v0.8.5` as the latest GitHub release: `sign-release-tag.yml` run
