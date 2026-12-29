@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-29 16:38-0500\n"
+"POT-Creation-Date: 2026-12-29 18:32-0500\n"
 "PO-Revision-Date: 2026-12-27 21:30+0000\n"
 "Last-Translator: umitsolmz\n"
 "Language-Team: Turkish\n"
@@ -101,7 +101,9 @@ msgstr "Virüs veritabanını indir"
 #: crates/linux-defender-core/src/audit.rs:596
 #: crates/linux-defender-core/src/audit.rs:608
 #: crates/linux-defender-core/src/audit.rs:617
-#: crates/linux-defender-core/src/audit.rs:625
+#: crates/linux-defender-core/src/audit.rs:625 desktop/src/appIndex.ts:37
+#: desktop/src/pages/Logs.tsx:464 desktop/src/pages/Logs.tsx:490
+#: desktop/src/pages/Logs.tsx:532
 msgid "ClamAV Daemon"
 msgstr "ClamAV Daemon"
 
@@ -129,7 +131,7 @@ msgstr "Daha hızlı tarama için ClamAV arka plan programını yükleyin"
 #: crates/linux-defender-core/src/audit.rs:660
 #: crates/linux-defender-core/src/audit.rs:668
 #: crates/linux-defender-core/src/audit.rs:1121
-#: crates/linux-defender-core/src/audit.rs:1197
+#: crates/linux-defender-core/src/audit.rs:1197 desktop/src/pages/Audit.tsx:65
 msgid "Automatic Updates"
 msgstr "Otomatik Güncellemeler"
 
@@ -148,6 +150,7 @@ msgstr "Otomatik veritabanı güncellemelerini etkinleştirin"
 #: crates/linux-defender-core/src/audit.rs:697
 #: crates/linux-defender-core/src/audit.rs:705
 #: crates/linux-defender-core/src/audit.rs:718
+#: desktop/src/pages/ConfigPreferences.tsx:1234
 msgid "Scheduled Scans"
 msgstr "Zamanlanmış Taramalar"
 
@@ -205,7 +208,7 @@ msgstr "Bazı ağ soketi satırları okunamadı."
 msgid "No open ports detected"
 msgstr "Açık port algılanmadı"
 
-#: crates/linux-defender-core/src/audit.rs:992
+#: crates/linux-defender-core/src/audit.rs:992 desktop/src/pages/Audit.tsx:64
 msgid "Access Control"
 msgstr "Erişim Denetimi"
 
@@ -302,7 +305,7 @@ msgid "Reboot the system to apply pending security updates"
 msgstr ""
 "Bekleyen güvenlik güncellemelerini uygulamak için sistemi yeniden başlatın"
 
-#: crates/linux-defender-core/src/audit.rs:1238
+#: crates/linux-defender-core/src/audit.rs:1238 desktop/src/pages/Audit.tsx:66
 msgid "Intrusion Detection"
 msgstr "Sızma Tespiti"
 
@@ -338,7 +341,7 @@ msgstr "Sızma tespit sistemi bulunamadı"
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr "Saldırılara karşı korunmak için fail2ban veya CrowdSec yükleyin"
 
-#: crates/linux-defender-core/src/audit.rs:1310
+#: crates/linux-defender-core/src/audit.rs:1310 desktop/src/pages/Audit.tsx:67
 msgid "SSH Security"
 msgstr "SSH Güvenliği"
 
@@ -440,7 +443,7 @@ msgid "Authorize Linux Defender in Portmaster for per-module health"
 msgstr ""
 "Modül bazında sağlık durumu için Portmaster'da Linux Defender'ı yetkilendirin"
 
-#: crates/linux-defender-core/src/audit.rs:1554
+#: crates/linux-defender-core/src/audit.rs:1554 desktop/src/pages/Audit.tsx:946
 msgid "Authorize"
 msgstr "Yetkilendir"
 
@@ -587,7 +590,8 @@ msgstr ""
 msgid "Investigate the detected threats immediately"
 msgstr "Algılanan tehditleri hemen inceleyin"
 
-#: crates/linux-defender-core/src/audit.rs:2098
+#: crates/linux-defender-core/src/audit.rs:2098 desktop/src/pages/Audit.tsx:806
+#: desktop/src/pages/Audit.tsx:959
 msgid "Finding"
 msgstr "Bulgu"
 
@@ -1077,13 +1081,13 @@ msgstr "Hizmet isteği eksik veya geçersiz çıktı döndürdü."
 #: crates/linux-defender-core/src/cli.rs:593
 #: crates/linux-defender-core/src/cli.rs:625
 #: crates/linux-defender-core/src/cli.rs:665
-#: crates/linux-defender-core/src/cli.rs:1561
-#: crates/linux-defender-core/src/cli.rs:1603
-#: crates/linux-defender-core/src/cli.rs:2321
-#: crates/linux-defender-core/src/cli.rs:2393
-#: crates/linux-defender-core/src/cli.rs:2496
-#: crates/linux-defender-core/src/cli.rs:2507
-#: crates/linux-defender-core/src/cli.rs:2512
+#: crates/linux-defender-core/src/cli.rs:1668
+#: crates/linux-defender-core/src/cli.rs:1710
+#: crates/linux-defender-core/src/cli.rs:2428
+#: crates/linux-defender-core/src/cli.rs:2500
+#: crates/linux-defender-core/src/cli.rs:2625
+#: crates/linux-defender-core/src/cli.rs:2636
+#: crates/linux-defender-core/src/cli.rs:2641 desktop/src/pages/Urlscan.tsx:54
 msgid "error"
 msgstr "hata"
 
@@ -1173,7 +1177,7 @@ msgid "Scan files or directories for threats"
 msgstr "Dosyaları veya dizinleri tehdit açısından tarar"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:299
+#: crates/linux-defender-core/src/cli.rs:299 desktop/src/pages/Overview.tsx:332
 msgid "Manage quarantined files"
 msgstr "Karantinadaki dosyaları yönetir"
 
@@ -1259,8 +1263,8 @@ msgid "--profile requires NAME"
 msgstr "--profile bir NAME değeri gerektirir"
 
 #: crates/linux-defender-core/src/cli.rs:542
-#: crates/linux-defender-core/src/cli.rs:2074
-#: crates/linux-defender-core/src/cli.rs:2322
+#: crates/linux-defender-core/src/cli.rs:2181
+#: crates/linux-defender-core/src/cli.rs:2429
 msgid "unrecognized argument: {argument}"
 msgstr "tanınmayan bağımsız değişken: {argument}"
 
@@ -1270,7 +1274,7 @@ msgid "the following arguments are required: PATH"
 msgstr "şu bağımsız değişkenler gerekli: PATH"
 
 #: crates/linux-defender-core/src/cli.rs:572
-#: crates/linux-defender-core/src/cli.rs:2400
+#: crates/linux-defender-core/src/cli.rs:2507
 msgid "No valid paths to scan"
 msgstr "Taranacak geçerli yol yok"
 
@@ -1291,7 +1295,7 @@ msgid "Scanning: {path}"
 msgstr "Taranıyor: {path}"
 
 #. Translators: Keep `linux-defender`, uppercase metavariables, brackets, and all `--` flags unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:768
+#: crates/linux-defender-core/src/cli.rs:786
 msgid ""
 "Usage: linux-defender scan PATH [PATH ...] [--no-recursive] [--profile NAME] "
 "[--quarantine] [--json] [--verbose]"
@@ -1300,7 +1304,7 @@ msgstr ""
 "NAME] [--quarantine] [--json] [--verbose]"
 
 #. Translators: Preserve the numeric exit-code meanings.
-#: crates/linux-defender-core/src/cli.rs:776
+#: crates/linux-defender-core/src/cli.rs:794
 msgid ""
 "Scan one or more files or directories with ClamAV.\n"
 "Exit codes: 0 = clean, 1 = threats found, 2 = error, 130 = cancelled."
@@ -1308,39 +1312,72 @@ msgstr ""
 "ClamAV ile bir veya daha fazla dosya ya da dizini tarayın.\n"
 "Çıkış kodları: 0 = temiz, 1 = tehdit bulundu, 2 = hata, 130 = iptal edildi."
 
-#: crates/linux-defender-core/src/cli.rs:794
-#: crates/linux-defender-core/src/cli.rs:2388
+#: crates/linux-defender-core/src/cli.rs:812
+#: crates/linux-defender-core/src/cli.rs:2495
 msgid "Path not found: {path}"
 msgstr "Yol bulunamadı: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:837
+#: crates/linux-defender-core/src/cli.rs:855
 msgid "Profile not found: {name}"
 msgstr "Profil bulunamadı: {name}"
 
+#: crates/linux-defender-core/src/cli.rs:1038
+#: crates/linux-defender-core/src/logs.rs:1867
+#: desktop/src/pages/Results.tsx:281 desktop/src/scanOutput.ts:39
+msgid "Excluded by rules"
+msgstr "Kurallarla hariç tutuldu"
+
+#: crates/linux-defender-core/src/cli.rs:1041 desktop/src/pages/Results.tsx:307
+#: desktop/src/scanOutput.ts:41
+msgid "Excluded paths by rule"
+msgstr "Kuralla hariç tutulan yollar"
+
+#: crates/linux-defender-core/src/cli.rs:1046 desktop/src/pages/Results.tsx:307
+#: desktop/src/scanOutput.ts:43
+msgid "directory"
+msgstr "dizin"
+
+#: crates/linux-defender-core/src/cli.rs:1048 desktop/src/pages/Results.tsx:307
+#: desktop/src/scanOutput.ts:43
+msgid "pattern"
+msgstr "desen"
+
+#: crates/linux-defender-core/src/cli.rs:1056
+#: crates/linux-defender-core/src/logs.rs:1877
+#: desktop/src/pages/Results.tsx:282 desktop/src/scanOutput.ts:49
+msgid "Skipped symlinks"
+msgstr "Sembolik bağlantılar atlandı"
+
+#: crates/linux-defender-core/src/cli.rs:1060
+#: crates/linux-defender-core/src/logs.rs:1887
+#: desktop/src/pages/Results.tsx:280 desktop/src/scanOutput.ts:51
+msgid "Not accessible"
+msgstr "Erişilemez"
+
 #. Translators: Product names in the value stay unchanged.
-#: crates/linux-defender-core/src/cli.rs:1008
+#: crates/linux-defender-core/src/cli.rs:1117
 msgid "Engines: {engines}"
 msgstr "Engines: {engines}"
 
 #. Translators: The value is a literal filesystem path kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1030
+#: crates/linux-defender-core/src/cli.rs:1139
 msgid "Target: {path}"
 msgstr "Target: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1040
-#: crates/linux-defender-core/src/cli.rs:2461
+#: crates/linux-defender-core/src/cli.rs:1149
+#: crates/linux-defender-core/src/cli.rs:2568
 msgid "Scanned {count} file in {duration:.1f}s"
 msgid_plural "Scanned {count} files in {duration:.1f}s"
 msgstr[0] "{count} dosya, {duration:.1f} sn içinde tarandı"
 msgstr[1] "{count} dosya, {duration:.1f} sn içinde tarandı"
 
-#: crates/linux-defender-core/src/cli.rs:1052
-#: crates/linux-defender-core/src/cli.rs:2470
-#: crates/linux-defender-core/src/scanner.rs:4347
+#: crates/linux-defender-core/src/cli.rs:1162
+#: crates/linux-defender-core/src/cli.rs:2599
+#: crates/linux-defender-core/src/scanner.rs:4356
 msgid "Scan cancelled by user"
 msgstr "Tarama kullanıcı tarafından iptal edildi"
 
-#: crates/linux-defender-core/src/cli.rs:1059
+#: crates/linux-defender-core/src/cli.rs:1169
 msgid ""
 "\n"
 "Threat found: {count}"
@@ -1355,7 +1392,7 @@ msgstr[1] ""
 "Bulunan tehdit: {count}"
 
 #. Translators: YARA is a product name; keep it unchanged.
-#: crates/linux-defender-core/src/cli.rs:1088
+#: crates/linux-defender-core/src/cli.rs:1198
 msgid ""
 "\n"
 "Left in place: {count} YARA rule match. Check it before you move it to "
@@ -1373,7 +1410,7 @@ msgstr[1] ""
 "Yerinde bırakıldı: {count} YARA kuralı eşleşmesi. Karantinaya taşımadan önce "
 "inceleyin."
 
-#: crates/linux-defender-core/src/cli.rs:1102
+#: crates/linux-defender-core/src/cli.rs:1212
 msgid ""
 "\n"
 "Quarantined: {count} file"
@@ -1387,7 +1424,7 @@ msgstr[1] ""
 "\n"
 "Karantinaya alındı: {count} dosya"
 
-#: crates/linux-defender-core/src/cli.rs:1112
+#: crates/linux-defender-core/src/cli.rs:1222
 msgid ""
 "\n"
 "Failed to quarantine:"
@@ -1395,13 +1432,15 @@ msgstr ""
 "\n"
 "Karantinaya alınamayanlar:"
 
-#: crates/linux-defender-core/src/cli.rs:1124
+#: crates/linux-defender-core/src/cli.rs:1234
 #: crates/linux-defender-core/src/logs.rs:1764
+#: desktop/src/pages/Overview.tsx:177 desktop/src/pages/Statistics.tsx:137
+#: desktop/src/pages/Statistics.tsx:191
 msgid "Threats Detected"
 msgstr "Tehditler Algılandı"
 
-#: crates/linux-defender-core/src/cli.rs:1130
-#: crates/linux-defender-core/src/cli.rs:2473
+#: crates/linux-defender-core/src/cli.rs:1237
+#: crates/linux-defender-core/src/cli.rs:2602
 msgid ""
 "\n"
 "Scan completed with errors:"
@@ -1409,322 +1448,331 @@ msgstr ""
 "\n"
 "Tarama hatalarla tamamlandı:"
 
-#: crates/linux-defender-core/src/cli.rs:1135
-#: crates/linux-defender-core/src/cli.rs:2478
+#: crates/linux-defender-core/src/cli.rs:1242
+#: crates/linux-defender-core/src/cli.rs:2607
 msgid "No threats found."
 msgstr "Tehdit bulunamadı."
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1144
-#: crates/linux-defender-core/src/cli.rs:1166
+#: crates/linux-defender-core/src/cli.rs:1251
+#: crates/linux-defender-core/src/cli.rs:1273
 msgid "Usage: linux-defender quarantine <list|restore|delete> [args]"
 msgstr "Kullanım: linux-defender quarantine <list|restore|delete> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1154
+#: crates/linux-defender-core/src/cli.rs:1261
 msgid "Usage: linux-defender quarantine list [--json]"
 msgstr "Kullanım: linux-defender quarantine list [--json]"
 
 #. Translators: Keep `linux-defender`, `restore`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1158
+#: crates/linux-defender-core/src/cli.rs:1265
 msgid "Usage: linux-defender quarantine restore ID"
 msgstr "Kullanım: linux-defender quarantine restore ID"
 
 #. Translators: Keep `linux-defender`, `delete`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1162
+#: crates/linux-defender-core/src/cli.rs:1269
 msgid "Usage: linux-defender quarantine delete ID"
 msgstr "Kullanım: linux-defender quarantine delete ID"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1179
+#: crates/linux-defender-core/src/cli.rs:1286
 msgid "quarantine list accepts only --json"
 msgstr "quarantine list yalnızca --json kabul eder"
 
-#: crates/linux-defender-core/src/cli.rs:1200
+#: crates/linux-defender-core/src/cli.rs:1307
 msgid "No quarantined files."
 msgstr "Karantinadaki dosya yok."
 
-#: crates/linux-defender-core/src/cli.rs:1217
-#: crates/linux-defender-core/src/logs.rs:1409
+#: crates/linux-defender-core/src/cli.rs:1324
+#: crates/linux-defender-core/src/logs.rs:1409 desktop/src/pages/Logs.tsx:111
 msgid "ID"
 msgstr "Kimlik"
 
-#: crates/linux-defender-core/src/cli.rs:1218
-#: crates/linux-defender-core/src/logs.rs:1432
+#: crates/linux-defender-core/src/cli.rs:1325
+#: crates/linux-defender-core/src/logs.rs:1432 desktop/src/pages/Logs.tsx:116
+#: desktop/src/pages/Results.tsx:333
+#: desktop/src/pages/SettingsPreferences.tsx:653
 msgid "File"
 msgstr "Dosya"
 
-#: crates/linux-defender-core/src/cli.rs:1219
+#: crates/linux-defender-core/src/cli.rs:1326 desktop/src/pages/Results.tsx:92
 msgid "Threat"
 msgstr "Tehdit"
 
-#: crates/linux-defender-core/src/cli.rs:1220
-#: crates/linux-defender-core/src/cli.rs:2130
+#: crates/linux-defender-core/src/cli.rs:1327
+#: crates/linux-defender-core/src/cli.rs:2237
 msgid "Date"
 msgstr "Tarih"
 
-#: crates/linux-defender-core/src/cli.rs:1221
+#: crates/linux-defender-core/src/cli.rs:1328
+#: desktop/src/pages/Quarantine.tsx:451
 msgid "Size"
 msgstr "Boyut"
 
-#: crates/linux-defender-core/src/cli.rs:1236
+#: crates/linux-defender-core/src/cli.rs:1343
 msgid "{count} entry ({size} total)"
 msgid_plural "{count} entries ({size} total)"
 msgstr[0] "{count} kayıt (toplam {size})"
 msgstr[1] "{count} kayıt (toplam {size})"
 
 #. Translators: Keep `quarantine`, command-valued `{action}`, and `ID` unchanged.
-#: crates/linux-defender-core/src/cli.rs:1254
-#: crates/linux-defender-core/src/cli.rs:1268
+#: crates/linux-defender-core/src/cli.rs:1361
+#: crates/linux-defender-core/src/cli.rs:1375
 msgid "quarantine {action} requires ID"
 msgstr "quarantine {action} bir kimlik (ID) gerektirir"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1284
+#: crates/linux-defender-core/src/cli.rs:1391
 msgid "ID must be an integer"
 msgstr "ID bir tam sayı olmalı"
 
-#: crates/linux-defender-core/src/cli.rs:1315
+#: crates/linux-defender-core/src/cli.rs:1422
 msgid "Restored"
 msgstr "Geri yüklendi"
 
-#: crates/linux-defender-core/src/cli.rs:1317
+#: crates/linux-defender-core/src/cli.rs:1424
 msgid "Deleted"
 msgstr "Silindi"
 
-#: crates/linux-defender-core/src/cli.rs:1324
+#: crates/linux-defender-core/src/cli.rs:1431
 msgid "{verb}: {path}"
 msgstr "{verb}: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1334
+#: crates/linux-defender-core/src/cli.rs:1441
 msgid "Restore failed"
 msgstr "Geri yükleme başarısız"
 
-#: crates/linux-defender-core/src/cli.rs:1336
+#: crates/linux-defender-core/src/cli.rs:1443
 msgid "Delete failed"
 msgstr "Silme başarısız"
 
-#: crates/linux-defender-core/src/cli.rs:1343
+#: crates/linux-defender-core/src/cli.rs:1450
 msgid "{prefix}: {error}"
 msgstr "{prefix}: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1357
+#: crates/linux-defender-core/src/cli.rs:1464
 msgid "unknown quarantine action"
 msgstr "bilinmeyen karantina eylemi"
 
-#: crates/linux-defender-core/src/cli.rs:1424
+#: crates/linux-defender-core/src/cli.rs:1531
 #: crates/linux-defender-core/src/quarantine.rs:614
 #: crates/linux-defender-core/src/quarantine.rs:652
 msgid "Quarantine entry not found: {id}"
 msgstr "Karantina kaydı bulunamadı: {id}"
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1437
-#: crates/linux-defender-core/src/cli.rs:1463
+#: crates/linux-defender-core/src/cli.rs:1544
+#: crates/linux-defender-core/src/cli.rs:1570
 msgid "Usage: linux-defender profile <list|show|export|import> [args]"
 msgstr "Kullanım: linux-defender profile <list|show|export|import> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1447
+#: crates/linux-defender-core/src/cli.rs:1554
 msgid "Usage: linux-defender profile list [--json]"
 msgstr "Kullanım: linux-defender profile list [--json]"
 
 #. Translators: Keep `linux-defender`, `show`, `NAME`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1451
+#: crates/linux-defender-core/src/cli.rs:1558
 msgid "Usage: linux-defender profile show NAME [--json]"
 msgstr "Kullanım: linux-defender profile show NAME [--json]"
 
 #. Translators: Keep `linux-defender`, `export`, `NAME`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1455
+#: crates/linux-defender-core/src/cli.rs:1562
 msgid "Usage: linux-defender profile export NAME FILE"
 msgstr "Kullanım: linux-defender profile export NAME FILE"
 
 #. Translators: Keep `linux-defender`, `import`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1459
+#: crates/linux-defender-core/src/cli.rs:1566
 msgid "Usage: linux-defender profile import FILE"
 msgstr "Kullanım: linux-defender profile import FILE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1476
+#: crates/linux-defender-core/src/cli.rs:1583
 msgid "profile list accepts only --json"
 msgstr "profile list yalnızca --json kabul eder"
 
-#: crates/linux-defender-core/src/cli.rs:1496
+#: crates/linux-defender-core/src/cli.rs:1603
 msgid "No scan profiles configured."
 msgstr "Yapılandırılmış tarama profili yok."
 
-#: crates/linux-defender-core/src/cli.rs:1512
+#: crates/linux-defender-core/src/cli.rs:1619
 msgid " (+{n} more)"
 msgstr " (+{n} tane daha)"
 
-#: crates/linux-defender-core/src/cli.rs:1517
+#: crates/linux-defender-core/src/cli.rs:1624
 msgid "(none)"
 msgstr "(yok)"
 
-#: crates/linux-defender-core/src/cli.rs:1522
-#: crates/linux-defender-core/src/cli.rs:1728
+#: crates/linux-defender-core/src/cli.rs:1629
+#: crates/linux-defender-core/src/cli.rs:1835
 msgid "yes"
 msgstr "evet"
 
-#: crates/linux-defender-core/src/cli.rs:1524
-#: crates/linux-defender-core/src/cli.rs:1730
+#: crates/linux-defender-core/src/cli.rs:1631
+#: crates/linux-defender-core/src/cli.rs:1837
 msgid "no"
 msgstr "hayır"
 
-#: crates/linux-defender-core/src/cli.rs:1532
+#: crates/linux-defender-core/src/cli.rs:1639 desktop/src/pages/Profiles.tsx:98
 msgid "Name"
 msgstr "Ad"
 
-#: crates/linux-defender-core/src/cli.rs:1533
+#: crates/linux-defender-core/src/cli.rs:1640 desktop/src/pages/Scan.tsx:1044
 msgid "Targets"
 msgstr "Hedefler"
 
-#: crates/linux-defender-core/src/cli.rs:1534
+#: crates/linux-defender-core/src/cli.rs:1641
+#: desktop/src/pages/Profiles.tsx:251
 msgid "Default"
 msgstr "Varsayılan"
 
-#: crates/linux-defender-core/src/cli.rs:1535
+#: crates/linux-defender-core/src/cli.rs:1642
 msgid "Updated"
 msgstr "Güncellendi"
 
-#: crates/linux-defender-core/src/cli.rs:1543
+#: crates/linux-defender-core/src/cli.rs:1650
 msgid "{count} profile"
 msgid_plural "{count} profiles"
 msgstr[0] "{count} profil"
 msgstr[1] "{count} profil"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1580
-#: crates/linux-defender-core/src/cli.rs:1592
+#: crates/linux-defender-core/src/cli.rs:1687
+#: crates/linux-defender-core/src/cli.rs:1699
 msgid "profile export requires NAME and FILE"
 msgstr "profile export NAME ve FILE gerektirir"
 
 #. Translators: Preserve `{name}` as the profile name and `{path}` as its destination; quotation marks may be localized.
-#: crates/linux-defender-core/src/cli.rs:1618
+#: crates/linux-defender-core/src/cli.rs:1725
 msgid "Exported '{name}' to {path}"
 msgstr "'{name}', {path} konumuna dışa aktarıldı"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1638
-#: crates/linux-defender-core/src/cli.rs:1650
+#: crates/linux-defender-core/src/cli.rs:1745
+#: crates/linux-defender-core/src/cli.rs:1757
 msgid "profile import requires FILE"
 msgstr "profile import FILE gerektirir"
 
-#: crates/linux-defender-core/src/cli.rs:1663
+#: crates/linux-defender-core/src/cli.rs:1770
 msgid "Imported profile: {name}"
 msgstr "İçe aktarılan profil: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1673
+#: crates/linux-defender-core/src/cli.rs:1780
 msgid "unknown profile action"
 msgstr "bilinmeyen profil eylemi"
 
 #. Translators: Preserve command-valued `{usage}`, `NAME`, and the `--json` CLI flag.
-#: crates/linux-defender-core/src/cli.rs:1687
-#: crates/linux-defender-core/src/cli.rs:1700
+#: crates/linux-defender-core/src/cli.rs:1794
+#: crates/linux-defender-core/src/cli.rs:1807
 msgid "{usage} requires NAME and optional --json"
 msgstr "{usage}: NAME zorunlu, --json isteğe bağlıdır"
 
-#: crates/linux-defender-core/src/cli.rs:1723
+#: crates/linux-defender-core/src/cli.rs:1830
 msgid "Name:        {name}"
 msgstr "Ad:          {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1726
+#: crates/linux-defender-core/src/cli.rs:1833
 msgid "ID:          {id}"
 msgstr "Kimlik:      {id}"
 
-#: crates/linux-defender-core/src/cli.rs:1734
+#: crates/linux-defender-core/src/cli.rs:1841
 msgid "Default:     {value}"
 msgstr "Varsayılan:  {value}"
 
-#: crates/linux-defender-core/src/cli.rs:1743
+#: crates/linux-defender-core/src/cli.rs:1850
 msgid "Description: {description}"
 msgstr "Açıklama:    {description}"
 
-#: crates/linux-defender-core/src/cli.rs:1753
+#: crates/linux-defender-core/src/cli.rs:1860
 msgid "Created:     {created}"
 msgstr "Oluşturuldu: {created}"
 
-#: crates/linux-defender-core/src/cli.rs:1762
+#: crates/linux-defender-core/src/cli.rs:1869
 msgid "Updated:     {updated}"
 msgstr "Güncellendi: {updated}"
 
-#: crates/linux-defender-core/src/cli.rs:1768
+#: crates/linux-defender-core/src/cli.rs:1875
 msgid "Targets:"
 msgstr "Hedefler:"
 
-#: crates/linux-defender-core/src/cli.rs:1777
+#: crates/linux-defender-core/src/cli.rs:1884
 msgid "  (none)"
 msgstr "  (yok)"
 
-#: crates/linux-defender-core/src/cli.rs:1788
+#: crates/linux-defender-core/src/cli.rs:1895
 msgid "Exclusions:"
 msgstr "İstisnalar:"
 
-#: crates/linux-defender-core/src/cli.rs:1793
+#: crates/linux-defender-core/src/cli.rs:1900
 msgid "  path:    {path}"
 msgstr "  yol:     {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1800
+#: crates/linux-defender-core/src/cli.rs:1907
 msgid "  pattern: {pattern}"
 msgstr "  örüntü:  {pattern}"
 
-#: crates/linux-defender-core/src/cli.rs:1812
+#: crates/linux-defender-core/src/cli.rs:1919
 msgid "Options:"
 msgstr "Seçenekler:"
 
 #. Translators: Keep `linux-defender` and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1826
+#: crates/linux-defender-core/src/cli.rs:1933
 msgid "Usage: linux-defender status [--json]"
 msgstr "Kullanım: linux-defender status [--json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1837
+#: crates/linux-defender-core/src/cli.rs:1944
 msgid "status accepts only --json"
 msgstr "status yalnızca --json kabul eder"
 
-#: crates/linux-defender-core/src/cli.rs:1887
+#: crates/linux-defender-core/src/cli.rs:1994
+#: desktop/src/pages/Preferences.tsx:42 desktop/src/scanProvenance.ts:43
 msgid "ClamAV"
 msgstr "ClamAV"
 
-#: crates/linux-defender-core/src/cli.rs:1892
+#: crates/linux-defender-core/src/cli.rs:1999
 msgid "  Version:  {version}"
 msgstr "  Sürüm:    {version}"
 
-#: crates/linux-defender-core/src/cli.rs:1899
+#: crates/linux-defender-core/src/cli.rs:2006
 msgid "  Status:   not available"
 msgstr "  Durum:    kullanılamıyor"
 
-#: crates/linux-defender-core/src/cli.rs:1903
+#: crates/linux-defender-core/src/cli.rs:2010
 msgid "  Error:    {error}"
 msgstr "  Hata:     {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1909
+#: crates/linux-defender-core/src/cli.rs:2016
 msgid "  Backend:  {backend}"
 msgstr "  Arka uç:  {backend}"
 
-#: crates/linux-defender-core/src/cli.rs:1918
+#: crates/linux-defender-core/src/cli.rs:2025
 msgid "  Daemon:   {daemon}"
 msgstr "  Daemon:   {daemon}"
 
-#: crates/linux-defender-core/src/cli.rs:1920
+#: crates/linux-defender-core/src/cli.rs:2027 desktop/src/App.tsx:133
+#: desktop/src/appIndex.ts:96 desktop/src/pages/Index.tsx:129
+#: desktop/src/pages/Overview.tsx:294 desktop/src/pages/Overview.tsx:332
+#: desktop/src/pages/Quarantine.tsx:414 desktop/src/pages/Results.tsx:303
+#: desktop/src/pages/Results.tsx:314
 msgid "Quarantine"
 msgstr "Karantina"
 
-#: crates/linux-defender-core/src/cli.rs:1924
-#: crates/linux-defender-core/src/cli.rs:1943
+#: crates/linux-defender-core/src/cli.rs:2031
+#: crates/linux-defender-core/src/cli.rs:2050
 msgid "  Entries:  {count}"
 msgstr "  Kayıtlar: {count}"
 
-#: crates/linux-defender-core/src/cli.rs:1933
+#: crates/linux-defender-core/src/cli.rs:2040
 msgid "  Size:     {size}"
 msgstr "  Boyut:    {size}"
 
-#: crates/linux-defender-core/src/cli.rs:1935
+#: crates/linux-defender-core/src/cli.rs:2042 desktop/src/pages/Scan.tsx:1164
 msgid "Scan History"
 msgstr "Tarama Geçmişi"
 
 #. Translators: Keep `linux-defender`, all `--` flags, `N`, and type choices unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1956
+#: crates/linux-defender-core/src/cli.rs:2063
 msgid ""
 "Usage: linux-defender history [--limit N] [--type scan|update|virustotal|"
 "urlscan] [--json]"
@@ -1733,55 +1781,57 @@ msgstr ""
 "urlscan] [--json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1976
+#: crates/linux-defender-core/src/cli.rs:2083
 msgid "--limit requires N"
 msgstr "--limit bir N değeri gerektirir"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1987
-#: crates/linux-defender-core/src/cli.rs:2001
-#: crates/linux-defender-core/src/cli.rs:2015
+#: crates/linux-defender-core/src/cli.rs:2094
+#: crates/linux-defender-core/src/cli.rs:2108
+#: crates/linux-defender-core/src/cli.rs:2122
 msgid "--limit must be a positive integer"
 msgstr "--limit pozitif bir tam sayı olmalı"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:2028
+#: crates/linux-defender-core/src/cli.rs:2135
 msgid "--type requires TYPE"
 msgstr "--type bir TYPE değeri gerektirir"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:2037
-#: crates/linux-defender-core/src/cli.rs:2050
-#: crates/linux-defender-core/src/cli.rs:2063
+#: crates/linux-defender-core/src/cli.rs:2144
+#: crates/linux-defender-core/src/cli.rs:2157
+#: crates/linux-defender-core/src/cli.rs:2170
 msgid "--type must be scan, update, virustotal, or urlscan"
 msgstr "--type scan, update, virustotal veya urlscan olmalı"
 
-#: crates/linux-defender-core/src/cli.rs:2093
+#: crates/linux-defender-core/src/cli.rs:2200
 msgid "Failed to load history: {error}"
 msgstr "Geçmiş yüklenemedi: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:2108
+#: crates/linux-defender-core/src/cli.rs:2215
 msgid "No scan history found."
 msgstr "Tarama geçmişi bulunamadı."
 
-#: crates/linux-defender-core/src/cli.rs:2131
-#: crates/linux-defender-core/src/logs.rs:1419
+#: crates/linux-defender-core/src/cli.rs:2238
+#: crates/linux-defender-core/src/logs.rs:1419 desktop/src/pages/Logs.tsx:113
 msgid "Type"
 msgstr "Tür"
 
-#: crates/linux-defender-core/src/cli.rs:2132
-#: crates/linux-defender-core/src/logs.rs:1424
+#: crates/linux-defender-core/src/cli.rs:2239
+#: crates/linux-defender-core/src/logs.rs:1424 desktop/src/pages/Logs.tsx:114
+#: desktop/src/pages/SettingsPreferences.tsx:347
+#: desktop/src/pages/SettingsPreferences.tsx:733
 msgid "Status"
 msgstr "Durum"
 
-#: crates/linux-defender-core/src/cli.rs:2133
-#: crates/linux-defender-core/src/logs.rs:1455
+#: crates/linux-defender-core/src/cli.rs:2240
+#: crates/linux-defender-core/src/logs.rs:1455 desktop/src/pages/Logs.tsx:122
 msgid "Summary"
 msgstr "Özet"
 
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
-#: crates/linux-defender-core/src/cli.rs:2151
+#: crates/linux-defender-core/src/cli.rs:2258
 msgid "Showing {shown} of {total} entry. Use --limit to see more."
 msgid_plural "Showing {shown} of {total} entries. Use --limit to see more."
 msgstr[0] ""
@@ -1792,17 +1842,17 @@ msgstr[1] ""
 "limit kullanın."
 
 #. Translators: Keep `linux-defender install-privileged-helper` unchanged; it is the CLI command.
-#: crates/linux-defender-core/src/cli.rs:2186
+#: crates/linux-defender-core/src/cli.rs:2293
 msgid "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 msgstr "Kullanım: linux-defender install-privileged-helper [--prefix PATH]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:2203
+#: crates/linux-defender-core/src/cli.rs:2310
 msgid "install-privileged-helper accepts only --prefix PATH"
 msgstr "install-privileged-helper yalnızca --prefix PATH kabul eder"
 
 #. Translators: Keep `linux-defender yara`, the subcommands and the options unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:2224
+#: crates/linux-defender-core/src/cli.rs:2331
 msgid ""
 "Usage: linux-defender yara status\n"
 "       linux-defender yara update [--tier core|extended|full] [--force]\n"
@@ -1811,6 +1861,14 @@ msgstr ""
 "Kullanım: linux-defender yara status\n"
 "       linux-defender yara update [--tier core|extended|full] [--force]\n"
 "       linux-defender yara scan [--rules FILE] [--json] PATH..."
+
+#: crates/linux-defender-core/src/cli.rs:2580
+msgid "Skipped large files: {count}"
+msgstr "Büyük dosyalar atlandı: {count}"
+
+#: crates/linux-defender-core/src/cli.rs:2591
+msgid "Skipped virtual files: {count}"
+msgstr "Sanal dosyalar atlandı: {count}"
 
 #: crates/linux-defender-core/src/config.rs:458
 #: crates/linux-defender-core/src/config.rs:482
@@ -2012,43 +2070,49 @@ msgid ""
 msgstr ""
 "{binary} yüklü değil. Dağıtımınız için gerekli ClamAV paketini yükleyin."
 
-#: crates/linux-defender-core/src/logs.rs:1400
+#: crates/linux-defender-core/src/logs.rs:1400 desktop/src/pages/Logs.tsx:102
 msgid "SCAN LOG"
 msgstr "TARAMA GÜNLÜĞÜ"
 
-#: crates/linux-defender-core/src/logs.rs:1401
+#: crates/linux-defender-core/src/logs.rs:1401 desktop/src/pages/Logs.tsx:103
 msgid "VIRUSTOTAL LOG"
 msgstr "VIRUSTOTAL GÜNLÜĞÜ"
 
-#: crates/linux-defender-core/src/logs.rs:1402
+#: crates/linux-defender-core/src/logs.rs:1402 desktop/src/pages/Logs.tsx:104
 msgid "URLSCAN LOG"
 msgstr "URLSCAN GÜNLÜĞÜ"
 
-#: crates/linux-defender-core/src/logs.rs:1403
+#: crates/linux-defender-core/src/logs.rs:1403 desktop/src/pages/Logs.tsx:105
 msgid "UPDATE LOG"
 msgstr "GÜNCELLEME GÜNLÜĞÜ"
 
-#: crates/linux-defender-core/src/logs.rs:1404
+#: crates/linux-defender-core/src/logs.rs:1404 desktop/src/pages/Logs.tsx:106
 msgid "LOG"
 msgstr "GÜNLÜK"
 
-#: crates/linux-defender-core/src/logs.rs:1414
+#: crates/linux-defender-core/src/logs.rs:1414 desktop/src/pages/Logs.tsx:112
 msgid "Timestamp"
 msgstr "Zaman Damgası"
 
-#: crates/linux-defender-core/src/logs.rs:1429
+#: crates/linux-defender-core/src/logs.rs:1429 desktop/src/pages/Logs.tsx:115
+#: desktop/src/pages/Profiles.tsx:110 desktop/src/pages/Quarantine.tsx:450
 msgid "Path"
 msgstr "Yol"
 
-#: crates/linux-defender-core/src/logs.rs:1438
+#: crates/linux-defender-core/src/logs.rs:1438 desktop/src/pages/Logs.tsx:118
+#: desktop/src/pages/Results.tsx:333 desktop/src/pages/Results.tsx:348
+#: desktop/src/pages/Scan.tsx:448 desktop/src/pages/Urlscan.tsx:394
+#: desktop/src/pages/Urlscan.tsx:418 desktop/src/pages/Urlscan.tsx:463
+#: desktop/src/pages/Urlscan.tsx:464
 msgid "Duration"
 msgstr "Süre"
 
-#: crates/linux-defender-core/src/logs.rs:1441
+#: crates/linux-defender-core/src/logs.rs:1441 desktop/src/pages/Logs.tsx:119
+#: desktop/src/pages/Logs.tsx:509 desktop/src/pages/Preferences.tsx:46
 msgid "Scheduled"
 msgstr "Zamanlanmış"
 
-#: crates/linux-defender-core/src/logs.rs:1449
+#: crates/linux-defender-core/src/logs.rs:1449 desktop/src/pages/Logs.tsx:121
 msgid "Full Output"
 msgstr "Tam Çıktı"
 
@@ -2071,7 +2135,7 @@ msgstr[0] "{count}sa {mins}dk"
 msgstr[1] "{count}sa {mins}dk"
 
 #: crates/linux-defender-core/src/logs.rs:1751
-#: desktop/src-tauri/src/notifications.rs:92
+#: desktop/src-tauri/src/notifications.rs:92 desktop/src/App.tsx:1391
 msgid "Scan Complete"
 msgstr "Tarama Tamamlandı"
 
@@ -2150,6 +2214,19 @@ msgstr ""
 "denetleyin ve yeniden deneyin."
 
 #: crates/linux-defender-core/src/platform.rs:733
+#: desktop/src/databaseStatus.ts:33 desktop/src/i18n.ts:108
+#: desktop/src/pages/Audit.tsx:115 desktop/src/pages/Audit.tsx:672
+#: desktop/src/pages/Audit.tsx:853 desktop/src/pages/Components.tsx:202
+#: desktop/src/pages/Components.tsx:331 desktop/src/pages/Components.tsx:333
+#: desktop/src/pages/Logs.tsx:98 desktop/src/pages/Logs.tsx:133
+#: desktop/src/pages/Logs.tsx:148 desktop/src/pages/Logs.tsx:464
+#: desktop/src/pages/Overview.tsx:57 desktop/src/pages/Overview.tsx:270
+#: desktop/src/pages/Results.tsx:91 desktop/src/pages/Results.tsx:105
+#: desktop/src/pages/Results.tsx:112 desktop/src/pages/Scan.tsx:1047
+#: desktop/src/pages/SettingsPreferences.tsx:879
+#: desktop/src/pages/SettingsPreferences.tsx:903
+#: desktop/src/pages/Statistics.tsx:41 desktop/src/pages/Urlscan.tsx:76
+#: desktop/src/pages/Urlscan.tsx:86 desktop/src/protection.ts:245
 msgid "Unknown"
 msgstr "Bilinmiyor"
 
@@ -2432,7 +2509,7 @@ msgstr ""
 "arka ucu tercihini otomatik veya clamscan olarak değiştirin."
 
 #. Translators: Keep the Linux group name 'clamav' unchanged.
-#: crates/linux-defender-core/src/scanner.rs:4354
+#: crates/linux-defender-core/src/scanner.rs:4363
 msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
@@ -2442,35 +2519,35 @@ msgstr ""
 "okuma erişiminiz olduğunu denetleyin (örneğin 'clamav' grubu aracılığıyla) "
 "veya ClamAV arka plan programı arka ucunu kullanın."
 
-#: crates/linux-defender-core/src/scanner.rs:4367
+#: crates/linux-defender-core/src/scanner.rs:4376
 msgid "No files could be scanned"
 msgstr "Hiçbir dosya taranamadı"
 
-#: crates/linux-defender-core/src/scanner.rs:4373
+#: crates/linux-defender-core/src/scanner.rs:4382
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "Tarama hedefi yok veya geçersiz bir NUL baytı içeriyor"
 
-#: crates/linux-defender-core/src/scanner.rs:4380
+#: crates/linux-defender-core/src/scanner.rs:4389
 msgid "Scan target is not a regular file or directory"
 msgstr "Tarama hedefi normal bir dosya veya dizin değil"
 
-#: crates/linux-defender-core/src/scanner.rs:4389
+#: crates/linux-defender-core/src/scanner.rs:4398
 msgid "Threats were detected, but details are unavailable."
 msgstr "Tehditler algılandı, ancak ayrıntılar kullanılamıyor."
 
-#: crates/linux-defender-core/src/scanner.rs:4401
+#: crates/linux-defender-core/src/scanner.rs:4410
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "{count} dosyaya erişilemedi"
 msgstr[1] "{count} dosyaya erişilemedi"
 
-#: crates/linux-defender-core/src/scanner.rs:4414
+#: crates/linux-defender-core/src/scanner.rs:4423
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "{count} dosya okunamadı"
 msgstr[1] "{count} dosya okunamadı"
 
-#: crates/linux-defender-core/src/scanner.rs:4433
+#: crates/linux-defender-core/src/scanner.rs:4442
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -2852,6 +2929,7 @@ msgid "No urlscan API key was configured"
 msgstr "Yapılandırılmış bir urlscan API anahtarı yoktu"
 
 #: crates/linux-defender-core/src/urlscan.rs:405
+#: desktop/src/pages/Urlscan.tsx:392 desktop/src/pages/Urlscan.tsx:463
 msgid "Visibility: {visibility}"
 msgstr "Görünürlük: {visibility}"
 
@@ -2866,6 +2944,7 @@ msgstr "urlscan: Gönderim başarısız"
 #: crates/linux-defender-core/src/urlscan.rs:431
 #: crates/linux-defender-core/src/virustotal.rs:2008
 #: crates/linux-defender-core/src/virustotal.rs:2068
+#: desktop/src/UiErrorBoundary.tsx:34 desktop/src/pages/Database.tsx:115
 msgid "Error: {error}"
 msgstr "Hata: {error}"
 
@@ -3090,10 +3169,14 @@ msgstr "VirusTotal URL: Tarama hatası"
 
 #. Translators: Keep `API` unchanged as the abbreviation for application programming interface.
 #: crates/linux-defender-core/src/virustotal.rs:3254
+#: desktop/src/pages/SettingsPreferences.tsx:703
+#: desktop/src/pages/Urlscan.tsx:212
 msgid "API key saved"
 msgstr "API anahtarı kaydedildi"
 
 #: crates/linux-defender-core/src/virustotal.rs:3267
+#: desktop/src/pages/SettingsPreferences.tsx:719
+#: desktop/src/pages/Urlscan.tsx:232
 msgid "API key deleted"
 msgstr "API anahtarı silindi"
 
@@ -3151,55 +3234,68 @@ msgstr "Cihaz Taranıyor"
 msgid "Device Scan Complete"
 msgstr "Cihaz Taraması Tamamlandı"
 
-#: desktop/src-tauri/src/runtime.rs:646
+#: desktop/src-tauri/src/runtime.rs:646 desktop/src/App.tsx:1196
+#: desktop/src/pages/Overview.tsx:320 desktop/src/profilePresentation.ts:14
 msgid "Quick Scan"
 msgstr "Hızlı Tarama"
 
-#: desktop/src-tauri/src/runtime.rs:647
+#: desktop/src-tauri/src/runtime.rs:647 desktop/src/profilePresentation.ts:16
 msgid "Full Scan"
 msgstr "Tam Tarama"
 
-#: desktop/src-tauri/src/runtime.rs:648
+#: desktop/src-tauri/src/runtime.rs:648 desktop/src/profilePresentation.ts:18
 msgid "Home Folder"
 msgstr "Ev Klasörü"
 
-#: desktop/src-tauri/src/runtime.rs:649
+#: desktop/src-tauri/src/runtime.rs:649 desktop/src/App.tsx:1355
+#: desktop/src/pages/Overview.tsx:326
 msgid "Update Database"
 msgstr "Veritabanını Güncelle"
 
-#: desktop/src-tauri/src/runtime.rs:650
+#: desktop/src-tauri/src/runtime.rs:650 desktop/src/appIndex.ts:20
+#: desktop/src/pages/Scan.tsx:1082
 msgid "Scan Profile"
 msgstr "Tarama Profili"
 
-#: desktop/src-tauri/src/runtime.rs:651
+#: desktop/src-tauri/src/runtime.rs:651 desktop/src/App.tsx:1240
+#: desktop/src/App.tsx:1357 desktop/src/App.tsx:1389
 msgid "Quit"
 msgstr "Çıkış"
 
-#: desktop/src-tauri/src/runtime.rs:652
+#: desktop/src-tauri/src/runtime.rs:652 desktop/src/pages/Scan.tsx:330
+#: desktop/src/pages/Scan.tsx:1100
 msgid "Scanning…"
 msgstr "Taranıyor…"
 
-#: desktop/src-tauri/src/runtime.rs:653
+#: desktop/src-tauri/src/runtime.rs:653 desktop/src/pages/Database.tsx:394
 msgid "Updating…"
 msgstr "Güncelleniyor…"
 
 #: desktop/src-tauri/src/runtime.rs:1094
+#: desktop/src/pages/ConfigPreferences.tsx:661
 msgid "Select a .conf configuration file."
 msgstr "Bir .conf yapılandırma dosyası seçin."
 
-#: desktop/src-tauri/src/runtime.rs:1096
+#: desktop/src-tauri/src/runtime.rs:1096 desktop/src/pages/Profiles.tsx:102
+#: desktop/src/pages/Scan.tsx:1093
+#: desktop/src/pages/SettingsPreferences.tsx:644
 msgid "Add Folders"
 msgstr "Klasör Ekle"
 
-#: desktop/src-tauri/src/runtime.rs:1098
+#: desktop/src-tauri/src/runtime.rs:1098 desktop/src/pages/Profiles.tsx:102
+#: desktop/src/pages/Scan.tsx:1093
+#: desktop/src/pages/SettingsPreferences.tsx:643
 msgid "Add Files"
 msgstr "Dosya Ekle"
 
-#: desktop/src-tauri/src/runtime.rs:1192
+#: desktop/src-tauri/src/runtime.rs:1192 desktop/src/pages/Profiles.tsx:255
+#: desktop/src/pages/SettingsPreferences.tsx:899
 msgid "Export"
 msgstr "Dışa Aktar"
 
-#: desktop/src-tauri/src/runtime.rs:1475
+#: desktop/src-tauri/src/runtime.rs:1475 desktop/src/pages/Audit.tsx:947
+#: desktop/src/pages/Overview.tsx:301
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Open"
 msgstr "Aç"
 
@@ -3215,7 +3311,7 @@ msgid "Scan"
 msgstr "Tarama"
 
 #: desktop/src/App.tsx:127 desktop/src/appIndex.ts:93
-#: desktop/src/pages/Database.tsx:331 desktop/src/pages/Preferences.tsx:44
+#: desktop/src/pages/Database.tsx:296 desktop/src/pages/Preferences.tsx:44
 msgid "Database"
 msgstr "Veritabanı"
 
@@ -3503,8 +3599,8 @@ msgid "Remember my choice"
 msgstr "Seçimimi anımsa"
 
 #: desktop/src/App.tsx:1389 desktop/src/App.tsx:1393
-#: desktop/src/ScanProgressPanel.tsx:54 desktop/src/pages/Database.tsx:426
-#: desktop/src/pages/Database.tsx:458 desktop/src/pages/Logs.tsx:545
+#: desktop/src/ScanProgressPanel.tsx:54 desktop/src/pages/Database.tsx:396
+#: desktop/src/pages/Database.tsx:428 desktop/src/pages/Logs.tsx:545
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
 #: desktop/src/pages/Results.tsx:314 desktop/src/pages/Scan.tsx:326
@@ -3753,6 +3849,7 @@ msgstr ""
 
 #: desktop/src/HelperTrustErrorDialog.tsx:95 desktop/src/UiErrorBoundary.tsx:36
 #: desktop/src/pages/ConfigPreferences.tsx:1277
+#: desktop/src/pages/Database.tsx:354
 msgid "Technical details"
 msgstr "Teknik ayrıntılar"
 
@@ -3983,22 +4080,22 @@ msgstr "Bittiğinde Kapat"
 msgid "Full System Check"
 msgstr "Tam Sistem Denetimi"
 
-#: desktop/src/appIndex.ts:28 desktop/src/pages/Database.tsx:362
+#: desktop/src/appIndex.ts:28 desktop/src/pages/Database.tsx:327
 msgid "Database overview"
 msgstr "Veritabanı genel bakışı"
 
-#: desktop/src/appIndex.ts:29 desktop/src/pages/Database.tsx:368
+#: desktop/src/appIndex.ts:29 desktop/src/pages/Database.tsx:333
 #: desktop/src/pages/Overview.tsx:278
 msgid "Virus definitions"
 msgstr "Virüs tanımları"
 
-#: desktop/src/appIndex.ts:30 desktop/src/pages/Database.tsx:417
-#: desktop/src/pages/Database.tsx:424
+#: desktop/src/appIndex.ts:30 desktop/src/pages/Database.tsx:387
+#: desktop/src/pages/Database.tsx:394
 msgid "Update database"
 msgstr "Veritabanını güncelle"
 
-#: desktop/src/appIndex.ts:31 desktop/src/pages/Database.tsx:436
-#: desktop/src/pages/Database.tsx:439
+#: desktop/src/appIndex.ts:31 desktop/src/pages/Database.tsx:406
+#: desktop/src/pages/Database.tsx:409
 msgid "Update log"
 msgstr "Güncelleme günlüğü"
 
@@ -4488,6 +4585,35 @@ msgstr ""
 "Güvenlik açıklarını özel olarak bildirin ve Linux Defender'ı güvenle "
 "kullanın."
 
+#: desktop/src/databaseStatus.ts:28 desktop/src/databaseStatus.ts:44
+#: desktop/src/databaseStatus.ts:51 desktop/src/pages/Audit.tsx:865
+#: desktop/src/pages/Database.tsx:316 desktop/src/pages/Database.tsx:342
+#: desktop/src/pages/Overview.tsx:59 desktop/src/pages/Scan.tsx:1047
+msgid "Unavailable"
+msgstr "Kullanılamıyor"
+
+#: desktop/src/databaseStatus.ts:30
+msgid "{count} day old"
+msgid_plural "{count} days old"
+msgstr[0] "{count} gün eski"
+msgstr[1] "{count} gün eski"
+
+#: desktop/src/databaseStatus.ts:32
+msgid "last updated {timestamp}"
+msgstr "son güncelleme {timestamp}"
+
+#: desktop/src/databaseStatus.ts:45
+msgid "Database freshness information is unavailable"
+msgstr "Veritabanı tazeliği bilgisi kullanılamıyor"
+
+#: desktop/src/databaseStatus.ts:52
+msgid "No readable virus database was found"
+msgstr "Okunabilir bir virüs veritabanı bulunamadı"
+
+#: desktop/src/databaseStatus.ts:58
+msgid "Virus database available"
+msgstr "Virüs veritabanı kullanılabilir"
+
 #: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:139
 #: desktop/src/pages/Overview.tsx:37 desktop/src/pages/Results.tsx:98
 #: desktop/src/pages/Statistics.tsx:36
@@ -4873,12 +4999,6 @@ msgstr "IPv6"
 msgid "IPv4"
 msgstr "IPv4"
 
-#: desktop/src/pages/Audit.tsx:865 desktop/src/pages/Database.tsx:113
-#: desktop/src/pages/Database.tsx:351 desktop/src/pages/Database.tsx:377
-#: desktop/src/pages/Overview.tsx:59 desktop/src/pages/Scan.tsx:1047
-msgid "Unavailable"
-msgstr "Kullanılamıyor"
-
 #: desktop/src/pages/Audit.tsx:869
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
@@ -5055,9 +5175,9 @@ msgstr "Bileşen durumu denetlenemedi: {error}"
 
 #: desktop/src/pages/Components.tsx:330 desktop/src/pages/Components.tsx:331
 #: desktop/src/pages/Components.tsx:333 desktop/src/pages/Components.tsx:346
-#: desktop/src/pages/Components.tsx:382 desktop/src/pages/Database.tsx:337
-#: desktop/src/pages/Database.tsx:351 desktop/src/pages/Database.tsx:355
-#: desktop/src/pages/Database.tsx:359 desktop/src/pages/Database.tsx:381
+#: desktop/src/pages/Components.tsx:382 desktop/src/pages/Database.tsx:302
+#: desktop/src/pages/Database.tsx:316 desktop/src/pages/Database.tsx:320
+#: desktop/src/pages/Database.tsx:324 desktop/src/pages/Database.tsx:346
 #: desktop/src/virusTotalAuto.ts:205
 msgid "Checking…"
 msgstr "Denetleniyor…"
@@ -5088,7 +5208,7 @@ msgstr ""
 "durdurun ve dağıtımınız için kurulum komutlarını inceleyin. Eylemler "
 "yönetici yetkilendirmesi ister ve yalnızca siz seçtiğinizde çalışır."
 
-#: desktop/src/pages/Components.tsx:346 desktop/src/pages/Database.tsx:337
+#: desktop/src/pages/Components.tsx:346 desktop/src/pages/Database.tsx:302
 #: desktop/src/pages/Scan.tsx:1038
 msgid "Refresh status"
 msgstr "Durumu yenile"
@@ -5946,101 +6066,75 @@ msgstr "Düzenlemeleri koru"
 msgid "Discard edits and open"
 msgstr "Düzenlemeleri at ve aç"
 
-#: desktop/src/pages/Database.tsx:102
+#: desktop/src/pages/Database.tsx:86
 msgid "Active (PID {pid})"
 msgstr "Etkin (PID {pid})"
 
-#: desktop/src/pages/Database.tsx:102
+#: desktop/src/pages/Database.tsx:86
 msgid "Active"
 msgstr "Etkin"
 
-#: desktop/src/pages/Database.tsx:104
+#: desktop/src/pages/Database.tsx:88
 msgid "Installed but stopped"
 msgstr "Yüklü ancak durdurulmuş"
 
-#: desktop/src/pages/Database.tsx:106
+#: desktop/src/pages/Database.tsx:90
 msgid "No freshclam service detected; updates run manually"
 msgstr "Freshclam hizmeti algılanmadı; güncellemeler elle çalışır"
 
-#: desktop/src/pages/Database.tsx:108
+#: desktop/src/pages/Database.tsx:92
 msgid "Service state could not be determined"
 msgstr "Hizmet durumu belirlenemedi"
 
-#: desktop/src/pages/Database.tsx:115 desktop/src/pages/Database.tsx:125
-msgid "{count} day old"
-msgid_plural "{count} days old"
-msgstr[0] "{count} gün eski"
-msgstr[1] "{count} gün eski"
-
-#: desktop/src/pages/Database.tsx:117 desktop/src/pages/Database.tsx:127
-msgid "last updated {timestamp}"
-msgstr "son güncelleme {timestamp}"
-
-#: desktop/src/pages/Database.tsx:122
-msgid "Database freshness information is unavailable"
-msgstr "Veritabanı tazeliği bilgisi kullanılamıyor"
-
-#: desktop/src/pages/Database.tsx:123
-msgid "No readable virus database was found"
-msgstr "Okunabilir bir virüs veritabanı bulunamadı"
-
-#: desktop/src/pages/Database.tsx:128
-msgid "freshness could not be determined"
-msgstr "tazelik belirlenemedi"
-
-#: desktop/src/pages/Database.tsx:129
-msgid "Virus database available"
-msgstr "Virüs veritabanı kullanılabilir"
-
-#: desktop/src/pages/Database.tsx:134 desktop/src/pages/Urlscan.tsx:408
+#: desktop/src/pages/Database.tsx:98 desktop/src/pages/Urlscan.tsx:408
 msgid "Status: {status}"
 msgstr "Durum: {status}"
 
-#: desktop/src/pages/Database.tsx:135
+#: desktop/src/pages/Database.tsx:99
 msgid "Method: {method}"
 msgstr "Yöntem: {method}"
 
-#: desktop/src/pages/Database.tsx:135
+#: desktop/src/pages/Database.tsx:99
 msgid "freshclam service signal accepted"
 msgstr "freshclam hizmeti sinyali kabul edildi"
 
-#: desktop/src/pages/Database.tsx:135
+#: desktop/src/pages/Database.tsx:99
 msgid "manual freshclam"
 msgstr "elle freshclam"
 
-#: desktop/src/pages/Database.tsx:136
+#: desktop/src/pages/Database.tsx:100
 msgid "Exit code: {code}"
 msgstr "Çıkış kodu: {code}"
 
-#: desktop/src/pages/Database.tsx:138
+#: desktop/src/pages/Database.tsx:102
 msgid "Database updated: {count}"
 msgid_plural "Databases updated: {count}"
 msgstr[0] "Güncellenen veritabanı: {count}"
 msgstr[1] "Güncellenen veritabanı: {count}"
 
-#: desktop/src/pages/Database.tsx:139
+#: desktop/src/pages/Database.tsx:103
 msgid "Updated: {databases}"
 msgstr "Güncellenenler: {databases}"
 
-#: desktop/src/pages/Database.tsx:140
+#: desktop/src/pages/Database.tsx:104
 msgid "Already current: {databases}"
 msgstr "Zaten güncel: {databases}"
 
-#: desktop/src/pages/Database.tsx:142
+#: desktop/src/pages/Database.tsx:106
 msgid "Rate limited: {database}{cooldown}"
 msgstr "Hız sınırı: {database}{cooldown}"
 
-#: desktop/src/pages/Database.tsx:142
+#: desktop/src/pages/Database.tsx:106
 msgid "until"
 msgstr "şu saate kadar"
 
-#: desktop/src/pages/Database.tsx:146
+#: desktop/src/pages/Database.tsx:110
 msgid "The freshclam service replaced a database file, confirming the update."
 msgstr ""
 "freshclam hizmeti bir veritabanı dosyasını değiştirdi ve güncellemeyi "
 "doğruladı."
 
-#: desktop/src/pages/Database.tsx:148
+#: desktop/src/pages/Database.tsx:112
 msgid ""
 "The database was already current; the service accepted the update request "
 "and protection stayed up to date."
@@ -6048,7 +6142,7 @@ msgstr ""
 "Veritabanı zaten günceldi; hizmet güncelleme isteğini kabul etti ve koruma "
 "güncel kaldı."
 
-#: desktop/src/pages/Database.tsx:149
+#: desktop/src/pages/Database.tsx:113
 msgid ""
 "The service accepted the signal; it performs the update asynchronously. "
 "Check its logs for completion."
@@ -6056,19 +6150,19 @@ msgstr ""
 "Hizmet sinyali kabul etti; güncellemeyi eşzamansız gerçekleştirir. "
 "Tamamlanması için günlüklerini denetleyin."
 
-#: desktop/src/pages/Database.tsx:157
+#: desktop/src/pages/Database.tsx:121
 msgid "freshclam output:"
 msgstr "freshclam çıktısı:"
 
-#: desktop/src/pages/Database.tsx:160
+#: desktop/src/pages/Database.tsx:124
 msgid "Error output:"
 msgstr "Hata çıktısı:"
 
-#: desktop/src/pages/Database.tsx:263
+#: desktop/src/pages/Database.tsx:228
 msgid "Could not listen for update progress: {error}"
 msgstr "Güncelleme ilerlemesi dinlenemedi: {error}"
 
-#: desktop/src/pages/Database.tsx:280
+#: desktop/src/pages/Database.tsx:245
 msgid ""
 "Force update requested: preserving existing databases until replacement "
 "succeeds."
@@ -6076,51 +6170,51 @@ msgstr ""
 "Zorunlu güncelleme istendi: değiştirme başarılı olana kadar mevcut "
 "veritabanları korunuyor."
 
-#: desktop/src/pages/Database.tsx:280
+#: desktop/src/pages/Database.tsx:245
 msgid "Update requested."
 msgstr "Güncelleme istendi."
 
-#: desktop/src/pages/Database.tsx:287
+#: desktop/src/pages/Database.tsx:252
 msgid "Database update failed"
 msgstr "Veritabanı güncellemesi başarısız oldu"
 
-#: desktop/src/pages/Database.tsx:288
+#: desktop/src/pages/Database.tsx:253
 msgid "Database update cancelled"
 msgstr "Veritabanı güncellemesi iptal edildi"
 
-#: desktop/src/pages/Database.tsx:289
+#: desktop/src/pages/Database.tsx:254
 msgid "Database update could not be confirmed"
 msgstr "Veritabanı güncellemesi doğrulanamadı"
 
-#: desktop/src/pages/Database.tsx:290
+#: desktop/src/pages/Database.tsx:255
 msgid "Update signal accepted by the freshclam service"
 msgstr "Güncelleme sinyali freshclam hizmeti tarafından kabul edildi"
 
-#: desktop/src/pages/Database.tsx:291
+#: desktop/src/pages/Database.tsx:256
 msgid "Database update completed"
 msgstr "Veritabanı güncellemesi tamamlandı"
 
-#: desktop/src/pages/Database.tsx:291
+#: desktop/src/pages/Database.tsx:256
 msgid "Database is already up to date"
 msgstr "Veritabanı zaten güncel"
 
-#: desktop/src/pages/Database.tsx:318
+#: desktop/src/pages/Database.tsx:283
 msgid "No matching update operation could be cancelled."
 msgstr "İptal edilebilecek eşleşen bir güncelleme işlemi yok."
 
-#: desktop/src/pages/Database.tsx:319
+#: desktop/src/pages/Database.tsx:284
 msgid "Cancellation requested; waiting for freshclam to stop."
 msgstr "İptal istendi; freshclam'in durması bekleniyor."
 
-#: desktop/src/pages/Database.tsx:332
+#: desktop/src/pages/Database.tsx:297
 msgid "Update ClamAV virus definitions and inspect their current state."
 msgstr "ClamAV virüs tanımlarını güncelleyin ve güncel durumlarını inceleyin."
 
-#: desktop/src/pages/Database.tsx:343
+#: desktop/src/pages/Database.tsx:308
 msgid "Could not read updater status: {error}"
 msgstr "Güncelleyici durumu okunamadı: {error}"
 
-#: desktop/src/pages/Database.tsx:347
+#: desktop/src/pages/Database.tsx:312
 msgid ""
 "Updates here refresh signatures through the host FreshClam service. Engine "
 "upgrades come from your distribution package manager; Linux Defender never "
@@ -6130,36 +6224,36 @@ msgstr ""
 "yeniler. Motor yükseltmeleri dağıtım paket yöneticinizden gelir; Linux "
 "Defender motoru asla yüklemez veya pakete dahil etmez."
 
-#: desktop/src/pages/Database.tsx:350
+#: desktop/src/pages/Database.tsx:315
 msgid "FreshClam"
 msgstr "FreshClam"
 
-#: desktop/src/pages/Database.tsx:351 desktop/src/pages/Database.tsx:377
+#: desktop/src/pages/Database.tsx:316 desktop/src/pages/Database.tsx:342
 #: desktop/src/pages/Overview.tsx:59 desktop/src/pages/Scan.tsx:1047
 msgid "Available"
 msgstr "Kullanılabilir"
 
-#: desktop/src/pages/Database.tsx:354 desktop/src/pages/Database.tsx:380
+#: desktop/src/pages/Database.tsx:319 desktop/src/pages/Database.tsx:345
 msgid "Update service"
 msgstr "Güncelleme hizmeti"
 
-#: desktop/src/pages/Database.tsx:358 desktop/src/pages/Database.tsx:385
+#: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:350
 msgid "Database freshness"
 msgstr "Veritabanı tazeliği"
 
-#: desktop/src/pages/Database.tsx:374
+#: desktop/src/pages/Database.tsx:339
 msgid "Checking freshclam…"
 msgstr "Freshclam denetleniyor…"
 
-#: desktop/src/pages/Database.tsx:374
+#: desktop/src/pages/Database.tsx:339
 msgid "No freshclam status returned"
 msgstr "Freshclam durumu döndürülmedi"
 
-#: desktop/src/pages/Database.tsx:392
+#: desktop/src/pages/Database.tsx:362
 msgid "Base databases"
 msgstr "Temel veritabanları"
 
-#: desktop/src/pages/Database.tsx:393
+#: desktop/src/pages/Database.tsx:363
 msgid ""
 "Official ClamAV databases found in the configured database directory. A "
 "missing entry is downloaded by the next successful freshclam update."
@@ -6167,25 +6261,25 @@ msgstr ""
 "Yapılandırılmış veritabanı dizininde bulunan resmi ClamAV veritabanları. "
 "Eksik bir girdi, bir sonraki başarılı freshclam güncellemesiyle indirilir."
 
-#: desktop/src/pages/Database.tsx:395
+#: desktop/src/pages/Database.tsx:365
 msgid "{name}: present"
 msgstr "{name}: mevcut"
 
-#: desktop/src/pages/Database.tsx:395
+#: desktop/src/pages/Database.tsx:365
 msgid "{name}: missing"
 msgstr "{name}: eksik"
 
-#: desktop/src/pages/Database.tsx:396
+#: desktop/src/pages/Database.tsx:366
 msgid "{count} custom signature file"
 msgid_plural "{count} custom signature files"
 msgstr[0] "{count} özel imza dosyası"
 msgstr[1] "{count} özel imza dosyası"
 
-#: desktop/src/pages/Database.tsx:402
+#: desktop/src/pages/Database.tsx:372
 msgid "Recognized database and signature files"
 msgstr "Tanınan veritabanı ve imza dosyaları"
 
-#: desktop/src/pages/Database.tsx:403
+#: desktop/src/pages/Database.tsx:373
 msgid ""
 "Files detected in the configured ClamAV database directory. This list does "
 "not confirm which files the active scanner loaded."
@@ -6193,19 +6287,19 @@ msgstr ""
 "Yapılandırılmış ClamAV veritabanı dizininde algılanan dosyalar. Bu liste "
 "etkin tarayıcının hangi dosyaları yüklediğini doğrulamaz."
 
-#: desktop/src/pages/Database.tsx:405
+#: desktop/src/pages/Database.tsx:375
 msgid "Show {count} recognized file"
 msgid_plural "Show {count} recognized files"
 msgstr[0] "Tanınan {count} dosyayı göster"
 msgstr[1] "Tanınan {count} dosyayı göster"
 
-#: desktop/src/pages/Database.tsx:409
+#: desktop/src/pages/Database.tsx:379
 msgid "{count} detected"
 msgid_plural "{count} detected"
 msgstr[0] "{count} algılandı"
 msgstr[1] "{count} algılandı"
 
-#: desktop/src/pages/Database.tsx:418
+#: desktop/src/pages/Database.tsx:388
 msgid ""
 "A normal update asks an active freshclam service to update when possible. A "
 "force update bypasses the service and stages replacements before promoting "
@@ -6216,19 +6310,19 @@ msgstr ""
 "yürürlüğe koymadan önce hazırlar; değiştirme başarısız olursa önceki "
 "veritabanlarını geri yükler."
 
-#: desktop/src/pages/Database.tsx:425 desktop/src/pages/Database.tsx:459
+#: desktop/src/pages/Database.tsx:395 desktop/src/pages/Database.tsx:429
 msgid "Force update"
 msgstr "Zorunlu güncelleme"
 
-#: desktop/src/pages/Database.tsx:429
+#: desktop/src/pages/Database.tsx:399
 msgid "Install freshclam before requesting database updates."
 msgstr "Veritabanı güncellemeleri istemeden önce freshclam'ı kurun."
 
-#: desktop/src/pages/Database.tsx:430
+#: desktop/src/pages/Database.tsx:400
 msgid "Preparing the update progress listener…"
 msgstr "Güncelleme ilerleme dinleyicisi hazırlanıyor…"
 
-#: desktop/src/pages/Database.tsx:445
+#: desktop/src/pages/Database.tsx:415
 msgid ""
 "Check the source in database settings. If it is permanently unavailable, you "
 "can remove it and save your changes."
@@ -6236,24 +6330,24 @@ msgstr ""
 "Kaynağı veritabanı ayarlarında denetleyin. Kalıcı olarak kullanılamıyorsa "
 "kaldırabilir ve değişikliklerinizi kaydedebilirsiniz."
 
-#: desktop/src/pages/Database.tsx:446
+#: desktop/src/pages/Database.tsx:416
 msgid "Check the source in database settings and try the update again."
 msgstr ""
 "Kaynağı veritabanı ayarlarında denetleyin ve güncellemeyi yeniden deneyin."
 
-#: desktop/src/pages/Database.tsx:447
+#: desktop/src/pages/Database.tsx:417
 msgid "Open database settings"
 msgstr "Veritabanı ayarlarını aç"
 
-#: desktop/src/pages/Database.tsx:450
+#: desktop/src/pages/Database.tsx:420
 msgid "No update has been requested in this session."
 msgstr "Bu oturumda bir güncelleme istenmedi."
 
-#: desktop/src/pages/Database.tsx:455
+#: desktop/src/pages/Database.tsx:425
 msgid "Force database update?"
 msgstr "Veritabanı zorunlu güncellensin mi?"
 
-#: desktop/src/pages/Database.tsx:456
+#: desktop/src/pages/Database.tsx:426
 msgid ""
 "This bypasses the freshclam service and stages replacement databases. "
 "Existing definitions remain available until a replacement succeeds; they are "
@@ -7806,18 +7900,6 @@ msgstr "Tümünü Karantinaya Al"
 msgid "Directories"
 msgstr "Dizinler"
 
-#: desktop/src/pages/Results.tsx:280
-msgid "Not accessible"
-msgstr "Erişilemez"
-
-#: desktop/src/pages/Results.tsx:281
-msgid "Excluded by rules"
-msgstr "Kurallarla hariç tutuldu"
-
-#: desktop/src/pages/Results.tsx:282
-msgid "Skipped symlinks"
-msgstr "Sembolik bağlantılar atlandı"
-
 #: desktop/src/pages/Results.tsx:288 desktop/src/protection.ts:134
 msgid "Target details not retained"
 msgstr "Hedef ayrıntıları saklanmadı"
@@ -7898,18 +7980,6 @@ msgstr "Erişilemeyen Dosyalar"
 #: desktop/src/pages/Results.tsx:306
 msgid "Additional inaccessible files are omitted from this view."
 msgstr "Ek erişilemeyen dosyalar bu görünümden çıkarılmıştır."
-
-#: desktop/src/pages/Results.tsx:307
-msgid "Excluded paths by rule"
-msgstr "Kuralla hariç tutulan yollar"
-
-#: desktop/src/pages/Results.tsx:307
-msgid "directory"
-msgstr "dizin"
-
-#: desktop/src/pages/Results.tsx:307
-msgid "pattern"
-msgstr "desen"
 
 #: desktop/src/pages/Results.tsx:308 desktop/src/pages/Results.tsx:309
 #: desktop/src/pages/Scan.tsx:1107 desktop/src/pages/Scan.tsx:1171
@@ -10583,6 +10653,9 @@ msgstr ""
 #: desktop/src/virusTotalAuto.ts:361
 msgid "When enabled, every scan waits for the hash check before finishing."
 msgstr "Etkinleştirildiğinde her tarama bitmeden önce karma denetimini bekler."
+
+#~ msgid "freshness could not be determined"
+#~ msgstr "tazelik belirlenemedi"
 
 #~ msgid "ClamAV checked the selected targets and found nothing to report."
 #~ msgstr "ClamAV seçilen hedefleri denetledi ve bildirilecek bir şey bulmadı."

@@ -75,7 +75,7 @@ Daemon scans use a protected transport for long paths. A name containing a newli
 
 ## A scan says no virus database was found
 
-Check the host `DatabaseDirectory` in `clamd.conf` or `freshclam.conf`, file permissions, and the path shown in Linux Defender's Database page. Flatpak builds call host ClamAV; they do not need duplicate database files copied into the sandbox. The recognized-file inventory is not proof that a running daemon has loaded every detected file.
+The Database page reports a missing or unreadable database first with a short **No readable virus database was found** state; expand **Technical details** beside **Database freshness** to see the full host probe diagnostics, including fallback paths and permission errors. Check the host `DatabaseDirectory` in `clamd.conf` or `freshclam.conf`, file permissions, and the path shown on the page. Flatpak builds call host ClamAV; they do not need duplicate database files copied into the sandbox. The recognized-file inventory is not proof that a running daemon has loaded every detected file.
 
 ## Local YARA rules do not load
 

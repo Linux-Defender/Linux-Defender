@@ -925,6 +925,131 @@ exit 1
 }
 
 #[test]
+fn scan_cli_reports_coverage_diagnostics_in_text_json_and_history() {
+    use linux_defender_core::{Context, Paths};
+    let mut setup = cli();
+    let root = isolated_xdg(&mut setup);
+    let home = root.join("home");
+    let config = root.join("config/linux-defender");
+    let data = root.join("data/linux-defender");
+    for directory in [&home, &config, &data] {
+        std::fs::create_dir_all(directory).expect("create diagnostics test directory");
+    }
+    let context = Context::with_paths(Paths {
+        home: home.clone(),
+        config_dir: config.clone(),
+        data_dir: data.clone(),
+    })
+    .expect("diagnostics context");
+    context
+        .update_settings(serde_json::json!({
+            "scan_backend": "clamscan",
+            "yara_enabled": false,
+            "exclusion_patterns": [
+                {"pattern": "*.tmp", "type": "pattern", "enabled": true},
+                {"pattern": "build", "type": "directory", "enabled": true},
+                {"pattern": "node_modules", "type": "directory", "enabled": true},
+            ],
+        }))
+        .expect("diagnostics settings");
+
+    let target = root.join("target");
+    std::fs::create_dir_all(target.join("build")).expect("excluded build directory");
+    std::fs::create_dir_all(target.join("node_modules")).expect("excluded module directory");
+    std::fs::write(target.join("clean.txt"), b"clean").expect("clean target");
+    std::fs::write(target.join("skip.tmp"), b"clean").expect("excluded pattern target");
+    std::fs::write(target.join("build/inside.txt"), b"clean").expect("build target");
+    std::fs::write(target.join("node_modules/pkg.js"), b"clean").expect("module target");
+    std::os::unix::fs::symlink(target.join("clean.txt"), target.join("alias.txt"))
+        .expect("target symlink");
+
+    let bin = root.join("bin");
+    std::fs::create_dir_all(&bin).expect("fake scanner directory");
+    let scanner = bin.join("clamscan");
+    std::fs::write(
+        &scanner,
+        r#"#!/bin/sh
+if [ "$1" = "--version" ]; then
+  printf 'ClamAV 1.0\n'
+  exit 0
+fi
+printf 'Scanned files: 1\nScanned directories: 1\nInfected files: 0\nTotal errors: 0\n'
+"#,
+    )
+    .expect("write fake scanner");
+    std::fs::set_permissions(&scanner, std::fs::Permissions::from_mode(0o755))
+        .expect("make fake scanner executable");
+
+    let output = cli_with_xdg(&root)
+        .env("PATH", &bin)
+        .args(["scan", "--json"])
+        .arg(&target)
+        .output()
+        .expect("run diagnostics JSON scan");
+    assert!(output.status.success(), "{}", stderr(&output));
+    let result: serde_json::Value =
+        serde_json::from_slice(&output.stdout).expect("parse diagnostics scan JSON");
+    assert_eq!(result["status"], "clean");
+    assert_eq!(result["scanned_files"], 1);
+    assert_eq!(result["excluded_count"], 3);
+    assert_eq!(result["skipped_symlink_count"], 1);
+    assert_eq!(result["skipped_count"], 0);
+    assert_eq!(
+        result["excluded_rules"],
+        serde_json::json!([
+            {"rule": "*.tmp", "kind": "pattern", "count": 1},
+            {"rule": "build", "kind": "directory", "count": 1},
+            {"rule": "node_modules", "kind": "directory", "count": 1}
+        ])
+    );
+    assert!(result.get("warning_message").is_none());
+    assert!(result.get("nonfatal_warnings").is_none());
+
+    let output = cli_with_xdg(&root)
+        .env("PATH", &bin)
+        .arg("scan")
+        .arg(&target)
+        .output()
+        .expect("run diagnostics text scan");
+    assert!(output.status.success(), "{}", stderr(&output));
+    let text = stdout(&output);
+    for expected in [
+        "Excluded by rules: 3",
+        "Skipped symlinks: 1",
+        "Excluded paths by rule:",
+        "*.tmp (pattern): 1",
+        "build (directory): 1",
+        "node_modules (directory): 1",
+    ] {
+        assert!(
+            text.contains(expected),
+            "text output missing {expected:?}: {text}"
+        );
+    }
+
+    let output = cli_with_xdg(&root)
+        .args(["history", "-t", "scan", "--json"])
+        .output()
+        .expect("read diagnostics history");
+    assert!(output.status.success(), "{}", stderr(&output));
+    let entries: serde_json::Value =
+        serde_json::from_slice(&output.stdout).expect("parse diagnostics history JSON");
+    let entries = entries.as_array().expect("history entries");
+    assert_eq!(entries.len(), 2);
+    let target_text = target.to_string_lossy();
+    for entry in entries {
+        let details = entry["details"].as_str().expect("history details");
+        assert!(details.contains("Excluded by rules: 3"), "{details}");
+        assert!(details.contains("Skipped symlinks: 1"), "{details}");
+        assert!(
+            !details.contains(target_text.as_ref()),
+            "history leaked target path: {details}"
+        );
+    }
+    let _ = std::fs::remove_dir_all(root);
+}
+
+#[test]
 fn sigint_cancels_a_live_headless_scan_with_cancelled_json() {
     let mut command = cli();
     let root = isolated_xdg(&mut command);
@@ -1168,6 +1293,58 @@ fn yara_cli_scans_rules_and_returns_match_exit_codes() {
         .expect("run yara missing scan");
     assert_eq!(output.status.code(), Some(2), "{}", stderr(&output));
 
+    let _ = std::fs::remove_dir_all(root);
+}
+
+#[cfg(feature = "yara")]
+#[test]
+fn yara_cli_reports_skip_counts_in_text_and_json() {
+    let mut setup = cli();
+    let root = isolated_xdg(&mut setup);
+    let rules = root.join("rules.yar");
+    std::fs::write(
+        &rules,
+        "rule Fixture_Marker { meta: score = 95 strings: $a = \"EVILMARKER\" condition: $a }\n",
+    )
+    .expect("write rules");
+    let large = root.join("large.bin");
+    let file = std::fs::File::create(&large).expect("create sparse large target");
+    file.set_len(64 * 1024 * 1024 + 1)
+        .expect("size large target");
+    drop(file);
+
+    let output = cli_with_xdg(&root)
+        .args([
+            "yara",
+            "scan",
+            "--rules",
+            rules.to_str().unwrap(),
+            large.to_str().unwrap(),
+        ])
+        .output()
+        .expect("run yara skip-count text scan");
+    assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
+    let text = stdout(&output);
+    assert!(text.contains("Skipped large files: 1"), "{text}");
+    assert!(!text.contains("Skipped virtual files:"), "{text}");
+
+    let output = cli_with_xdg(&root)
+        .args([
+            "yara",
+            "scan",
+            "--rules",
+            rules.to_str().unwrap(),
+            "--json",
+            large.to_str().unwrap(),
+        ])
+        .output()
+        .expect("run yara skip-count JSON scan");
+    assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
+    let payload: serde_json::Value =
+        serde_json::from_slice(&output.stdout).expect("parse yara skip-count JSON");
+    assert_eq!(payload["status"], "clean");
+    assert_eq!(payload["summary"]["skipped_large"], 1);
+    assert_eq!(payload["summary"]["skipped_virtual"], 0);
     let _ = std::fs::remove_dir_all(root);
 }
 

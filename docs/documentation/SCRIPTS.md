@@ -171,7 +171,7 @@ application runtime dependencies.
 - `scripts/check-advisory-policy.py` — `deny.toml` and `osv-scanner.toml` name the same reviewed advisory exceptions with written reasons, `.cargo/audit.toml` reviews every vulnerability exception while keeping informational warnings visible, and every deny.toml policy section stays present (regression tests in `scripts/tests/test_advisory_policy.py`).
 - `scripts/check-website-a11y.py` — Starlight search-button accessible name and light-header hover contract.
 - `scripts/extract-typescript-gettext.ts` — TS/TSX extraction.
-- `scripts/update-pot.sh` — Rust/Tauri POT regeneration; `--check` compares message text with source references, timestamps, and line wrapping normalized, so gettext 0.21 (Ubuntu 22.04) and 1.0 produce the same verdict while any change to a translatable string still fails.
+- `scripts/update-pot.sh` — Rust/Tauri POT regeneration; merges Rust and TypeScript inputs while keeping source locations from both languages for shared message ids (stripping msgcat conflict-marker comments); `--check` compares message text with source references, timestamps, and line wrapping normalized, so gettext 0.21 (Ubuntu 22.04) and 1.0 produce the same verdict while any change to a translatable string still fails.
 
 ## Packaging and integrations
 

@@ -6,7 +6,55 @@ Date: 2026-12-29. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-29, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs); the preceding update adds LinuxSecurity/SourceForge review dispositions, local scan engine/location provenance, and URL source/VirusTotal engine details (2,151-message catalog).
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); the preceding update records the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+
+### Update 2026-12-29 (0.8.6 prep: coverage/database diagnostics parity, YARA-X skip visibility, POT reference fix and Flathub submission bundle)
+
+- Closed diagnostics parity additively: `scanOutput.ts` copy/export now carries
+  excluded-rule breakdown, skipped-symlink and inaccessible-path counts plus
+  warnings; CLI `scan` text/JSON adds coverage totals and optional details
+  (`skipped_files`, `excluded_rules`, `warning_message`, `nonfatal_warnings`)
+  with per-target fallbacks; privacy-safe history detail lines store redacted
+  counts/warnings without raw paths; YARA-X adds a non-fatal virtual-skip
+  warning and CLI prints large/virtual skip counts. Database freshness uses
+  `databaseStatus.ts`: concise missing/unreadable description and badge with
+  host probe/fallback text collapsed behind **Technical details**.
+- Fixed `scripts/update-pot.sh` to keep source locations from both Rust and
+  TypeScript when message ids coincide (replaced `msgcat --use-first`; exposed
+  by `scanOutput.ts`) while stripping merge-marker comments. Regenerated
+  POT/catalogs (2,152 messages; Japanese draft 1,408/2,152) with the two new
+  YARA skip messages translated in all twelve active locales, refreshed
+  translation review and live docs/MDX mirrors, UI inventory, parity rows,
+  changelog and ledgers.
+- Prepared the humans-only Flathub submission bundle under
+  `/home/kiras/Downloads/linux-defender-store-submissions/flathub/` pinned to
+  published `v0.8.5` commit `0647850d6c4b37b94d25a186659c0107fa589967`
+  (release manifest, `cargo-sources.json`, `bun-sources.json`, `CHECKLIST.md`,
+  `PR-BODY.md`, `FILES.sha256`); no account action, PR, upload or store submit.
+  `docs/release/STORES.md`, `flathub/README.md` and the requests Open row now
+  point at the staged bundle and keep release-refresh instructions explicit.
+- Recaptured all 14 shipped captures after the Database page visual change
+  (only `database_view` changed and was reviewed: intended freshness
+  description/badge layout), refreshed `scripts/screenshot-manifest.json` and
+  `screenshots/verified.json`; AppStream is re-pinned in the follow-up pin
+  commit.
+- Verification: full `cargo test --workspace --locked` passed (core library
+  425 passed / 1 ignored, runtime 82+2 passed / 1 ignored, CLI 29 passed,
+  scanner 34 passed, all other integration suites green; the 2 ignored tests
+  are the documented isolated-GTK clipboard and signed-RPM bootstrap cases);
+  desktop `bun run check`, production build and 236 Bun tests (45 files, 814
+  assertions) passed; desktop axe 56 page runs and 79 Playwright flows passed;
+  website `check`, production build (58 pages, 0 errors) and axe 40 runs passed;
+  5-URL production Lighthouse assertions passed; `update-pot.sh --check`,
+  `check-potfiles.sh`, `check-gettext-sources.py`, `check-translations.sh`,
+  translation-review and doc-map checks passed; `check-upstream-freshness.py`
+  reported zero drift/errors; AppStream, packaging-license and repo-consistency
+  checks passed. Static/deep audits are rerun on the exact committed/pushed
+  tip (see `REQUESTS.md` for the dated proof row). No app version bump, tag,
+  release or store upload; published `v0.8.5` remains immutable; boundary
+  unchanged: no live privileged/Polkit action, real package install, service
+  change, desktop pointer/tray click, external submission, store upload or
+  real malware sample.
 
 ### Update 2026-12-29 (Post-0.8.5 full verification audit: YARA-X engine provenance, CLI legacy fallback and record repairs)
 

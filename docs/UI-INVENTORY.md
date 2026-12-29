@@ -131,7 +131,11 @@ accessibility work while adopting safe upstream ideas additively.
   database age proves nothing either way. A structured failed custom signature source
   (`failed_custom_source`: safe URL origin, SHA-256 fingerprint, optional HTTP status)
   adds a warning above the freshclam output with permanent-unavailable (404/410)
-  versus retry guidance and **Open database settings**. The button opens
+  versus retry guidance and **Open database settings**. Database freshness shows a
+  concise availability/age badge and description; when no readable database is found,
+  the long host probe text (configured/default fallback paths and permission errors)
+  stays collapsed behind **Technical details**, and the recognized-file inventory
+  remains separate from that status. The button opens
   **Preferences → Database → Custom Signature Databases**, highlights the matching
   URL (including a URLhaus/provider row hidden by **Suggested**) and scrolls it into
   view; API keys, credentials, paths and query tokens are never exposed.
@@ -141,7 +145,9 @@ accessibility work while adopting safe upstream ideas additively.
   status whenever a refresh is scheduled (hidden otherwise), fullscreen log viewport. Both tab panels stay mounted with the inactive
   one `hidden` so On this page section jumps select the matching tab. Keep the visible note
   that history is local to each installation format and that **Clear All** affects only
-  that installation. The **Log type** filter switches **All / Scan / Update / VirusTotal / urlscan.io**,
+  that installation. Saved scan records include redacted coverage detail lines (excluded
+  rules, skipped symlinks, inaccessible paths and non-fatal warnings) without raw target
+  paths. The **Log type** filter switches **All / Scan / Update / VirusTotal / urlscan.io**,
   rows label their type, status, scheduled marker, file name and URL hash prefix, details/text exports show
   the type heading plus scheduled/file/SHA-256 metadata, and the list refreshes on
   `virustotal-complete`, `virustotal-auto-complete` and `urlscan-complete` as well as scan/update completion.
@@ -278,7 +284,8 @@ accessibility work while adopting safe upstream ideas additively.
   metrics naming skipped excluded paths, the matched exclusion rules in a disclosure,
   and skipped symlinks when no follow option is enabled. Every local result shows **Engines** (ClamAV, plus
   YARA-X when the optional pass ran) and **Scanned locations** (the exact selected targets) in a
-  `.summary-list.scan-provenance`; copy/export and CLI text/JSON carry the same backend, engines and targets.
+  `.summary-list.scan-provenance`; copy/export and CLI text/JSON carry the same backend, engines,
+  targets, coverage counts, excluded-rule breakdown, and warnings; saved history keeps only redacted counts/warnings.
   EICAR self-test
   results show the **EICAR self-test** title/detail badge, hide all quarantine and
   exclude actions, and arrive through the in-memory `resultStore.ts` transient slot

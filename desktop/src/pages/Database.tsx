@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState, type JSX } from "react";
 import { SectionIndex } from "../SectionIndex";
 
 import { _, ngettext } from "../i18n";
+import { describeDatabaseStatus, databaseFreshnessLabel } from "../databaseStatus";
+import type { DatabaseStatus } from "../databaseStatus";
 import { notify, onEvent, request } from "../api";
 import { HelpLink } from "../HelpLink";
 import { SummaryCard } from "../SummaryCard";
@@ -18,24 +20,6 @@ type FreshclamStatus = {
 type ServiceStatus = {
   status: "running" | "stopped" | "not_found" | "unknown";
   pid?: string | null;
-};
-
-type BaseDatabases = {
-  main?: boolean;
-  daily?: boolean;
-  bytecode?: boolean;
-};
-
-type DatabaseStatus = {
-  available: boolean;
-  detail?: string | null;
-  path?: string | null;
-  age_days?: number | null;
-  updated_at?: string | null;
-  files_detected?: number;
-  file_names?: string[];
-  base_databases?: BaseDatabases;
-  custom_signatures?: number;
 };
 
 const BASE_DATABASES = [
@@ -109,26 +93,6 @@ function serviceDescription(service: ServiceStatus): string {
   }
 }
 
-function databaseFreshnessLabel(database: DatabaseStatus | undefined): string {
-  if (!database || !database.available) return _("Unavailable");
-  if (typeof database.age_days === "number") {
-    return ngettext("{count} day old", "{count} days old", database.age_days, { count: database.age_days });
-  }
-  if (database.updated_at) return _("last updated {timestamp}", { timestamp: database.updated_at });
-  return _("Unknown");
-}
-
-function databaseDescription(database: DatabaseStatus | undefined): JSX.Element {
-  if (!database) return <span className="metadata-item">{_("Database freshness information is unavailable")}</span>;
-  if (!database.available) return <span className="metadata-item">{database.detail || _("No readable virus database was found")}</span>;
-  const freshness = typeof database.age_days === "number"
-    ? ngettext("{count} day old", "{count} days old", database.age_days, { count: database.age_days })
-    : database.updated_at
-      ? _("last updated {timestamp}", { timestamp: database.updated_at })
-      : _("freshness could not be determined");
-  return <span className="inline-metadata"><span className="metadata-item">{database.detail || _("Virus database available")}</span><span className="metadata-item">{freshness}</span></span>;
-}
-
 function formatResultSummary(result: UpdateResult): string {
   const lines = [
     _("Status: {status}", { status: result.status }),
@@ -172,6 +136,7 @@ export default function Database({ startRequest, onOpenCustomSources }: Database
   const failedSource = result && isFailedCustomSource(result.failed_custom_source)
     ? result.failed_custom_source
     : undefined;
+  const databaseSummary = describeDatabaseStatus(status?.database);
   const [actionError, setActionError] = useState<string | null>(null);
   const [eventsReady, setEventsReady] = useState(false);
   const [forceConfirmation, setForceConfirmation] = useState(false);
@@ -383,9 +348,14 @@ export default function Database({ startRequest, onOpenCustomSources }: Database
           <div className="group-row">
             <div className="row-copy">
               <strong className="row-title">{_("Database freshness")}</strong>
+              <p className="row-description">{databaseSummary.description}</p>
               {status?.database?.path && <p className="row-description monospace">{status.database.path}</p>}
+              {databaseSummary.technicalDetails && <details>
+                <summary>{_("Technical details")}</summary>
+                <pre className="monospace">{databaseSummary.technicalDetails}</pre>
+              </details>}
             </div>
-            <span className={`status-badge ${status?.database?.available ? "success" : "warning"}`}>{databaseDescription(status?.database)}</span>
+            <span className={`status-badge ${databaseSummary.badge.tone}`}>{databaseSummary.badge.label}</span>
           </div>
           <div className="group-row">
             <div className="row-copy">

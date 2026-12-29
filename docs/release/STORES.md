@@ -8,7 +8,7 @@ a person rather than a forgotten chore.
 | Channel | What exists in the repo | What is missing | Proof it is ready |
 | --- | --- | --- | --- |
 | AUR | `aur/PKGBUILD` + `.SRCINFO`, helper package, pinned source commit and SHA-256 | An AUR account and the `ssh://aur@aur.archlinux.org/linux-defender.git` push | `Build AUR` green; after the release exists, `pin-aur-release.py vX.Y.Z` pins both recipes to the released tag commit and `check-packaging-consistency.py` verifies the source tarball SHA-256 |
-| Flathub | `flathub/io.github.linux_defender.linux-defender.yml` (plus `.local.yml`), `bun-sources.json`, `cargo-sources.json`, metainfo, screenshots | A human-maintainer Flathub submission PR and the app-id grant | `Build Flatpak` green; `appstreamcli validate --no-net` passes; sources regenerated from the locks; the app ID maps to `https://github.com/linux-defender/linux-defender` under Flathub's GitHub rule |
+| Flathub | `flathub/io.github.linux_defender.linux-defender.yml` (plus `.local.yml`), `bun-sources.json`, `cargo-sources.json`, metainfo, screenshots, and a staged PR bundle under `/home/kiras/Downloads/linux-defender-store-submissions/flathub/` | A human-maintainer Flathub submission PR and the app-id grant | `Build Flatpak` green; `appstreamcli validate --no-net` passes; sources regenerated from the locks; the staged release manifest is pinned to a released commit and the app ID maps to `https://github.com/linux-defender/linux-defender` under Flathub's GitHub rule |
 | Snap | `snap/snapcraft.yaml` | A Snap Store account, name registration and upload | `Build Snap` green on amd64 and arm64; the release workflow attaches both snap assets (`v0.8.5` includes both classic Snaps) |
 
 ## AUR
@@ -47,7 +47,13 @@ open the PR from assistant tooling. The current app ID is
    --track origin/new-pr`).
 4. Create a branch, copy `io.github.linux_defender.linux-defender.yml`,
    `cargo-sources.json` and `bun-sources.json` to the repository root, commit
-   and push.
+   and push. The prepared mirror at
+   `/home/kiras/Downloads/linux-defender-store-submissions/flathub/` contains
+   those three files plus `CHECKLIST.md`, `PR-BODY.md`, and `FILES.sha256`; its
+   release manifest is pinned to `v0.8.5` (`0647850d6c4b37b94d25a186659c0107fa589967`).
+   Before submitting any later release, regenerate the manifest for that
+   release's full commit with `scripts/generate-flatpak-sources.sh` and copy the
+   regenerated sources with it.
 5. Open the PR against `flathub/flathub`'s `new-pr` base branch (not `master`)
    titled `Add io.github.linux_defender.linux-defender`, include the screenshots
    and release link requested by the template, and disclose AI-assisted code,
@@ -57,7 +63,8 @@ open the PR from assistant tooling. The current app ID is
 Nothing is uploaded to Flathub before that human PR merges, so the GitHub
 release bundles remain the supported Flatpak channel until then. The staged
 local copies under `/home/kiras/Downloads/linux-defender-store-submissions/flathub/`
-are a convenience mirror, not an upload.
+are a convenience mirror, not an upload; no account action, external
+submission, or store upload is performed by repository tooling.
 
 ## Snap
 

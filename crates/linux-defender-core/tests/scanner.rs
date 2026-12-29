@@ -1735,6 +1735,46 @@ fn enabled_yara_rules_add_rule_matches_and_preserve_target_progress() {
 
 #[cfg(feature = "yara")]
 #[test]
+fn yara_virtual_skips_are_reported_without_claiming_second_engine() {
+    if !std::path::Path::new("/proc/version").exists() {
+        return;
+    }
+    let _environment = environment_lock();
+    let (temp, context) = fixture_context();
+    let _path = install_clamscan_yara_fixture(&temp);
+    context
+        .update_settings(json!({
+            "scan_backend": "clamscan",
+            "exclusion_patterns": disabled_default_exclusions(),
+            "yara_enabled": true,
+            "yara_tier": "core",
+        }))
+        .expect("settings");
+    install_yara_fixture_rule(&context);
+
+    let result = scanner::dispatch(
+        &context,
+        "scan",
+        json!({"id": "yara-virtual", "paths": ["/proc/version"], "backend_override": "clamscan"}),
+    )
+    .expect("yara virtual scan result");
+
+    assert_eq!(result["status"], "clean");
+    assert_eq!(result["engines"], json!(["clamav"]));
+    assert!(
+        result["nonfatal_warnings"]
+            .as_array()
+            .expect("nonfatal warnings")
+            .iter()
+            .any(|warning| warning
+                .as_str()
+                .is_some_and(|warning| warning.contains("kernel pseudo filesystems"))),
+        "missing YARA virtual skip warning: {result}"
+    );
+}
+
+#[cfg(feature = "yara")]
+#[test]
 fn scheduled_scans_ignore_enabled_yara_rules() {
     let _environment = environment_lock();
     let (temp, context) = fixture_context();

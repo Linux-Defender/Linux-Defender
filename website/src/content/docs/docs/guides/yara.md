@@ -27,7 +27,7 @@ No YARA-X rules are bundled in any package; they are downloaded from YARA Forge 
 
 - Scans you start in Linux Defender and device scans run YARA-X after ClamAV on the same files, with the same exclusions.
 - Scheduled scans use ClamAV only. They do not load YARA-X rules and do not update them.
-- Files larger than 64 MiB and files on kernel pseudo filesystems such as `/proc` and `/sys` are skipped, so a scan of `/` does not hang on them.
+- Files larger than 64 MiB and files on kernel pseudo filesystems such as `/proc` and `/sys` are skipped, so a scan of `/` does not hang on them. The CLI reports non-zero skip counts in text and JSON (`summary.skipped_large`, `summary.skipped_virtual`), and a regular scan adds a non-fatal warning when YARA-X skips virtual files.
 - Matching the rules against one file stops after 30 seconds. Reading the file before that has no separate limit; the 64 MiB cap keeps it short.
 
 ## Rule matches

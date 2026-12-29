@@ -7,6 +7,9 @@ the Rust stable and Node 24 extensions, and the rebranded
 `bun-sources.json` are generated locked source manifests — do not hand-edit them.
 
 `crates/linux-defender-core/assets/integrations/` is the source of the packaged file-manager actions and service menus (native formats use `assets/integrations-native/`).
+The human-owned Flathub submission checklist, generated release manifest and
+PR draft are prepared under `docs/release/STORES.md`; they are never uploaded or
+opened by repository tooling.
 Host ClamAV tools are reached through `flatpak-spawn --host`; no engine or
 signature database is bundled in the sandbox. Database detection reads the
 host's `DatabaseDirectory` read-only. The bundle grants home access so

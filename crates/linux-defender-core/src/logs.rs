@@ -1856,11 +1856,56 @@ fn build_scan_fields(ctx: &Context, raw: &Map<String, Value>, status: &str) -> (
             }
         }
     }
-    let extra_lines = raw
-        .get("error_message")
+    let mut extra_lines = Vec::new();
+    let excluded = raw
+        .get("excluded_count")
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+    if excluded > 0 {
+        extra_lines.push(format!(
+            "{}: {excluded}",
+            crate::i18n::translate(ctx, "Excluded by rules")
+        ));
+    }
+    let skipped_symlinks = raw
+        .get("skipped_symlink_count")
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+    if skipped_symlinks > 0 {
+        extra_lines.push(format!(
+            "{}: {skipped_symlinks}",
+            crate::i18n::translate(ctx, "Skipped symlinks")
+        ));
+    }
+    let skipped = raw
+        .get("skipped_count")
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+    if skipped > 0 {
+        extra_lines.push(format!(
+            "{}: {skipped}",
+            crate::i18n::translate(ctx, "Not accessible")
+        ));
+    }
+    if let Some(warning) = raw
+        .get("warning_message")
         .and_then(Value::as_str)
-        .map(|error| vec![format!("Error: {}", private_line(error))])
-        .unwrap_or_default();
+        .map(private_line)
+        .filter(|warning| !warning.is_empty())
+    {
+        extra_lines.push(warning);
+    }
+    if let Some(warnings) = raw.get("nonfatal_warnings").and_then(Value::as_array) {
+        for warning in warnings.iter().filter_map(Value::as_str) {
+            let warning = private_line(warning);
+            if !warning.is_empty() {
+                extra_lines.push(warning);
+            }
+        }
+    }
+    if let Some(error) = raw.get("error_message").and_then(Value::as_str) {
+        extra_lines.push(format!("Error: {}", private_line(error)));
+    }
     let details = scan_details(ctx, files, dirs, infected, &threat_names, &extra_lines);
     (summary, details)
 }

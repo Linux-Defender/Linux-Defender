@@ -1289,6 +1289,12 @@ fn run_yara_pass(
             crate::yara::MAX_SCAN_FILE / (1024 * 1024)
         ));
     }
+    if outcome.skipped_virtual > 0 {
+        result.nonfatal_warnings.push(format!(
+            "YARA-X skipped {} files on kernel pseudo filesystems",
+            outcome.skipped_virtual
+        ));
+    }
     if job.cancelled.load(Ordering::Acquire) {
         result.status = ScanStatus::Cancelled;
         if result.error_message.is_none() {
@@ -4135,6 +4141,9 @@ fn save_result(ctx: &Context, id: &str, aggregate: &Value, scheduled: bool) -> A
             "error_message": aggregate["error_message"], "duration": aggregate["duration_seconds"],
             "scheduled": scheduled,
             "backend_suffix": aggregate["per_target_results"].as_array().and_then(|results| results.first()).and_then(|result| result.get("backend")).and_then(Value::as_str).map(|backend| format!("({backend})")),
+            "skipped_count": aggregate["skipped_count"], "excluded_count": aggregate["excluded_count"],
+            "skipped_symlink_count": aggregate["skipped_symlink_count"],
+            "warning_message": aggregate["warning_message"], "nonfatal_warnings": aggregate["nonfatal_warnings"],
         }),
     )?;
     Ok(())

@@ -727,6 +727,24 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
                 .cloned()
                 .unwrap_or(Value::Null);
         }
+        output["skipped_count"] = json!(scan_count(&result, "skipped_count"));
+        output["excluded_count"] = json!(scan_count(&result, "excluded_count"));
+        output["skipped_symlink_count"] = json!(scan_count(&result, "skipped_symlink_count"));
+        let skipped_files = scan_array(&result, "skipped_files");
+        if !skipped_files.is_empty() {
+            output["skipped_files"] = Value::Array(skipped_files);
+        }
+        let excluded_rules = scan_array(&result, "excluded_rules");
+        if !excluded_rules.is_empty() {
+            output["excluded_rules"] = Value::Array(excluded_rules);
+        }
+        let nonfatal_warnings = scan_array(&result, "nonfatal_warnings");
+        if !nonfatal_warnings.is_empty() {
+            output["nonfatal_warnings"] = Value::Array(nonfatal_warnings);
+        }
+        if let Some(warning) = scan_warning_message(&result) {
+            output["warning_message"] = json!(warning);
+        }
         if let Some((quarantined, failures)) = &quarantine_info {
             output["quarantined"] = json!(quarantined);
             if !failures.is_empty() {
@@ -961,6 +979,97 @@ fn scan_output_engines(result: &Value) -> Vec<Value> {
     engines
 }
 
+/// Counts coverage fields from the aggregate result, falling back to the sum
+/// over per-target results for older or partial result shapes.
+fn scan_count(result: &Value, key: &str) -> u64 {
+    result.get(key).and_then(Value::as_u64).unwrap_or_else(|| {
+        result
+            .get("per_target_results")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(|target| target.get(key).and_then(Value::as_u64))
+            .sum()
+    })
+}
+
+/// Reads a diagnostic array from the aggregate result, falling back to the
+/// per-target arrays for legacy results that do not carry an aggregate copy.
+fn scan_array(result: &Value, key: &str) -> Vec<Value> {
+    if let Some(values) = result.get(key).and_then(Value::as_array) {
+        return values.clone();
+    }
+    result
+        .get("per_target_results")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|target| target.get(key).and_then(Value::as_array))
+        .flatten()
+        .cloned()
+        .collect()
+}
+
+fn scan_warning_message(result: &Value) -> Option<String> {
+    result
+        .get("warning_message")
+        .and_then(Value::as_str)
+        .filter(|warning| !warning.trim().is_empty())
+        .map(str::to_owned)
+        .or_else(|| {
+            result
+                .get("per_target_results")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .find_map(|target| {
+                    target
+                        .get("warning_message")
+                        .and_then(Value::as_str)
+                        .filter(|warning| !warning.trim().is_empty())
+                        .map(str::to_owned)
+                })
+        })
+}
+
+fn print_scan_coverage(ctx: &Context, result: &Value) {
+    let excluded = scan_count(result, "excluded_count");
+    if excluded > 0 {
+        println!("{}: {excluded}", tr(Some(ctx), "Excluded by rules"));
+        let rules = scan_array(result, "excluded_rules");
+        if !rules.is_empty() {
+            println!("{}:", tr(Some(ctx), "Excluded paths by rule"));
+            for entry in rules {
+                let rule = sanitize_line(entry["rule"].as_str().unwrap_or_default());
+                let count = entry["count"].as_u64().unwrap_or(0);
+                let kind = if entry["kind"].as_str() == Some("directory") {
+                    tr(Some(ctx), "directory")
+                } else {
+                    tr(Some(ctx), "pattern")
+                };
+                println!("  {rule} ({kind}): {count}");
+            }
+        }
+    }
+    let symlinks = scan_count(result, "skipped_symlink_count");
+    if symlinks > 0 {
+        println!("{}: {symlinks}", tr(Some(ctx), "Skipped symlinks"));
+    }
+    let skipped = scan_count(result, "skipped_count");
+    if skipped > 0 {
+        println!("{}: {skipped}", tr(Some(ctx), "Not accessible"));
+    }
+    if let Some(warning) = scan_warning_message(result) {
+        println!("{}", sanitize_line(&warning));
+    }
+    for warning in scan_array(result, "nonfatal_warnings")
+        .iter()
+        .filter_map(Value::as_str)
+    {
+        println!("{}", sanitize_line(warning));
+    }
+}
+
 fn print_scan_text(
     ctx: &Context,
     result: &Value,
@@ -1045,6 +1154,7 @@ fn print_scan_text(
             &[("{count}", &count_display), ("{duration:.1f}", &duration)]
         )
     );
+    print_scan_coverage(ctx, result);
     // A cancelled scan covered only part of its targets, so it must say so
     // instead of sounding like a clean result.
     let cancelled = scan_is_cancelled(result);
@@ -1122,9 +1232,6 @@ fn print_scan_text(
     } else {
         if infected {
             println!("{}", tr(Some(ctx), "Threats Detected"));
-            if let Some(warning) = result["warning_message"].as_str() {
-                println!("{}", sanitize_line(warning));
-            }
         }
         if has_errors {
             println!("{}", tr(Some(ctx), "\nScan completed with errors:"));
@@ -2466,6 +2573,28 @@ fn run_yara_scan(ctx: &Context, args: &[String]) -> i32 {
                 &[("{count}", &count_display), ("{duration:.1f}", &duration)]
             )
         );
+        if outcome.skipped_large > 0 {
+            let large = outcome.skipped_large.to_string();
+            println!(
+                "{}",
+                trf(
+                    Some(ctx),
+                    "Skipped large files: {count}",
+                    &[("{count}", &large)],
+                )
+            );
+        }
+        if outcome.skipped_virtual > 0 {
+            let virtual_files = outcome.skipped_virtual.to_string();
+            println!(
+                "{}",
+                trf(
+                    Some(ctx),
+                    "Skipped virtual files: {count}",
+                    &[("{count}", &virtual_files)],
+                )
+            );
+        }
         if cancelled {
             println!("{}", tr(Some(ctx), "Scan cancelled by user"));
         }

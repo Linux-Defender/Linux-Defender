@@ -440,7 +440,12 @@ extract C "$TYPESCRIPT_COMPAT_FILES" "$TMPDIR/typescript.pot" \
 POT_INPUTS=()
 [ -f "$TMPDIR/rust.pot" ] && POT_INPUTS+=("$TMPDIR/rust.pot")
 [ -f "$TMPDIR/typescript.pot" ] && POT_INPUTS+=("$TMPDIR/typescript.pot")
-msgcat --use-first --output="$TMPDIR/linux-defender.pot" "${POT_INPUTS[@]}"
+# Do not use --use-first here: it would discard source locations from the
+# later input when Rust and TypeScript use the same message id. Keep every
+# location, and drop msgcat's conflict-marker comments so the translator notes
+# stay readable.
+msgcat --output="$TMPDIR/merged-linux-defender.pot" "${POT_INPUTS[@]}"
+sed '/^#\. #-#-#-#-#/d' "$TMPDIR/merged-linux-defender.pot" > "$TMPDIR/linux-defender.pot"
 
 # xgettext's template placeholder is not valid once the POT contains plural
 # entries. Linux Defender's source language is English, so publish its closed rule.
