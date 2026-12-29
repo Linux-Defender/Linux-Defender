@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Linux Defender 0.8.4\n"
+"Project-Id-Version: Linux Defender 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-27 21:31-0500\n"
+"POT-Creation-Date: 2026-12-28 19:56-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1701,125 +1701,125 @@ msgid ""
 "       linux-defender yara scan [--rules FILE] [--json] PATH..."
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:431
-#: crates/linux-defender-core/src/config.rs:450
+#: crates/linux-defender-core/src/config.rs:458
+#: crates/linux-defender-core/src/config.rs:482
 msgid "Configuration file not found"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:515
+#: crates/linux-defender-core/src/config.rs:561
 msgid "Invalid scheduled scan configuration: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:575
-#: crates/linux-defender-core/src/config.rs:635
+#: crates/linux-defender-core/src/config.rs:622
+#: crates/linux-defender-core/src/config.rs:682
 msgid "Not attempted because an earlier direct configuration write failed"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:614
+#: crates/linux-defender-core/src/config.rs:661
 msgid "Protected configuration write failed"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:698
+#: crates/linux-defender-core/src/config.rs:759
 msgid "Cannot save configuration paths: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:728
-#: crates/linux-defender-core/src/config.rs:762
+#: crates/linux-defender-core/src/config.rs:789
+#: crates/linux-defender-core/src/config.rs:823
 msgid "Cannot save scheduled scan preferences: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:741
-#: crates/linux-defender-core/src/config.rs:750
+#: crates/linux-defender-core/src/config.rs:802
+#: crates/linux-defender-core/src/config.rs:811
 msgid "Failed to apply scheduled scan configuration: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:825
+#: crates/linux-defender-core/src/config.rs:886
 msgid "Configuration path appears more than once: {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:833
+#: crates/linux-defender-core/src/config.rs:894
 msgid "Configuration kinds sharing {setting} must use the same path"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:854
-#: crates/linux-defender-core/src/config.rs:1273
+#: crates/linux-defender-core/src/config.rs:915
+#: crates/linux-defender-core/src/config.rs:1527
 msgid "{key}: value contains a control character"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:861
+#: crates/linux-defender-core/src/config.rs:922
 msgid "Cannot prepare {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:960
+#: crates/linux-defender-core/src/config.rs:1022
 msgid "Cannot read {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:970
+#: crates/linux-defender-core/src/config.rs:1032
 msgid "Configuration is not a regular file: {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:976
+#: crates/linux-defender-core/src/config.rs:1038
 msgid "Cannot create {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:985
+#: crates/linux-defender-core/src/config.rs:1047
 msgid "Cannot write {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1135
-#: crates/linux-defender-core/src/config.rs:1145
+#: crates/linux-defender-core/src/config.rs:1389
+#: crates/linux-defender-core/src/config.rs:1399
 msgid "Configuration directive {key} cannot be changed through Linux Defender"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1160
+#: crates/linux-defender-core/src/config.rs:1414
 msgid "{key}: command hooks are not allowed in Linux Defender configuration"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1172
+#: crates/linux-defender-core/src/config.rs:1426
 msgid "{key}: running ClamAV as root is not allowed"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1196
+#: crates/linux-defender-core/src/config.rs:1450
 msgid ""
 "On-Access scanning requires at least one loop-prevention exclusion: Exclude "
 "Username, Exclude User ID, or Exclude Root User"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1279
+#: crates/linux-defender-core/src/config.rs:1533
 msgid "{key}: invalid boolean value: {value}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1309
+#: crates/linux-defender-core/src/config.rs:1563
 msgid "{key}: value {value} is below minimum {minimum}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1320
+#: crates/linux-defender-core/src/config.rs:1574
 msgid "{key}: value {value} exceeds maximum {maximum}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1332
+#: crates/linux-defender-core/src/config.rs:1586
 msgid "{key}: not a valid integer: {value}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1341
+#: crates/linux-defender-core/src/config.rs:1595
 msgid "{key}: size must start with a number: {value}"
 msgstr ""
 
 #. Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
-#: crates/linux-defender-core/src/config.rs:1358
+#: crates/linux-defender-core/src/config.rs:1612
 msgid "{key}: path must be non-empty and cannot traverse with '..'"
 msgstr ""
 
 #. Translators: {key} is a setting name; the quoted paths are fixed locations.
-#: crates/linux-defender-core/src/config.rs:1378
+#: crates/linux-defender-core/src/config.rs:1632
 msgid "{key}: path must stay inside the standard ClamAV directories"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1398
+#: crates/linux-defender-core/src/config.rs:1652
 msgid "{key}: string value cannot be empty"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1409
+#: crates/linux-defender-core/src/config.rs:1663
 msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr ""
 
@@ -1833,58 +1833,58 @@ msgstr ""
 msgid "translator-credits"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:680
+#: crates/linux-defender-core/src/host.rs:684
 msgid "clamd daemon is running"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:686
+#: crates/linux-defender-core/src/host.rs:690
 msgid "clamd service is installed but not active"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:692
+#: crates/linux-defender-core/src/host.rs:696
 msgid "clamd is not installed"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:697
+#: crates/linux-defender-core/src/host.rs:701
 msgid "clamd daemon is not running"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1680
+#: crates/linux-defender-core/src/host.rs:1684
 msgid "Could not find clamd socket. Is clamav-daemon installed?"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1686
+#: crates/linux-defender-core/src/host.rs:1690
 msgid ""
 "Virus database files exist but are not readable by this user. Use the ClamAV "
 "daemon backend or grant this user read access through your system's ClamAV "
 "configuration."
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1692
+#: crates/linux-defender-core/src/host.rs:1696
 msgid "Daemon not responding: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1695
+#: crates/linux-defender-core/src/host.rs:1699
 msgid "{binary} found but returned error: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1700
+#: crates/linux-defender-core/src/host.rs:1704
 msgid "{service} is active"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1703
+#: crates/linux-defender-core/src/host.rs:1707
 msgid "No virus database files found in {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1709
+#: crates/linux-defender-core/src/host.rs:1713
 msgid "Error accessing database {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1715
+#: crates/linux-defender-core/src/host.rs:1719
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1725
+#: crates/linux-defender-core/src/host.rs:1729
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -2065,55 +2065,55 @@ msgid "Failed to remove {path}: {error}"
 msgstr ""
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1301
+#: crates/linux-defender-core/src/privileged.rs:1328
 msgid "Authorization was cancelled while {operation}."
 msgstr ""
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1307
+#: crates/linux-defender-core/src/privileged.rs:1334
 msgid "The privileged helper is unavailable while {operation}."
 msgstr ""
 
 #. Translators: PKEXEC_UID is a technical environment-variable name; keep it unchanged.
-#: crates/linux-defender-core/src/privileged.rs:1313
+#: crates/linux-defender-core/src/privileged.rs:1340
 msgid "The privileged helper rejected PKEXEC_UID while {operation}."
 msgstr ""
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1319
+#: crates/linux-defender-core/src/privileged.rs:1346
 msgid "The privileged helper reported a protocol mismatch while {operation}."
 msgstr ""
 
 #. Translators: keep {operation}, numeric {code}, and sanitized diagnostic {detail}.
-#: crates/linux-defender-core/src/privileged.rs:1325
+#: crates/linux-defender-core/src/privileged.rs:1352
 msgid "The privileged helper failed while {operation} (exit {code}): {detail}."
 msgstr ""
 
 #. Translators: keep the {operation} and numeric {code} placeholders.
-#: crates/linux-defender-core/src/privileged.rs:1333
+#: crates/linux-defender-core/src/privileged.rs:1360
 msgid "The privileged helper failed while {operation} (exit {code})."
 msgstr ""
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1340
+#: crates/linux-defender-core/src/privileged.rs:1367
 msgid "The privileged helper was terminated while {operation}."
 msgstr ""
 
-#: crates/linux-defender-core/src/privileged.rs:1403
+#: crates/linux-defender-core/src/privileged.rs:1430
 msgid "Applying configuration"
 msgstr ""
 
 #. Translators: keep {message}; it is the complete preceding helper error.
-#: crates/linux-defender-core/src/privileged.rs:1405
+#: crates/linux-defender-core/src/privileged.rs:1432
 msgid "{message} One or more earlier replacements may have succeeded."
 msgstr ""
 
-#: crates/linux-defender-core/src/privileged.rs:1647
+#: crates/linux-defender-core/src/privileged.rs:1674
 msgid "Reading configuration"
 msgstr ""
 
 #. Translators: "privileged-helper" identifies the Linux Defender helper component.
-#: crates/linux-defender-core/src/privileged.rs:3411
+#: crates/linux-defender-core/src/privileged.rs:3438
 msgid ""
 "The privileged-helper installation failed. Try again or install it manually."
 msgstr ""
@@ -2670,8 +2670,8 @@ msgid "urlscan: Submission failed"
 msgstr ""
 
 #: crates/linux-defender-core/src/urlscan.rs:431
-#: crates/linux-defender-core/src/virustotal.rs:1903
-#: crates/linux-defender-core/src/virustotal.rs:1963
+#: crates/linux-defender-core/src/virustotal.rs:2008
+#: crates/linux-defender-core/src/virustotal.rs:2068
 msgid "Error: {error}"
 msgstr ""
 
@@ -2684,12 +2684,12 @@ msgid "URL must use HTTP or HTTPS and cannot contain login credentials"
 msgstr ""
 
 #: crates/linux-defender-core/src/urlscan.rs:453
-#: crates/linux-defender-core/src/virustotal.rs:1828
+#: crates/linux-defender-core/src/virustotal.rs:1933
 msgid "Private and local network addresses cannot be submitted"
 msgstr ""
 
 #: crates/linux-defender-core/src/urlscan.rs:457
-#: crates/linux-defender-core/src/virustotal.rs:1799
+#: crates/linux-defender-core/src/virustotal.rs:1904
 msgid "Scan cancelled"
 msgstr ""
 
@@ -2711,189 +2711,189 @@ msgid ""
 "cannot use. Configure an HTTP proxy or set HTTPS_PROXY."
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1800
+#: crates/linux-defender-core/src/virustotal.rs:1905
 msgid "API rate limit exceeded"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1801
+#: crates/linux-defender-core/src/virustotal.rs:1906
 msgid ""
 "Daily VirusTotal request limit reached. Try again later or raise the limit "
 "in Preferences."
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1802
+#: crates/linux-defender-core/src/virustotal.rs:1907
 msgid "Invalid API key"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1803
+#: crates/linux-defender-core/src/virustotal.rs:1908
 msgid "Request timed out after retries"
 msgstr ""
 
 #. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
-#: crates/linux-defender-core/src/virustotal.rs:1804
+#: crates/linux-defender-core/src/virustotal.rs:1909
 msgid ""
 "Could not connect to VirusTotal. If your network requires a proxy, set it in "
 "the system proxy settings or in HTTPS_PROXY."
 msgstr ""
 
 #. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
-#: crates/linux-defender-core/src/virustotal.rs:1809
+#: crates/linux-defender-core/src/virustotal.rs:1914
 msgid ""
 "The system proxy settings only offer a SOCKS proxy, which VirusTotal lookups "
 "cannot use. Configure an HTTP proxy or set HTTPS_PROXY."
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1814
+#: crates/linux-defender-core/src/virustotal.rs:1919
 msgid "Request failed"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1815
+#: crates/linux-defender-core/src/virustotal.rs:1920
 msgid "API request failed"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1816
+#: crates/linux-defender-core/src/virustotal.rs:1921
 msgid "Invalid JSON response from API"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1817
+#: crates/linux-defender-core/src/virustotal.rs:1922
 msgid "Upload failed"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1818
+#: crates/linux-defender-core/src/virustotal.rs:1923
 msgid "Analysis still in progress"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1820
+#: crates/linux-defender-core/src/virustotal.rs:1925
 msgid "Malformed response: missing analysis stats"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1822
+#: crates/linux-defender-core/src/virustotal.rs:1927
 msgid "API key not configured"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1823
+#: crates/linux-defender-core/src/virustotal.rs:1928
 msgid "Invalid URL"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1824
+#: crates/linux-defender-core/src/virustotal.rs:1929
 msgid "Only HTTP and HTTPS URLs without embedded credentials can be submitted"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1832
+#: crates/linux-defender-core/src/virustotal.rs:1937
 msgid "API key lacks required permissions"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1845
+#: crates/linux-defender-core/src/virustotal.rs:1950
 msgid "File too large ({size}MB). Maximum size is {max}MB"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1849
+#: crates/linux-defender-core/src/virustotal.rs:1954
 msgid "Invalid file path"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1851
+#: crates/linux-defender-core/src/virustotal.rs:1956
 msgid "Path is not a regular file"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1853
+#: crates/linux-defender-core/src/virustotal.rs:1958
 msgid "File changed while hashing"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1855
+#: crates/linux-defender-core/src/virustotal.rs:1960
 msgid "File changed before upload"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1857
+#: crates/linux-defender-core/src/virustotal.rs:1962
 msgid "File changed during upload"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1866
+#: crates/linux-defender-core/src/virustotal.rs:1971
 #: desktop/src-tauri/src/notifications.rs:173
 msgid "VirusTotal: Clean scan"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1869
+#: crates/linux-defender-core/src/virustotal.rs:1974
 #: desktop/src-tauri/src/notifications.rs:175
 msgid "VirusTotal: {detections}/{total} engines detected threats"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1876
+#: crates/linux-defender-core/src/virustotal.rs:1981
 #: desktop/src-tauri/src/notifications.rs:179
 msgid "VirusTotal: Threats detected"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1877
+#: crates/linux-defender-core/src/virustotal.rs:1982
 #: desktop/src-tauri/src/notifications.rs:181
 msgid "VirusTotal: Rate limit exceeded"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1878
+#: crates/linux-defender-core/src/virustotal.rs:1983
 #: desktop/src-tauri/src/notifications.rs:180
 msgid "VirusTotal: Analysis pending"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1881
+#: crates/linux-defender-core/src/virustotal.rs:1986
 msgid "VirusTotal: File not previously analyzed"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1883
+#: crates/linux-defender-core/src/virustotal.rs:1988
 #: desktop/src-tauri/src/notifications.rs:182
 msgid "VirusTotal: File too large for upload"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1884
+#: crates/linux-defender-core/src/virustotal.rs:1989
 #: desktop/src-tauri/src/notifications.rs:183
 msgid "VirusTotal: Scan error"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1889
-#: crates/linux-defender-core/src/virustotal.rs:1949
+#: crates/linux-defender-core/src/virustotal.rs:1994
+#: crates/linux-defender-core/src/virustotal.rs:2054
 msgid "Detections: {detections}/{total}"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1926
+#: crates/linux-defender-core/src/virustotal.rs:2031
 msgid "VirusTotal URL: Clean scan"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1929
+#: crates/linux-defender-core/src/virustotal.rs:2034
 msgid "VirusTotal URL: {detections}/{total} engines detected threats"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1936
+#: crates/linux-defender-core/src/virustotal.rs:2041
 msgid "VirusTotal URL: Threats detected"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1937
+#: crates/linux-defender-core/src/virustotal.rs:2042
 msgid "VirusTotal URL: Rate limit exceeded"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1938
+#: crates/linux-defender-core/src/virustotal.rs:2043
 msgid "VirusTotal URL: Analysis pending"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1939
+#: crates/linux-defender-core/src/virustotal.rs:2044
 msgid "VirusTotal URL: Analysis unavailable"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1940
-#: crates/linux-defender-core/src/virustotal.rs:1941
+#: crates/linux-defender-core/src/virustotal.rs:2045
+#: crates/linux-defender-core/src/virustotal.rs:2046
 msgid "VirusTotal URL: Scan error"
 msgstr ""
 
 #. Translators: Keep `API` unchanged as the abbreviation for application programming interface.
-#: crates/linux-defender-core/src/virustotal.rs:3149
+#: crates/linux-defender-core/src/virustotal.rs:3254
 msgid "API key saved"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:3162
+#: crates/linux-defender-core/src/virustotal.rs:3267
 msgid "API key deleted"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:3164
+#: crates/linux-defender-core/src/virustotal.rs:3269
 msgid "System keyring is locked; no keyring item was deleted"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:3166
+#: crates/linux-defender-core/src/virustotal.rs:3271
 msgid "No API key was configured"
 msgstr ""
 
@@ -2943,51 +2943,55 @@ msgstr ""
 msgid "Device Scan Complete"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:575
+#: desktop/src-tauri/src/runtime.rs:646
 msgid "Quick Scan"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:576
+#: desktop/src-tauri/src/runtime.rs:647
 msgid "Full Scan"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:577
+#: desktop/src-tauri/src/runtime.rs:648
 msgid "Home Folder"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:578
+#: desktop/src-tauri/src/runtime.rs:649
 msgid "Update Database"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:579
+#: desktop/src-tauri/src/runtime.rs:650
 msgid "Scan Profile"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:580
+#: desktop/src-tauri/src/runtime.rs:651
 msgid "Quit"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:581
+#: desktop/src-tauri/src/runtime.rs:652
 msgid "Scanning…"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:582
+#: desktop/src-tauri/src/runtime.rs:653
 msgid "Updating…"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:1001
+#: desktop/src-tauri/src/runtime.rs:1094
+msgid "Select a .conf configuration file."
+msgstr ""
+
+#: desktop/src-tauri/src/runtime.rs:1096
 msgid "Add Folders"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:1003
+#: desktop/src-tauri/src/runtime.rs:1098
 msgid "Add Files"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:1088
+#: desktop/src-tauri/src/runtime.rs:1192
 msgid "Export"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:1350
+#: desktop/src-tauri/src/runtime.rs:1475
 msgid "Open"
 msgstr ""
 
@@ -3051,7 +3055,7 @@ msgstr ""
 msgid "Guide index"
 msgstr ""
 
-#: desktop/src/App.tsx:321 desktop/src/pages/ConfigPreferences.tsx:731
+#: desktop/src/App.tsx:321 desktop/src/pages/ConfigPreferences.tsx:748
 msgid "Could not open link"
 msgstr ""
 
@@ -3091,7 +3095,7 @@ msgid "Back"
 msgstr ""
 
 #: desktop/src/App.tsx:1139 desktop/src/App.tsx:1140 desktop/src/App.tsx:1142
-#: desktop/src/pages/ConfigPreferences.tsx:1249
+#: desktop/src/pages/ConfigPreferences.tsx:1266
 #: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:333
 msgid "Saving…"
 msgstr ""
@@ -3240,7 +3244,7 @@ msgstr ""
 msgid "Project website"
 msgstr ""
 
-#: desktop/src/App.tsx:1364 desktop/src/pages/ConfigPreferences.tsx:1155
+#: desktop/src/App.tsx:1364 desktop/src/pages/ConfigPreferences.tsx:1172
 msgid "Documentation"
 msgstr ""
 
@@ -3506,7 +3510,7 @@ msgid ""
 msgstr ""
 
 #: desktop/src/HelperTrustErrorDialog.tsx:95 desktop/src/UiErrorBoundary.tsx:36
-#: desktop/src/pages/ConfigPreferences.tsx:1260
+#: desktop/src/pages/ConfigPreferences.tsx:1277
 msgid "Technical details"
 msgstr ""
 
@@ -3516,7 +3520,7 @@ msgstr ""
 
 #. Translators: This button opens the failed native configuration snapshot.
 #: desktop/src/HelperTrustErrorDialog.tsx:103
-#: desktop/src/pages/ConfigPreferences.tsx:1264
+#: desktop/src/pages/ConfigPreferences.tsx:1281
 msgid "See Configuration"
 msgstr ""
 
@@ -3677,15 +3681,15 @@ msgstr ""
 msgid "The contributor credits response was invalid."
 msgstr ""
 
-#: desktop/src/api.ts:180
+#: desktop/src/api.ts:185
 msgid "Enter a valid HTTP(S) address"
 msgstr ""
 
-#: desktop/src/api.ts:183
+#: desktop/src/api.ts:188
 msgid "Only HTTPS addresses without credentials may be opened externally"
 msgstr ""
 
-#: desktop/src/api.ts:192
+#: desktop/src/api.ts:197
 msgid "Choose a file or folder first"
 msgstr ""
 
@@ -3717,7 +3721,7 @@ msgstr ""
 msgid "Scan overview"
 msgstr ""
 
-#: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1224
+#: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1241
 #: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:1090
 msgid "Scan Targets"
 msgstr ""
@@ -4855,71 +4859,71 @@ msgstr ""
 msgid "Monthly"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:121
+#: desktop/src/pages/ConfigPreferences.tsx:112
 msgid "URLhaus feed (malware URL blocklist)"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:234
+#: desktop/src/pages/ConfigPreferences.tsx:225
 msgid "No configuration file selected"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:241
+#: desktop/src/pages/ConfigPreferences.tsx:232
 msgid "The file is not currently readable."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:244
+#: desktop/src/pages/ConfigPreferences.tsx:235
 msgid "Detect"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:245
+#: desktop/src/pages/ConfigPreferences.tsx:236
 msgid "Browse"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:246
+#: desktop/src/pages/ConfigPreferences.tsx:237
 msgid "Authorize read"
 msgstr ""
 
 #. Translators: Save & Apply and Authorize read are button labels; use their translations.
-#: desktop/src/pages/ConfigPreferences.tsx:249
+#: desktop/src/pages/ConfigPreferences.tsx:240
 msgid ""
 "Selecting a file keeps the path in this pending proposal. Save & Apply "
 "persists it only after the complete proposal is valid. Authorization is "
 "requested only when you explicitly choose Authorize read."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:343
-#: desktop/src/pages/ConfigPreferences.tsx:446
+#: desktop/src/pages/ConfigPreferences.tsx:334
+#: desktop/src/pages/ConfigPreferences.tsx:460
 #: desktop/src/pages/SettingsPreferences.tsx:648
 msgid "Add"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:360
-#: desktop/src/pages/ConfigPreferences.tsx:467
+#: desktop/src/pages/ConfigPreferences.tsx:351
+#: desktop/src/pages/ConfigPreferences.tsx:484
 msgid "Move {item} up"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:360
-#: desktop/src/pages/ConfigPreferences.tsx:467
+#: desktop/src/pages/ConfigPreferences.tsx:351
+#: desktop/src/pages/ConfigPreferences.tsx:484
 msgid "Move up"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:361
-#: desktop/src/pages/ConfigPreferences.tsx:468
+#: desktop/src/pages/ConfigPreferences.tsx:352
+#: desktop/src/pages/ConfigPreferences.tsx:485
 msgid "Move {item} down"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:361
-#: desktop/src/pages/ConfigPreferences.tsx:468
+#: desktop/src/pages/ConfigPreferences.tsx:352
+#: desktop/src/pages/ConfigPreferences.tsx:485
 msgid "Move down"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:362
-#: desktop/src/pages/ConfigPreferences.tsx:469
+#: desktop/src/pages/ConfigPreferences.tsx:353
+#: desktop/src/pages/ConfigPreferences.tsx:486
 msgid "Remove {item}"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:362
-#: desktop/src/pages/ConfigPreferences.tsx:469
+#: desktop/src/pages/ConfigPreferences.tsx:353
+#: desktop/src/pages/ConfigPreferences.tsx:486
 #: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Profiles.tsx:110
 #: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:1091
 #: desktop/src/pages/SettingsPreferences.tsx:574
@@ -4927,608 +4931,604 @@ msgid "Remove"
 msgstr ""
 
 #. Translators: Keep the URI schemes unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:432
+#: desktop/src/pages/ConfigPreferences.tsx:446
 msgid "Enter an http, https, ftp, ftps, or file URL."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:444
+#: desktop/src/pages/ConfigPreferences.tsx:458
 msgid "Add URLs"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:447
-#: desktop/src/pages/ConfigPreferences.tsx:1114
+#: desktop/src/pages/ConfigPreferences.tsx:461
+#: desktop/src/pages/ConfigPreferences.tsx:1131
 msgid "Custom Signature Databases"
 msgstr ""
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:596
+#: desktop/src/pages/ConfigPreferences.tsx:613
 msgid "Configuration file selection is pending Save & Apply."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:619
-#: desktop/src/pages/ConfigPreferences.tsx:627
+#: desktop/src/pages/ConfigPreferences.tsx:636
+#: desktop/src/pages/ConfigPreferences.tsx:644
 msgid "No configuration file was found."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:632
+#: desktop/src/pages/ConfigPreferences.tsx:649
 msgid ""
 "Detected {path}, but it cannot be read yet. Use Authorize read to edit it as "
 "this user."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:644
-msgid "Select a .conf configuration file."
-msgstr ""
-
-#: desktop/src/pages/ConfigPreferences.tsx:678
+#: desktop/src/pages/ConfigPreferences.tsx:695
 msgid ""
 "Configuration authorized. Your unsaved changes were kept; use Save & Apply "
 "to persist them."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:724
+#: desktop/src/pages/ConfigPreferences.tsx:741
 msgid "URLhaus feed added to the draft. Save & Apply to write it."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:748
+#: desktop/src/pages/ConfigPreferences.tsx:765
 msgid "Scan backend saved."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:759
+#: desktop/src/pages/ConfigPreferences.tsx:776
 msgid ""
 "This host builds its ClamAV configuration from configuration.nix; change the "
 "value there and rebuild."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:764
+#: desktop/src/pages/ConfigPreferences.tsx:781
 msgid "Still loading configuration files. Try Save & Apply again in a moment."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:798
-#: desktop/src/pages/ConfigPreferences.tsx:805
+#: desktop/src/pages/ConfigPreferences.tsx:815
+#: desktop/src/pages/ConfigPreferences.tsx:822
 msgid "Choose a configuration file before applying its changes."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:818
+#: desktop/src/pages/ConfigPreferences.tsx:835
 msgid ""
 "On-Access scanning requires an excluded username, UID, or root user to "
 "prevent scan loops."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:826
-#: desktop/src/pages/ConfigPreferences.tsx:919
+#: desktop/src/pages/ConfigPreferences.tsx:843
+#: desktop/src/pages/ConfigPreferences.tsx:936
 msgid "No changes to apply."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:842
-#: desktop/src/pages/ConfigPreferences.tsx:1013
+#: desktop/src/pages/ConfigPreferences.tsx:859
+#: desktop/src/pages/ConfigPreferences.tsx:1030
 msgid "Configuration validation failed."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:919
+#: desktop/src/pages/ConfigPreferences.tsx:936
 msgid "Configuration saved and applied."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:919
-#: desktop/src/pages/ConfigPreferences.tsx:949
+#: desktop/src/pages/ConfigPreferences.tsx:936
+#: desktop/src/pages/ConfigPreferences.tsx:966
 msgid "Some changes could not be applied."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:920
+#: desktop/src/pages/ConfigPreferences.tsx:937
 msgid "Saved groups"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:966
+#: desktop/src/pages/ConfigPreferences.tsx:983
 msgid "Scan PE Files"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:967
+#: desktop/src/pages/ConfigPreferences.tsx:984
 msgid "Scan ELF Files"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:968
+#: desktop/src/pages/ConfigPreferences.tsx:985
 msgid "Scan OLE2 Files"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:969
+#: desktop/src/pages/ConfigPreferences.tsx:986
 msgid "Scan PDF Files"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:970
+#: desktop/src/pages/ConfigPreferences.tsx:987
 msgid "Scan HTML Files"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:971
+#: desktop/src/pages/ConfigPreferences.tsx:988
 msgid "Scan Archive Files"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1034
+#: desktop/src/pages/ConfigPreferences.tsx:1051
 msgid "Changes saved."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1089
+#: desktop/src/pages/ConfigPreferences.tsx:1106
 msgid "This host builds the ClamAV configuration from configuration.nix"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1090
+#: desktop/src/pages/ConfigPreferences.tsx:1107
 msgid ""
 "The files below come from the Nix store, so the next build would undo an "
 "edit made here. Change the matching option and rebuild instead."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1091
+#: desktop/src/pages/ConfigPreferences.tsx:1108
 msgid ""
 "Mail scanning: services.clamav.clamscan. Scanner and daemon: "
 "services.clamav.daemon. Signature updates: services.clamav.updater."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1092
+#: desktop/src/pages/ConfigPreferences.tsx:1109
 msgid ""
 "Changes staged in this session are not written to the configuration files."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1096
+#: desktop/src/pages/ConfigPreferences.tsx:1113
 #: desktop/src/pages/SettingsPreferences.tsx:546
 msgid "Database Updates"
 msgstr ""
 
 #. Translators: Keep freshclam.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1097
+#: desktop/src/pages/ConfigPreferences.tsx:1114
 msgid "freshclam.conf"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1101
+#: desktop/src/pages/ConfigPreferences.tsx:1118
 msgid "Paths"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1102
+#: desktop/src/pages/ConfigPreferences.tsx:1119
 msgid "Database Directory"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1103
+#: desktop/src/pages/ConfigPreferences.tsx:1120
 msgid "Update Log File"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1104
+#: desktop/src/pages/ConfigPreferences.tsx:1121
 msgid "PID File"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1105
+#: desktop/src/pages/ConfigPreferences.tsx:1122
 msgid "Notify ClamD Config"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1106
+#: desktop/src/pages/ConfigPreferences.tsx:1123
 msgid "Log timestamps"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1107
+#: desktop/src/pages/ConfigPreferences.tsx:1124
 msgid "Verbose logging"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1108
+#: desktop/src/pages/ConfigPreferences.tsx:1125
 msgid "Syslog logging"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1110
+#: desktop/src/pages/ConfigPreferences.tsx:1127
 msgid "Update Behavior"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1111
+#: desktop/src/pages/ConfigPreferences.tsx:1128
 msgid "Checks per day"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1111
+#: desktop/src/pages/ConfigPreferences.tsx:1128
 msgid "0 disables automatic checks."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1112
+#: desktop/src/pages/ConfigPreferences.tsx:1129
 msgid "Database Mirror"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1116
+#: desktop/src/pages/ConfigPreferences.tsx:1133
 msgid "Suggested"
 msgstr ""
 
 #. Translators: Keep the button labels Suggested and Save & Apply translated, and keep RFXN and InterServer unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:1117
+#: desktop/src/pages/ConfigPreferences.tsx:1134
 msgid ""
 "Suggested reveals the RFXN and InterServer entries already in this draft. "
 "Remove any entry you do not want, then use Save & Apply to write the draft."
 msgstr ""
 
 #. Translators: Keep the URI schemes unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:1121
+#: desktop/src/pages/ConfigPreferences.tsx:1138
 msgid ""
 "Supported URL schemes: http, https, ftp, ftps, and file. Paste each provider "
 "URL as a separate entry."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1126
+#: desktop/src/pages/ConfigPreferences.tsx:1143
 msgid "Signature Providers"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1127
+#: desktop/src/pages/ConfigPreferences.tsx:1144
 msgid "Registration is required; URLs include your personal API key."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1127
-#: desktop/src/pages/ConfigPreferences.tsx:1131
-#: desktop/src/pages/ConfigPreferences.tsx:1132
-#: desktop/src/pages/ConfigPreferences.tsx:1133
-#: desktop/src/pages/ConfigPreferences.tsx:1134
+#: desktop/src/pages/ConfigPreferences.tsx:1144
+#: desktop/src/pages/ConfigPreferences.tsx:1148
+#: desktop/src/pages/ConfigPreferences.tsx:1149
+#: desktop/src/pages/ConfigPreferences.tsx:1150
+#: desktop/src/pages/ConfigPreferences.tsx:1151
 msgid "Open provider"
 msgstr ""
 
 #. Translators: Keep fangfrisch and clamav-unofficial-sigs unchanged; they are tool names.
-#: desktop/src/pages/ConfigPreferences.tsx:1128
+#: desktop/src/pages/ConfigPreferences.tsx:1145
 msgid ""
 "Use fangfrisch or clamav-unofficial-sigs; it is not a direct custom URL "
 "provider."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1132
+#: desktop/src/pages/ConfigPreferences.tsx:1149
 msgid ""
 "Free Linux malware and web-shell hash and heuristic signatures from Linux "
 "Malware Detect."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1133
+#: desktop/src/pages/ConfigPreferences.tsx:1150
 msgid "Community hash, web-shell, and general malware signature databases."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1134
+#: desktop/src/pages/ConfigPreferences.tsx:1151
 msgid ""
 "Free malware URL blocklist, enabled by default. Added to Custom Signature "
 "Databases automatically."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1136
+#: desktop/src/pages/ConfigPreferences.tsx:1153
 msgid "Proxy Settings"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1137
+#: desktop/src/pages/ConfigPreferences.tsx:1154
 msgid "Proxy Server"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1138
+#: desktop/src/pages/ConfigPreferences.tsx:1155
 msgid "Proxy Port"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1138
+#: desktop/src/pages/ConfigPreferences.tsx:1155
 msgid "0 disables the proxy port."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1139
+#: desktop/src/pages/ConfigPreferences.tsx:1156
 msgid "Proxy Username"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1140
+#: desktop/src/pages/ConfigPreferences.tsx:1157
 msgid "Proxy Password"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1145
+#: desktop/src/pages/ConfigPreferences.tsx:1162
 msgid "Scanner Settings"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1147
+#: desktop/src/pages/ConfigPreferences.tsx:1164
 msgid "Scan Backend"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1147
+#: desktop/src/pages/ConfigPreferences.tsx:1164
 msgid "Auto (prefer daemon)"
 msgstr ""
 
 #. Translators: Keep clamd unchanged; it is the daemon command and service name.
-#: desktop/src/pages/ConfigPreferences.tsx:1147
+#: desktop/src/pages/ConfigPreferences.tsx:1164
 msgid "ClamAV Daemon (clamd)"
 msgstr ""
 
 #. Translators: Keep clamscan unchanged; it is the scanner command name.
-#: desktop/src/pages/ConfigPreferences.tsx:1150
+#: desktop/src/pages/ConfigPreferences.tsx:1167
 msgid "Standalone Scanner (clamscan)"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1154
+#: desktop/src/pages/ConfigPreferences.tsx:1171
 msgid "Daemon Status"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1154
+#: desktop/src/pages/ConfigPreferences.tsx:1171
 msgid "Refresh Status"
 msgstr ""
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1157
-#: desktop/src/pages/ConfigPreferences.tsx:1178
+#: desktop/src/pages/ConfigPreferences.tsx:1174
+#: desktop/src/pages/ConfigPreferences.tsx:1195
 msgid "clamd.conf"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1161
+#: desktop/src/pages/ConfigPreferences.tsx:1178
 msgid "File Type Scanning"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1164
+#: desktop/src/pages/ConfigPreferences.tsx:1181
 msgid "Performance and Limits"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1165
-#: desktop/src/pages/ConfigPreferences.tsx:1204
+#: desktop/src/pages/ConfigPreferences.tsx:1182
+#: desktop/src/pages/ConfigPreferences.tsx:1221
 msgid "Max File Size (MB)"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1165
-#: desktop/src/pages/ConfigPreferences.tsx:1166
-#: desktop/src/pages/ConfigPreferences.tsx:1168
-#: desktop/src/pages/ConfigPreferences.tsx:1204
+#: desktop/src/pages/ConfigPreferences.tsx:1182
+#: desktop/src/pages/ConfigPreferences.tsx:1183
+#: desktop/src/pages/ConfigPreferences.tsx:1185
+#: desktop/src/pages/ConfigPreferences.tsx:1221
 msgid "0 means unlimited."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1166
+#: desktop/src/pages/ConfigPreferences.tsx:1183
 msgid "Max Scan Size (MB)"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1167
+#: desktop/src/pages/ConfigPreferences.tsx:1184
 msgid "Max Archive Recursion"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1168
+#: desktop/src/pages/ConfigPreferences.tsx:1185
 msgid "Max Files in Archive"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1170
+#: desktop/src/pages/ConfigPreferences.tsx:1187
 msgid "Logging"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1171
+#: desktop/src/pages/ConfigPreferences.tsx:1188
 msgid "Log File Path"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1172
+#: desktop/src/pages/ConfigPreferences.tsx:1189
 msgid "Verbose Logging"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1172
+#: desktop/src/pages/ConfigPreferences.tsx:1189
 msgid "Syslog Logging"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1177
+#: desktop/src/pages/ConfigPreferences.tsx:1194
 msgid "On-Access Scanning"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1182
+#: desktop/src/pages/ConfigPreferences.tsx:1199
 msgid "Monitored Paths"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1183
+#: desktop/src/pages/ConfigPreferences.tsx:1200
 msgid "Include Paths"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1184
+#: desktop/src/pages/ConfigPreferences.tsx:1201
 msgid "Exclude Paths"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1187
+#: desktop/src/pages/ConfigPreferences.tsx:1204
 msgid "Behavior Settings"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1188
+#: desktop/src/pages/ConfigPreferences.tsx:1205
 msgid "Prevention Mode"
 msgstr ""
 
 #. Translators: Keep fanotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:1188
+#: desktop/src/pages/ConfigPreferences.tsx:1205
 msgid ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1192
+#: desktop/src/pages/ConfigPreferences.tsx:1209
 msgid "Extra Scanning"
 msgstr ""
 
 #. Translators: Keep inotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:1192
+#: desktop/src/pages/ConfigPreferences.tsx:1209
 msgid ""
 "Also scan newly created or moved files in monitored directories via inotify."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1196
+#: desktop/src/pages/ConfigPreferences.tsx:1213
 msgid "Deny on Error"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1196
+#: desktop/src/pages/ConfigPreferences.tsx:1213
 msgid "Block file access if scanning fails or encounters an error."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1197
+#: desktop/src/pages/ConfigPreferences.tsx:1214
 msgid "Disable DDD"
 msgstr ""
 
 #. Translators: Keep DDD and inotify unchanged; they are ClamAV and Linux kernel terms.
-#: desktop/src/pages/ConfigPreferences.tsx:1197
+#: desktop/src/pages/ConfigPreferences.tsx:1214
 msgid ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1202
+#: desktop/src/pages/ConfigPreferences.tsx:1219
 msgid "Performance Settings"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1203
+#: desktop/src/pages/ConfigPreferences.tsx:1220
 msgid "Max Threads"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1205
+#: desktop/src/pages/ConfigPreferences.tsx:1222
 msgid "Curl Timeout (seconds)"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1205
+#: desktop/src/pages/ConfigPreferences.tsx:1222
 msgid "0 disables the timeout."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1206
+#: desktop/src/pages/ConfigPreferences.tsx:1223
 msgid "Retry Attempts"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1208
+#: desktop/src/pages/ConfigPreferences.tsx:1225
 msgid "Scan Loop Prevention"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1209
+#: desktop/src/pages/ConfigPreferences.tsx:1226
 msgid ""
 "At least one loop-prevention exclusion is required. Exclude the clamav "
 "service account, its UID, or root to prevent recursive scans."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1210
+#: desktop/src/pages/ConfigPreferences.tsx:1227
 msgid "Exclude Username"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1211
+#: desktop/src/pages/ConfigPreferences.tsx:1228
 msgid "Exclude User ID"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1212
+#: desktop/src/pages/ConfigPreferences.tsx:1229
 msgid "Exclude Root User"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1218
+#: desktop/src/pages/ConfigPreferences.tsx:1235
 msgid "Schedule"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1219
+#: desktop/src/pages/ConfigPreferences.tsx:1236
 msgid "Enable Scheduled Scans"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1220
+#: desktop/src/pages/ConfigPreferences.tsx:1237
 msgid "Scan Frequency"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1221
+#: desktop/src/pages/ConfigPreferences.tsx:1238
 msgid "Scan Time (24-hour)"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1222
+#: desktop/src/pages/ConfigPreferences.tsx:1239
 msgid "Day of Week"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1222
+#: desktop/src/pages/ConfigPreferences.tsx:1239
 msgid "Used for weekly scans."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1223
+#: desktop/src/pages/ConfigPreferences.tsx:1240
 msgid "Day of Month"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1223
+#: desktop/src/pages/ConfigPreferences.tsx:1240
 msgid "Used for monthly scans."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1225
+#: desktop/src/pages/ConfigPreferences.tsx:1242
 msgid ""
 "No targets are configured. The scheduled scan will use your home directory "
 "without saving it as an explicit target."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1226
+#: desktop/src/pages/ConfigPreferences.tsx:1243
 #: desktop/src/pages/SettingsPreferences.tsx:674
 msgid "Skip on Battery"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1226
+#: desktop/src/pages/ConfigPreferences.tsx:1243
 msgid "Do not start scheduled scans while on battery power."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1227
+#: desktop/src/pages/ConfigPreferences.tsx:1244
 msgid "Auto-Quarantine"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1227
+#: desktop/src/pages/ConfigPreferences.tsx:1244
 msgid "Automatically quarantine threats found by scheduled scans."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1229
+#: desktop/src/pages/ConfigPreferences.tsx:1246
 msgid "After a Scan"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1231
+#: desktop/src/pages/ConfigPreferences.tsx:1248
 msgid "Shut Down After a Scheduled Scan"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1231
+#: desktop/src/pages/ConfigPreferences.tsx:1248
 msgid ""
 "When a scheduled scan finishes and finds no threats, a one-minute countdown "
 "offers to power the machine off and can be cancelled. Cancelled, failed, and "
 "incomplete scans, and scans that found threats, never shut down."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1232
+#: desktop/src/pages/ConfigPreferences.tsx:1249
 msgid "Also After Manual Scans"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1232
+#: desktop/src/pages/ConfigPreferences.tsx:1249
 msgid ""
 "Apply the same countdown to scans you start from the app, not only scheduled "
 "ones."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1234
+#: desktop/src/pages/ConfigPreferences.tsx:1251
 msgid ""
 "These values are applied with the rest of the configuration. The Scan screen "
 "has the same switch and saves it immediately."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1239
-#: desktop/src/pages/ConfigPreferences.tsx:1249
+#: desktop/src/pages/ConfigPreferences.tsx:1256
+#: desktop/src/pages/ConfigPreferences.tsx:1266
 msgid "Save & Apply"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1240
+#: desktop/src/pages/ConfigPreferences.tsx:1257
 msgid "Apply Configuration"
 msgstr ""
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:1241
+#: desktop/src/pages/ConfigPreferences.tsx:1258
 msgid ""
 "All edited forms are captured at the moment you click Save & Apply. Every "
 "configured file is validated before any write or authorization request."
 msgstr ""
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1245
+#: desktop/src/pages/ConfigPreferences.tsx:1262
 msgid ""
 "Scanner and On-Access changes share one clamd.conf proposal; neither form "
 "can overwrite the other's detached changes."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1251
+#: desktop/src/pages/ConfigPreferences.tsx:1268
 msgid "Loading configuration files…"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1253
+#: desktop/src/pages/ConfigPreferences.tsx:1270
 msgid "Unsaved edits in this session."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1254
+#: desktop/src/pages/ConfigPreferences.tsx:1271
 msgid "Everything is saved."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1274
+#: desktop/src/pages/ConfigPreferences.tsx:1291
 msgid "Keep your unsaved edits?"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1277
+#: desktop/src/pages/ConfigPreferences.tsx:1294
 msgid ""
 "This configuration file has unsaved edits. Opening another file would "
 "discard them. Keep your edits and use Save & Apply first, or open the other "
 "file and lose them."
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1279
+#: desktop/src/pages/ConfigPreferences.tsx:1296
 msgid "Keep edits"
 msgstr ""
 
-#: desktop/src/pages/ConfigPreferences.tsx:1284
+#: desktop/src/pages/ConfigPreferences.tsx:1301
 msgid "Discard edits and open"
 msgstr ""
 

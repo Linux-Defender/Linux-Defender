@@ -122,6 +122,38 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
                 finally:
                     target.write_text(original, encoding="utf-8")
 
+    def test_mcp_server_version_must_come_from_package_json(self) -> None:
+        target = ROOT / "ai/mcp/linux-defender-assist/src/index.ts"
+        original = target.read_text(encoding="utf-8")
+        marker = "version: SERVER_VERSION"
+        self.assertIn(marker, original)
+        try:
+            target.write_text(
+                original.replace(marker, 'version: "0.7.6"', 1),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("MCP server must read its version from package.json", result.stderr)
+            self.assertIn("MCP server declaration must not hard-code a semantic version", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_active_harness_version_must_match_workspace(self) -> None:
+        target = ROOT / "desktop/a11y/mock-ipc.ts"
+        original = target.read_text(encoding="utf-8")
+        current = re.search(r'^version = "([^"]+)"', (ROOT / "Cargo.toml").read_text(encoding="utf-8"), re.M)
+        self.assertIsNotNone(current)
+        marker = f'version: "{current.group(1)}"'
+        self.assertIn(marker, original)
+        try:
+            target.write_text(original.replace(marker, 'version: "0.6.1"', 1), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("active app version 0.6.1 does not match workspace version", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
     def test_bun_lockfiles_must_use_the_ci_compatible_version(self) -> None:
         """Every tracked bun.lock must stay readable by CI's pinned Bun 1.3.14."""
         lockfiles = (
@@ -489,17 +521,17 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
     def test_release_status_claim_must_stay_published(self) -> None:
         target = ROOT / "README.md"
         original = target.read_text(encoding="utf-8")
-        marker = "**0.8.4 is the latest published release**"
+        marker = "**0.8.5 is the latest published release**"
         self.assertIn(marker, original)
         try:
             target.write_text(
-                original.replace(marker, "**0.8.4 is prepared for release**", 1),
+                original.replace(marker, "**0.8.5 is prepared for release**", 1),
                 encoding="utf-8",
             )
             result = self.run_checker()
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn("claims v0.8.4 is still prepared/unpublished", result.stderr)
-            self.assertIn("lost the published v0.8.4 release marker", result.stderr)
+            self.assertIn("claims v0.8.5 is still prepared/unpublished", result.stderr)
+            self.assertIn("lost the published v0.8.5 release marker", result.stderr)
         finally:
             target.write_text(original, encoding="utf-8")
 

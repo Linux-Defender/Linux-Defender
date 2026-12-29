@@ -2,7 +2,7 @@
 
 Index: [clamui-fork](README.md). External research lives in [`../upstream/`](../upstream/README.md); this page records what we adopted, deferred, or declined.
 
-Review snapshots: 2026-11-11 → 2026-12-28 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit. The reviewed pin in `parity-lock.json` (`c725ffed`, 2026-12-28) is authoritative for current state; the dated sections below explain how it was reached. Refresh it with `scripts/check-upstream-freshness.py` at the end of a pass rather than by reading a stale row here.
+Review snapshots: 2026-11-11 → 2026-12-29 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit. The reviewed pin in `parity-lock.json` (`c725ffed`, 2026-12-29) is authoritative for current state; the dated sections below explain how it was reached. Refresh it with `scripts/check-upstream-freshness.py` at the end of a pass rather than by reading a stale row here.
 
 The ClamUI default branch advanced after the earlier v0.5.1 snapshot documented below. This pass checked the official v0.6.0 release and website, then reviewed the newer default-branch commit `30a72f036870e80c487bf95b13aa80bfc906bd4a` (2026-11-11), which fixes update inactivity handling for #307. That runtime fix is ported locally with a configurable inactivity timeout and regression tests. Vietnamese (`vi`) from v0.6.0 is active in the desktop and CLI catalogs. At that earlier review the two open upstream PRs were website dependency changes; #298 is adopted and validated, while #299’s TypeScript 7.0.2 bump is deferred because Astro 7.4.5 `astro check` explicitly rejects TypeScript 7 and requires TypeScript 6. At the 2026-11-25 recheck #298 is closed and ClamUI has six open dependency-bump PRs (see the dated upstream snapshot table below). At that 2026-11-11 snapshot, Linux Defender's 0.6.0 version was a development snapshot with local additions; it is not the upstream ClamUI release. The public v0.6.0 GitHub release publishes 14 signed local assets (Debian/RPM helper packages, a signed AppImage, Flatpak bundles, and SHA256SUMS); at that v0.6.0 snapshot Snap was a CI preview artifact. An installed upstream ClamUI remains identified as `io.github.linx_systems.ClamUI` and is not replaced; Linux Defender migrates its legacy settings/data into the Linux Defender XDG directories on first launch and keeps the pre-rename identifiers as compatibility contracts.
 
@@ -1505,3 +1505,27 @@ and the visible `VirusTotal` origin test stays green. Version remains 0.8.4;
 no `v0.8.5` tag/release or store upload; boundary unchanged: no live
 privileged/Polkit action, package install, service change, desktop pointer/tray
 click, external submission, store upload or real malware sample.
+
+## 2026-12-29 0.8.5 release prep recheck: ClamUI unchanged at `c725ffed`
+
+The 0.8.5 release-prep freshness pass rechecked ClamUI `master`, both trackers,
+release and pinned site/skill sources: no drift and no fetch errors. `master`
+stays at `c725ffedf7cca642865894d0cd4249518c193efd` (PR #703), open issues stay
+at 34 / digest `f2d4c3648dddd055432c6bded4b981e6cef8828098ecaa336f581fcc7e85a6ce`,
+and open pulls stay at 1 / digest
+`57adf93da24a26b136dd2698882959614a2da6937606ee0c37aae39bd5823785` (PR #701 head
+`f39a4dd2a915899a4bac29b6dac71441fdb311ab`). Release `v0.6.2`, site and skill
+pins remain unchanged.
+
+| Upstream item | Local review and disposition |
+| --- | --- |
+| Merged PR #703 `fix(nix): update the Yarn dependency hash` (`c725ffed`) | **No local hash change.** Local `desktop/yarn.lock` sha256 `ade3a047...` differs from upstream `816717a7...`; local `nix/package.nix` hash `sha256-CXT/Ma+S4MCVniMZ2O5yXtZ7AH9wr8mkzLZ49aPibHs=` remains verified by green Nix runs. |
+| Open PR #701 `fix(config): only accept ClamAV config paths ClamUI knows or the user picked` (rebased head `f39a4dd2`, closes #694) | **Already mirrored; rebase only.** The 5-commit series carries the local config allowlist, symlink/saved-target, NUL path, Flatpak host `readlink -fz --`, settings target-key, picker alias and target-only-when-UTF-8 behavior, including `/usr/local/etc/freshclam.conf`. |
+| Local workflow run `52408986312`; upstream run `52395820092` | Run `52408986312` was **Upstream Freshness** at head `3d3931f0`, before upstream moved past the reviewed pin, so green did not certify a later commit. Upstream run `52395820092` was a **REUSE** pull-request check for `fix/vt-upload-url-696`, not a missing security workflow. |
+
+`parity-lock.json` records the 2026-12-29 recheck at the same pins/digests;
+`check-upstream-freshness.py` reports zero drift/errors. Version surfaces and
+release docs are prepared as 0.8.5 with the published `v0.8.4` records kept
+immutable; no `v0.8.5` tag/release or store upload was created. Boundary
+unchanged: no live privileged/Polkit action, package install, service change,
+desktop/tray click, external submission, store upload or malware sample.

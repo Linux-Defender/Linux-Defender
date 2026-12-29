@@ -14,11 +14,14 @@ quarantine and restore use the same fd-relative checks as native builds;
 scanning outside home still needs a narrow `flatpak override --filesystem=...`
 for local file operations.
 
-The latest published release is `v0.8.4`, following `v0.8.3`. No Flatpak is
-listed on Flathub, but the `v0.8.4` GitHub release publishes x86_64/aarch64
+The latest published release is `v0.8.5`, following `v0.8.4`. No Flatpak is
+listed on Flathub, but the `v0.8.5` GitHub release publishes x86_64/aarch64
 bundles. They are built by
 CI and covered by `SHA256SUMS`; the Flatpak commits are not GPG-signed by the
 release key.
+
+**Old and new Flatpak both installed?** The retired ID `io.github.linuxdefender.linuxdefender` (used before 0.8.4) can stay installed beside the current ID.
+Both launchers are named Linux Defender; About shows the version of the app that is actually running. After copying any settings you need, remove the legacy app with `flatpak uninstall io.github.linuxdefender.linuxdefender` (decline the sandbox-deletion prompt if you still need its files) and launch the current app with `flatpak run io.github.linux_defender.linux-defender`.
 
 The Flatpak bundle has no bundled privileged helper, and the sandbox cannot
 write host files directly. Protected host ClamAV settings need the

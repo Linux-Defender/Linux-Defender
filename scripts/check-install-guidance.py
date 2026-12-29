@@ -98,6 +98,26 @@ def main() -> int:
     for label, text in (("installation.md", install), ("download.md", download)):
         if "Release automation does not run live privileged/Polkit actions" not in text:
             failures.append(f"{label} misses the live verification boundary")
+    # Upgraded Flatpaks can leave the legacy app-ID bundle installed beside the
+    # current one; both launchers say "Linux Defender" and About reports the
+    # running version. Keep the exact cleanup and launch commands visible.
+    for label, text in (
+        ("README.md", readme),
+        ("flathub/README.md", read("flathub/README.md")),
+        ("installation.md", install),
+        ("website/mdx-reference/installation.mdx", read("website/mdx-reference/installation.mdx")),
+        ("guides/faq.md", faq),
+        ("website/mdx-reference/guides_faq.mdx", read("website/mdx-reference/guides_faq.mdx")),
+        ("troubleshooting.md", troubleshooting),
+        ("website/mdx-reference/troubleshooting.mdx", read("website/mdx-reference/troubleshooting.mdx")),
+    ):
+        for token in (
+            "flatpak uninstall io.github.linuxdefender.linuxdefender",
+            "flatpak run io.github.linux_defender.linux-defender",
+            "About shows the version",
+        ):
+            if token not in text:
+                failures.append(f"{label} misses legacy Flatpak cleanup guidance: {token}")
 
     # Daemon commands: all five families.
     for command in (

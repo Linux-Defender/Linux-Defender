@@ -93,7 +93,7 @@ Online lookups follow `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY` when set. Other
 
 ## A privileged settings change is blocked
 
-Protected host settings require a trusted helper and graphical Polkit authorization. Linux Defender 0.8.4 is the latest published release; the matching signed helper package is attached to `v0.8.4`.
+Protected host settings require a trusted helper and graphical Polkit authorization. Linux Defender 0.8.5 is the latest published release; the matching signed helper package is attached to `v0.8.5`.
 The previous `v0.8.3` release keeps its own matching helper package. Legacy helper protocol and package identifiers remain for upgrade compatibility. Use only a helper whose owner, permissions, protocol, version, and architecture have been independently verified, and never install a helper from a different product release or bypass trust checks.
 
 If authorization is cancelled or a helper check fails, the protected write remains blocked. Review the exact failure and retry only after a verified helper is available. If an apply fails after some host files were written, use **See Configuration** to inspect each target before manually changing it; the view is read-only. Settings saved before the failure stay saved; the failure only affects the remaining protected writes.
@@ -103,6 +103,11 @@ On NixOS there is nothing to install from the app: the helper and its Polkit pol
 When running a source build, the helper binary is built next to the desktop executable. In that case Linux Defender detects it and offers **Install Helper** in the blocked-settings dialog even on distributions without a packaged helper (for example Arch/CachyOS). That action uses pkexec to install the same trusted binary that was built with the application; it does not download or substitute an engine or a helper from another release. On a packaged install, install only the version- and architecture-matched helper package.
 
 Flatpak and AppImage release assets do not include a separately packaged privileged helper. Flatpak stays sandboxed and can install the matching signed host helper package only through an explicit graphical Polkit-authorized host action on supported Debian/Fedora hosts; AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Scanning, quarantine, history and every other feature work without it, and nothing installs or starts when the app opens or exits.
+
+## About shows an older version after a Flatpak upgrade
+
+**Old and new Flatpak both installed?** The retired ID `io.github.linuxdefender.linuxdefender` (used before 0.8.4) can stay installed beside the current ID.
+Both launchers are named Linux Defender; About shows the version of the app that is actually running. After copying any settings you need, remove the legacy app with `flatpak uninstall io.github.linuxdefender.linuxdefender` (decline the sandbox-deletion prompt if you still need its files) and launch the current app with `flatpak run io.github.linux_defender.linux-defender`.
 
 ## File-manager action or tray icon is absent
 

@@ -3,8 +3,9 @@
 **Where this sits:** [docs](../README.md) › release · [project README](../../README.md)
 
 This folder owns what is ready to ship and what the next release says:
-the [readiness report](READINESS.md), the [0.8.4 release notes](NOTES-0.8.4.md),
-the historical [0.8.3 release notes](NOTES-0.8.3.md),
+the [readiness report](READINESS.md), the [0.8.5 release notes](NOTES-0.8.5.md),
+the historical [0.8.4 release notes](NOTES-0.8.4.md),
+[0.8.3 release notes](NOTES-0.8.3.md),
 [0.8.2 release notes](NOTES-0.8.2.md),
 [0.8.1 release notes](NOTES-0.8.1.md) and
 [0.8.0 release notes](NOTES-0.8.0.md), the
@@ -29,7 +30,8 @@ and it does not own the changelog or the tag.
 | Record | Question it answers |
 | --- | --- |
 | [READINESS.md](READINESS.md) | What is ready to ship, which commands prove it, and what still needs a human? |
-| [NOTES-0.8.4.md](NOTES-0.8.4.md) | What does the 0.8.4 identity and scheduler release say, and which store channels remain unpublished? |
+| [NOTES-0.8.5.md](NOTES-0.8.5.md) | What does the 0.8.5 security-hardening and ClamUI-parity maintenance release say, and which store channels remain unpublished? |
+| [NOTES-0.8.4.md](NOTES-0.8.4.md) | What did the historical 0.8.4 identity and scheduler release say, and which store channels remain unpublished? |
 | [NOTES-0.8.3.md](NOTES-0.8.3.md) | What does the historical 0.8.3 hotfix release say, and which store channels remain unpublished? |
 | [NOTES-0.8.2.md](NOTES-0.8.2.md) | What does the historical 0.8.2 release say, and which store channels remain unpublished? |
 | [NOTES-0.8.1.md](NOTES-0.8.1.md) | What does the historical 0.8.1 patch release say, and which store channels remain unpublished? |

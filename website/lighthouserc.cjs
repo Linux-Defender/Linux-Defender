@@ -32,6 +32,7 @@ const pages = [
   "/index.html",
   "/docs/installation/index.html",
   "/docs/contributing/architecture/index.html",
+  "/blog/2026-12-29-linux-defender-0-8-5/index.html",
   "/blog/2026-12-26-linux-defender-0-8-4/index.html",
 ];
 

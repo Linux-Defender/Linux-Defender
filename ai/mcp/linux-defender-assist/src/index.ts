@@ -59,7 +59,13 @@ function text(value: unknown): string {
   return JSON.stringify(value, null, 2);
 }
 
-const server = new McpServer({ name: "linux-defender-assist", version: "0.7.6" });
+const packageJson = JSON.parse(
+  await readFile(new URL("../package.json", import.meta.url), "utf8"),
+) as { version?: unknown };
+const SERVER_VERSION = typeof packageJson.version === "string" ? packageJson.version.trim() : "";
+if (!SERVER_VERSION) throw new Error("package.json must declare the MCP server version");
+
+const server = new McpServer({ name: "linux-defender-assist", version: SERVER_VERSION });
 
 server.registerTool(
   "ld_repo_status",

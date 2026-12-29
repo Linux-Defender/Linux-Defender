@@ -198,10 +198,10 @@ STALE = {
         "signed releases include both AppImage architectures and their .sig/.zsync files"
     ),
     "Linux Defender is a fork at 0.7.6": (
-        "the current release line is 0.8.4; compare current release status"
+        "the current release line is 0.8.5; compare current release status"
     ),
     "`v0.7.6` release is the latest published release": (
-        "the 0.8.4 release line is current; v0.7.6 is historical"
+        "the 0.8.5 release line is current; v0.7.6 is historical"
     ),
     "**Both services** is the default": (
         "Website URL inspection now runs automatically with the best available configured services; provider choice is only in Advanced"
@@ -331,6 +331,42 @@ STALE = {
     ),
     "No tag or release created": (
         "v0.8.4 is published; historical checkpoints must use past-tense pre-release wording"
+    ),
+    "`v0.8.4` is the latest published release": (
+        "v0.8.5 is the latest published release; use released wording"
+    ),
+    "`v0.8.4` remains the latest published release": (
+        "v0.8.5 is the latest published release; use past-tense checkpoint wording"
+    ),
+    "0.8.5 is prepared for release": (
+        "v0.8.5 is the current release line; use released wording"
+    ),
+    "`v0.8.5` is prepared for signing and publication": (
+        "use the v0.8.5 release wording instead of prepared-state claims"
+    ),
+    "`v0.8.5` is not yet tagged or published": (
+        "use the v0.8.5 release wording instead of pre-release claims"
+    ),
+    "`v0.8.5` release will attach": (
+        "describe the v0.8.5 release assets in present tense"
+    ),
+    "`v0.8.5` release will publish": (
+        "describe the v0.8.5 release assets in present tense"
+    ),
+    "`v0.8.5` release will provide": (
+        "describe the v0.8.5 release assets in present tense"
+    ),
+    "`v0.8.5` GitHub release will attach": (
+        "describe the v0.8.5 release assets in present tense"
+    ),
+    "`v0.8.5` GitHub release will publish": (
+        "describe the v0.8.5 release assets in present tense"
+    ),
+    "`v0.8.5` remains untagged": (
+        "use the v0.8.5 release wording"
+    ),
+    "v0.8.5 remains untagged": (
+        "use the v0.8.5 release wording"
     ),
 }
 

@@ -124,6 +124,18 @@ class StalePhraseTests(TestCase):
             "while their source commit and checksum",
             "no tag or release created",
             "No tag or release created",
+            "`v0.8.4` is the latest published release",
+            "`v0.8.4` remains the latest published release",
+            "0.8.5 is prepared for release",
+            "`v0.8.5` is prepared for signing and publication",
+            "`v0.8.5` is not yet tagged or published",
+            "`v0.8.5` release will attach",
+            "`v0.8.5` release will publish",
+            "`v0.8.5` release will provide",
+            "`v0.8.5` GitHub release will attach",
+            "`v0.8.5` GitHub release will publish",
+            "`v0.8.5` remains untagged",
+            "v0.8.5 remains untagged",
         ):
             self.assertIn(phrase, checker.STALE)
 
