@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { readFile, readdir, stat } from "node:fs/promises";
+import { open, readFile, readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { Database } from "bun:sqlite";
 import { sanitizeToolText } from "./sanitize";
@@ -477,36 +477,41 @@ export async function searchPublishedDocs(
   const matches: Array<{ path: string; title: string; excerpt: string; score: number }> = [];
   for (const file of files) {
     try {
-      const info = await stat(file.absolute);
-      if (!info.isFile() || info.size > MAX_DOC_BYTES) continue;
-      const body = await readFile(file.absolute, "utf8");
-      const lower = body.toLowerCase();
-      const matchedTerms = terms.filter((term) => lower.includes(term));
-      if (matchedTerms.length === 0) continue;
-      const lines = body.split("\n");
-      let bestLine = "";
-      let bestLineScore = -1;
-      for (const line of lines) {
-        const lineLower = line.toLowerCase();
-        const hits = matchedTerms.reduce(
-          (sum, term) => sum + (lineLower.includes(term) ? 1 : 0),
-          0,
-        );
-        if (hits > bestLineScore) {
-          bestLine = line;
-          bestLineScore = hits;
+      const handle = await open(file.absolute, "r");
+      try {
+        const info = await handle.stat();
+        if (!info.isFile() || info.size > MAX_DOC_BYTES) continue;
+        const body = await handle.readFile({ encoding: "utf8" });
+        const lower = body.toLowerCase();
+        const matchedTerms = terms.filter((term) => lower.includes(term));
+        if (matchedTerms.length === 0) continue;
+        const lines = body.split("\n");
+        let bestLine = "";
+        let bestLineScore = -1;
+        for (const line of lines) {
+          const lineLower = line.toLowerCase();
+          const hits = matchedTerms.reduce(
+            (sum, term) => sum + (lineLower.includes(term) ? 1 : 0),
+            0,
+          );
+          if (hits > bestLineScore) {
+            bestLine = line;
+            bestLineScore = hits;
+          }
+          if (hits === matchedTerms.length && bestLineScore === matchedTerms.length) break;
         }
-        if (hits === matchedTerms.length && bestLineScore === matchedTerms.length) break;
+        const score = matchedTerms.length * 10
+          + (lower.includes(normalized) ? 5 : 1)
+          + matchedTerms.reduce((sum, term) => sum + Math.min(5, lower.split(term).length - 1), 0);
+        matches.push({
+          path: safeText(file.path, 200),
+          title: docTitle(body, file.path),
+          excerpt: excerptForLine(bestLine, matchedTerms),
+          score,
+        });
+      } finally {
+        await handle.close();
       }
-      const score = matchedTerms.length * 10
-        + (lower.includes(normalized) ? 5 : 1)
-        + matchedTerms.reduce((sum, term) => sum + Math.min(5, lower.split(term).length - 1), 0);
-      matches.push({
-        path: safeText(file.path, 200),
-        title: docTitle(body, file.path),
-        excerpt: excerptForLine(bestLine, matchedTerms),
-        score,
-      });
     } catch {
       // An unreadable optional doc is skipped; remaining docs still answer.
     }

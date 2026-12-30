@@ -29,6 +29,12 @@ the relevant tooling and published docs; `scripts/cross-layer-contracts.json`
 carries the new `ai-mcp-assistant` contract. The existing Claude Code and
 DeepAI Code adapters and root `.mcp.json` remain unchanged.
 
+A follow-up full deep audit caught CodeQL alert #901 (`js/file-system-race`)
+on the knowledge-search read. The search now opens each document once and does
+the size/regular-file check and UTF-8 read on that same handle instead of a
+separate `stat` then `readFile`; the 512 KiB cap and skip-on-unreadable
+behaviour stay intact.
+
 Verification: `bun run build && bun run test` in the MCP package, the real
 stdio probe (11 tools answered, 4 expected argument-required rejections, 11
 resources readable, prompt ready), MCP parity, AI wiring, adapter drift, doc
