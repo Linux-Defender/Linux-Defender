@@ -185,6 +185,9 @@ def main() -> int:
             failures.append(f"{rel} does not point at the canonical files")
         if "Non-negotiable before you reply" in text:
             failures.append(f"{rel} duplicates the rules instead of pointing at them")
+        for needle in ("ai/mcp/README.md", "linux-defender-assist", "ld_security_snapshot"):
+            if needle not in text:
+                failures.append(f"{rel} does not point at the local MCP security assistant ({needle})")
 
     try:
         settings = json.loads(read(".claude/settings.json"))

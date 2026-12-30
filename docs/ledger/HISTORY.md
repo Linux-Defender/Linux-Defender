@@ -29,6 +29,15 @@ the relevant tooling and published docs; `scripts/cross-layer-contracts.json`
 carries the new `ai-mcp-assistant` contract. The existing Claude Code and
 DeepAI Code adapters and root `.mcp.json` remain unchanged.
 
+Follow-up: the DeepAI Code adapter pointers now name the
+`linux-defender-assist` server and `ai/mcp/README.md` too, so the assistant
+used day to day sees the same security snapshot, guide search, resources and
+review prompt as Claude Code; `scripts/sync-ai-adapters.py` regenerated them and
+`scripts/check-ai-enforcement-wiring.py` plus its test guard the pointer.
+All nine pre-existing MCP tools and their names/schemas were verified intact;
+only `ld_online_preflight` changed internally to discard `secret-tool` stdout
+through ignored stdio instead of capturing it.
+
 A follow-up full deep audit caught CodeQL alert #901 (`js/file-system-race`)
 on the knowledge-search read. The search now opens each document once and does
 the size/regular-file check and UTF-8 read on that same handle instead of a

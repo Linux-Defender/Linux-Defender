@@ -39,7 +39,7 @@ drifts or when a retired per-assistant adapter tree reappears.
 | Assistant | Paths | What they add |
 | --- | --- | --- |
 | Claude Code | `.claude/settings.json`, `.claude/commands`, `.claude/skills`, `.claude/plugins/linux-defender-enforcement` | `SessionStart`/`UserPromptSubmit`/`Stop` hooks, `/capture-app`, `/deep-audit`, the shared skills, and a plugin with a pointer skill and reviewer agent. No rules are copied; the plugin declares no hooks. |
-| DeepAI Code (DeepSeek Harness) | `.deepseek/AGENTS.md`, `.deepseek/rules/linux-defender.md`, `.deepseek/skills` | First-file AGENTS.md chain, a rules pointer, and a link to the shared skills; the files are symlinks into `ai/deepseek/` and `ai/skills/`. |
+| DeepAI Code (DeepSeek Harness) | `.deepseek/AGENTS.md`, `.deepseek/rules/linux-defender.md`, `.deepseek/skills` | First-file AGENTS.md chain, a rules pointer, and a link to the shared skills; the files are symlinks into `ai/deepseek/` and `ai/skills/`. Both DeepAI Code pointer files also name the local `linux-defender-assist` MCP server and link to `ai/mcp/README.md` so the same security snapshot, guide search, resources, and review prompt are discoverable there. |
 
 Both assistants are equal: `AGENTS.md`, the git hooks, and CI enforce the same
 checks for both, and no adapter is required for a build. The phrase

@@ -60,6 +60,13 @@ def pointer_body(title, extra=""):
         "`linux-defender-enforcement`, `accessibility`, `rust-best-practices`,",
         "`vercel-react-best-practices`). Use `linux-defender-parity` for audit,",
         "parity, dead-code, or sync questions.",
+        "",
+        "Local MCP: `.mcp.json` registers the read-only `linux-defender-assist`",
+        "server; start it with `bun run ai/mcp/linux-defender-assist/src/index.ts`.",
+        "For security and safety help use `ld_security_snapshot`,",
+        "`ld_knowledge_search`, the `ld_security_review` prompt and",
+        "`linux-defender://docs/` resources; see `ai/mcp/README.md` for client",
+        "setup and the read-only/proposal boundary.",
     ]
     if extra:
         lines.extend(["", extra])
