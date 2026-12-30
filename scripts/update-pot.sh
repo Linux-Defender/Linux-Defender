@@ -467,14 +467,18 @@ if [ "$MODE" = "--check" ]; then
     # source file does not change any translator-visible message.
     # Also normalize line wrapping: gettext 0.21 and 1.0 wrap the same long
     # message at different columns, which changes no translatable text.
+    # `--no-wrap` makes the comparison independent of each gettext version's
+    # preferred width; on a mismatch, print the normalized diff so a future
+    # failure is diagnosable without guessing.
     normalize_pot() {
-        msgcat --no-location --sort-output "$1" \
+        msgcat --no-location --sort-output --no-wrap "$1" \
             | grep -v '^"POT-Creation-Date:'
     }
     normalize_pot "$TMPDIR/linux-defender.pot" > "$TMPDIR/generated-normalized.pot"
     normalize_pot "$OUTPUT" > "$TMPDIR/current-normalized.pot"
     if ! cmp -s "$TMPDIR/generated-normalized.pot" "$TMPDIR/current-normalized.pot"; then
         echo "::error file=$OUTPUT::Translation template is stale; run ./scripts/update-pot.sh" >&2
+        diff -u "$TMPDIR/current-normalized.pot" "$TMPDIR/generated-normalized.pot" | head -120 >&2 || true
         exit 1
     fi
     echo "$OUTPUT is current."
