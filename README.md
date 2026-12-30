@@ -192,6 +192,7 @@ notice with no personal data, and `.gitkeep` is intentionally empty.
 - [Installation](website/src/content/docs/docs/installation.md) — runtime and package requirements.
 - [First scan](website/src/content/docs/docs/getting-started.md) — get a local scan running.
 - [Optional YARA-X rules](website/src/content/docs/docs/guides/yara.md) — community YARA Forge packages and local ClamAV YARA rules on one Preferences page.
+- [AI assistant security guide](website/src/content/docs/docs/guides/security-audit.md#ask-an-ai-assistant-about-security-and-safety) — connect Claude, ChatGPT/Codex, or any MCP client to the read-only security snapshot, shipped guides, and review prompt.
 - [User guides and troubleshooting](website/src/content/docs/docs/) — scanning, quarantine, schedules, privacy, recovery.
 - [Development, architecture, and packaging](website/src/content/docs/docs/contributing/development.md) — source, validation, packaging.
 - [Release procedure](RELEASING.md) — prepare and verify a version, sign the tag in CI, review the draft assets, publish, re-pin AUR, and what remains a live human boundary.

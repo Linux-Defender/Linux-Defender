@@ -56,5 +56,8 @@ A ported module with no live caller (wire it or remove it), a broken doc link, a
 **Canonical AI rules**:
 `ai/AI-ENFORCEMENT.md` in the AI hub. It is a tool-neutral rules file with skill-style frontmatter; git hooks and CI enforce it for every assistant, while Claude Code, DeepAI Code, and the thin `linux-defender-enforcement` pointer skill read it at runtime. Rules are never duplicated in an adapter. `scripts/check-ai-enforcement-wiring.py` enforces that contract.
 
+**MCP security assistant**:
+The client-neutral, local stdio `linux-defender-assist` server in `ai/mcp/linux-defender-assist/` that any MCP client can use for read-only security/safety context: `ld_security_snapshot`, `ld_knowledge_search`, the `ld_security_review` prompt, and `linux-defender://docs/` resources. It never performs privileged, write, scan, update, or external-submission actions; see `ai/mcp/README.md`.
+
 **Cross-layer contract**:
 A feature declared in `scripts/cross-layer-contracts.json` with the list of layers (core, native runtime, frontend, website docs, packaging) that must contain it. A feature added to only one layer fails `scripts/check-cross-layer.py`, which also derives Tauri commands, CLI subcommands, and locales from source. See `AI-ENFORCEMENT.md` for the mandatory rules injected into every AI model.

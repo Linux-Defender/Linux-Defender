@@ -6,7 +6,7 @@
   "scripts": {
     "start": "bun run src/index.ts",
     "build": "tsc --noEmit",
-    "test": "bun run src/sanitize.test.ts"
+    "test": "bun run src/sanitize.test.ts && bun run src/local.test.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",

@@ -15,7 +15,7 @@ them there; every other AI path is a link or pointer into this directory.
 | `ai/CONTEXT.md` | Shared vocabulary and canonical records | both assistants |
 | `ai/claude/settings.json` | Claude Code hook config; `.claude/settings.json` is a symlink to it | Claude Code |
 | `ai/deepseek/` | DeepAI Code pointer files; `.deepseek/AGENTS.md` and `.deepseek/rules/linux-defender.md` are symlinks to it | DeepAI Code |
-| `ai/mcp/linux-defender-assist/` | Read-only/proposal MCP server for translation review, capture, probing, and preflight | MCP clients |
+| `ai/mcp/linux-defender-assist/` | Client-neutral read-only/proposal MCP server: secret-free security snapshot, guide search, stored docs resources, `ld_security_review` prompt, translation review, capture, probing, and preflight | any stdio MCP client |
 | `ai/mcp/linux-defender-assist/mcp.json` | MCP client config; the root `.mcp.json` is a symlink to it | MCP clients |
 | `ai/skills/` | Project skills: `accessibility`, `linux-defender-docs`, `linux-defender-enforcement`, `linux-defender-gettext`, `linux-defender-integrations`, `linux-defender-parity`, `linux-defender-release`, `linux-defender-website`, `rust-best-practices`, `vercel-react-best-practices` | both assistants via `.agents/skills`, `.claude/skills`, `.deepseek/skills` |
 | `ai/commands/` | Slash commands, including `/capture-app` and `/deep-audit` | Claude Code via `.claude/commands` |
@@ -23,6 +23,12 @@ them there; every other AI path is a link or pointer into this directory.
 | `ai/enforcement/index.ts` | Editor enforcement module (read-only context, no duplicated rules) | editors that load it |
 | `ai/adapters.json` | Machine-readable registry generated from the hub | `scripts/check-ai-enforcement-wiring.py` |
 | `docs/upstream/`, `docs/revival/`, `docs/clamui-fork/` | The facts assistants must quote from: external research, our decisions and evidence, and ClamUI fork status. The rule for adding or moving them is `ai/skills/linux-defender-docs/SKILL.md` | both assistants, enforced by `scripts/check-doc-ownership.py` |
+
+The MCP server is not limited to the two coding-assistant adapters: any
+stdio MCP host (Claude Desktop/Code, Codex/ChatGPT, DeepAI Code, or another
+client) can launch it with `bun` and the absolute path to
+`ai/mcp/linux-defender-assist/src/index.ts`. See `ai/mcp/README.md` for client
+config examples, timeouts, and the read-only safety boundary.
 
 ## Generated adapters
 
@@ -34,7 +40,7 @@ Run it after editing `ai/AI-ENFORCEMENT.md`; `--check` fails on drift.
 | --- | --- |
 | Claude Code | `.claude/settings.json -> ai/claude/settings.json` (hooks), `.claude/commands -> ai/commands`, `.claude/skills -> ai/skills`, `.claude/plugins/linux-defender-enforcement -> ai/plugins/linux-defender-enforcement` |
 | DeepAI Code (DeepSeek Harness) | `.deepseek/AGENTS.md -> ai/deepseek/AGENTS.md`, `.deepseek/rules/linux-defender.md -> ai/deepseek/rules/linux-defender.md`, `.deepseek/skills -> ai/skills` |
-| MCP clients | `.mcp.json -> ai/mcp/linux-defender-assist/mcp.json` (stdio server, read-only/proposal tools) |
+| MCP clients | `.mcp.json -> ai/mcp/linux-defender-assist/mcp.json` (client-neutral stdio server, read-only/proposal tools, resources, and prompt) |
 
 Every adapter is a pointer: tool discovery paths are symlinks into `ai/`, and
 each reads the canonical rules at runtime and never copies them. `scripts/check-ai-enforcement-wiring.py` fails if an adapter

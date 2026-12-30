@@ -105,3 +105,42 @@ The **Run all security scans** action in the page header performs [Lynis](https:
 | Skipped | Inapplicable, unavailable, optional, or not authorized |
 
 Review upstream documentation and back up configuration before acting on a recommendation.
+
+## Ask an AI assistant about security and safety
+
+Linux Defender includes a local, read-only MCP server so an MCP-capable AI client can help you understand your security posture without handing over your files or secrets. Claude Code, Claude Desktop, Codex/ChatGPT, DeepAI Code, and other stdio MCP clients can launch it; a browser-only chat that cannot start local processes cannot. It is optional and is not part of the app runtime.
+
+- `ld_security_snapshot` returns a secret-free local posture summary: detected native and Flatpak data locations, safe settings, profile names and counts, quarantine totals, recent privacy-safe scan summaries, YARA-X state, host ClamAV version and signature database freshness, and whether VirusTotal, urlscan, URLhaus, or Portmaster credentials are present. It never returns secret values, profile target paths, quarantine paths or hashes, or raw history details.
+- `ld_knowledge_search` searches these published guides plus `SECURITY.md` and `ACCESSIBILITY.md` for a security or safety topic, returning short excerpts and repository-relative paths.
+- The `linux-defender://docs/` resources expose live copies of the documentation home, getting started, scanning, quarantine, security audit, YARA, settings, FAQ, CLI, security policy, and accessibility pages.
+- The `ld_security_review` prompt prepares an assistant for a read-only review using those tools and resources. Clients without prompt or resource support can still call the tools.
+
+### Connect an MCP-capable client
+
+You need a Linux Defender source checkout and Bun (`bun --version`). Project-scoped clients can use the tracked `.mcp.json` at the repository root. For a user or global client configuration, point the client at the absolute path so its working directory does not matter:
+
+```json
+{
+  "mcpServers": {
+    "linux-defender-assist": {
+      "command": "bun",
+      "args": [
+        "run",
+        "/absolute/path/to/Linux-Defender/ai/mcp/linux-defender-assist/src/index.ts"
+      ]
+    }
+  }
+}
+```
+
+Codex/ChatGPT desktop uses TOML server entries in its own config:
+
+```toml
+[mcp_servers.linux-defender-assist]
+command = "bun"
+args = ["run", "/absolute/path/to/Linux-Defender/ai/mcp/linux-defender-assist/src/index.ts"]
+```
+
+Restart the client after saving its server config, then ask it to list MCP tools or try: “Use Linux Defender to review my security posture and tell me what to fix first.” Exact client config paths and restart steps are client-specific; the server source and full setup, timeout, and boundary notes are in [`ai/mcp/README.md`](https://github.com/Linux-Defender/Linux-Defender/blob/main/ai/mcp/README.md).
+
+The server is read-only and proposal-only. It does not install packages, start or stop services, invoke `pkexec`, writes settings or catalogs, runs scans, updates signatures, restores or deletes quarantine files, or submits files or URLs to VirusTotal or urlscan. Those actions stay with you in the app or CLI, where the explicit confirmation and Rust-side validation live. Tool output is sanitized and treated as untrusted data; never paste secrets into a prompt, and confirm any recommended action yourself. `ld_security_snapshot` and `ld_knowledge_search` make no network requests; `ld_repo_status` and `ld_deep_audit` make read-only external checks. Long-running tools can exceed a client's default timeout; raise the client timeout rather than treating a timeout as a failed check.

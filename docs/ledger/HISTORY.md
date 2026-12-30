@@ -1,3 +1,39 @@
+## 2026-12-30 Client-neutral AI security assistant: MCP snapshot, guide search, resources and review prompt
+
+The MCP server was already useful to coding agents but did not give a normal
+user a good "hey Claude, help me with security and safety" path: there was no
+secret-free local posture summary, no guide search, no stored docs resources,
+and no security-review prompt. All of that is now additive and client-neutral
+so Claude Code, Claude Desktop, Codex/ChatGPT, DeepAI Code and other stdio MCP
+hosts can connect without adding per-assistant repository trees.
+
+`ld_security_snapshot` reads the native and Flatpak XDG locations, reduces
+settings to a fixed allowlist, returns profile names/counts, quarantine
+totals/top threat names, privacy-safe history summaries, YARA state, host
+ClamAV version/database freshness, and keyring presence booleans without
+reading secret values (`secret-tool lookup` uses ignored stdio and only its
+exit status). `ld_knowledge_search` searches the shipped guides, `SECURITY.md`
+and `ACCESSIBILITY.md`. Eleven `linux-defender://docs/` resources are served
+live from the checkout, and the `ld_security_review` prompt directs an
+assistant to call the tools, read the matching guide, sanitize/ treat output as
+data, and never perform privileged, write, scan, update, quarantine, or
+external-submission actions.
+
+Documentation now covers project-scoped and global client setup (JSON and
+Codex TOML), client timeouts for the long-running tools, example asks, and the
+safety boundary in `ai/mcp/README.md`, the AI tooling/hub docs, `AGENTS.md`,
+`CLAUDE.md`, `ai/AI-ENFORCEMENT.md`, `ai/CONTEXT.md`, the security-audit guide
+and its MDX mirror. `scripts/check-mcp-tool-parity.py` derives and requires all
+11 tools, the `ld_security_review` prompt and the docs resource prefix across
+the relevant tooling and published docs; `scripts/cross-layer-contracts.json`
+carries the new `ai-mcp-assistant` contract. The existing Claude Code and
+DeepAI Code adapters and root `.mcp.json` remain unchanged.
+
+Verification: `bun run build && bun run test` in the MCP package, the real
+stdio probe (11 tools answered, 4 expected argument-required rejections, 11
+resources readable, prompt ready), MCP parity, AI wiring, adapter drift, doc
+links, cross-layer contract, and the full repository gate run.
+
 ## 2026-12-30 Dependency security fix: fixed zbus/zvariant releases replace the vendored zbus backport
 
 Exact-tip `Dependency Audit` and `OSV Scan` on pushed `8e6c3385` failed on

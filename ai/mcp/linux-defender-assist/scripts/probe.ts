@@ -3,9 +3,11 @@
 //
 //   (cd ai/mcp/linux-defender-assist && bun run scripts/probe.ts)
 //
-// A tool that answers with a validation error for `{}` (the two tools that
+// A tool that answers with a validation error for `{}` (the tools that
 // require arguments) still proves its schema rejects an empty request; only a
-// crash or a transport error makes the probe fail.
+// crash or a transport error makes the probe fail. Resources and the security
+// review prompt are exercised as well so a client surface cannot silently
+// disappear.
 import { spawn } from "node:child_process";
 
 type Reply = { result?: CallResult; error?: { message?: string } };
@@ -83,12 +85,13 @@ try {
       `${tool.name}\treadOnly=${tool.annotations?.readOnlyHint}\t${failed ? "error" : "ok"}\t${first.slice(0, 70)}`,
     );
   }
-  // These three require arguments, so `{}` must be rejected; every other tool
+  // These four require arguments, so `{}` must be rejected; every other tool
   // must answer, and the probe fails if it does not.
   const argumentRequired = new Set([
     "ld_translation_candidates",
     "ld_translation_suggest",
     "ld_online_preflight",
+    "ld_knowledge_search",
   ]);
   // Every tool that does not require arguments must actually answer.
   const unexpected = tools
@@ -100,6 +103,40 @@ try {
   if (unexpected.length > 0 || errors !== argumentRequired.size) {
     console.error(`unexpected result for: ${unexpected.join(", ") || "(none)"}`);
     process.exitCode = 1;
+  }
+
+  const listedResources = await request("resources/list");
+  const resources =
+    (listedResources.result as unknown as { resources?: Array<{ uri?: string; name?: string }> })
+      ?.resources ?? [];
+  if (resources.length === 0 || !resources[0]?.uri) {
+    console.error("resources/list returned no readable resources");
+    process.exitCode = 1;
+  } else {
+    const read = await request("resources/read", { uri: resources[0].uri });
+    const contents =
+      (read.result as unknown as { contents?: Array<{ text?: string }> })?.contents ?? [];
+    const readable = !read.error && contents.some((item) => typeof item.text === "string" && item.text.length > 0);
+    console.log(
+      `${resources.length} resource(s)\tfirst=${resources[0].uri}\t${readable ? "readable" : "error"}`,
+    );
+    if (!readable) process.exitCode = 1;
+  }
+
+  const listedPrompts = await request("prompts/list");
+  const prompts =
+    (listedPrompts.result as unknown as { prompts?: Array<{ name?: string }> })?.prompts ?? [];
+  const review = prompts.find((prompt) => prompt.name === "ld_security_review");
+  if (!review) {
+    console.error("prompts/list is missing ld_security_review");
+    process.exitCode = 1;
+  } else {
+    const prompt = await request("prompts/get", { name: "ld_security_review", arguments: {} });
+    const messages =
+      (prompt.result as unknown as { messages?: Array<{ content?: { text?: string } }> })?.messages ?? [];
+    const ready = !prompt.error && messages.some((message) => typeof message.content?.text === "string");
+    console.log(`prompt ld_security_review\t${ready ? "ready" : "error"}`);
+    if (!ready) process.exitCode = 1;
   }
 } finally {
   if (!exited) child.kill();

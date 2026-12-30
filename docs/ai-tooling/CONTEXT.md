@@ -28,7 +28,7 @@ Use these terms exactly so every assistant and human means the same thing.
 | Term | Home | Meaning |
 | --- | --- | --- |
 | **Skill** | `ai/skills/<name>/SKILL.md` | Loaded on demand by an assistant; named in `AGENTS.md` so it is never forgotten. |
-| **MCP tool** | `ai/mcp/linux-defender-assist/` | Read-only/proposal tool an AI client can call; `scripts/check-mcp-tool-parity.py` keeps the documented list exact. |
+| **MCP tool** | `ai/mcp/linux-defender-assist/` | Read-only/proposal tool any MCP client can call (`ld_security_snapshot`, `ld_knowledge_search`, and the existing checks); `scripts/check-mcp-tool-parity.py` keeps the documented tool list, `ld_security_review` prompt, and `linux-defender://docs/` resources exact. |
 | **MCP use ledger** | `docs/ledger/REQUESTS.md` | Records which MCP tool was consulted for a claim, so "I used the tooling" is checkable, not asserted. |
 
 ## Activation phrase

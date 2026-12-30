@@ -100,6 +100,14 @@ fail.
 If you bypass a hook, you must still run the check it replaced and report the
 result. There is no "trust me" path.
 
+The local, client-neutral `linux-defender-assist` MCP server in
+`ai/mcp/linux-defender-assist/` is available to any stdio MCP client (Claude
+Code/Desktop, Codex/ChatGPT, DeepAI Code, or another host) for read-only
+security/safety help: `ld_security_snapshot`, `ld_knowledge_search`, the
+`ld_security_review` prompt, and `linux-defender://docs/` resources. See
+`ai/mcp/README.md` for setup and boundaries. It never performs privileged,
+write, scan, update, quarantine-restore/delete, or external-submission actions.
+
 ## Keeping this file honest
 
 `scripts/check-ai-enforcement-wiring.py` verifies in every commit that all

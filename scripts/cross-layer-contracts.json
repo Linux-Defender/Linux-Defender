@@ -827,6 +827,25 @@
           "rememberTransient"
         ]
       }
+    },
+    {
+      "id": "ai-mcp-assistant",
+      "why": "The client-neutral MCP security assistant must stay documented for users on the site and for assistants in the internal tooling guide, with its snapshot/search tools, security review prompt, and stored docs resources named consistently.",
+      "layers": {
+        "site": [
+          "Ask an AI assistant about security and safety",
+          "ld_security_snapshot",
+          "ld_knowledge_search",
+          "ld_security_review",
+          "linux-defender://docs/"
+        ],
+        "docs": [
+          "ld_security_snapshot",
+          "ld_knowledge_search",
+          "ld_security_review",
+          "linux-defender://docs/"
+        ]
+      }
     }
   ]
 }

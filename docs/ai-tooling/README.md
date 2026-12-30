@@ -53,6 +53,20 @@ The read-only `linux-defender-assist` MCP server lives in
 `bun run ai/mcp/linux-defender-assist/src/index.ts`. It never runs `pkexec`,
 writes catalogs, or submits data externally.
 
+The server is **client-neutral**: Claude Code, Claude Desktop, Codex/ChatGPT,
+DeepAI Code, and any other stdio MCP client can start it. The two registered
+repo adapters stay Claude Code and DeepAI Code; other clients add the server in
+their own MCP config using `bun` and the absolute path to
+`ai/mcp/linux-defender-assist/src/index.ts` (see `ai/mcp/README.md` for JSON and
+TOML examples).
+
+For user-facing security and safety help, any client can call
+`ld_security_snapshot` (secret-free local posture summary) and
+`ld_knowledge_search` (shipped guides and security policy), read the live
+`linux-defender://docs/` resources, or retrieve the `ld_security_review` prompt.
+The published setup and ask-examples guide is in
+[`website/src/content/docs/docs/guides/security-audit.md`](../../website/src/content/docs/docs/guides/security-audit.md#ask-an-ai-assistant-about-security-and-safety).
+
 ## Making the skills and the MCP server visible in an app session
 
 An assistant only sees what is on the roots it scans. The app reads project
@@ -74,11 +88,13 @@ that every `ai/skills/*/SKILL.md` parses as YAML with a safe, unique name. An
 unquoted `: ` in a description used to hide a skill from every assistant;
 the wiring check now fails instead.
 
-The MCP server is registered separately for each app: this app keeps its
-server list in its own settings, so add `linux-defender-assist` there with
-the command `bun` and the argument `ai/mcp/linux-defender-assist/src/index.ts`,
-started from the repository root. The repository's `.mcp.json` serves clients
-that read project scope files.
+The MCP server is registered separately for each app: a client keeps its
+server list in its own settings. Project-scoped clients can read the tracked
+`.mcp.json`; user/global clients should add `linux-defender-assist` with the
+command `bun` and the absolute path
+`/path/to/Linux-Defender/ai/mcp/linux-defender-assist/src/index.ts` so the
+client's working directory does not matter. Restart the client after saving
+its server config and ask it to list MCP tools/resources.
 
 ## Making the tooling actually get used
 
