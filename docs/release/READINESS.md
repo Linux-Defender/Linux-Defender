@@ -2,11 +2,43 @@
 
 Index: [release](README.md).
 
-Date: 2026-12-29. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-12-30. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
-## Current handoff state (2026-12-29, for the next model)
+## Current handoff state (2026-12-30, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the preceding update records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest updates record the ClamUI issue #705 tracker review, the deterministic POT header-merge fix and the client-neutral MCP assistant; the preceding update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the update before that records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+
+### Update 2026-12-30 (Post-0.8.5 audit: ClamUI #705 tracker review, deterministic POT merge, client-neutral MCP assistant)
+
+- Reviewed ClamUI issue #705 (`Privileged Helper for Arch Linux`, opened
+  2026-12-30, no PR/comments) after `check-upstream-freshness.py` reported only
+  `clamui-issues` drift 34 → 35 (digest `fe2f3392...` → `923e52f4...`). The
+  local Arch path already ships the version-matched
+  `aur/linux-defender-privileged-helper/` recipe and main `PKGBUILD`
+  `optdepends`, documented in `aur/README.md`, `README.md` and the installation
+  guide and guarded by `scripts/check-packaging-consistency.py`; AUR submission
+  remains a documented external human step, so no upstream code port was
+  needed. Refreshed `parity-lock.json` (`count` 35, reviewed 2026-12-30) and
+  synced the parity matrix, status, ledger and changelog; zero freshness
+  drift/errors.
+- Fixed the intermittent deep-audit false "POT is stale" failure at its root:
+  `scripts/update-pot.sh` now aligns the TypeScript template's
+  `POT-Creation-Date` to the Rust header before `msgcat`, uses `--no-wrap` for
+  normalization, prints the normalized diff on mismatch and fails closed on
+  any remaining `#-#-#-#-#` conflict marker; `test_update_all.py` pins the
+  ordering/guard. Forced-time reproduction and `scripts/update-pot.sh --check`
+  pass.
+- Completed the additive client-neutral MCP security assistant: the local
+  `linux-defender-assist` server keeps the original nine tools unchanged and
+  adds `ld_security_snapshot`, `ld_knowledge_search`, 11 live
+  `linux-defender://docs/` resources and the `ld_security_review` prompt, with
+  client setup docs for Claude Code/Desktop, Codex/ChatGPT, DeepAI Code and
+  other stdio MCP hosts, DeepAI pointer wiring and parity/wiring guards. Bun
+  build/tests and the full stdio probe pass. No version bump, tag, release or
+  store upload; `v0.8.5` remains immutable; boundary unchanged: no live
+  privileged/Polkit action, real package install, service change, desktop
+  pointer/tray click, external submission, store upload or real malware
+  sample.
 
 ### Update 2026-12-30 (Dependency security fix: fixed zbus/zvariant releases, vendored zbus removed)
 

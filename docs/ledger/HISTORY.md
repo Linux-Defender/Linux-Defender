@@ -1,3 +1,32 @@
+## 2026-12-30 Post-0.8.5 ClamUI issue #705 reviewed: Arch privileged helper request already covered locally
+
+The full deep audit on `1ab338aa` passed all earlier stages and then failed
+`check-upstream-freshness.py` with one drifted surface: `clamui-issues` moved
+34 → 35 open issues and digest `fe2f3392...` →
+`923e52f45a2e659e907ee87d28b4f6d06a4a23bbed9e9a9cec72fa393db2f8b0`. The new item
+is [issue #705](https://github.com/linx-systems/clamui/issues/705)
+(`Privileged Helper for Arch Linux`, opened 2026-12-30 by `Document-cat`) asking
+for a working privileged helper on Arch Linux. It has no comments or pull
+request; ClamUI `master` stayed `6a759970`, open pulls stayed 1 (`4b1b85a1...`),
+release `v0.6.2` and all site/skill/changelog pins were unchanged.
+
+Reviewed the request against the local tree: Linux Defender already ships
+`aur/linux-defender-privileged-helper/PKGBUILD` (root-owned
+`linux-defender-apply-preferences` plus the PolicyKit policy from the same
+pinned source commit) and the main `aur/PKGBUILD` lists the version-matched
+helper in `optdepends`; `aur/README.md`, `README.md` and the installation guide
+document the separate helper recipe, and `scripts/check-packaging-consistency.py`
+guards the pair. The AUR recipes remain unsubmitted as the documented external
+account step, and source builds retain the explicit helper installer, so there
+is no upstream code change to port. Refreshed `parity-lock.json` to count 35 /
+digest `923e52f4...` / reviewed 2026-12-30, dispositioned #705 in
+`docs/clamui-fork/PARITY-MATRIX.md`, and synced STATUS, READINESS, REQUESTS and
+CHANGELOG. `check-upstream-freshness.py` reports zero drift/errors. No app
+version bump, tag, release or store upload; `v0.8.5` remains immutable and the
+boundary is unchanged: no live privileged/Polkit action, real package install,
+service change, desktop pointer/tray click, external submission, store upload or
+real malware sample was run.
+
 ## 2026-12-30 POT freshness false-stale root cause: conflicting msgcat headers
 
 A full deep audit on `70d32e5e` intermittently failed `update-pot.sh --check`
