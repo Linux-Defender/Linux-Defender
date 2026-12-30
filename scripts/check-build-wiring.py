@@ -3,8 +3,8 @@
 
 Checks the command contributors actually run (`bun run --cwd desktop tauri dev`)
 end to end: the Tauri dev command, Vite dev URL, frontend install/build, the
-patched vendored glib and zbus crates, and the crate manifests referenced by the
-audit.
+patched vendored glib crate, the minimum fixed zbus/zvariant releases, and the
+crate manifests referenced by the audit.
 """
 from __future__ import annotations
 
@@ -13,15 +13,23 @@ import json
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # Hash of every tracked file in the vendored glib crate (sorted path + content).
 # Any change to the reviewed upstream tree must be deliberate and refresh this.
 VENDORED_GLIB_HASH = "15aaa6110a293a37a73ca6201fc75204b406838becd9712890592f92d2ff2dec"
-# Hash of every tracked file in the vendored zbus 5 crate (sorted path + content).
-# zbus 5.19.0 is patched for RUSTSEC-2026-0724 because no fixed 5.x exists.
-VENDORED_ZBUS_HASH = "ff49dc068928bc69be5c962430318593beea5984532329cb03eff090c0af9d73"
+# zbus 5/6 and zvariant must stay on releases with the RUSTSEC-2026-0740/0741
+# fixes; zbus 5.19.2 also carries the RUSTSEC-2026-0724 parser fix.
+MIN_ZBUS_5 = (5, 19, 2)
+MIN_ZBUS_6 = (6, 10, 0)
+MIN_ZVARIANT_5 = (5, 15, 2)
+RESOLVED_ZBUS_ADVISORIES = (
+    "RUSTSEC-2026-0724",
+    "RUSTSEC-2026-0740",
+    "RUSTSEC-2026-0741",
+)
 
 
 def read(rel: str) -> str:
@@ -128,25 +136,17 @@ def main() -> int:
             "vendored glib tree changed; review the upstream patch and refresh VENDORED_GLIB_HASH"
         )
 
-    # Vendored zbus 5 security backport (RUSTSEC-2026-0724) must stay wired for
-    # the workspace and the fuzz crate, which both still resolve zbus 5.
-    if 'zbus = { path = "vendor/zbus-5.19.0" }' not in cargo:
-        failures.append("vendored zbus 5.19.0 patch is not wired in Cargo.toml")
+    # Fixed crates.io releases replace the old vendored zbus 5 backport. Keep
+    # local path overrides and stale vendor trees out so lockfiles and audits
+    # describe the exact published crates.
     fuzz_cargo = read("fuzz/Cargo.toml")
-    if 'zbus = { path = "../vendor/zbus-5.19.0" }' not in fuzz_cargo:
-        failures.append("vendored zbus 5.19.0 patch is not wired in fuzz/Cargo.toml")
-    zbus_vendor = ROOT / "vendor/zbus-5.19.0"
-    if not (zbus_vendor / "Cargo.toml").is_file():
-        failures.append("vendor/zbus-5.19.0/Cargo.toml is missing")
-    field_code = read("vendor/zbus-5.19.0/src/message/field_code.rs")
-    if "#[serde(other)]" not in field_code or "Unknown" not in field_code:
-        failures.append("vendored zbus unknown header field code tolerance is missing")
-    fields_rs = read("vendor/zbus-5.19.0/src/message/fields.rs")
-    if "FieldCode::Unknown => ()" not in fields_rs:
-        failures.append("vendored zbus no longer ignores unknown header fields")
-    header_rs = read("vendor/zbus-5.19.0/src/message/header.rs")
-    if "flags_serde" not in header_rs or "from_bits_truncate" not in header_rs:
-        failures.append("vendored zbus unknown flag bit tolerance is missing")
+    for rel, text in (("Cargo.toml", cargo), ("fuzz/Cargo.toml", fuzz_cargo)):
+        if re.search(r"(?m)^[^\n#]*\bzbus\w*\s*=.*\bpath\s*=", text):
+            failures.append(
+                f"{rel} wires zbus through a local path; use the fixed crates.io releases"
+            )
+    if list((ROOT / "vendor").glob("zbus*")):
+        failures.append("stale vendored zbus tree remains under vendor/")
     zbus_test = read("crates/linux-defender-core/tests/zbus_security.rs")
     for marker in (
         "unknown_header_field_and_flag_bits_are_ignored",
@@ -155,42 +155,81 @@ def main() -> int:
     ):
         if marker not in zbus_test:
             failures.append(f"zbus security regression test lost: {marker}")
-    zbus_tracked = subprocess.run(
-        ["git", "ls-files", "vendor/zbus-5.19.0"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout.splitlines()
-    zbus_digest = hashlib.sha256()
-    for rel in sorted(zbus_tracked):
-        zbus_digest.update(rel.encode())
-        zbus_digest.update(b"\0")
-        zbus_digest.update((ROOT / rel).read_bytes())
-        zbus_digest.update(b"\0")
-    if zbus_digest.hexdigest() != VENDORED_ZBUS_HASH:
-        failures.append(
-            "vendored zbus tree changed; review the upstream backport and refresh VENDORED_ZBUS_HASH"
-        )
     for rel in (".cargo/audit.toml", "deny.toml", "osv-scanner.toml", "fuzz/osv-scanner.toml"):
-        if "RUSTSEC-2026-0724" not in read(rel):
-            failures.append(f"{rel} is missing the reviewed RUSTSEC-2026-0724 backport entry")
+        policy = read(rel)
+        for advisory in RESOLVED_ZBUS_ADVISORIES:
+            if advisory in policy:
+                failures.append(
+                    f"{rel} still carries resolved advisory {advisory}; remove the exception after locking fixed releases"
+                )
+    if read("osv-scanner.toml") != read("fuzz/osv-scanner.toml"):
+        failures.append("fuzz/osv-scanner.toml must match osv-scanner.toml")
+    try:
+        osv_data = tomllib.loads(read("osv-scanner.toml"))
+    except tomllib.TOMLDecodeError:
+        osv_data = {}
+    osv_overrides = [
+        str(override.get("name", ""))
+        for override in osv_data.get("PackageOverrides", [])
+    ]
+    if osv_overrides != ["glib"]:
+        failures.append(
+            "osv-scanner.toml package overrides must remain scoped to the patched vendored glib only"
+        )
 
-    # Lockfile must still contain the patched glib/zbus and every workspace crate.
+    # Lockfiles must contain the patched glib, minimum fixed zbus/zvariant
+    # releases from crates.io, and every workspace crate.
     lock = read("Cargo.lock")
     fuzz_lock = read("fuzz/Cargo.lock")
     if 'name = "glib"' not in lock or 'version = "0.18.5"' not in lock:
         failures.append("Cargo.lock does not resolve glib 0.18.5")
-    if not re.search(
-        r'\[\[package\]\]\nname = "zbus"\nversion = "5\.19\.0"\ndependencies = \[', lock
-    ):
-        failures.append("Cargo.lock does not resolve zbus 5.19.0 from the vendored path crate")
-    if 'name = "zbus"\nversion = "6.9.0"\nsource = "registry+' not in lock:
-        failures.append("Cargo.lock does not resolve fixed zbus 6.9.0")
-    if not re.search(
-        r'\[\[package\]\]\nname = "zbus"\nversion = "5\.19\.0"\ndependencies = \[', fuzz_lock
-    ):
-        failures.append("fuzz/Cargo.lock does not resolve zbus 5.19.0 from the vendored path crate")
+
+    def locked_packages(text: str) -> list[dict]:
+        try:
+            return list(tomllib.loads(text).get("package", []))
+        except tomllib.TOMLDecodeError:
+            return []
+
+    def version_tuple(version: str) -> tuple[int, int, int] | None:
+        match = re.match(r"^(\d+)\.(\d+)\.(\d+)", version)
+        return (int(match.group(1)), int(match.group(2)), int(match.group(3))) if match else None
+
+    def require_fixed_lock(
+        packages: list[dict],
+        label: str,
+        crate: str,
+        major: int,
+        minimum: tuple[int, int, int],
+    ) -> None:
+        matches = [
+            package
+            for package in packages
+            if package.get("name") == crate
+            and str(package.get("version", "")).startswith(f"{major}.")
+        ]
+        if not matches:
+            failures.append(f"{label} does not resolve {crate} {major}.x")
+            return
+        for package in matches:
+            version = str(package.get("version", ""))
+            parsed = version_tuple(version)
+            if parsed is None or parsed < minimum:
+                failures.append(
+                    f"{label} resolves {crate} {version}; minimum fixed version is "
+                    f"{major}.{minimum[1]}.{minimum[2]}"
+                )
+            if not str(package.get("source", "")).startswith("registry+"):
+                failures.append(
+                    f"{label} resolves {crate} {version} outside crates.io; remove local zbus patches"
+                )
+
+    root_packages = locked_packages(lock)
+    fuzz_packages = locked_packages(fuzz_lock)
+    require_fixed_lock(root_packages, "Cargo.lock", "zbus", 5, MIN_ZBUS_5)
+    require_fixed_lock(root_packages, "Cargo.lock", "zbus", 6, MIN_ZBUS_6)
+    require_fixed_lock(root_packages, "Cargo.lock", "zvariant", 5, MIN_ZVARIANT_5)
+    require_fixed_lock(fuzz_packages, "fuzz/Cargo.lock", "zbus", 5, MIN_ZBUS_5)
+    require_fixed_lock(fuzz_packages, "fuzz/Cargo.lock", "zvariant", 5, MIN_ZVARIANT_5)
     for crate in ("linux-defender-core", "linux-defender"):
         if f'name = "{crate}"' not in lock:
             failures.append(f"Cargo.lock missing workspace crate: {crate}")
@@ -201,7 +240,10 @@ def main() -> int:
             print(f"  {f}", file=sys.stderr)
         print(f"{len(failures)} build wiring failure(s)", file=sys.stderr)
         return 1
-    print("Build wiring OK: tauri dev -> Vite 1420 -> frontend dist; graceful stop; vendored glib/zbus patches")
+    print(
+        "Build wiring OK: tauri dev -> Vite 1420 -> frontend dist; graceful stop; "
+        "vendored glib patch and fixed zbus/zvariant lock policy"
+    )
     return 0
 
 

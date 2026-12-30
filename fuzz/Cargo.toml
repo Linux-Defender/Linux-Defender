@@ -14,11 +14,6 @@ libfuzzer-sys = "0.4"
 [workspace]
 resolver = "2"
 
-# Keep the fuzz lockfile on the same patched zbus 5 as the workspace so
-# `cargo audit --file fuzz/Cargo.lock` and the main lock audit one crate.
-[patch.crates-io]
-zbus = { path = "../vendor/zbus-5.19.0" }
-
 [[bin]]
 name = "scan_output"
 path = "fuzz_targets/scan_output.rs"

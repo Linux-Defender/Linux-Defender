@@ -1,3 +1,53 @@
+## 2026-12-30 Dependency security fix: fixed zbus/zvariant releases replace the vendored zbus backport
+
+Exact-tip `Dependency Audit` and `OSV Scan` on pushed `8e6c3385` failed on
+`RUSTSEC-2026-0740` (`zbus` 5.19.0 and 6.9.0) and `RUSTSEC-2026-0741`
+(`zvariant` 5.15.1), after the earlier `RUSTSEC-2026-0724` backport policy.
+Upstream fixed releases now exist: `zbus` 5.19.2 (with the 0724 and 0740
+fixes), `zbus` 6.10+ (`6.11.0` resolved, with the 0740 fix) and `zvariant`
+5.15.2 (with the 0741 fix). Updated `zbus5` in `Cargo.toml` to 5.19.2, the
+desktop `zbus` requirement to `"6.10.0"` (resolved 6.11.0), updated both
+lockfiles to the fixed registry releases, and deleted the obsolete
+`vendor/zbus-5.19.0` tree plus the workspace and fuzz `[patch.crates-io]` path
+overrides.
+
+Removed every vulnerability suppression: `.cargo/audit.toml` now has
+`ignore = []`, `deny.toml` drops the old 0724 entry, and
+`osv-scanner.toml`/`fuzz/osv-scanner.toml` drop the old 0724 ignore. The OSV
+configuration also removed package-wide overrides for `chrono`,
+`zbus_names`, `zvariant`, `zvariant_derive` and `proc-macro-error` and relies
+on the exact-ID informational filters instead; that avoids silently hiding
+future real advisories on those crates (and cleared the scanner's unused-ignore
+warnings). Only the scoped `glib` override remains for the patched vendored
+0.18.5 soundness fix.
+
+Hardened the guards: `scripts/check-build-wiring.py` now rejects local zbus
+path overrides and stale vendor trees, requires minimum fixed crates.io versions
+in both lockfiles (zbus 5 >= 5.19.2, zbus 6 >= 6.10.0, zvariant 5 >= 5.15.2),
+keeps the `zbus_security.rs` regression markers and rejects any resolved
+advisory exception in the four policy files. Replaced
+`scripts/tests/test_zbus_backport.py` with `scripts/tests/test_zbus_policy.py`
+and updated `scripts/check-all.sh` plus `docs/documentation/SCRIPTS.md`.
+Regenerated `flathub/cargo-sources.json` with the pinned generators (100
+packages; zbus 5.19.2/6.11.0, zvariant 5.15.2, no old zbus/zvariant archives;
+`flathub/bun-sources.json` unchanged), and synced `SECURITY.md`, the website
+security guide, the CodeQL vendor comment, parity/status/readiness docs, the
+request ledger and `CHANGELOG.md`.
+
+Proof: `cargo audit` on `Cargo.lock` and `fuzz/Cargo.lock` exit 0 with zero
+vulnerabilities (five informational unmaintained warnings remain visible in
+root, one in fuzz); pinned OSV-Scanner 2.7.1 over both locks reports
+`No issues found` with no unused-ignore warnings; `check-advisory-policy.py`,
+`check-build-wiring.py` (4/4 `test_zbus_policy.py`) and
+`cargo test -p linux-defender-core --test zbus_security --locked` (3/3) pass;
+full `cargo test --workspace --locked` passes (core 425 passed/1 ignored,
+runtime 82+2, CLI 29, scanner 34 and all integration suites green); full
+clean-tree `check-all.sh`/audit and exact-tip workflow runs are verified after
+push. No app version bump, tag, release or store upload; published `v0.8.5`
+remains immutable; boundary unchanged: no live privileged/Polkit action, real
+package install, service change, desktop pointer/tray click, external
+submission, store upload or real malware sample.
+
 ## 2026-12-29 0.8.6 prep: scan coverage/database diagnostics parity, YARA-X skip visibility and Flathub submission bundle
 
 Prepared the additive 0.8.6 scope without bumping the app version or creating a tag/release. Closed the diagnostics parity gaps identified after the external scanner review: `scanOutput.ts` copy/export now carries the same excluded-rule breakdown, skipped-symlink and inaccessible-path counts as Results and CLI; `cli.rs` adds coverage totals, optional `skipped_files`, `excluded_rules`, `warning_message` and `nonfatal_warnings` to JSON with per-target legacy fallbacks, and prints the matching text lines; `logs.rs` records privacy-safe coverage/warning detail lines without raw target paths; `scanner.rs` adds a non-fatal warning when YARA-X skips virtual files and the CLI reports large/virtual skip counts. The Database page now uses `databaseStatus.ts` to show a concise missing/unreadable state while keeping host probe/fallback diagnostics collapsed under **Technical details**. Fixed `scripts/update-pot.sh` to merge Rust and TypeScript POT inputs without `--use-first` dropping the second input's source locations (exposed when `scanOutput.ts` gained translatable calls), while stripping msgcat conflict-marker comments. Regenerated POT/catalogs and translations (2,152 messages; Japanese draft 1,408/2,152; two new YARA skip strings translated in all twelve active catalogs), translation review and live docs/MDX/UI-inventory/parity records. Prepared the humans-only Flathub `new-pr` bundle under `/home/kiras/Downloads/linux-defender-store-submissions/flathub/` pinned to published `v0.8.5` (`0647850d6c4b37b94d25a186659c0107fa589967`) with generated release manifest, source manifests, checklist, PR draft and checksums; no upload, PR or account action was performed. Recaptured the 14-capture set after the Database visual change (only `database_view` changed and was reviewed: intended freshness description/badge layout), refreshed `scripts/screenshot-manifest.json` and `screenshots/verified.json`, and re-pinned AppStream in the follow-up pin commit. Verification (completed after this entry's initial write): desktop typecheck/build and 236 Bun tests pass (45 files, 814 assertions); full Rust/Python/website/a11y/flow/audit results recorded in `READINESS.md` and `REQUESTS.md`. No app version bump, tag, release or store upload; published `v0.8.5` remains immutable; boundary unchanged: no live privileged/Polkit action, real package install, service change, desktop pointer/tray click, external submission, store upload or real malware sample.

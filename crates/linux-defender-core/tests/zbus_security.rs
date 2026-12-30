@@ -1,9 +1,10 @@
-//! Regression tests for the vendored zbus 5 security backport (RUSTSEC-2026-0724).
+//! Regression tests for the zbus 5 D-Bus header parsing fixes
+//! (RUSTSEC-2026-0724/0740/0741).
 //!
-//! zbus 5.19.0 is still pulled in by ksni, secret-service 5 and two Tauri plugins,
-//! and no patched 5.x release exists. The vendored copy ignores unknown header
-//! field codes and unknown flag bits as the D-Bus specification asks, so one peer
-//! cannot cut the connection off by sending them.
+//! zbus 5.19.2 is still pulled in by ksni, secret-service 5 and two Tauri
+//! plugins. It ignores unknown header field codes and unknown flag bits as the
+//! D-Bus specification asks, so one peer cannot cut the connection off by
+//! sending them. The workspace and fuzz lockfiles stay on patched releases.
 
 use zbus5::{
     message::Flags,

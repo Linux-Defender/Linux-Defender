@@ -6,7 +6,45 @@ Date: 2026-12-29. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-29, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); the preceding update records the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the preceding update records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+
+### Update 2026-12-30 (Dependency security fix: fixed zbus/zvariant releases, vendored zbus removed)
+
+- Updated the workspace `zbus5` alias to 5.19.2, the direct desktop `zbus`
+  dependency range to 6.10+ (resolved 6.11.0), and `zvariant` to 5.15.2,
+  covering `RUSTSEC-2026-0724`, `RUSTSEC-2026-0740` and `RUSTSEC-2026-0741`.
+  Removed `vendor/zbus-5.19.0` and both workspace/fuzz `[patch.crates-io]` path
+  overrides; `Cargo.lock` and `fuzz/Cargo.lock` now resolve the fixed crates.io
+  releases with no local zbus source.
+- Updated `.cargo/audit.toml` to zero ignores, removed `RUSTSEC-2026-0724` from
+  `deny.toml` and `osv-scanner.toml`/`fuzz/osv-scanner.toml`, and replaced the
+  package-wide OSV overrides for `chrono`, `zbus_names`, `zvariant`,
+  `zvariant_derive` and `proc-macro-error` with exact-ID informational filters.
+  The scoped `glib` override remains only for the patched vendored 0.18.5
+  soundness fix, so future vulnerabilities in the other crates remain visible
+  and OSV reports no unused ignores.
+- Regenerated `flathub/cargo-sources.json` with the pinned generators (100
+  packages; zbus 5.19.2/6.11.0, zvariant 5.15.2 and no old zbus/zvariant
+  archives; `flathub/bun-sources.json` unchanged). Updated
+  `scripts/check-build-wiring.py` to guard minimum fixed versions and crates.io
+  sources in both lockfiles, reject local zbus paths and stale vendor trees,
+  and forbid resolved advisory exceptions; replaced
+  `scripts/tests/test_zbus_backport.py` with `scripts/tests/test_zbus_policy.py`
+  and kept the three `zbus_security.rs` regression tests. Updated security
+  docs, CodeQL comments, parity/status/readiness docs, ledgers and changelog.
+- Verification: `cargo audit` root and fuzz lockfiles exit 0 with 0
+  vulnerabilities (informational unmaintained warnings remain visible); pinned
+  OSV-Scanner 2.7.1 over both Cargo locks reports `No issues found` with no
+  unused-ignore warnings; `scripts/check-advisory-policy.py`,
+  `scripts/check-build-wiring.py` and `test_zbus_policy.py` pass;
+  `cargo test -p linux-defender-core --test zbus_security --locked` 3/3 and
+  full `cargo test --workspace --locked` pass (core 425 passed/1 ignored,
+  runtime 82+2, CLI 29, scanner 34 and all integration suites green). Full
+  clean-tree static/deep audits and exact-tip workflows are rerun on the
+  committed tip. No app version bump, tag, release or store upload; published
+  `v0.8.5` remains immutable; boundary unchanged: no live privileged/Polkit
+  action, real package install, service change, desktop pointer/tray click,
+  external submission, store upload or real malware sample.
 
 ### Update 2026-12-29 (0.8.6 prep: coverage/database diagnostics parity, YARA-X skip visibility, POT reference fix and Flathub submission bundle)
 

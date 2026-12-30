@@ -284,7 +284,7 @@ python3 scripts/check-dependencies-inventory.py --check || fail "dependency inve
 python3 scripts/tests/test_dependencies_inventory.py >/dev/null || fail "dependency inventory guard tests"
 python3 scripts/check-advisory-policy.py || fail "cargo-deny and osv-scanner policy"
 python3 scripts/tests/test_advisory_policy.py >/dev/null || fail "advisory policy guard tests"
-python3 scripts/tests/test_zbus_backport.py >/dev/null || fail "vendored zbus backport guard tests"
+python3 scripts/tests/test_zbus_policy.py >/dev/null || fail "zbus fixed-version policy guard tests"
 python3 scripts/check-website-version.py || fail "website version"
 python3 scripts/check-preview-nav.py || fail "the website preview no longer matches the app navigation"
 python3 scripts/tests/test_preview_nav.py >/dev/null || fail "preview navigation guard tests"

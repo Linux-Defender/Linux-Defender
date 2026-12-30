@@ -1,12 +1,11 @@
 # OSV-Scanner configuration, also read by the OpenSSF Scorecard
 # "Vulnerabilities" check. It sits next to Cargo.lock.
 #
-# Every entry below was reviewed against Cargo.lock on 2026-12-27. Informational
-# unmaintained notices stay visible to cargo audit; the one vulnerability,
-# RUSTSEC-2026-0724, is fixed in the vendored zbus 5.19.0 tree because no patched
-# 5.x release exists and four consumers still require zbus 5. Remove an entry as
-# soon as its dependency chain moves on. This is adapted from the upstream
-# ClamUI configuration.
+# Every entry below was reviewed against Cargo.lock on 2026-12-30. Informational
+# unmaintained notices stay visible to cargo audit; the zbus security advisories
+# are fixed by the locked zbus 5.19.2/6.10+ and zvariant 5.15.2 releases, so no
+# vulnerability exception remains. Remove an entry as soon as its dependency
+# chain moves on. This is adapted from the upstream ClamUI configuration.
 
 # chrono: flagged "unmaintained"; no patched release exists. linux-defender-core
 # no longer uses it (it moved to jiff), but serde_with 3.25 declares it as an
@@ -24,8 +23,8 @@ id = "RUSTSEC-2024-0370"
 reason = "Informational unmaintained notice. Compile-time transitive dependency of glib-macros 0.18 via Tauri's GTK bindings; not shipped in the binary."
 
 # The zbus 5 chain is pulled in by ksni, secret-service 5 and two Tauri plugins.
-# Our direct zbus and notify-rust are on zbus 6.9.0; no compatible patched
-# 5.x release exists inside the remaining consumers' semver ranges yet.
+# Our direct zbus and notify-rust are on patched zbus 6.10+; zbus 5 is on the
+# patched 5.19.2 release.
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0370"
 reason = "Informational unmaintained notice for zvariant (merged into zbus 6). No vulnerability; waits on ksni/secret-service/Tauri plugins."
@@ -38,47 +37,21 @@ reason = "Informational unmaintained notice for zbus_names (merged into zbus 6).
 id = "RUSTSEC-2026-0372"
 reason = "Informational unmaintained notice for zvariant_derive (merged into zbus 6). Same dependency path as zvariant."
 
-# RUSTSEC-2026-0724: zbus 5.19.0 is still required by ksni, secret-service 5 and
-# two Tauri plugins, and upstream patched only zbus >= 6.9.0. The vendored copy
-# in vendor/zbus-5.19.0 applies the upstream fix (PR #2251) so unknown header
-# fields and flag bits are ignored; the guard in check-build-wiring.py keeps that
-# backport and its wiring in place. Cargo.lock and fuzz/Cargo.lock both use it.
-[[IgnoredVulns]]
-id = "RUSTSEC-2026-0724"
-reason = "No patched 5.x release exists and four zbus 5 consumers cannot move to 6.9.0 yet. Vendor/zbus-5.19.0 backports the upstream fix (PR #2251) for unknown header fields and flags; the lockfiles use the patched path crate and the build-wiring guard checks it."
-
 # RUSTSEC-2024-0429 / GHSA-wrw7-89jp-8q8g are intentionally NOT ignored:
 # Linux Defender patches vendored glib 0.18.5 with the upstream soundness fix.
 
-# RUSTSEC-2026-0370 / -0371 / -0372 are informational unmaintained notices for
-# the zbus 5 chain, which the fuzz lockfile shares with the application; they are
-# reviewed in osv-scanner.toml and stay visible to the scanners that read that
-# file. scripts/check-advisory-policy.py keeps this block aligned with it.
-# RUSTSEC-2026-0543 is covered above: chrono is no longer used by our code but
-# still resolves through serde_with's optional feature.
-# Version-level ignores are the only form v2.7.1 accepts: the `package = {}` form
-# fails with "unknown keys in config file" on v2.7.1.
-[[PackageOverrides]]
-name = "chrono"
-ignore = true
-[[PackageOverrides]]
-name = "zbus_names"
-ignore = true
-[[PackageOverrides]]
-name = "zvariant"
-ignore = true
-[[PackageOverrides]]
-name = "zvariant_derive"
-ignore = true
+# The informational notices above are filtered by exact advisory id rather than
+# package-wide overrides. Package overrides would silently hide future
+# vulnerabilities in chrono, zbus_names, zvariant, zvariant_derive or
+# proc-macro-error. OSV-Scanner 2.7.1 accepts these exact-id ignores and rejects
+# `package = {}` blocks, and scripts/check-advisory-policy.py keeps this list
+# aligned with deny.toml.
 
 # No patched glib 0.18 exists. The vendored 0.18.5 in vendor/ carries the
 # upstream soundness fix for RUSTSEC-2024-0429 (GHSA-wrw7-89jp-8q8g) and is
 # pinned in .cargo/config.toml, so the advisory does not apply to this tree.
+# This override is intentionally limited to glib: every other package is
+# filtered by exact advisory id above.
 [[PackageOverrides]]
 name = "glib"
-ignore = true
-
-# proc-macro-error is compile time only, through glib-macros (see above).
-[[PackageOverrides]]
-name = "proc-macro-error"
 ignore = true

@@ -6,10 +6,10 @@ name: Linux Defender CodeQL configuration
 # files must never become code-scanning alerts. Keep every generated tree out
 # of analysis; only tracked source is the subject of a CodeQL finding.
 paths-ignore:
-  # Vendored third-party crates (glib 0.18.5, zbus 5.19.0) are tracked upstream
-  # and reviewed through pinned tree hashes and security regression tests. They
-  # are not first-party source, so their FFI/unused-variable findings must not
-  # confuse the project Security tab or the tip-clean guard.
+  # The vendored third-party glib 0.18.5 crate is tracked upstream and reviewed
+  # through a pinned tree hash and build-wiring checks. It is not first-party
+  # source, so its FFI/unused-variable findings must not confuse the project
+  # Security tab or the tip-clean guard. zbus no longer has a vendor tree.
   - "vendor/**"
   - "target/**"
   - "desktop/src-tauri/target/**"
