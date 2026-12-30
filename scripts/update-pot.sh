@@ -442,10 +442,35 @@ POT_INPUTS=()
 [ -f "$TMPDIR/typescript.pot" ] && POT_INPUTS+=("$TMPDIR/typescript.pot")
 # Do not use --use-first here: it would discard source locations from the
 # later input when Rust and TypeScript use the same message id. Keep every
-# location, and drop msgcat's conflict-marker comments so the translator notes
-# stay readable.
+# location. msgcat merges the two headers only when they are byte-identical;
+# xgettext stamps POT-Creation-Date to the current second, so the two
+# extractions can differ by one second and msgcat then inserts conflict
+# markers into the header msgstr. Align the later header to the first one
+# before merging so only one real header survives.
+if [ -f "$TMPDIR/rust.pot" ] && [ -f "$TMPDIR/typescript.pot" ]; then
+    RUST_CREATION_LINE="$(grep -m1 '^"POT-Creation-Date:' "$TMPDIR/rust.pot" || true)"
+    if [ -n "$RUST_CREATION_LINE" ]; then
+        python3 - "$TMPDIR/typescript.pot" "$RUST_CREATION_LINE" <<'PY'
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+line = sys.argv[2] + "\n"
+lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+for index, existing in enumerate(lines):
+    if existing.startswith('"POT-Creation-Date:'):
+        lines[index] = line
+        break
+path.write_text("".join(lines), encoding="utf-8")
+PY
+    fi
+fi
 msgcat --output="$TMPDIR/merged-linux-defender.pot" "${POT_INPUTS[@]}"
 sed '/^#\. #-#-#-#-#/d' "$TMPDIR/merged-linux-defender.pot" > "$TMPDIR/linux-defender.pot"
+if grep -qF '#-#-#-#-#' "$TMPDIR/linux-defender.pot"; then
+    echo "Error: unresolved msgcat conflict marker in generated POT." >&2
+    exit 1
+fi
 
 # xgettext's template placeholder is not valid once the POT contains plural
 # entries. Linux Defender's source language is English, so publish its closed rule.

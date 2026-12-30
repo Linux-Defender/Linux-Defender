@@ -1,3 +1,27 @@
+## 2026-12-30 POT freshness false-stale root cause: conflicting msgcat headers
+
+A full deep audit on `70d32e5e` intermittently failed `update-pot.sh --check`
+with "Translation template is stale" while direct checks passed. The new
+normalized diff showed the generated template's header `msgstr` carrying
+`#-#-#-#-#  rust.pot ...` and `#-#-#-#-#  typescript.pot ...` conflict lines:
+`xgettext` stamps each input `POT-Creation-Date` to the current second, so when
+the Rust and TypeScript extractions cross a second boundary, `msgcat` merges
+the two differing headers as a conflict. The old `sed` rule only removed
+`#. #-#-#-#-#` comment markers, not header `msgstr` conflict strings.
+
+`scripts/update-pot.sh` now rewrites the TypeScript template's
+`POT-Creation-Date` line to match the Rust template's before `msgcat`, so the
+headers are identical and both source-location sets are preserved without
+`--use-first`. The freshness normalization also uses `msgcat --no-wrap` so
+gettext wrapping width cannot drift, prints the normalized diff on a genuine
+mismatch, and fails closed if any `#-#-#-#-#` marker remains in the generated
+template. `scripts/tests/test_update_all.py` asserts the alignment runs before
+the merge and that the conflict guard stays wired. Proven with a forced
+one-second header difference (conflict reproduced before alignment, clean after
+alignment plus the comment-marker `sed` rule) and `scripts/update-pot.sh
+--check`. No app version bump, tag, release or store upload; `v0.8.5` remains
+immutable.
+
 ## 2026-12-30 Client-neutral AI security assistant: MCP snapshot, guide search, resources and review prompt
 
 The MCP server was already useful to coding agents but did not give a normal

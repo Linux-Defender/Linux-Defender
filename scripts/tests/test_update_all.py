@@ -44,6 +44,15 @@ class UpdateAllTests(unittest.TestCase):
         self.assertIn("bash scripts/check-all.sh", text)
         self.assertIn("set -euo pipefail", text)
 
+    def test_update_pot_aligns_headers_before_merging_inputs(self) -> None:
+        text = (ROOT / "scripts/update-pot.sh").read_text(encoding="utf-8")
+        merge = text.index('msgcat --output="$TMPDIR/merged-linux-defender.pot"')
+        self.assertLess(text.index("RUST_CREATION_LINE="), merge)
+        self.assertIn("POT-Creation-Date:", text)
+        self.assertIn("unresolved msgcat conflict marker", text)
+        self.assertLess(merge, text.index("grep -qF '#-#-#-#-#'"))
+        self.assertIn("--no-wrap", text)
+
 
 if __name__ == "__main__":
     unittest.main()
