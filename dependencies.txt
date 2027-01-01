@@ -17,7 +17,8 @@ Host runtime and optional integrations
   signatures. Daemon scanning additionally needs host clamd/clamdscan.
   Linux Defender never bundles the engine or its signature database.
 - Protected configuration goes only through the trusted host helper,
-  its polkit policy and pkexec. The RPM is helper/policy only.
+  its polkit policy and pkexec. The RPM and Arch helper packages are
+  helper/policy only.
 - Secrets stay in the OS keyring; no key is stored in settings payloads.
 
 Direct Rust dependencies - declared requirement -> Cargo.lock version
@@ -65,5 +66,5 @@ Direct desktop frontend dependencies - declared in desktop/package.json
 Canonical sources
 ----------------
 Cargo.toml; crates/linux-defender-core/Cargo.toml; desktop/src-tauri/Cargo.toml;
-Cargo.lock; desktop/package.json; desktop/bun.lock; debian/; rpm/; flathub/;
-appimage/; snap/; aur/; and scripts/check-dependencies-inventory.py.
+Cargo.lock; desktop/package.json; desktop/bun.lock; debian/; rpm/; arch/;
+flathub/; appimage/; snap/; aur/; and scripts/check-dependencies-inventory.py.

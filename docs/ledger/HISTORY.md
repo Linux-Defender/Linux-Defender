@@ -1,3 +1,28 @@
+## 2027-01-01 ClamUI d6e60fbf review: Arch privileged helper port, tray lock fix and v0.7.0 tracker refresh
+
+The freshness check reported nine drifted surfaces after ClamUI advanced from
+`6a759970` to `d6e60fbf665d3c4612cdda2b1d89aa0e3c28abb1` and released `v0.7.0`
+(digest `0464371f8ab7322d07d864a3f7ecc4795a3577ce45021bb6406f06fe126ec535`).
+Merged commits since the pin were #706 (Arch privileged-helper package),
+#707 (v0.7.0 release prep), #708 (zbus 5.19.2 / zvariant 5.15.2), #709
+(AppImage launch cwd) and #710 (single social preview), plus #701 (config path
+allowlist). #708 and #709 were already mirrored locally, #710 was already
+present in adapted form, #707 needed no port, and #701 had already been
+mirrored before this review.
+
+Ported #706 end to end as first-party Arch packaging: `arch/PKGBUILD`,
+`arch/build-privileged-helper-pkg.sh`, `arch/README.md`, the Arch backend and
+staged-package/signature/owner verification in `privileged.rs`, and
+`build-arch.yml` wired into build-all, packages and release. The next release
+cut now has eight build formats and 22 assets; published `v0.8.5` remains
+immutable at 20 assets. Ported open #712 (`ec4c2cb`/`8dc9191`) so a tray watcher
+leaving the bus for GNOME lock or standby does not reveal a hidden window while
+a failed registration still does, with Rust regression tests and tray-guide
+guidance. Refreshed `parity-lock.json` (site hashes, release pin, trackers 34
+issues / 6 pulls), the parity matrix, status, readiness and ledgers.
+`check-upstream-freshness.py` reports zero drift/errors. No tag, release, store
+upload or live privileged action was run.
+
 ## 2026-12-30 Post-0.8.5 ClamUI issue #705 reviewed: Arch privileged helper request already covered locally
 
 The full deep audit on `1ab338aa` passed all earlier stages and then failed

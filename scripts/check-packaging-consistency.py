@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Verify every package format stays version-matched, rebranded, and wired.
 
-Covers DEB, RPM helper, AppImage, Flatpak, Snap, and AUR (app + helper):
+Covers DEB, RPM helper, Arch helper, AppImage, Flatpak, Snap, AUR (app + helper),
+and Nix:
 manifests/build scripts, CI workflows, README badges, release asset patterns,
 the host-ClamAV boundary, and the canonical app id. AUR-specific invariants
 (pinned source commit, tarball hash, generated .SRCINFO) are included here so
@@ -32,6 +33,11 @@ FORMATS = {
     "RPM helper": {
         "files": ["rpm/README.md", "rpm/build-privileged-helper-rpm.sh", "rpm/linux-defender-privileged-helper.spec"],
         "workflow": "build-rpm.yml",
+        "marker": "linux-defender-apply-preferences",
+    },
+    "Arch helper": {
+        "files": ["arch/README.md", "arch/PKGBUILD", "arch/build-privileged-helper-pkg.sh"],
+        "workflow": "build-arch.yml",
         "marker": "linux-defender-apply-preferences",
     },
     "AppImage": {
@@ -68,7 +74,7 @@ FORMATS = {
     },
 }
 BADGES = [
-    "build-appimage.yml", "build-aur.yml", "build-deb.yml", "build-flatpak.yml", "build-rpm.yml",
+    "build-appimage.yml", "build-arch.yml", "build-aur.yml", "build-deb.yml", "build-flatpak.yml", "build-rpm.yml",
     "build-snap.yml", "packages.yml", "packaging-sync.yml", "signature-database.yml",
     "doc-links.yml", "upstream-freshness.yml", "consistency.yml", "test.yml",
 ]
@@ -283,6 +289,21 @@ def verify_helper_bootstrap_inputs(failures: list[str]) -> None:
         failures.append("Debian helper bootstrap does not export the pinned keyring")
     if "dpkg-sig on the host" not in script or "GnuPG on the host" not in script:
         failures.append("Debian helper bootstrap lacks actionable missing-tool errors")
+    arch_script = privileged.split("const FIRST_ARCH_INSTALL_SCRIPT", 1)
+    if len(arch_script) != 2:
+        failures.append("Arch helper bootstrap script is missing")
+    else:
+        arch = arch_script[1].split("\nconst ", 1)[0]
+        for token in (
+            "F0325E26C3FD0BD872B623D7507AED3D98148CD6",
+            "linux-defender-privileged-helper",
+            "pkgver = ",
+            "/usr/bin/pacman -U",
+            "bsdtar",
+            "GnuPG on the host",
+        ):
+            if token not in arch:
+                failures.append(f"Arch helper bootstrap missing required token: {token}")
     control = read(ROOT / "debian/DEBIAN/control")
     depends = re.search(r"^Depends:\s*(.+)$", control, re.M)
     declared = {item.strip().split()[0] for item in depends.group(1).split(",")} if depends else set()
@@ -351,6 +372,7 @@ def main() -> int:
     # Cross-package helper identity and release asset names.
     helper_paths = [
         "debian/build-privileged-helper-deb.sh", "rpm/linux-defender-privileged-helper.spec",
+        "arch/PKGBUILD", "arch/build-privileged-helper-pkg.sh",
         "appimage/build-appimage.sh", "aur/linux-defender-privileged-helper/PKGBUILD",
     ]
     for rel in helper_paths:
@@ -371,11 +393,11 @@ def main() -> int:
     # Parity/status documentation must mention every packaging format.
     status = read(ROOT / "docs/clamui-fork/STATUS.md")
     docs_index = read(ROOT / "docs/README.md")
-    for token in ("DEB", "RPM", "AppImage", "Flatpak", "Snap", "AUR", "Nix"):
+    for token in ("DEB", "RPM", "Arch", "AppImage", "Flatpak", "Snap", "AUR", "Nix"):
         if token not in status:
             failures.append(f"fork STATUS does not record {token} packaging")
     # Nix ships through the flake at the repository root, whose guide is nix/.
-    for folder in ("debian", "rpm", "appimage", "flathub", "snap", "aur", "nix"):
+    for folder in ("debian", "rpm", "arch", "appimage", "flathub", "snap", "aur", "nix"):
         if f"../{folder}/README.md" not in docs_index:
             failures.append(f"docs/README.md does not link {folder}/README.md")
 

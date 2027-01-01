@@ -23,8 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if len(sys.argv) == 3 and sys.argv[1] == "--root":
     ROOT = Path(sys.argv[2]).resolve()
 WORKFLOWS = ROOT / ".github" / "workflows"
-# Build workflows that do not follow the build-<format>.yml prefix. Nix is the
-# seventh format and owns nix.yml, so a prefix-only rule never saw it.
+# Build workflows that do not follow the build-<format>.yml prefix. Nix owns
+# nix.yml, so a prefix-only rule never saw it.
 FORMAT_BUILD_WORKFLOWS = {"nix"}
 
 # Path filters must name every input a package or site build actually reads.
@@ -200,9 +200,8 @@ def main() -> int:
             if not target.is_file():
                 failures.append(f"{path.name}: reusable workflow does not exist: {use}")
         # Every format has a build workflow, and a dispatched "Build All
-        # Packages" must prove all of them. Nix was the seventh format and was
-        # neither callable nor called, so a full package build silently skipped
-        # the flake.
+        # Packages" must prove all of them. Nix was neither callable nor called,
+        # so a full package build silently skipped the flake.
         if path.name == "build-all.yml":
             called = {
                 use.rsplit("/", 1)[-1]
@@ -210,7 +209,7 @@ def main() -> int:
             }
             # Nix's workflow is nix.yml, not build-nix.yml, so enumerate the
             # workflows that build a package rather than trusting the prefix;
-            # a `build-*` glob alone silently skipped the seventh format.
+            # a `build-*` glob alone silently skipped the flake.
             formats = [p.name for p in sorted((ROOT / ".github/workflows").glob("*.yml"))]
             for build in sorted(formats):
                 stem = build.removesuffix(".yml")
@@ -260,13 +259,13 @@ def main() -> int:
         failures.append("release.yml: gh-release step lost fail_on_unmatched_files: true")
     if (
         "for arch in x86_64 aarch64; do" not in release
-        or 'test "$(find release-assets -maxdepth 1 -type f | wc -l)" -eq 20' not in release
+        or 'test "$(find release-assets -maxdepth 1 -type f | wc -l)" -eq 22' not in release
         or "missing release asset:" not in release
         or 'test -s "release-assets/linux-defender_${version}_amd64.snap"' not in release
         or 'test -s "release-assets/linux-defender_${version}_arm64.snap"' not in release
     ):
         failures.append(
-            "release.yml: release asset validation must assert all 20 assets "
+            "release.yml: release asset validation must assert all 22 assets "
             "(including exact Snap architecture filenames), "
             "both AppImage architectures and every expected filename"
         )
@@ -296,7 +295,7 @@ def main() -> int:
     ):
         failures.append("release.yml: missing preflight job that verifies the release tag and ref")
     for build_job in (
-        "build-deb", "build-rpm", "build-appimage", "build-flatpak", "build-snap", "build-sbom",
+        "build-deb", "build-rpm", "build-arch", "build-appimage", "build-flatpak", "build-snap", "build-sbom",
     ):
         job = release_jobs.get(build_job) or {}
         needs = job.get("needs")
@@ -632,7 +631,7 @@ def main() -> int:
                 ):
                     if marker not in script:
                         failures.append(f"packages.yml: changes job lost its fail-closed check ({marker})")
-            for package in ("deb", "rpm", "appimage", "flatpak", "snap"):
+            for package in ("deb", "rpm", "arch", "appimage", "flatpak", "snap"):
                 job = package_jobs.get(package) if isinstance(package_jobs, dict) else None
                 if not isinstance(job, dict):
                     failures.append(f"packages.yml: missing {package} job")
@@ -646,7 +645,7 @@ def main() -> int:
                 if job.get("if") != f"needs.changes.outputs.{package} == 'true'":
                     failures.append(f"packages.yml: {package} job must run only when changes.outputs.{package} is true")
 
-    for name in ("build-deb.yml", "build-rpm.yml", "build-appimage.yml", "build-flatpak.yml", "build-snap.yml"):
+    for name in ("build-deb.yml", "build-rpm.yml", "build-arch.yml", "build-appimage.yml", "build-flatpak.yml", "build-snap.yml"):
         path = WORKFLOWS / name
         if not path.is_file():
             continue

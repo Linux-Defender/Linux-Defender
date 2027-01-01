@@ -67,6 +67,17 @@ jobs:
       GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
       GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
 
+  build-arch:
+    needs: preflight
+    uses: $/.github/workflows/build-arch.yml
+    permissions:
+      contents: read
+    with:
+      sign: true
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+
   build-appimage:
     needs: preflight
     uses: $/.github/workflows/build-appimage.yml
@@ -103,7 +114,7 @@ jobs:
       contents: read
 
   release:
-    needs: [preflight, build-deb, build-rpm, build-appimage, build-flatpak, build-snap, build-sbom]
+    needs: [preflight, build-deb, build-rpm, build-arch, build-appimage, build-flatpak, build-snap, build-sbom]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: release
@@ -129,6 +140,12 @@ jobs:
           pattern: rpm-package-*
           merge-multiple: true
           path: rpms
+
+      - name: Download Arch Linux helper package artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: arch-package-x86_64
+          path: archs
 
       - name: Download AppImage artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -167,7 +184,7 @@ jobs:
           set -euo pipefail
           mkdir -p release-assets
           shopt -s nullglob
-          artifacts=(debs/* rpms/* appimages/* flatpaks/* snaps/* sboms/*)
+          artifacts=(debs/* rpms/* archs/* appimages/* flatpaks/* snaps/* sboms/*)
           test "${#artifacts[@]}" -gt 0
           cp -- "${artifacts[@]}" release-assets/
           # Validate the complete, architecture-specific release set before a
@@ -184,6 +201,8 @@ jobs:
             "linux-defender-privileged-helper-${version}-1.x86_64.rpm.asc" \
             "linux-defender-privileged-helper-${version}-1.aarch64.rpm" \
             "linux-defender-privileged-helper-${version}-1.aarch64.rpm.asc" \
+            "linux-defender-privileged-helper-${version}-1-x86_64.pkg.tar.zst" \
+            "linux-defender-privileged-helper-${version}-1-x86_64.pkg.tar.zst.asc" \
             "linux-defender-x86_64.flatpak" \
             "linux-defender-aarch64.flatpak" \
             "linux-defender.cdx.json"; do
@@ -198,12 +217,12 @@ jobs:
           test -s "release-assets/linux-defender_${version}_amd64.snap" || { echo "missing release asset: linux-defender_${version}_amd64.snap" >&2; exit 1; }
           test -s "release-assets/linux-defender_${version}_arm64.snap" || { echo "missing release asset: linux-defender_${version}_arm64.snap" >&2; exit 1; }
           test "$(find release-assets -maxdepth 1 -type f -name '*.snap' | wc -l)" -eq 2
-          test "$(find release-assets -maxdepth 1 -type f ! -name SHA256SUMS | wc -l)" -eq 19
+          test "$(find release-assets -maxdepth 1 -type f ! -name SHA256SUMS | wc -l)" -eq 21
           (
             cd release-assets
             sha256sum -- * > SHA256SUMS
           )
-          test "$(find release-assets -maxdepth 1 -type f | wc -l)" -eq 20
+          test "$(find release-assets -maxdepth 1 -type f | wc -l)" -eq 22
 
       - name: Read release notes
         id: notes

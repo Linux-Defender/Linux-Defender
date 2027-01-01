@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail when install/download/build guidance drifts across distributions/formats.
 
-Covers the README, installation guide, development guide, daemon guide, all seven
+Covers the README, installation guide, development guide, daemon guide, all eight
 packaging READMEs, and the surfaces that restate the same facts: the landing-page
 hero, the install cards, the app's About dialog and the format recommender. Every
 supported family/format must be described, and no format may claim to bundle the
@@ -79,7 +79,7 @@ def main() -> int:
             continue
         if token not in install:
             failures.append(f"installation.md misses per-format guidance token: {token}")
-    for row_prefix in ("| Native DEB |", "| Fedora/RHEL RPM |", "| Flatpak, AppImage, AUR, source |", "| Snap |"):
+    for row_prefix in ("| Native DEB |", "| Fedora/RHEL RPM |", "| Arch Linux helper |", "| Flatpak, AppImage, AUR, source |", "| Snap |"):
         if row_prefix not in install:
             failures.append(f"installation.md misses privileged-helper row {row_prefix}")
 
@@ -137,7 +137,7 @@ def main() -> int:
 
     # Every format README must state the host-ClamAV boundary.
     for rel in (
-        "debian/README.md", "rpm/README.md", "appimage/README.md",
+        "debian/README.md", "rpm/README.md", "arch/README.md", "appimage/README.md",
         "flathub/README.md", "snap/README.md", "aur/README.md",
     ):
         text = read(rel)
@@ -166,6 +166,7 @@ def main() -> int:
         "## Remove Linux Defender",
         "flatpak uninstall io.github.linux_defender.linux-defender",
         "snap remove linux-defender",
+        "sudo pacman -R linux-defender-privileged-helper",
         "sudo apt remove linux-defender",
         "./uninstall.sh",
         "uninstall.sh --system",
@@ -183,7 +184,7 @@ def main() -> int:
     # the guides. Nothing read them before, so the hero advertised six formats
     # and no Nix while all seven shipped, and the About dialog listed only the
     # licence. Every shipped format must appear in each surface that names them.
-    shipped = ("DEB", "RPM", "AppImage", "Flatpak", "Snap", "AUR", "Nix")
+    shipped = ("DEB", "RPM", "Arch helper", "AppImage", "Flatpak", "Snap", "AUR", "Nix")
     hero = read("website/src/components/Hero.astro")
     tabs = read("website/src/components/InstallTabs.astro")
     about = read("desktop/src/App.tsx")
@@ -207,7 +208,7 @@ def main() -> int:
     # A format can be mentioned in prose while its install card is gone. The card
     # id is the structural anchor, so require one per shipped format.
     for card in ("install-deb", "install-rpm", "install-appimage", "install-flatpak",
-                 "install-snap", "install-arch", "install-nix"):
+                 "install-snap", "install-arch", "install-arch-helper", "install-nix"):
         if f'id: "{card}"' not in tabs:
             failures.append(f"InstallTabs.astro has no install card for {card}")
     # Every install card needs an in-page anchor, and every hero chip must land on
@@ -226,8 +227,12 @@ def main() -> int:
     # file: prose and comments keep the name alive after the chip is deleted.
     chip_labels = set(chips)
     for token in shipped:
+        if token == "Arch helper":
+            if not any("arch helper" in label.lower() for label in chip_labels):
+                failures.append("Hero.astro has no Arch helper chip")
+            continue
         if token == "AUR" and "Arch Linux" in chip_labels:
-            continue          # the Arch chip is the AUR card
+            continue          # the Arch chip covers both AUR and the Arch helper
         if token == "DEB" and ".deb" in chip_labels:
             continue          # the .deb chip is the DEB card
         if not any(token.lower() in label.lower() for label in chip_labels):
@@ -271,8 +276,8 @@ def main() -> int:
                 failures.append(f"recommend-format.sh failed for {family}: {result.stderr.strip()[:120]}")
             elif expected not in result.stdout:
                 failures.append(f"recommend-format.sh recommends nothing matching {expected} for {family}")
-        if "All seven formats" not in script:
-            failures.append("recommend-format.sh no longer states that all seven formats exist")
+        if "All eight formats" not in script:
+            failures.append("recommend-format.sh no longer states that all eight formats exist")
 
     if failures:
         print("Install guidance failures:", file=sys.stderr)

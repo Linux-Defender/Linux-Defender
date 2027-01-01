@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Fail when a master document drops one of the seven supported build formats.
+"""Fail when a master document drops one of the eight supported build formats.
 
 A format mentioned as signed in SECURITY.md but absent from the installation
 guide (or vice versa) makes the whole repository look inconsistent. This
-checker keeps DEB, RPM, AppImage, Flatpak, Snap, AUR and Nix present in every
+checker keeps DEB, RPM, Arch helper, AppImage, Flatpak, Snap, AUR and Nix present in every
 authoritative document and keeps their packaging directories/build workflows
 wired, so a future edit cannot quietly half-document the matrix.
 
-Nix is the seventh format and ships through the flake at the repository root.
-It was missing here while every other packaging guard already knew about it,
-which is how AGENTS.md and the site kept saying "six".
+Nix ships through the flake at the repository root and the Arch Linux helper
+ships through arch/. Both were added after the original seven-format guard, so
+the count now tracks the formats that actually ship.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FORMATS = ("deb", "rpm", "appimage", "flatpak", "snap", "aur", "nix")
+FORMATS = ("deb", "rpm", "arch", "appimage", "flatpak", "snap", "aur", "nix")
 
 MASTER_DOCS = (
     "AGENTS.md",
@@ -47,6 +47,7 @@ COUNT_ONLY_DOCS = ("docs/documentation/SCRIPTS.md",)
 PACKAGING = {
     "deb": "debian/",
     "rpm": "rpm/",
+    "arch": "arch/",
     "appimage": "appimage/",
     "flatpak": "flathub/",
     "snap": "snap/",
@@ -66,7 +67,7 @@ def check(root: Path = ROOT) -> list[str]:
             failures.append(f"master document {rel} is missing")
             continue
         text = path.read_text(encoding="utf-8")
-        aliases = {"deb": ("DEB", "Debian"), "rpm": ("RPM",), "appimage": ("AppImage",),
+        aliases = {"deb": ("DEB", "Debian"), "rpm": ("RPM",), "arch": ("Arch helper", "Arch Linux helper"), "appimage": ("AppImage",),
                    "flatpak": ("Flatpak",), "snap": ("Snap",), "aur": ("AUR",),
                    "nix": ("Nix", "NixOS", "flake")}
         missing = [
@@ -89,16 +90,16 @@ def check(root: Path = ROOT) -> list[str]:
         ):
             word = match.group(1).lower()
             count = {"four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}[word]
-            # "six app formats" counts the GUI formats only (the seventh is the
-            # helper-only RPM), so it is a subset claim and is allowed.
+            # "six app formats" counts the GUI formats only (the other two are
+            # helper-only: RPM and Arch helper), so it is a subset claim.
             if re.search(r"\bapp\b", match.group(0), re.IGNORECASE):
                 continue
             if count != len(FORMATS):
                 failures.append(
                     f"{rel} says \"{match.group(0).strip()}\" but {len(FORMATS)} formats ship"
                 )
-        # Six of the seven formats install the GUI; RPM is the helper-only
-        # seventh. A sentence that says seven paths install the app shipped in
+        # Six of the eight formats install the GUI; RPM and the Arch helper
+        # package are helper-only. A sentence that says seven paths install the app shipped in
         # getting-started.md while every count check looked only at the word
         # "formats".
         for match in re.finditer(
@@ -112,7 +113,7 @@ def check(root: Path = ROOT) -> list[str]:
             if count != 6:
                 failures.append(
                     f"{rel} says \"{match.group(0).strip()}\" but 6 app packages ship "
-                    f"(the seventh format is the helper-only RPM)"
+                    f"(the other two formats are the helper-only RPM and Arch helper)"
                 )
         for match in re.finditer(
             r"\b(six|seven|five|four|eight)\s+app\s+(?:packages?|formats?|paths?)\b",

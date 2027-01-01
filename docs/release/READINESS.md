@@ -8,6 +8,27 @@ Date: 2026-12-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest updates record the ClamUI issue #705 tracker review, the deterministic POT header-merge fix and the client-neutral MCP assistant; the preceding update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the update before that records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
 
+### Update 2027-01-01 (ClamUI d6e60fbf review: first-party Arch helper packaging and tray lock fix)
+
+- Advanced the reviewed ClamUI pin from `6a759970` to
+  `d6e60fbf665d3c4612cdda2b1d89aa0e3c28abb1` (release `v0.7.0`, digest
+  `0464371f...`; 34 open issues / 6 open pulls, zero freshness drift) and
+  dispositioned merged #706/#707/#708/#709/#710 plus open #711/#712 and
+  Dependabot #713-#717 in `docs/clamui-fork/PARITY-MATRIX.md`.
+- Ported merged #706 as first-party Arch Linux helper packaging (`arch/`),
+  the Arch privileged-helper backend and tests, `build-arch.yml` wiring into
+  build-all/packages/release, and eight-format documentation/guards. The next
+  release cut now produces 22 assets; published `v0.8.5` remains immutable at
+  20 assets.
+- Ported open #712 so a tray watcher that merely leaves the bus (GNOME lock or
+  standby) no longer reveals a hidden window, while a failed registration still
+  restores it, with regression tests and tray-guide guidance.
+- Verified #701, #708, #709 and #710 are already mirrored locally; #707 was
+  upstream release bookkeeping and #713-#717 remain open dependency PRs.
+- Boundary unchanged: no tag, release, store upload, live privileged/Polkit
+  action, package install, service change, desktop pointer/tray click, external
+  submission or real malware sample.
+
 ### Update 2026-12-30 (Post-0.8.5 audit: ClamUI #705 tracker review, deterministic POT merge, client-neutral MCP assistant)
 
 - Reviewed ClamUI issue #705 (`Privileged Helper for Arch Linux`, opened
@@ -3464,7 +3485,7 @@ Linux Defender is a single MIT-licensed product: a headless Rust core, a narrow 
 - **ClamUI/ClamTk parity**: ClamUI 0.6.1 and later `94af0ab3` behaviors adopted additively — wrapped Preferences tabs with flush behavior, all 12 Linux Defender categories, direct About button, device auto-scan diagnostics, themed number/select controls, focus-ring refinement, and a guarded in-app restart. ClamTk/Lenspect/other GUI projects remain behavior references; no GPL or non-commercial code was copied.
 - **Data integrity and security**: bounded scanner streams and diagnostic vectors, sanitized process text, lossless non-UTF-8 wire paths, symlink-safe migration/export/restore, fail-closed secret purges, dead-tray state publication, root-owned helper checks, and a single guarded exit path.
 - **GUI and a11y**: focus containment without inerting the dialog itself, modal-owned shortcuts, skip-link focus, unique accessible names, keyboard-committed numeric drafts, duplicate-key fixes, and status badges with text.
-- **Site and visuals**: production-preview browser verification with Lighthouse 1.0 accessibility / 1.0 best practices / 1.0 SEO; all screenshots regenerated from the current UI and pinned in AppStream byte-for-byte; guides expanded to cover every package format and distribution, provenance verification, diagnostics, recovery, and CLI filters. Universal install guidance (one cross-distribution command, per-distro prerequisites, seven formats) was re-verified on the production preview after that change.
+- **Site and visuals**: production-preview browser verification with Lighthouse 1.0 accessibility / 1.0 best practices / 1.0 SEO; all screenshots regenerated from the current UI and pinned in AppStream byte-for-byte; guides expanded to cover every package format and distribution, provenance verification, diagnostics, recovery, and CLI filters. Universal install guidance (one cross-distribution command, per-distro prerequisites, the full format set) was re-verified on the production preview after that change.
 - **Automation**: 100+ read-only review agents across two full fleets, plus focused follow-up fleets; every confirmed finding was fixed or explicitly dispositioned in the parity matrix and ledger. Fail-closed guards wire new invariants into `check-all.sh`, CI, scripts index, gate wiring, doc indexes, and cross-layer contracts.
 
 ## AI and contributor handoff map
@@ -3491,7 +3512,7 @@ bash scripts/audit-consistency.sh
 bash scripts/backup-workspace.sh
 ```
 
-Local verification includes fmt, workspace tests, clippy `-D warnings`, desktop/website/MCP builds, gettext/catalog validation, packaging consistency, external links, screenshot pins, upstream freshness, and parity contracts. CI runs the same gates on every push/PR across all seven package formats.
+Local verification includes fmt, workspace tests, clippy `-D warnings`, desktop/website/MCP builds, gettext/catalog validation, packaging consistency, external links, screenshot pins, upstream freshness, and parity contracts. CI runs the same gates on every push/PR across all package formats.
 
 ## Human-only boundaries
 

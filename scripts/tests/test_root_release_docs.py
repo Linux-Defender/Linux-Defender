@@ -179,14 +179,15 @@ class RootReleaseDocsTests(unittest.TestCase):
             failures,
         )
 
-    def test_current_release_notes_draft_must_keep_20_asset_record(self) -> None:
+    def test_current_release_notes_draft_must_keep_asset_record(self) -> None:
         root = self.fixture()
         path = root / CURRENT_NOTES
         text = path.read_text(encoding="utf-8").replace("20-asset", "release")
+        text = text.replace("22-asset", "release")
         path.write_text(text, encoding="utf-8")
         failures = checker.check(root)
         self.assertTrue(
-            any("does not record the 20-asset release set" in f for f in failures),
+            any("does not record the current release-asset set" in f for f in failures),
             failures,
         )
 

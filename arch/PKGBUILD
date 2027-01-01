@@ -1,0 +1,32 @@
+# Package definition for arch/build-privileged-helper-pkg.sh, which sets
+# LINUX_DEFENDER_VERSION and stages the three source files next to this file.
+# The helper is already built on the supported native baseline.
+#
+# This is the release helper-only package (like rpm/). The AUR application
+# recipe in aur/PKGBUILD does not install the helper; aur/ also carries a
+# separate source recipe, so this package intentionally does not conflict with
+# linux-defender.
+
+pkgname=linux-defender-privileged-helper
+pkgver=${LINUX_DEFENDER_VERSION:?run arch/build-privileged-helper-pkg.sh instead of makepkg}
+pkgrel=1
+pkgdesc='Root-owned Linux Defender privileged helper and polkit policy'
+arch=(x86_64)
+url='https://github.com/Linux-Defender/Linux-Defender'
+license=(MIT)
+depends=(glibc libgcc polkit)
+options=(!strip !debug)
+source=(
+  linux-defender-apply-preferences
+  io.github.linux_defender.linux-defender.policy
+  LICENSE
+)
+# Local files staged by the build script, not downloads.
+sha256sums=(SKIP SKIP SKIP)
+
+package() {
+  install -Dm755 linux-defender-apply-preferences "$pkgdir/usr/bin/linux-defender-apply-preferences"
+  install -Dm644 io.github.linux_defender.linux-defender.policy \
+    "$pkgdir/usr/share/polkit-1/actions/io.github.linux_defender.linux-defender.policy"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -9,7 +9,7 @@ badge:
 ## Release status
 
 Linux Defender **0.8.5 is the latest published release**, following
-`v0.8.4`. Its GitHub release attaches signed DEB app/helper, RPM helper, and x86_64/aarch64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` (20 assets). AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR, and there is no Snap Store publication yet. The source checkout and those recipes remain the way to test local changes. An upstream app package is a different product build.
+`v0.8.4`. Its GitHub release attaches signed DEB app/helper, RPM helper, and x86_64/aarch64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` (20 assets). The repository defines eight build formats: the eighth, an x86_64 Arch Linux helper package (`arch/`, `linux-defender-privileged-helper-<version>-1-x86_64.pkg.tar.zst` with a detached `.asc`), is built by CI and joins the next release cut (22 assets), but it is not part of the published `v0.8.5` set. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR, and there is no Snap Store publication yet. The source checkout and those recipes remain the way to test local changes. An upstream app package is a different product build.
 
 Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pre-rename `clamui*` names and old XDG directories are tested compatibility aliases. Native builds use XDG paths and Flatpak uses `~/.var/app/io.github.linux_defender.linux-defender/`; legacy ClamUI directories are merged on first launch. ClamTk preferences, history, schedules, and quarantine are not imported automatically, so keep a ClamTk backup and reconfigure them manually before testing.
 
@@ -20,7 +20,7 @@ Both launchers are named Linux Defender; About shows the version of the app that
 
 ## Which format?
 
-You do not have to choose from a matrix. All seven formats share one version, app id and host-ClamAV boundary; the Fedora/RHEL RPM ships only the matching privileged helper and AUR builds from source. Run `./scripts/recommend-format.sh` from a source checkout for a read-only recommendation for this host: native DEB or AUR where they exist, the helper RPM plus AppImage on Fedora/RHEL, and AppImage as the universal fallback. Flatpak adds sandboxing and can use a Flathub listing once published; Snap uses classic confinement to reach host ClamAV; the `v0.8.5` release attaches both amd64 and arm64 classic Snap packages, with no Snap Store listing yet.
+You do not have to choose from a matrix. All eight formats share one version, app id and host-ClamAV boundary; the Fedora/RHEL RPM and the x86_64 Arch Linux helper package ship only the matching privileged helper, and AUR builds from source. Run `./scripts/recommend-format.sh` from a source checkout for a read-only recommendation for this host: native DEB or AUR (or the matching Arch helper package) where they exist, the helper RPM plus AppImage on Fedora/RHEL, and AppImage as the universal fallback. Flatpak adds sandboxing and can use a Flathub listing once published; Snap uses classic confinement to reach host ClamAV; the `v0.8.5` release attaches both amd64 and arm64 classic Snap packages, with no Snap Store listing yet.
 
 ## Host ClamAV
 
@@ -114,13 +114,13 @@ The **Database** page shows the same host database version and update-service st
 
 ClamAV signature updates and Linux Defender software updates use separate channels. FreshClam updates signatures through the service or timer supplied by the Linux distribution. Linux Defender updates through its installation source: a configured system package repository for native packages, the Flatpak remote for a Flatpak installation, or the external AppImageUpdate tool with the release `.zsync` metadata for an AppImage.
 
-Linux Defender does not ship a universal in-app self-updater. The `v0.8.5` release provides signed x86_64/arm64 DEB app and helper packages, signed RPM helper packages, signed x86_64/aarch64 AppImages, x86_64/aarch64 Flatpak bundles, and classic amd64/arm64 Snap packages. Update through the source you installed from. CachyOS/Arch has local AUR source recipes but no published AUR package or update channel. The project is not yet validated across all distributions.
+Linux Defender does not ship a universal in-app self-updater. The `v0.8.5` release provides signed x86_64/arm64 DEB app and helper packages, signed RPM helper packages, signed x86_64/aarch64 AppImages, x86_64/aarch64 Flatpak bundles, and classic amd64/arm64 Snap packages; the next release cut adds the signed x86_64 Arch Linux helper package. Update through the source you installed from. CachyOS/Arch has local AUR source recipes but no published AUR package or update channel. The project is not yet validated across all distributions.
 
 ## Compatibility status
 
 | Target | Current project status |
 | --- | --- |
-| CachyOS / Arch | AUR `PKGBUILD` recipes for the app and the matching helper exist in `aur/`, but are not published to the AUR. An initial Sway/window validation pass is recorded in the tray guide; interactive menu and dialog checks remain open. A tray watcher such as `waybar` is expected. |
+| CachyOS / Arch | AUR `PKGBUILD` recipes for the app and the matching helper exist in `aur/`, but are not published to the AUR. The x86_64 Arch Linux helper package in `arch/` builds the same helper-only payload with `makepkg` and is built and signed by CI for the next release cut (not in published `v0.8.5`). An initial Sway/window validation pass is recorded in the tray guide; interactive menu and dialog checks remain open. A tray watcher such as `waybar` is expected. |
 | Debian / Ubuntu | Signed amd64 and arm64 DEB app and helper packages are attached to the `v0.8.5` release. |
 | Fedora | The signed RPM package is the matching privileged helper only, not the full desktop app; use the AppImage for the desktop. |
 | Fedora Atomic | Helper-only RPM delivered by verified `rpm-ostree` layering plus reboot; no immutable-host source installer. |
@@ -174,7 +174,7 @@ cargo test --workspace --locked
 ./scripts/local-run.sh --pull   # preferred: prerequisites, deps, free port 1420, run
 ```
 
-The full Rust workspace suite (`cargo test --workspace --locked`) passes locally with zero failures. Two environment-gated tests stay ignored by design: the GTK clipboard test (needs `xvfb-run`) and the signed-RPM bootstrap test (needs a built signed helper RPM). A successful app launch does not replace interactive desktop validation.
+The full Rust workspace suite (`cargo test --workspace --locked`) passes locally with zero failures. Three environment-gated tests stay ignored by design: the GTK clipboard test (needs `xvfb-run`), the signed-RPM bootstrap test (needs a built signed helper RPM), and the signed-Arch-helper bootstrap test (needs a built signed helper `.pkg.tar.zst`). A successful app launch does not replace interactive desktop validation.
 
 ### AUR source build (Arch and derivatives)
 
@@ -191,6 +191,27 @@ Both recipes pin the same source commit and verify its SHA-256. Install
 install `waybar` with a tray module and `xdg-desktop-portal-wlr` for native
 dialogs. See the [tray guide](/Linux-Defender/docs/guides/tray/) and the `aur/README.md`
 in your repository checkout.
+
+## Arch Linux helper package
+
+`arch/build-privileged-helper-pkg.sh` builds the helper-only x86_64 Arch Linux
+package with `makepkg`; it installs `/usr/bin/linux-defender-apply-preferences`
+and the matching Polkit policy, and ships no GUI or ClamAV. CI builds, installs
+and signature-tests it, and the next release cut publishes the signed package
+with `SHA256SUMS`; the published `v0.8.5` set predates it. The AUR app recipe or
+another app package stays the desktop app, and the app and helper must share one
+version. The AUR helper recipe uses the same package name, so `pacman` upgrades
+between them.
+
+```bash
+# requires Rust, base-devel/makepkg, pacman and bsdtar on x86_64
+./arch/build-privileged-helper-pkg.sh dist
+sudo pacman -U ./dist/linux-defender-privileged-helper-*-1-x86_64.pkg.tar.zst
+```
+
+Verify a release package with `gpg --verify <helper>.pkg.tar.zst.asc
+<helper>.pkg.tar.zst`, inspect its `.PKGINFO` (pkgname, version, arch), and
+confirm the installed files with `pacman -Qkk linux-defender-privileged-helper`.
 
 ## Distribution-specific prerequisites
 
@@ -324,15 +345,16 @@ VM test; `nix/README.md` has the module option reference and the test host.
 | --- | --- |
 | Native DEB | Version- and architecture-matched `.deb` installed as a pair |
 | Fedora/RHEL RPM | Signed helper-only RPM; GUI comes from Flatpak/AppImage |
-| Flatpak, AppImage, AUR, source | No separately packaged helper in the Flatpak/AppImage assets. Flatpak installs only the matching signed host helper package through an explicit Polkit-authorized host action on supported Debian/Fedora hosts; AppImage and source builds bundle the matching helper executable for explicit host installation; AUR ships a separate helper recipe |
+| Arch Linux helper | Signed x86_64 helper-only `.pkg.tar.zst` with detached `.asc` from the release workflow (next cut); the AUR recipe also ships a version-matched helper package |
+| Flatpak, AppImage, AUR, source | No separately packaged helper in the Flatpak/AppImage assets. Flatpak installs only the matching signed host helper package through an explicit Polkit-authorized host action on supported Debian, Fedora, and Arch Linux hosts (automatic Arch installation needs matching release assets); AppImage and source builds bundle the matching helper executable for explicit host installation; AUR ships a separate helper recipe |
 | Snap | Bundles the matching helper executable for explicit host installation with `sudo linux-defender install-privileged-helper` or the matching helper package; classic confinement |
 | Nix and NixOS | Version-matched helper installed by `nix/package.nix`; polkit policy from the same derivation |
 
 Flatpak and AppImage release assets do not include a separately packaged
 privileged helper. Flatpak stays sandboxed and never writes host files
-directly: on supported Debian/Fedora hosts it can install the matching signed
-helper package only through an explicit graphical Polkit-authorized host
-action, and manual host installation works too. AppImage and Snap bundle the
+directly: on supported Debian, Fedora, and Arch Linux hosts it can install the
+matching signed helper package only through an explicit graphical
+Polkit-authorized host action, and manual host installation works too. AppImage and Snap bundle the
 matching helper executable for explicit host installation, but no separate
 helper package is attached for those formats. Everything except protected host
 ClamAV settings works without the helper; protected host configuration stays
@@ -343,17 +365,25 @@ hosts, the in-app helper installer needs host `gnupg` and `dpkg-sig`; the native
 DEB declares both as dependencies, while Flatpak, AppImage, and Snap users on
 those hosts should install them first (`sudo apt install gnupg dpkg-sig`).
 Fedora-family automatic installation needs host `gnupg` plus the system
-`dnf`/`rpm-ostree` and `rpm`/`rpmkeys` tools. After installing, click **Save** in
-Preferences to retry pending changes.
+`dnf`/`rpm-ostree` and `rpm`/`rpmkeys` tools. Arch Linux automatic installation
+needs host `gnupg`, `bsdtar` (libarchive), `pacman`, and Polkit, and the helper
+package declares `glibc`, `libgcc`, and `polkit`; it uses a matching signed
+`linux-defender-privileged-helper-<version>-1-x86_64.pkg.tar.zst` and `.asc`
+from a published release. After installing, click **Save** in Preferences to
+retry pending changes.
 
 Before installing any release asset, first verify `SHA256SUMS`, then verify
 signed packages with the project's checked-in public key: `dpkg-sig --verify
 <app.deb>` and the same for the version-matched helper `.deb`;
 `gpg --verify <helper>.rpm.asc <helper>.rpm` followed by
-`rpm --checksig <helper>.rpm`; and `gpgv --keyring <checked-in-keyring.gpg>
-<AppImage>.sig <AppImage>` before executing the AppImage. Flatpak bundles are
-checksum-verified and installed with Flatpak; they are not GPG-signed release
-assets. Use the release page's `SHA256SUMS` and signatures for the published set.
+`rpm --checksig <helper>.rpm`; `gpg --verify <helper>.pkg.tar.zst.asc
+<helper>.pkg.tar.zst` followed by `bsdtar -xOf <helper>.pkg.tar.zst .PKGINFO`
+(pkgname `linux-defender-privileged-helper`, matching version, arch `x86_64`)
+and `pacman -Qkk linux-defender-privileged-helper` after installation; and
+`gpgv --keyring <checked-in-keyring.gpg> <AppImage>.sig <AppImage>` before
+executing the AppImage. Flatpak bundles are checksum-verified and installed with
+Flatpak; they are not GPG-signed release assets. Use the release page's
+`SHA256SUMS` and signatures for the published set.
 
 Release automation does not run live privileged/Polkit actions, install
 packages, change host services, click desktop pointer/tray UI, submit
@@ -368,6 +398,7 @@ profiles, logs, quarantine, or scan history:
 ```bash
 sudo apt remove linux-defender            # native DEB (remove the matching helper package too)
 sudo dnf remove linux-defender-privileged-helper  # Fedora/RHEL helper RPM
+sudo pacman -R linux-defender-privileged-helper  # Arch helper package
 flatpak uninstall io.github.linux_defender.linux-defender  # Flatpak
 sudo snap remove linux-defender           # Snap
 cargo uninstall linux-defender            # only if you installed the CLI with cargo

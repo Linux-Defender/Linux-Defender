@@ -339,6 +339,16 @@ impl NativeTray {
     }
 }
 
+/// Whether a `tray-availability` event must bring back a window hidden in the
+/// tray. A watcher that only left the bus usually returns: GNOME stops its
+/// AppIndicator extension on the lock screen, also before standby, and the
+/// lock can last for hours (#711). Starting Linux Defender again shows the
+/// window if the watcher stays away. A watcher that refuses the tray item will
+/// not show the icon, so the window has to come back.
+pub fn reveals_hidden_window(data: &Value) -> bool {
+    data.get("registration_failed").and_then(Value::as_bool) == Some(true)
+}
+
 /// `None` keeps the current status: an unconfirmed service request on a
 /// database of unknown age says nothing about protection. A stale database
 /// that the service leaves unchanged arrives as "warning".
@@ -545,16 +555,23 @@ impl Tray for NativeTray {
         (self.emit)("tray-availability", json!({ "available": true }));
     }
 
-    fn watcher_offline(&self, _reason: ksni::OfflineReason) -> bool {
+    fn watcher_offline(&self, reason: ksni::OfflineReason) -> bool {
         self.available.store(false, Ordering::Release);
-        (self.emit)("tray-availability", json!({ "available": false }));
+        let registration_failed = !matches!(reason, ksni::OfflineReason::No);
+        (self.emit)(
+            "tray-availability",
+            json!({ "available": false, "registration_failed": registration_failed }),
+        );
         true
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{sni_icon, NativeTray, TrayController, TrayEvent, TrayLabels, TrayStatus};
+    use super::{
+        reveals_hidden_window, sni_icon, NativeTray, TrayController, TrayEvent, TrayLabels,
+        TrayStatus,
+    };
     use ksni::{menu::MenuItem, Status, Tray as TrayTrait};
     use serde_json::{json, Value};
     use std::sync::{atomic::AtomicBool, Arc, Mutex};
@@ -1004,6 +1021,83 @@ mod tests {
         assert_eq!(icon(TrayStatus::Warning), "dialog-warning");
         assert_eq!(icon(TrayStatus::Threat), "dialog-error");
         assert_eq!(icon(TrayStatus::Protected), "");
+    }
+
+    fn availability_events(change: impl FnOnce(&NativeTray)) -> (Vec<Value>, bool) {
+        let events = Arc::new(Mutex::new(Vec::new()));
+        let emit: TrayEvent = Arc::new({
+            let events = events.clone();
+            move |event, data| {
+                assert_eq!(event, "tray-availability");
+                events.lock().expect("events").push(data);
+            }
+        });
+        let tray = NativeTray {
+            emit,
+            available: Arc::new(AtomicBool::new(true)),
+            labels: TrayLabels {
+                show: "Show".into(),
+                quick_scan: "Quick Scan".into(),
+                full_scan: "Full Scan".into(),
+                home_folder: "Home Folder".into(),
+                update_database: "Update Database".into(),
+                scan_profile: "Scan Profile".into(),
+                quit: "Quit".into(),
+                scanning: "Scanning".into(),
+                updating: "Updating".into(),
+            },
+            status: TrayStatus::Protected,
+            profiles: Vec::new(),
+            quick_scan_fallback: "linux-defender".into(),
+            protected_icon: sni_icon(&tauri::image::Image::new(&[0, 0, 0, 0], 1, 1)),
+            busy_frames: Vec::new(),
+            frame: 0,
+        };
+        change(&tray);
+        let events = events.lock().expect("events").clone();
+        (
+            events,
+            tray.available.load(std::sync::atomic::Ordering::Acquire),
+        )
+    }
+
+    #[test]
+    fn a_watcher_leaving_the_bus_keeps_the_window_hidden() {
+        // GNOME on the lock screen: the watcher goes and returns on unlock.
+        let (events, available) = availability_events(|tray| {
+            assert!(tray.watcher_offline(ksni::OfflineReason::No));
+        });
+        assert_eq!(events.len(), 1);
+        assert_eq!(events[0]["available"], false);
+        assert!(!reveals_hidden_window(&events[0]));
+        assert!(!available);
+
+        let (events, available) = availability_events(|tray| {
+            assert!(tray.watcher_offline(ksni::OfflineReason::No));
+            tray.watcher_online();
+        });
+        assert!(!events.iter().any(reveals_hidden_window));
+        assert!(available);
+    }
+
+    #[test]
+    fn a_failed_tray_registration_brings_the_window_back() {
+        // The errors ksni reports when a returning watcher does not take the
+        // item: a refusal, or a broken connection.
+        for error in [
+            ksni::Error::Watcher(zbus5::fdo::Error::Failed("refused".into())),
+            ksni::Error::Dbus(zbus5::Error::InvalidReply),
+        ] {
+            let (events, available) = availability_events(|tray| {
+                tray.watcher_online();
+                assert!(tray.watcher_offline(ksni::OfflineReason::Error(error)));
+            });
+            assert_eq!(events.len(), 2);
+            assert!(!reveals_hidden_window(&events[0]));
+            assert_eq!(events[1]["available"], false);
+            assert!(reveals_hidden_window(&events[1]));
+            assert!(!available);
+        }
     }
 
     #[test]

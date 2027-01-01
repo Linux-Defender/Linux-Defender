@@ -1,0 +1,163 @@
+name: Build Arch Linux Helper Package
+
+# Pull requests and pushes to main are started by packages.yml, which only
+# calls the format builds when package-relevant paths changed or the PR carries
+# the build-packages label. Releases, Build All Packages and manual runs call
+# this workflow directly with the same inputs.
+#
+# packages.yml (common() and matches()) is the single source of truth for the
+# paths that select this format. The route list is repeated here as comments,
+# not duplicate triggers, so a push cannot double-build the package:
+#   all formats: Cargo.toml, Cargo.lock, rust-toolchain.toml, AUTHORS, LICENSE,
+#                signing-key.asc, crates/**, desktop/**, data/**, assets/**,
+#                icons/**, po/**, vendor/**, .github/workflows/packages.yml
+#   arch only:    arch/**, .github/workflows/build-arch.yml,
+#                 .github/workflows/install-ubuntu-build-deps.sh
+on:
+  # Pull requests and pushes to main are started by packages.yml, which only
+  # builds when package-relevant paths changed. Release tags are built and
+  # signed through release.yml.
+  workflow_dispatch:
+    inputs:
+      sign:
+        description: "Sign the Arch Linux helper package with GPG"
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      sign:
+        description: "Sign the Arch Linux helper package with GPG"
+        type: boolean
+        default: false
+    secrets:
+      GPG_PRIVATE_KEY:
+        required: false
+      GPG_PASSPHRASE:
+        required: false
+
+# Pull-request runs are cancelled by a newer push through packages.yml's
+# concurrency group. Direct release, Build All Packages, tag and manual runs
+# are not pull-request-triggered and are never cancelled here.
+permissions:
+  contents: read
+
+jobs:
+  # Arch Linux is x86_64 only.
+  build-arch:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      # archlinux:base-devel, 2026-12-27. It supplies makepkg and pacman; the
+      # containers below run without network access.
+      ARCH_IMAGE: archlinux@sha256:b24d40a3edadc14246e3a45f250e92e4f3b64a2ba56d0ba9af91e22e3f5f9dd8
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install core helper build dependencies
+        run: |
+          sudo bash .github/workflows/install-ubuntu-build-deps.sh \
+            binutils \
+            build-essential \
+            ca-certificates \
+            gnupg \
+            libarchive-tools \
+            libglib2.0-dev \
+            pkg-config
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: 1.100.1
+          components: clippy, rustfmt
+
+      - name: Cache Rust build artifacts
+        if: ${{ !startsWith(github.ref, 'refs/tags/') && inputs.sign != true }}
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: arch-helper
+          # Pull requests restore the main cache but never replace it.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      # Same Ubuntu 22.04 baseline as the other native packages.
+      - name: Build helper
+        run: cargo build --locked --release -p linux-defender-core --bin linux-defender-apply-preferences
+
+      - name: Build Arch Linux helper package
+        run: |
+          mkdir -p dist
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --env LINUX_DEFENDER_ARTIFACT_DIR=/src/target/release \
+            --volume "$PWD:/src:ro" --volume "$PWD/dist:/dist" \
+            "$ARCH_IMAGE" /src/arch/build-privileged-helper-pkg.sh /dist
+
+      # The image has no polkit, so the dependency check is skipped here.
+      - name: Install the package and check its files
+        run: |
+          docker run --rm --network none --volume "$PWD/dist:/dist:ro" "$ARCH_IMAGE" bash -euo pipefail -c '
+            pacman -Udd --noconfirm /dist/linux-defender-privileged-helper-*-x86_64.pkg.tar.zst
+            pacman -Qkk linux-defender-privileged-helper
+            test "$(stat -c "%a %U %G" /usr/bin/linux-defender-apply-preferences)" = "755 root root"
+            test "$(stat -c "%a %U %G" /usr/share/polkit-1/actions/io.github.linux_defender.linux-defender.policy)" = "644 root root"
+            ! ldd /usr/bin/linux-defender-apply-preferences | grep "not found"
+          '
+
+      - name: Verify package bootstrap rejects an invalid detached signature
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          packages=( dist/linux-defender-privileged-helper-*-1-x86_64.pkg.tar.zst )
+          test "${#packages[@]}" -eq 1
+          export LINUX_DEFENDER_TEST_HELPER_PKG="$(realpath "${packages[0]}")"
+          cargo test --release -p linux-defender-core arch_bootstrap_rejects_invalid_signature -- --ignored
+
+      - name: Import GPG key
+        if: startsWith(github.ref, 'refs/tags/') || inputs.sign == true
+        uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+        id: gpg
+
+      - name: Sign and verify Arch Linux helper package
+        if: startsWith(github.ref, 'refs/tags/') || inputs.sign == true
+        env:
+          EXPECTED_FINGERPRINT: F0325E26C3FD0BD872B623D7507AED3D98148CD6
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+
+          public_fingerprint="$(gpg --batch --show-keys --with-colons signing-key.asc | grep '^fpr:' | head -n 1 | cut -d: -f10)"
+          test "$public_fingerprint" = "$EXPECTED_FINGERPRINT"
+          imported_fingerprint="$(gpg --batch --with-colons --fingerprint "$EXPECTED_FINGERPRINT" | grep '^fpr:' | head -n 1 | cut -d: -f10)"
+          test "$imported_fingerprint" = "$EXPECTED_FINGERPRINT"
+
+          shopt -s nullglob
+          packages=( dist/linux-defender-privileged-helper-*-1-x86_64.pkg.tar.zst )
+          test "${#packages[@]}" -eq 1
+          package="${packages[0]}"
+
+          gpg --batch --yes --armor --pinentry-mode loopback --passphrase-fd 3 \
+            --local-user "$EXPECTED_FINGERPRINT" \
+            --output "$package.asc" --detach-sign "$package" 3<<<"$GPG_PASSPHRASE"
+          detached_status="$(gpg --batch --status-fd 1 --verify "$package.asc" "$package" 2>/dev/null)"
+          case "$detached_status" in
+            *"[GNUPG:] VALIDSIG $EXPECTED_FINGERPRINT "*) ;;
+            *)
+              echo "Detached package signature verification did not match the pinned fingerprint." >&2
+              exit 1
+              ;;
+          esac
+
+      - name: Upload Arch Linux helper package artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arch-package-x86_64
+          path: |
+            dist/linux-defender-privileged-helper-*-1-x86_64.pkg.tar.zst
+            dist/linux-defender-privileged-helper-*-1-x86_64.pkg.tar.zst.asc
+          if-no-files-found: error
+          retention-days: 7

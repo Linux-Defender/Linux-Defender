@@ -20,6 +20,8 @@ LICENSE_FILES = (
     "debian/build-privileged-helper-deb.sh",
     "rpm/linux-defender-privileged-helper.spec",
     "rpm/build-privileged-helper-rpm.sh",
+    "arch/PKGBUILD",
+    "arch/build-privileged-helper-pkg.sh",
     "appimage/build-appimage.sh",
     FLATHUB_MANIFEST,
     FLATHUB_LOCAL_MANIFEST,

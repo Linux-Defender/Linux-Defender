@@ -216,7 +216,7 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertIn("workflow_call concurrency group uses github.workflow", result.stderr)
 
     def test_aggregate_build_must_call_every_format(self) -> None:
-        """Nix is the seventh format and is not named build-nix.yml.
+        """Nix is not named build-nix.yml, and the Arch helper has build-arch.yml.
 
         A `build-*.yml` glob alone never saw it, so a dispatched "Build All
         Packages" could skip the flake while every other format was proven.
@@ -248,6 +248,24 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         result = run(root)
         self.assertEqual(result.returncode, 1)
         self.assertIn("packages.yml: deb job must call build-deb.yml", result.stderr)
+
+
+    def test_packages_workflow_must_call_arch_build(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/packages.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("uses: $/.github/workflows/build-arch.yml", text)
+        path.write_text(
+            text.replace(
+                "uses: $/.github/workflows/build-arch.yml",
+                "uses: $/.github/workflows/build-rpm.yml",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("packages.yml: arch job must call build-arch.yml", result.stderr)
 
     def test_packages_jobs_must_require_changes_gate(self) -> None:
         root = self.fixture()
@@ -670,7 +688,7 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         path.write_text(text.replace("for arch in x86_64 aarch64; do", "for arch in x86_64; do", 1), encoding="utf-8")
         result = run(root)
         self.assertEqual(result.returncode, 1)
-        self.assertIn("release asset validation must assert all 20 assets", result.stderr)
+        self.assertIn("release asset validation must assert all 22 assets", result.stderr)
 
     def test_release_provenance_attestation_cannot_be_removed(self) -> None:
         root = self.fixture()

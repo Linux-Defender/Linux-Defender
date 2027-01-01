@@ -112,7 +112,7 @@ python3 scripts/tests/test_surface_format_parity.py >/dev/null || fail "landing 
 python3 scripts/tests/test_cii_criteria.py >/dev/null || fail "OpenSSF criteria guard tests"
 python3 scripts/tests/test_credential_sealing.py >/dev/null || fail "credential sealing guard tests"
 python3 scripts/tests/test_frontend_guards.py >/dev/null || fail "frontend guard tests"
-python3 scripts/check-format-coverage.py || fail "seven-format documentation coverage"
+python3 scripts/check-format-coverage.py || fail "eight-format documentation coverage"
 python3 scripts/tests/test_format_coverage.py >/dev/null || fail "format coverage guard tests"
 
 step "Dev/build wiring (tauri dev -> Vite -> dist, graceful stop, vendored glib patch)"

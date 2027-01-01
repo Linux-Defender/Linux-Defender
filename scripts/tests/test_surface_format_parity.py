@@ -1,6 +1,6 @@
 """The landing page, the app and the recommender must state the same formats.
 
-Nix shipped as the seventh packaging format while the hero still listed six and
+Nix shipped while the hero still listed six and
 offered no chip, the install cards had no Nix card, the app's About dialog named
 no formats at all, and `recommend-format.sh` had no NixOS branch and still said
 "all six". Nothing read those surfaces, so every guard stayed green.
@@ -51,22 +51,26 @@ class SurfaceFormatParityTest(unittest.TestCase):
             self.assertIn(f'id: "{card}"', self.tabs, f"no install card for {card}")
             self.assertIn(f'href: "#{card}"', self.hero, f"{fmt} chip does not link to {card}")
 
-    def test_hero_lists_all_seven_formats(self) -> None:
-        self.assertIn("DEB · RPM helper · AppImage · Flatpak · Snap · AUR · Nix", self.hero)
+    def test_hero_lists_all_eight_formats(self) -> None:
+        self.assertIn(
+            "DEB · RPM helper · Arch helper · AppImage · Flatpak · Snap · AUR · Nix", self.hero
+        )
 
-    def test_install_cards_state_seven_formats(self) -> None:
-        self.assertIn("seven package formats", self.tabs)
+    def test_install_cards_state_eight_formats(self) -> None:
+        self.assertIn("eight package formats", self.tabs)
         # The app-package count must match the formats that ship a GUI.
-        self.assertIn("Six app packages plus one helper package", self.tabs)
+        self.assertIn("Six app packages plus two helper packages", self.tabs)
 
     def test_about_dialog_carries_the_hero_facts(self) -> None:
         for fact in ("Host ClamAV, never bundled", "GTK 3 + WebKitGTK 4.1, or the host toolkit", "Formats"):
             self.assertIn(fact, self.about, f"About dialog lost {fact}")
-        self.assertIn("DEB · RPM helper · AppImage · Flatpak · Snap · AUR · Nix", self.about)
+        self.assertIn(
+            "DEB · RPM helper · Arch helper · AppImage · Flatpak · Snap · AUR · Nix", self.about
+        )
 
     def test_recommender_knows_nixos(self) -> None:
         self.assertIn("nixos)", self.recommend)
-        self.assertIn("All seven formats", self.recommend)
+        self.assertIn("All eight formats", self.recommend)
 
     def test_recommender_does_not_promise_unpublished_stores(self) -> None:
         self.assertNotIn("sandboxing or store updates", self.recommend)
@@ -99,7 +103,7 @@ class SurfaceFormatParityTest(unittest.TestCase):
             shutil.copytree(ROOT / "po", copy / "po")
             (copy / "desktop/src").mkdir(parents=True)
             shutil.copy(ROOT / "desktop/src/App.tsx", copy / "desktop/src/App.tsx")
-            for rel in ("README.md", "uninstall.sh", "debian", "rpm", "appimage", "flathub", "snap", "aur", "nix"):
+            for rel in ("README.md", "uninstall.sh", "debian", "rpm", "arch", "appimage", "flathub", "snap", "aur", "nix"):
                 src = ROOT / rel
                 if src.is_dir():
                     shutil.copytree(src, copy / rel, dirs_exist_ok=True)
@@ -128,7 +132,7 @@ class SurfaceFormatParityTest(unittest.TestCase):
             shutil.copytree(ROOT / "po", copy / "po")
             (copy / "desktop/src").mkdir(parents=True)
             shutil.copy(ROOT / "desktop/src/App.tsx", copy / "desktop/src/App.tsx")
-            for rel in ("README.md", "uninstall.sh", "debian", "rpm", "appimage", "flathub", "snap", "aur", "nix"):
+            for rel in ("README.md", "uninstall.sh", "debian", "rpm", "arch", "appimage", "flathub", "snap", "aur", "nix"):
                 src = ROOT / rel
                 if src.is_dir():
                     shutil.copytree(src, copy / rel, dirs_exist_ok=True)

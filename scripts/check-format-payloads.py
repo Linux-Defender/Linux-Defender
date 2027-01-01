@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Every format must ship the same user-visible payload.
 
-The seven formats are not identical by design: the RPM is the privileged helper
-only, Flatpak uses its own sandboxed launcher actions, and Nix gets the
+The eight formats are not identical by design: the RPM and the Arch Linux helper
+package are the privileged helper only, Flatpak uses its own sandboxed launcher actions, and Nix gets the
 integration actions from the core's embedded assets instead of staging them.
 Everything else should be the same app. A format that quietly forgets the icon, the AppStream metadata,
 or the file-manager actions still builds, still passes its tests, and only looks
@@ -11,7 +11,7 @@ wrong once someone installs it.
 This check reads each format's own manifest and resolves the shell variables it
 uses for the app id, so `data/$APP_ID.desktop` and `data/$_id.desktop` count as
 what they are: the canonical desktop entry. Then it requires the same payload
-kinds from every GUI format and the helper payload from the RPM.
+kinds from every GUI format and the helper payload from the helper-only formats.
 
 The variables are the trap: a naive literal search reports AUR and AppImage as
 missing every asset even though both install all of them.
@@ -34,7 +34,10 @@ GUI_FORMATS = {
     "Nix": "nix/package.nix",
     "Snap": "snap/snapcraft.yaml",
 }
-HELPER_FORMATS = {"RPM": "rpm/linux-defender-privileged-helper.spec"}
+HELPER_FORMATS = {
+    "RPM": "rpm/linux-defender-privileged-helper.spec",
+    "Arch helper": "arch/PKGBUILD",
+}
 
 # Declarations may be `_id=...`, `readonly APP_ID="..."`, or `export APP_ID=...`.
 DECLARATION_RE = re.compile(
@@ -95,7 +98,7 @@ def main() -> int:
             source = ROOT / source_rel
             if not source.is_file() or token not in source.read_text(encoding="utf-8", errors="replace"):
                 failures.append(f"{label} core does not embed {token} from {source_rel}")
-        elif label != "RPM":
+        else:
             failures.append(f"{label} has no integration asset mapping")
 
     for label, relative in HELPER_FORMATS.items():
@@ -107,8 +110,8 @@ def main() -> int:
         for kind, token in HELPER_PAYLOAD.items():
             if token not in text:
                 failures.append(f"{label} does not ship the {kind} ({token})")
-        # The RPM is the helper only; shipping the app desktop entry would make
-        # it look like a full package and contradict the installation guide.
+        # These packages are the helper only; shipping the app desktop entry would
+        # make them look like full packages and contradict the installation guide.
         if f"{APP_ID}.desktop" in text:
             failures.append(f"{label} is helper-only but installs the application desktop entry")
 
@@ -121,7 +124,7 @@ def main() -> int:
     print(
         f"Format payload OK: {len(GUI_FORMATS)} GUI formats ship the same "
         f"{len(GUI_PAYLOAD)} payload kinds (Nix embeds integration assets), "
-        f"{len(HELPER_FORMATS)} helper format ships its {len(HELPER_PAYLOAD)}"
+        f"{len(HELPER_FORMATS)} helper formats ship its {len(HELPER_PAYLOAD)}"
     )
     return 0
 

@@ -3273,6 +3273,7 @@ dependencies = [
  "tempfile",
  "tokio",
  "url",
+ "zbus 5.19.2",
  "zbus 6.11.0",
 ]
 

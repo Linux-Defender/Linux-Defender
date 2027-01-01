@@ -6,7 +6,8 @@ the visual identity at the repository root (like README/CONTRIBUTING). This
 guard keeps both reachable from README, keeps every human-only boundary row
 present, keeps the signer's explicit Release dispatch (a GITHUB_TOKEN tag push
 does not trigger workflows), and rejects the old `docs/DESIGN.md` path or the
-stale 17-asset count from returning, and keeps the Release README badge on the
+stale 17-asset count from returning, requires the release procedure to match
+its 22-asset release set, and keeps the Release README badge on the
 workflow_dispatch event instead of the retired main-push failure.
 """
 from __future__ import annotations
@@ -58,7 +59,7 @@ def check(root: Path) -> list[str]:
     releasing = " ".join(read("RELEASING.md").split())
     required_releasing = (
         "## Live verification boundaries",
-        "20 assets",
+        "22 assets",
         "ai/mcp/linux-defender-assist/package.json",
         "ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json",
         "desktop/src-tauri/tauri.conf.json",
@@ -122,8 +123,11 @@ def check(root: Path) -> list[str]:
         current_notes = read(current_notes_rel)
         if not current_notes:
             failures.append(f"current release notes draft is missing: {current_notes_rel}")
-        elif "20-asset" not in current_notes:
-            failures.append(f"{current_notes_rel} does not record the 20-asset release set")
+        elif not any(token in current_notes for token in ("20-asset", "22-asset")):
+            failures.append(
+                f"{current_notes_rel} does not record the current release-asset set "
+                "(20-asset for published v0.8.5 or 22-asset for the next cut)"
+            )
         if "privileged helper" not in current_notes or "Release automation does not run live privileged/Polkit actions" not in current_notes:
             failures.append(
                 f"{current_notes_rel} misses privileged-helper or live-verification boundary guidance"

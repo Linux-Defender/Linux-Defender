@@ -66,7 +66,7 @@ LEGACY_APP_ID_ALLOWED_FILES = {
     "website/mdx-reference/guides_faq.mdx",
 }
 EXPECTED_WORKFLOWS = {
-    "a11y-desktop.yml", "auto-assign.yml", "build-all.yml", "build-appimage.yml", "build-aur.yml", "build-deb.yml",
+    "a11y-desktop.yml", "auto-assign.yml", "build-all.yml", "build-appimage.yml", "build-arch.yml", "build-aur.yml", "build-deb.yml",
     "build-flatpak.yml", "build-rpm.yml", "build-sbom.yml", "build-snap.yml", "codeql.yml",
     "consistency.yml", "dependabot-refresh.yml", "dependency-audit.yml",
     "dependency-review.yml", "deploy-website.yml", "doc-links.yml", "i18n.yml",
@@ -246,7 +246,7 @@ def main() -> int:
         if not (ROOT / "scripts" / name).exists():
             failures.append(f"expected check entry point was removed: scripts/{name}")
     build_all = read(".github/workflows/build-all.yml")
-    for name in ("build-deb.yml", "build-rpm.yml", "build-appimage.yml",
+    for name in ("build-deb.yml", "build-rpm.yml", "build-arch.yml", "build-appimage.yml",
                  "build-flatpak.yml", "build-snap.yml", "build-aur.yml"):
         if name not in build_all:
             failures.append(f"build-all.yml no longer calls {name}")
@@ -673,8 +673,8 @@ def main() -> int:
                 if "/blog/2026-12-29-linux-defender-0-8-5/index.html" not in read("website/lighthouserc.cjs"):
                     failures.append("Lighthouse coverage lost the current 0.8.5 release blog post")
             lock = read("parity-lock.json")
-            if '"commit": "6a759970d5b45afb825532fc5700ed9519281b6c"' not in lock:
-                failures.append("parity-lock.json lost the reviewed ClamUI commit 6a759970")
+            if '"commit": "d6e60fbf665d3c4612cdda2b1d89aa0e3c28abb1"' not in lock:
+                failures.append("parity-lock.json lost the reviewed ClamUI commit d6e60fbf")
         troubleshooting = read("website/src/content/docs/docs/troubleshooting.md")
         if "Open database settings" not in troubleshooting or "without exposing API keys" not in troubleshooting:
             failures.append("troubleshooting.md lost the failed custom-source jump guidance")

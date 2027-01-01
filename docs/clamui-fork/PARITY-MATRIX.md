@@ -2,7 +2,7 @@
 
 Index: [clamui-fork](README.md). External research lives in [`../upstream/`](../upstream/README.md); this page records what we adopted, deferred, or declined.
 
-Review snapshots: 2026-11-11 → 2026-12-30 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit. The reviewed pin in `parity-lock.json` (`6a759970`, 2026-12-29) is authoritative for current state; the dated sections below explain how it was reached. Refresh it with `scripts/check-upstream-freshness.py` at the end of a pass rather than by reading a stale row here.
+Review snapshots: 2026-11-11 → 2027-01-01 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit. The reviewed pin in `parity-lock.json` (`d6e60fbf`, 2027-01-01) is authoritative for current state; the dated sections below explain how it was reached. Refresh it with `scripts/check-upstream-freshness.py` at the end of a pass rather than by reading a stale row here.
 
 The ClamUI default branch advanced after the earlier v0.5.1 snapshot documented below. This pass checked the official v0.6.0 release and website, then reviewed the newer default-branch commit `30a72f036870e80c487bf95b13aa80bfc906bd4a` (2026-11-11), which fixes update inactivity handling for #307. That runtime fix is ported locally with a configurable inactivity timeout and regression tests. Vietnamese (`vi`) from v0.6.0 is active in the desktop and CLI catalogs. At that earlier review the two open upstream PRs were website dependency changes; #298 is adopted and validated, while #299’s TypeScript 7.0.2 bump is deferred because Astro 7.4.5 `astro check` explicitly rejects TypeScript 7 and requires TypeScript 6. At the 2026-11-25 recheck #298 is closed and ClamUI has six open dependency-bump PRs (see the dated upstream snapshot table below). At that 2026-11-11 snapshot, Linux Defender's 0.6.0 version was a development snapshot with local additions; it is not the upstream ClamUI release. The public v0.6.0 GitHub release publishes 14 signed local assets (Debian/RPM helper packages, a signed AppImage, Flatpak bundles, and SHA256SUMS); at that v0.6.0 snapshot Snap was a CI preview artifact. An installed upstream ClamUI remains identified as `io.github.linx_systems.ClamUI` and is not replaced; Linux Defender migrates its legacy settings/data into the Linux Defender XDG directories on first launch and keeps the pre-rename identifiers as compatibility contracts.
 
@@ -1627,3 +1627,32 @@ No app version bump, tag, release or store upload; published `v0.8.5` remains
 immutable and the boundary is unchanged: no live privileged/Polkit action, real
 package install, service change, desktop pointer/tray click, external
 submission, store upload or real malware sample was run.
+
+
+## 2027-01-01 ClamUI review through d6e60fbf: Arch helper port, v0.7.0, tray lock fix and tracker refresh (current)
+
+The reviewed ClamUI pin advanced from `6a759970d5b45afb825532fc5700ed9519281b6c` to
+`d6e60fbf665d3c4612cdda2b1d89aa0e3c28abb1` (2027-01-01), release `v0.6.2` →
+`v0.7.0` (digest `0464371f8ab7322d07d864a3f7ecc4795a3577ce45021bb6406f06fe126ec535`),
+and the five site hashes were refreshed after upstream deployed the v0.7.0 site.
+The tracker moved to 34 open issues (`5fa2e53d...`) and 6 open pulls
+(`4ebd5648...`): #705 closed with the merged Arch helper work, #711 (standby
+restores a hidden app) is open, and five Dependabot PRs (#713–#717) are open.
+
+| Upstream item | Local review and disposition |
+| --- | --- |
+| Merged #706 `6c950b6` Arch privileged helper | **Ported and adapted.** Added first-party `arch/PKGBUILD`, `arch/build-privileged-helper-pkg.sh` and `arch/README.md` for the version-matched root-owned helper and PolicyKit action; added the Arch helper backend, staged-package verification, detached-signature and `pacman -Qkk`/owner checks in `privileged.rs`; added `.github/workflows/build-arch.yml` and wired it into build-all, packages and release (eight build formats, 22 assets at the next cut; published `v0.8.5` stays immutable at 20). Adapted the upstream owner/conflict check to local package identity and kept the helper-only boundary. |
+| Merged #707 `7dd9906` v0.7.0 release prep | **Bookkeeping only.** Upstream bumped its own version surfaces and release notes; Linux Defender is independently versioned at 0.8.5 and carries its own release records, so no code was ported. |
+| Merged #708 `80449da` zbus 5.19.2 / zvariant 5.15.2 | **Already present locally.** The local dependency security update had already pinned zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2 with audit/OSV policy aligned. |
+| Merged #709 `cdeef58` AppImage launch cwd | **Already covered locally.** Local `LAUNCH_CWD_ENV`/`restore_appimage_gui_cwd` captures the caller cwd at startup and restores the AppImage working directory after single-instance setup and before WebView creation, with source-invariant checks and tests. |
+| Merged #710 `d6e60fb` social preview image | **Already present in adapted local form.** Local social preview metadata (`og:image`, 1280×640, alt text, Twitter card) and Guardian social assets are already wired in `website/src/layouts/Base.astro`, `website/astro.config.mjs` and the screenshot manifest. |
+| Merged #711 / open PR #712 `ec4c2cb`/`8dc9191` tray stays hidden on screen lock | **Ported.** `tray.rs` now marks whether an offline event is a failed registration, `runtime.rs` reveals a hidden window only for failed registrations (not a watcher that merely left the bus for GNOME lock/standby), and regression tests cover both paths; the tray guide explains how to bring a hidden window back. |
+| Open issues #711, #674, #655, #652, #649, #606, #605, #600, #564 and retained older items | **Dispositioned; no new code port.** #711 is fixed by the #712 port above; the others remain tracked feature/defect requests with their existing local dispositions in earlier rows. #564 already carries the local Nix Yarn-hash check. |
+| Open PRs #713–#717 Dependabot updates | **Reviewed, not hand-ported.** #713 uuid/tokio, #714 ksni 0.4.0 (breaking), #715 Vite/plugin-react dev, #716 taiki-e/install-action, #717 Astro/Starlight/satteri website updates are routine dependency PRs; they remain open upstream and unreviewed merges, so the fork keeps its pinned, tested dependency versions and resolves them through normal dependency updates. |
+
+Refreshed `parity-lock.json` to `d6e60fbf`, release `v0.7.0`, all five site hashes,
+issues 34 / `5fa2e53d...`, pulls 6 / `4ebd5648...`, all reviewed 2027-01-01.
+`check-upstream-freshness.py` reports zero drift/errors. No app version bump, tag,
+release or store upload; published `v0.8.5` remains immutable and the boundary is
+unchanged: no live privileged/Polkit action, real package install, service change,
+desktop pointer/tray click, external submission, store upload or real malware sample.

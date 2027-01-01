@@ -14,6 +14,7 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 [![Build Debian Package](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-deb.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-deb.yml)
 [![Build Flatpak](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-flatpak.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-flatpak.yml)
 [![Build RPM Helper Package](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-rpm.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-rpm.yml)
+[![Build Arch Linux Helper Package](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-arch.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-arch.yml)
 [![Build Snap](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-snap.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-snap.yml)
 [![Nix](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/nix.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/nix.yml)
 [![Test](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/test.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/test.yml)
@@ -95,6 +96,8 @@ React/TypeScript UI), following `v0.8.4`. Its
 - classic amd64 and arm64 Snap packages
 - a CycloneDX SBOM and `SHA256SUMS`
 
+The repository also defines an eighth build format: a signed x86_64 Arch Linux helper package (`arch/`, `linux-defender-privileged-helper-<version>-1-x86_64.pkg.tar.zst` with a detached `.asc`). It is built by CI and will join the next release cut (22 assets); the published `v0.8.5` set predates it.
+
 Release and distribution boundaries:
 
 - The AppImage matrix builds native x86_64 and aarch64 images; both are
@@ -156,7 +159,7 @@ Linux Defender does not bundle an engine or signature database. Scanning, quaran
 - Scan supports Files & Folders and Website URL modes with explicit consent before any online submission.
 - Preferences cover close-button behavior (minimize, quit, or ask), start in tray, launch at login, the system/CSD title bar, desktop notifications, auto-quarantine, exclusions, scheduled scans, one combined YARA Rules page led by the YARA-X card, with the local ClamAV YARA rules group in the same card and YARA Forge rule packages, and opt-in VirusTotal hash checks.
 - Protected host settings go through the version-matched `linux-defender-apply-preferences` helper and Polkit policy; source builds can install the locally built helper from the blocked-settings dialog.
-- File-manager integrations (Nautilus/Nemo/Dolphin/Thunar) and a native SNI/DBusMenu tray ship in every app format. The in-app **Preferences → Behavior → Configure Integration** manager installs, repairs, and removes them in every packaged build; a source checkout hides it. DEB, Snap, AppImage, and AUR stage the native file-manager actions, and Nix embeds them for the manager; the Fedora/RHEL RPM ships the privileged helper and policy only, with actions supplied by the accompanying AppImage; AppImage bundles the native launcher assets under `usr/share/linux-defender/integrations`.
+- File-manager integrations (Nautilus/Nemo/Dolphin/Thunar) and a native SNI/DBusMenu tray ship in every app format. The in-app **Preferences → Behavior → Configure Integration** manager installs, repairs, and removes them in every packaged build; a source checkout hides it. DEB, Snap, AppImage, and AUR stage the native file-manager actions, and Nix embeds them for the manager; the Fedora/RHEL RPM and the x86_64 Arch Linux helper package ship the privileged helper and policy only, with actions supplied by the accompanying AppImage or AUR/build recipe; AppImage bundles the native launcher assets under `usr/share/linux-defender/integrations`.
 - Remaining parity work is tracked in [the revival records](docs/clamui-fork/PARITY-MATRIX.md) and [the fork status](docs/clamui-fork/STATUS.md).
 
 ## For source development
@@ -210,7 +213,7 @@ notice with no personal data, and `.gitkeep` is intentionally empty.
 
 ## One product, one choice made for you
 
-Every package shares the same core, version, app id and host-ClamAV boundary — there is no scanner feature fragmentation. Six of them install the app (DEB, AppImage, Flatpak, Snap, AUR, Nix); the RPM carries only the privileged helper for Fedora/RHEL, whose desktop actions come from the AppImage or the source build. Nix builds from source and its NixOS module installs the helper, policy and `services.clamav` declaratively. Run `./scripts/recommend-format.sh` for a read-only recommendation based on this host; it never installs or downloads anything. Native DEB gives the deepest desktop integration; the RPM ships the privileged helper and policy only, with desktop actions supplied by the AppImage. Flatpak, AppImage, Snap and Nix are the cross-distro paths. See [the installation guide](website/src/content/docs/docs/installation.md) for details.
+Every package shares the same core, version, app id and host-ClamAV boundary — there is no scanner feature fragmentation. Eight formats ship: six app packages (DEB, AppImage, Flatpak, Snap, AUR, Nix) and two helper-only packages (RPM for Fedora/RHEL and the x86_64 Arch Linux helper package). The helper-only packages carry the privileged helper and policy for use beside the AppImage, AUR recipes or a source build; Nix builds from source and its NixOS module installs the helper, policy and `services.clamav` declaratively. Run `./scripts/recommend-format.sh` for a read-only recommendation based on this host; it never installs or downloads anything. Native DEB gives the deepest desktop integration; Flatpak, AppImage, Snap and Nix are the cross-distro paths. See [the installation guide](website/src/content/docs/docs/installation.md) for details.
 
 ## Scanner boundary
 

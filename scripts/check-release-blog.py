@@ -36,6 +36,17 @@ HELPER_GUIDANCE = (
     "separately packaged privileged helper. Protected host ClamAV settings need the "
     "version- and architecture-matched helper with explicit graphical Polkit "
     "authorization; Flatpak stays sandboxed and can install that signed helper "
+    "package only through an explicit authorized host action on supported Debian, "
+    "Fedora, and Arch Linux hosts once matching release assets exist, while AppImage "
+    "and the classic Snap bundle the matching helper executable for explicit host "
+    "installation. Every other feature works without the helper, and nothing installs "
+    "or starts when the app opens or exits."
+)
+HELPER_GUIDANCE_LEGACY = (
+    "For current releases, Flatpak and AppImage release assets do not include a "
+    "separately packaged privileged helper. Protected host ClamAV settings need the "
+    "version- and architecture-matched helper with explicit graphical Polkit "
+    "authorization; Flatpak stays sandboxed and can install that signed helper "
     "package only through an explicit authorized host action on supported "
     "Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching "
     "helper executable for explicit host installation. Every other feature works "
@@ -349,7 +360,7 @@ def post_problems(root: Path, post: dict) -> list[str]:
             problems.append(
                 f"{slug} Upgrading must include the shared store-availability status"
             )
-        if HELPER_GUIDANCE not in upgrade:
+        if HELPER_GUIDANCE not in upgrade and HELPER_GUIDANCE_LEGACY not in upgrade:
             problems.append(
                 f"{slug} Upgrading must include the format and privileged-helper guidance"
             )

@@ -7,7 +7,7 @@ description: Build and validate the Linux Defender Rust core, Tauri desktop, pac
 
 Python 3 is required for the built-site link checker, catalog tools, and Flatpak source generation. Linux Defender 0.8.5 is the latest published release, built on the reviewed ClamUI Rust/Tauri/React source baseline.
 The previous published release was `v0.8.4`.
-It follows the previous published release `v0.8.3`. It has a headless Rust core (`crates/linux-defender-core`) and a Tauri 2 desktop (`desktop/src-tauri`) with a React/TypeScript frontend (`desktop/`). The desktop needs the Linux WebKitGTK **4.1** API and GTK 3 development libraries. Python is not an application build or runtime dependency. The `Release` workflow builds the attached DEB, RPM, AppImage, Flatpak, and classic Snap artifacts, and the AUR recipes remain a separate source path.
+It follows the previous published release `v0.8.3`. It has a headless Rust core (`crates/linux-defender-core`) and a Tauri 2 desktop (`desktop/src-tauri`) with a React/TypeScript frontend (`desktop/`). The desktop needs the Linux WebKitGTK **4.1** API and GTK 3 development libraries. Python is not an application build or runtime dependency. The `Release` workflow builds the attached DEB, RPM, Arch helper (next cut), AppImage, Flatpak, classic Snap, and SBOM artifacts; Nix and the AUR recipes remain separate source paths.
 
 ### Debian or Ubuntu
 
@@ -211,7 +211,7 @@ because a static build cannot know a reader's choice.
 
 `ai/AI-ENFORCEMENT.md` is the canonical rules file for every assistant; the `linux-defender-enforcement` skill points to it. Everything AI lives in the `ai/` hub (see `ai/README.md`): rules, shared vocabulary, skills, commands, the Claude Code plugin, and the editor enforcement module. Only **Claude Code** and **DeepAI Code** have adapters, and both are thin links into the hub; they never replace `AGENTS.md`, git hooks, and CI. The rules are enforced, not merely documented:
 
-- `bash scripts/check-all.sh` is the single source of truth for static checks: broken doc links, orphaned files anywhere in the repo, cross-layer contracts, version and app-identity agreement, checker-to-gate wiring, executable-bit and maintainer-script modes, source invariants (explicit Save & Apply, retired event channel, restrictive CSP), host signature database health (presence, age, EICAR), gettext (including the generated `po/TRANSLATION-REVIEW.md` human-review report, host-tool guidance, and static integration assets), skill hashes and wiring, stale branding, dead frontend modules, all seven packaging formats (including the AUR pin's ancestry and the Nix flake), format-correct file-manager assets, host-ClamAV setup guidance in app and site, Sway wiring, and website sidebar/component wiring.
+- `bash scripts/check-all.sh` is the single source of truth for static checks: broken doc links, orphaned files anywhere in the repo, cross-layer contracts, version and app-identity agreement, checker-to-gate wiring, executable-bit and maintainer-script modes, source invariants (explicit Save & Apply, retired event channel, restrictive CSP), host signature database health (presence, age, EICAR), gettext (including the generated `po/TRANSLATION-REVIEW.md` human-review report, host-tool guidance, and static integration assets), skill hashes and wiring, stale branding, dead frontend modules, all eight packaging formats (including the Arch helper package, the AUR pin's ancestry and the Nix flake), format-correct file-manager assets, host-ClamAV setup guidance in app and site, Sway wiring, and website sidebar/component wiring.
 - `bash scripts/audit-consistency.sh` adds the heavy builds, tests, clippy, git sync, and CI status.
 - `./scripts/update-all.sh` is the single regeneration entry point: it refreshes the POT, all catalogs, the translation review report, and the documentation map, then runs `check-all.sh` to prove the tree is still consistent. Use `--full` to also regenerate locked Flatpak and Dependabot sources. Run it before committing after any source, doc, or site change so generated files cannot drift (for example, moving a translated string changes its POT line references).
 - `./scripts/hooks/install-hooks.sh` installs a pre-commit hook (all static checks plus Rust format and TypeScript type-check) and a pre-push hook (the full audit).
@@ -221,7 +221,7 @@ because a static build cannot know a reader's choice.
 
 Cross-layer features are declared in `scripts/cross-layer-contracts.json`. Add an entry whenever a feature spans two or more layers (core, native runtime, frontend, website docs, packaging); `scripts/check-cross-layer.py` also derives Tauri commands, CLI subcommands, and active locales from source so a feature cannot land in only one layer.
 
-Several scheduled workflows keep dependencies, skills, signatures, documentation links, and packaging fresh. `Refresh Dependabot sources` (`dependabot-refresh.yml`) rebuilds locked Flatpak dependency sources for Dependabot pull requests. `Upstream Freshness` (`upstream-freshness.yml`) runs `scripts/check-upstream-freshness.py` weekly: it compares each imported skill against the current upstream file and opens a review issue on drift. `Signature Database` (`signature-database.yml`) installs host ClamAV, runs `freshclam`, and executes `scripts/check-signatures.py` and `scripts/check-signature-feeds.py` weekly. Each format has a peer workflow badge, including `Build AUR` (`build-aur.yml`), which validates the app/helper PKGBUILDs and `.SRCINFO`; `Build All Packages` calls the six native build workflows plus Nix; `Nix` (`nix.yml`) is its own workflow because a flake build does not produce a release asset. `Packaging Sync` (`packaging-sync.yml`) runs `scripts/check-repo-consistency.py` and `scripts/check-packaging-consistency.py` weekly (with a named `check-aur-consistency.py` wrapper kept for AUR-only work), so every package format (DEB, RPM, Flatpak, AppImage, Snap, AUR app and helper) keeps the same version and app id, and compares reviewed packaging references from `packaging-lock.json` via `scripts/check-packaging-freshness.py`. Upstream content is never auto-merged — review provenance and license first, and never bundle an engine or signature database in any package. The URLhaus Auth-Key is redacted from all output.
+Several scheduled workflows keep dependencies, skills, signatures, documentation links, and packaging fresh. `Refresh Dependabot sources` (`dependabot-refresh.yml`) rebuilds locked Flatpak dependency sources for Dependabot pull requests. `Upstream Freshness` (`upstream-freshness.yml`) runs `scripts/check-upstream-freshness.py` weekly: it compares each imported skill against the current upstream file and opens a review issue on drift. `Signature Database` (`signature-database.yml`) installs host ClamAV, runs `freshclam`, and executes `scripts/check-signatures.py` and `scripts/check-signature-feeds.py` weekly. Each format has a peer workflow badge, including `Build AUR` (`build-aur.yml`), which validates the app/helper PKGBUILDs and `.SRCINFO`, and `Build Arch Linux Helper Package` (`build-arch.yml`), which builds, installs, and signature-tests the x86_64 `arch/` package; `Build All Packages` calls the seven native build workflows plus Nix; `Nix` (`nix.yml`) is its own workflow because a flake build does not produce a release asset. `Packaging Sync` (`packaging-sync.yml`) runs `scripts/check-repo-consistency.py` and `scripts/check-packaging-consistency.py` weekly (with a named `check-aur-consistency.py` wrapper kept for AUR-only work), so every package format (DEB, RPM, Arch helper, Flatpak, AppImage, Snap, AUR app and helper) keeps the same version and app id, and compares reviewed packaging references from `packaging-lock.json` via `scripts/check-packaging-freshness.py`. Upstream content is never auto-merged — review provenance and license first, and never bundle an engine or signature database in any package. The URLhaus Auth-Key is redacted from all output.
 
 ClamAV and gettext guidance is authored for this project; the contributor rules and the existing [architecture](/Linux-Defender/docs/contributing/architecture/) and [translation](/Linux-Defender/docs/contributing/translating/) pages remain authoritative. The React guidance applies to the client UI: exclude Next.js and other server-only changes. Check native accessibility in Tauri/WebKitGTK—Chrome accessibility scores alone do not prove the desktop application is accessible.
 
@@ -244,7 +244,7 @@ The Flatpak equivalents live beneath `~/.var/app/io.github.linux_defender.linux-
 
 Linux Defender uses host `clamscan` and `freshclam`; daemon mode also uses host `clamd` and `clamdscan`. Under Flatpak, calls cross the explicit `flatpak-spawn --host` boundary. Do not bundle or emulate ClamAV.
 
-Protected configuration changes use the inherited authenticated protocol-v4 helper at `/usr/bin/linux-defender-apply-preferences` and `io.github.linux_defender.linux-defender.policy`. Preserve its allowlists, `PKEXEC_UID` validation, exit codes, and compatibility with an already-installed trusted helper. The helper is native Rust, not a Python wrapper. The `v0.8.5` release publishes its own signed helper packages for Debian/Ubuntu and Fedora/RHEL; the in-app installer does not fetch packages automatically, so install the matching package manually. Keep the trust boundary fail-closed; never bypass a missing or invalid signature.
+Protected configuration changes use the inherited authenticated protocol-v4 helper at `/usr/bin/linux-defender-apply-preferences` and `io.github.linux_defender.linux-defender.policy`. Preserve its allowlists, `PKEXEC_UID` validation, exit codes, and compatibility with an already-installed trusted helper. The helper is native Rust, not a Python wrapper. The `v0.8.5` release publishes its own signed helper packages for Debian/Ubuntu and Fedora/RHEL; the next cut adds the signed x86_64 Arch Linux helper package. The in-app installer uses published assets when available, and installing the matching package manually always works. Never bypass a failed signature check. Keep the trust boundary fail-closed; never bypass a missing or invalid signature.
 
 ## Test before a pull request
 
@@ -278,9 +278,9 @@ Recorded migration evidence includes Rust workspace tests and strict Clippy, rea
 
 ## Packaging boundaries
 
-Linux Defender currently has build definitions for all seven formats: Debian application and privileged-helper packages (amd64/arm64), a Fedora/RHEL privileged-helper RPM (x86_64/aarch64), native x86_64 and aarch64 AppImages, a GNOME 51 Flatpak (x86_64/aarch64) with Flathub manifests, a classic-confinement Snap (amd64/arm64), a Nix flake with NixOS and Home Manager modules (`flake.nix`, `nix/`), and CachyOS/Arch AUR source recipes in `aur/` for the app and matching helper (x86_64/aarch64); the AUR recipes are not submitted to the AUR yet. These are packaging targets, not a tested all-distro support guarantee; the `v0.8.5` release publishes the signed native, AppImage, Flatpak, and Snap artifacts.
+Linux Defender currently has build definitions for all eight formats: Debian application and privileged-helper packages (amd64/arm64), a Fedora/RHEL privileged-helper RPM (x86_64/aarch64), an x86_64 Arch Linux helper-only package in `arch/` built with `makepkg`, native x86_64 and aarch64 AppImages, a GNOME 51 Flatpak (x86_64/aarch64) with Flathub manifests, a classic-confinement Snap (amd64/arm64), a Nix flake with NixOS and Home Manager modules (`flake.nix`, `nix/`), and CachyOS/Arch AUR source recipes in `aur/` for the app and matching helper (x86_64/aarch64); the AUR recipes are not submitted to the AUR yet. These are packaging targets, not a tested all-distro support guarantee; the `v0.8.5` release publishes the signed native, AppImage, Flatpak, and Snap artifacts (20 assets), and the next release cut adds the signed Arch helper package (22 assets).
 
-A Debian release is a version- and architecture-matched application/helper pair. Flatpak declares GNOME 51 and dependencies for `x86_64` and `aarch64`, but a local build validates only its native architecture. AppImage builds natively for `x86_64` and `aarch64`; there is no cross-compilation. Fedora RPMs are helper-only. The Snap uses classic confinement so it can call host ClamAV directly, and the AUR recipes build from the pinned source commit. Every format retains the host ClamAV boundary and the same version and application id.
+A Debian release is a version- and architecture-matched application/helper pair. Flatpak declares GNOME 51 and dependencies for `x86_64` and `aarch64`, but a local build validates only its native architecture. AppImage builds natively for `x86_64` and `aarch64`; there is no cross-compilation. Fedora RPMs and the x86_64 Arch Linux helper package are helper-only. The Snap uses classic confinement so it can call host ClamAV directly, and the AUR recipes build from the pinned source commit. Every format retains the host ClamAV boundary and the same version and application id.
 
 Build with the maintained native packaging entry points:
 
@@ -292,6 +292,32 @@ UPDATE_INFORMATION="gh-releases-zsync|Linux-Defender|Linux-Defender|latest|Linux
 # CI pins the embedded runtime; set APPIMAGE_RUNTIME=/absolute/path/to/runtime-$(uname -m)
 # to do the same locally.
 ```
+
+### Arch Linux helper packaging
+
+`arch/build-privileged-helper-pkg.sh` is the Arch Linux helper entry point. It
+builds `linux-defender-apply-preferences` with Cargo (or takes a prebuilt binary
+from `LINUX_DEFENDER_ARTIFACT_DIR`), checks the ELF architecture, stages the
+helper, the canonical Polkit policy and `LICENSE`, and runs `makepkg` against
+`arch/PKGBUILD`. It requires a Rust toolchain plus `makepkg`, `pacman`,
+`bsdtar` (libarchive), `base-devel`, `glib2` development files and `pkg-config`
+on an x86_64 host, and writes
+`linux-defender-privileged-helper-<version>-1-x86_64.pkg.tar.zst` to the output
+directory. The package is helper-only (no GUI, no ClamAV) and does not conflict
+with the app package; the AUR helper recipe uses the same package name, so
+`pacman` upgrades between them.
+
+```bash
+./arch/build-privileged-helper-pkg.sh dist
+LINUX_DEFENDER_ARTIFACT_DIR=/absolute/path/to/target/release \
+  ./arch/build-privileged-helper-pkg.sh dist
+```
+
+A locally built package is unsigned; only a matching release package with its
+detached `.pkg.tar.zst.asc` signature is eligible for the in-app installer.
+`build-arch.yml` builds the package, installs it in the pinned Arch container
+(`pacman -Udd`, `pacman -Qkk`, permissions and `ldd` checks), and runs the ignored
+`arch_bootstrap_rejects_invalid_signature` test against a real built package.
 
 ### Fedora helper RPM packaging
 

@@ -43,3 +43,4 @@ gtk = "0.18"
 
 [dev-dependencies]
 tempfile.workspace = true
+zbus5.workspace = true

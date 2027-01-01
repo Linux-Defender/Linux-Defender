@@ -1,17 +1,17 @@
 ---
 title: Get Linux Defender
-description: One starting point for every Linux desktop — one product, six app packages and a Fedora/RHEL helper, no feature fragmentation.
+description: One starting point for every Linux desktop — one product, six app packages and two helper packages, no feature fragmentation.
 badge:
   text: Latest release
   variant: success
 ---
 
-Linux Defender is **one product**. Seven formats ship — DEB, AppImage, Flatpak, Snap, AUR and Nix for the desktop app, plus a helper-only RPM for Fedora and RHEL — and they share one version, application id and host-ClamAV boundary. All six app formats ship the same file-manager actions; AUR and Nix build from source. Fedora/RHEL additionally get a matching privileged-helper RPM because no app RPM exists. There is no reduced "universal" build and no format with extra app features.
+Linux Defender is **one product**. Eight formats ship — DEB, AppImage, Flatpak, Snap, AUR and Nix for the desktop app, plus a helper-only RPM for Fedora and RHEL and an x86_64 Arch Linux helper package — and they share one version, application id and host-ClamAV boundary. All six app formats ship the same file-manager actions; AUR and Nix build from source. Fedora/RHEL get a matching privileged-helper RPM because no app RPM exists, and Arch Linux gets the x86_64 `linux-defender-privileged-helper-<version>-1-x86_64.pkg.tar.zst` built by CI (the published `v0.8.5` set predates it; the next cut attaches 22 assets). There is no reduced "universal" build and no format with extra app features.
 
 ## One path that works everywhere
 
 Linux Defender 0.8.5 is the latest published release, following
-`v0.8.4`. Signed DEB app/helper, RPM helper, and x86_64/aarch64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` are attached to the [`v0.8.5` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.5); the prior [`v0.8.4` release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.4) keeps its own 20-asset set. The reproducible route for every distro remains a source build from the repository:
+`v0.8.4`. Signed DEB app/helper, RPM helper, and x86_64/aarch64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` are attached to the [`v0.8.5` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.5) (20 assets); the prior [`v0.8.4` release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.4) keeps its own 20-asset set. The repository defines an eighth format, the x86_64 Arch Linux helper package `arch/linux-defender-privileged-helper-<version>-1-x86_64.pkg.tar.zst` with detached `.asc`; it joins the next release cut (22 assets). The reproducible route for every distro remains a source build from the repository:
 
 ```bash
 git clone https://github.com/Linux-Defender/Linux-Defender.git
@@ -29,6 +29,7 @@ You do not have to compare feature lists. Run `./scripts/recommend-format.sh` fr
 
 - **DEB** (Debian/Ubuntu) and **AUR** (Arch/CachyOS): deepest native integration, including systemd timers and package-installed file-manager actions.
 - **RPM helper + AppImage** (Fedora/RHEL): signed privileged helper, portable app.
+- **Arch helper** (Arch/CachyOS x86_64): helper-only `linux-defender-privileged-helper` package built from `arch/` (next release cut), paired with the AUR app, AppImage, or Flatpak.
 - **AppImage**: universal single file on any distro; bundles GTK 3 and WebKitGTK 4.1, uses host ClamAV.
 - **Flatpak**: sandboxed release bundles for x86_64 and aarch64; no Flathub listing is published yet. Host tools via `flatpak-spawn --host`.
 - **Snap**: classic confinement for hosts managed by snapd; the `v0.8.5` release attaches both amd64 and arm64 snaps, with no Snap Store publication yet. Build one locally with `snapcraft pack`.
@@ -36,7 +37,7 @@ You do not have to compare feature lists. Run `./scripts/recommend-format.sh` fr
 
 Every format keeps host ClamAV outside the package — the engine and signature database are never bundled.
 
-Flatpak and AppImage release assets do not include a separately packaged privileged helper. Protected host ClamAV settings need the version- and architecture-matched helper with explicit graphical Polkit authorization; Flatpak stays sandboxed and can install that signed helper package only through an explicit authorized host action on supported Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Every other feature works without the helper, and nothing installs or starts when the app opens or exits.
+Flatpak and AppImage release assets do not include a separately packaged privileged helper. Protected host ClamAV settings need the version- and architecture-matched helper with explicit graphical Polkit authorization; Flatpak stays sandboxed and can install that signed helper package only through an explicit authorized host action on supported Debian, Fedora, and Arch Linux hosts once matching release assets exist, while AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Every other feature works without the helper, and nothing installs or starts when the app opens or exits.
 
 Release automation does not run live privileged/Polkit actions, install packages, change host services, click desktop pointer/tray UI, submit externally, upload to stores, or run real malware samples; those remain documented manual verification steps.
 

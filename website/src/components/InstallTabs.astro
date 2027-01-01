@@ -30,7 +30,7 @@ const formats: Format[] = [
 sha256sum --ignore-missing -c SHA256SUMS
 flatpak install --user ./linux-defender-x86_64.flatpak
 flatpak run ${flatpakId}`,
-    note: "The release bundles are not GPG-signed, so verify SHA256SUMS before installing. Protected host ClamAV settings need the version-matched privileged helper and graphical Polkit authorization; Flatpak can fetch and install that host helper only through an explicit authorized host action on supported Debian/Fedora hosts, while scanning, quarantine and the rest work without it. A Flathub listing, once published, will update the same app id.",
+    note: "The release bundles are not GPG-signed, so verify SHA256SUMS before installing. Protected host ClamAV settings need the version-matched privileged helper and graphical Polkit authorization; Flatpak can fetch and install that host helper only through an explicit authorized host action on supported Debian, Fedora, and Arch Linux hosts, while scanning, quarantine and the rest work without it. A Flathub listing, once published, will update the same app id.",
     links: [{ label: "Flatpak installation guide", href: `${base}/docs/installation/` }],
   },
   {
@@ -57,6 +57,16 @@ cd linux-defender-privileged-helper
 makepkg -si                # matching helper`,
     note: "CachyOS and other Arch derivatives use the same recipes. The install guide records the current Sway/waybar validation status.",
     links: [{ label: "AUR source build guide", href: `${base}/docs/installation/#aur-source-build-arch-and-derivatives` }],
+  },
+  {
+    id: "install-arch-helper",
+    name: "Arch Linux helper",
+    badge: "Helper only",
+    summary: "The x86_64 helper-only package built from arch/ with makepkg, containing the privileged helper and Polkit policy. It joins the next release cut as a signed package; the published v0.8.5 set predates it.",
+    command: `./arch/build-privileged-helper-pkg.sh dist
+sudo pacman -U ./dist/linux-defender-privileged-helper-*-1-x86_64.pkg.tar.zst`,
+    note: "Use the AUR app or another app package beside it. Never mix app and helper versions. The package does not bundle ClamAV; installing requires pacman/makepkg and host polkit.",
+    links: [{ label: "Arch helper guide", href: `${base}/docs/installation/#arch-linux-helper-package` }],
   },
   {
     id: "install-appimage",
@@ -138,7 +148,7 @@ nix run github:Linux-Defender/Linux-Defender
       <span class="eyebrow">Step 2 · Choose a format</span>
       <h3 class="mt-2 font-semibold text-white">Install the desktop app</h3>
       <p class="mt-2 text-sm leading-relaxed text-white/65">
-        Six app packages plus one helper package share this codebase. Native DEB ships the app and its helper; the Fedora/RHEL RPM is helper-only; Flatpak, Snap, AppImage, the AUR recipes and the Nix flake provide the desktop app. Run <code>./scripts/recommend-format.sh</code> in a source checkout for a read-only recommendation for this host. Nothing installs or starts when the app opens or exits.
+        Six app packages plus two helper packages share this codebase. Native DEB ships the app and its helper; the Fedora/RHEL RPM and the x86_64 Arch Linux helper package are helper-only; Flatpak, Snap, AppImage, the AUR recipes and the Nix flake provide the desktop app. Run <code>./scripts/recommend-format.sh</code> in a source checkout for a read-only recommendation for this host. Nothing installs or starts when the app opens or exits.
       </p>
       <a class="mt-3 inline-block text-sm text-guard-sage hover:text-white" href={`${base}/docs/installation/`}>Which format fits?</a>
     </div>
@@ -194,7 +204,7 @@ nix run github:Linux-Defender/Linux-Defender
     <div class="flex flex-wrap items-center justify-between gap-3 border-b hairline px-5 py-4 sm:px-7">
       <div>
         <p class="font-semibold text-white">All distributions — one command</p>
-        <p class="mt-1 text-xs text-white/50">Source build; seven package formats documented (DEB, RPM helper, AppImage, Flatpak, Snap, AUR, Nix)</p>
+        <p class="mt-1 text-xs text-white/50">Source build; eight package formats documented (DEB, RPM helper, Arch helper, AppImage, Flatpak, Snap, AUR, Nix)</p>
       </div>
       <a class="text-sm text-guard-sage hover:text-white" href={`${base}/docs/installation/`}>Per-distro prerequisites</a>
     </div>

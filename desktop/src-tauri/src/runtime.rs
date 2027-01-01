@@ -4,7 +4,7 @@ use crate::{
     notifications::Notifications,
     policy::{decode_open_target, is_safe_external_url, select_close_action, CloseAction},
     scan_progress::ScanProgressCoalescer,
-    tray::{TrayController, TrayEvent, TrayLabels},
+    tray::{reveals_hidden_window, TrayController, TrayEvent, TrayLabels},
     window_state::{self, WindowState},
 };
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -622,9 +622,11 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
                     if event == "tray-availability" {
                         if data.get("available").and_then(Value::as_bool) == Some(true) {
                             apply_start_minimize(app);
-                        } else if let Some(window) = app.get_webview_window("main") {
-                            if !window.is_visible().unwrap_or(true) {
-                                let _ = show_window(app);
+                        } else if reveals_hidden_window(&data) {
+                            if let Some(window) = app.get_webview_window("main") {
+                                if !window.is_visible().unwrap_or(true) {
+                                    let _ = show_window(app);
+                                }
                             }
                         }
                     }

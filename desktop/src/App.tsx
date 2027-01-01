@@ -1343,7 +1343,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
           <dt>
             {_("Formats")}
           </dt>
-          <dd>DEB · RPM helper · AppImage · Flatpak · Snap · AUR · Nix</dd>
+          <dd>DEB · RPM helper · Arch helper · AppImage · Flatpak · Snap · AUR · Nix</dd>
         </dl>
         {/* Translators: keep `Flatpak`, `Snap`, `AUR`, `Nix` and `ClamAV` unchanged. */}
         <p className="about-note">{_("This window is the same app whether it came from a distribution package, Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. Only protected host ClamAV settings need the privileged helper.")}{helperStatus && !helperStatus.version ? <>{" "}<button className="button" type="button" onClick={() => { setAboutOpen(false); selectPage("preferences"); }}>{_("Install the helper from Preferences")}</button></> : null}</p>

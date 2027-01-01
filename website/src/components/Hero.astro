@@ -11,13 +11,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const version = DOCUMENTED_VERSION;
 // Every format the release actually ships, in install-first order. The chips
 // are anchors into the install area, so the hero never lies about how you get
-// the app: each one lands on the exact command for that format. All seven
-// packaging formats are listed, plus the privileged helper and the source path;
+// the app: each one lands on the exact command for that format. All eight
+// packaging formats are listed, plus the source path;
 // scripts/check-install-guidance.py fails if a shipped format is missing here.
 const formats = [
   { label: "Flatpak", href: "#install-flatpak" },
   { label: ".deb", href: "#install-deb" },
   { label: "Arch Linux", href: "#install-arch" },
+  { label: "Arch helper", href: "#install-arch-helper" },
   { label: "AppImage", href: "#install-appimage" },
   { label: "Snap", href: "#install-snap" },
   { label: "Nix", href: "#install-nix" },
@@ -28,7 +29,7 @@ const formats = [
 // per fact instead of being repeated per format.
 const platformChecks = [
   "Linux Defender drives the ClamAV already installed on your host and never bundles the engine or the signature database.",
-  "AppImage and Flatpak carry their own GTK 3 / WebKitGTK so they run on older desktops; Native DEB, RPM, Snap, AUR and NixOS use the toolkit your distribution already ships.",
+  "AppImage and Flatpak carry their own GTK 3 / WebKitGTK so they run on older desktops; Native DEB, RPM, Arch helper, Snap, AUR and NixOS use the toolkit your distribution already ships.",
 ];
 const repo = "https://github.com/Linux-Defender/Linux-Defender";
 const starUrl = `${repo}/stargazers`;
@@ -96,7 +97,7 @@ const starUrl = `${repo}/stargazers`;
         </div>
         <div class="min-w-0">
           <dt class="font-mono uppercase tracking-[0.12em] text-white/40">Formats</dt>
-          <dd class="mt-1 text-white/75">DEB · RPM helper · AppImage · Flatpak · Snap · AUR · Nix</dd>
+          <dd class="mt-1 text-white/75">DEB · RPM helper · Arch helper · AppImage · Flatpak · Snap · AUR · Nix</dd>
         </div>
       </dl>
       <ul class="mt-5 max-w-xl space-y-2 text-xs leading-relaxed text-white/50">

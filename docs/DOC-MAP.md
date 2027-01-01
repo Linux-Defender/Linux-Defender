@@ -137,6 +137,7 @@ forgotten or orphaned.
 - [ai/skills/vercel-react-best-practices/rules/server-parallel-nested-fetching](../ai/skills/vercel-react-best-practices/rules/server-parallel-nested-fetching.md)
 - [ai/skills/vercel-react-best-practices/rules/server-serialization](../ai/skills/vercel-react-best-practices/rules/server-serialization.md)
 - [appimage/README](../appimage/README.md)
+- [arch/README](../arch/README.md)
 - [aur/README](../aur/README.md)
 - [debian/README](../debian/README.md)
 - [desktop/a11y/README](../desktop/a11y/README.md)

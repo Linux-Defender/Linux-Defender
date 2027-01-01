@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One answer to "which Linux Defender package?" — read-only, no install, no
 # download. Detects the host and prints the format with the deepest integration
-# that works here, plus the universal fallback. All seven formats share the same
+# that works here, plus the universal fallback. All eight formats share the same
 # core, version, app id, host-ClamAV boundary and integration assets, so this
 # is a presentation choice, not a product split.
 set -uo pipefail
@@ -21,8 +21,8 @@ case "$ID" in
         recommend="Fedora/RHEL helper RPM + AppImage app"
         reason="signed helper RPM for privileged configuration; portable AppImage for the GUI" ;;
     arch|cachyos|manjaro|endeavouros)
-        recommend="AUR (app + version-matched helper)"
-        reason="source recipes pinned to one commit with a version-matched helper" ;;
+        recommend="AUR (app + version-matched helper) or x86_64 Arch helper package"
+        reason="source recipes pinned to one commit, or the signed helper-only pkg.tar.zst from the next release" ;;
     nixos)
         recommend="Nix flake (NixOS module)"
         reason="the module declares the app, its privileged helper, the polkit policy and host ClamAV in configuration.nix" ;;
@@ -56,5 +56,5 @@ fi
 printf 'Recommended for this host (%s): %s\n' "${ID:-unknown}" "$recommend"
 printf 'Why: %s\n' "$reason"
 printf 'Universal alternative: %s\n' "$alt"
-printf 'All seven formats share one version, app id and host-ClamAV boundary; the RPM is helper-only, AUR builds from source, Nix installs the app and helper from one derivation, and the AppImage builds natively for x86_64 and aarch64.\n'
+printf 'All eight formats share one version, app id and host-ClamAV boundary; the RPM and x86_64 Arch helper package are helper-only, AUR builds from source, Nix installs the app and helper from one derivation, and the AppImage builds natively for x86_64 and aarch64.\n'
 printf 'Details: website/src/content/docs/docs/installation.md and the repository README.\n'

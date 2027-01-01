@@ -21,13 +21,15 @@ its own.
 ## What ships
 
 The current release workflow builds one release draft on a signed `vX.Y.Z` tag.
-Releases cut from this workflow attach **20 assets** (the earlier `v0.7.6`
-release predates both the aarch64 AppImage and Snap, and has 15):
+Releases cut from this workflow after the Arch helper addition attach **22
+assets** (the published `v0.8.5` set has 20 and predates the Arch helper; the
+earlier `v0.7.6` release predates both the aarch64 AppImage and Snap, and has 15):
 
 | Group | Count | Assets |
 | --- | --- | --- |
 | Debian app and helper | 4 | `linux-defender_X.Y.Z_{amd64,arm64}.deb`, `linux-defender-privileged-helper_X.Y.Z_{amd64,arm64}.deb` |
 | RPM privileged helper | 4 | `linux-defender-privileged-helper-X.Y.Z-1.{x86_64,aarch64}.rpm` and their `.rpm.asc` signatures |
+| Arch Linux helper | 2 | x86_64 `linux-defender-privileged-helper-X.Y.Z-1-x86_64.pkg.tar.zst` and its `.pkg.tar.zst.asc` signature |
 | AppImage | 6 | `Linux-Defender-X.Y.Z-{x86_64,aarch64}.AppImage`, each with `.AppImage.sig` and `.AppImage.zsync` |
 | Flatpak | 2 | `linux-defender-x86_64.flatpak`, `linux-defender-aarch64.flatpak` (checksummed, not GPG-signed) |
 | Snap | 2 | classic-confinement `amd64` and `arm64` `.snap` bundles (checksummed, not GPG-signed) |
@@ -189,8 +191,8 @@ gh run watch <run-id> --exit-status
 - The workflow's concurrency group prevents in-progress overlap, but duplicate
   completed drafts are still avoidable by checking first.
 
-The workflow runs preflight tag/ref verification, signed DEB/RPM/AppImage
-builds, Flatpak, Snap, SBOM, and a release job that stages exactly 20 assets,
+The workflow runs preflight tag/ref verification, signed DEB/RPM/Arch/AppImage
+builds, Flatpak, Snap, SBOM, and a release job that stages exactly 22 assets,
 writes `SHA256SUMS`, reads `RELEASE_NOTES.md`, and uploads a **draft** GitHub
 release (`draft: true`, `fail_on_unmatched_files: true`). A failure stops before a draft exists; never publish a failed draft yourself. Fix forward by rerunning
 the failed job, or by deleting the unpublished draft and tag only if necessary
@@ -205,12 +207,12 @@ gh release view vX.Y.Z --json isDraft,assets \
   | python3 -c 'import json,sys; d=json.load(sys.stdin); print("draft:", d["isDraft"], "assets:", len(d["assets"])); [print(a["name"], a["size"]) for a in d["assets"]]'
 ```
 
-Confirm **exactly 20 assets**, every one non-zero, and each expected name from
+Confirm **exactly 22 assets**, every one non-zero, and each expected name from
 the table above is present:
 
-- 4 `.deb`, 4 `.rpm`/`.rpm.asc`, 6 AppImage (`.AppImage`, `.sig`, `.zsync` for
-  x86_64 and aarch64), 2 `.flatpak`, 2 `.snap`, `linux-defender.cdx.json`, and
-  `SHA256SUMS`.
+- 4 `.deb`, 4 `.rpm`/`.rpm.asc`, 2 Arch helper (`.pkg.tar.zst` and
+  `.pkg.tar.zst.asc`), 6 AppImage (`.AppImage`, `.sig`, `.zsync` for x86_64 and
+  aarch64), 2 `.flatpak`, 2 `.snap`, `linux-defender.cdx.json`, and `SHA256SUMS`.
 - Download the manifest and representative assets into a temporary directory,
   then verify checksums and signatures:
   ```bash
@@ -218,6 +220,7 @@ the table above is present:
   repo="$(pwd)"
   gh release download vX.Y.Z --dir /tmp/ld-release --pattern SHA256SUMS \
     --pattern '*.deb' --pattern '*.rpm' --pattern '*.rpm.asc' \
+    --pattern '*.pkg.tar.zst' --pattern '*.pkg.tar.zst.asc' \
     --pattern '*.AppImage' --pattern '*.AppImage.sig' --pattern '*.AppImage.zsync' \
     --pattern '*.flatpak' --pattern '*.snap' --pattern 'linux-defender.cdx.json'
   cd /tmp/ld-release
@@ -227,13 +230,15 @@ the table above is present:
   gpg --verify Linux-Defender-X.Y.Z-aarch64.AppImage.sig Linux-Defender-X.Y.Z-aarch64.AppImage
   gpg --verify linux-defender-privileged-helper-X.Y.Z-1.x86_64.rpm.asc linux-defender-privileged-helper-X.Y.Z-1.x86_64.rpm
   gpg --verify linux-defender-privileged-helper-X.Y.Z-1.aarch64.rpm.asc linux-defender-privileged-helper-X.Y.Z-1.aarch64.rpm
+  gpg --verify linux-defender-privileged-helper-X.Y.Z-1-x86_64.pkg.tar.zst.asc linux-defender-privileged-helper-X.Y.Z-1-x86_64.pkg.tar.zst
+  bsdtar -xOf linux-defender-privileged-helper-X.Y.Z-1-x86_64.pkg.tar.zst .PKGINFO
   for deb in *.deb; do dpkg-sig --verify "$deb"; done
   gh attestation verify linux-defender_X.Y.Z_amd64.deb --repo Linux-Defender/Linux-Defender
   gh attestation verify Linux-Defender-X.Y.Z-x86_64.AppImage --repo Linux-Defender/Linux-Defender
   ```
   (For a quick check without `dpkg-sig`, `dpkg-deb --info` shows the embedded
-  signature metadata; `gpg --verify` is mandatory for both AppImages and both
-  RPM helper signatures.)
+  signature metadata; `gpg --verify` is mandatory for both AppImages, both RPM
+  helper signatures, and the Arch helper `.pkg.tar.zst.asc` signature.)
 - Confirm the release notes headline is `# Linux Defender X.Y.Z`, the latest
   published release sentence names `vX.Y.Z`, the SBOM parses as JSON, and the
   text does not claim a store listing that does not exist.
@@ -318,7 +323,7 @@ manual check the maintainer performs before relying on that surface.
 | Boundary | Why routine automation leaves it manual | Automated proof already in the repo | Manual check for the maintainer |
 | --- | --- | --- | --- |
 | Live privileged/Polkit helper and graphical authorization | An agent session cannot click a desktop Polkit prompt or perform privileged host mutation safely; `pkexec` must never be invoked by automation or tests. | Rust helper/policy staging tests, `check-host-tool-guidance.py`, cross-layer allowlists, desktop mocked authorization flows, `scripts/verify-tray-session.sh` (dry checks), and packaging payload checks. | On a real desktop session, trigger one helper-backed action (for example update definitions or install a missing allowlisted component), confirm the graphical Polkit prompt names Linux Defender, cancel once to prove nothing changes, then approve once and confirm the helper/version matches the app. |
-| Actual package installation | Installing DEB/RPM/AUR/Flatpak/Snap/Nix packages mutates the host and needs package-manager privileges; CI builds and smoke-tests artifacts but does not install every format on the reviewer's desktop. | Format builds and payload checks (`check-format-payloads.py`, packaging consistency, Nix VM test workflow, AppImage/RPM/DEB smoke steps in CI), signed artifact checks, and `scripts/recommend-format.sh` dry-run guidance. | Install the release artifact for your target format on a disposable VM or host account, launch it, confirm `--version`, host ClamAV detection, scan, quarantine/restore, tray/desktop entry, and uninstall/upgrade retain user data. |
+| Actual package installation | Installing DEB/RPM/Arch helper/AUR/Flatpak/Snap/Nix packages mutates the host and needs package-manager privileges; CI builds and smoke-tests artifacts but does not install every format on the reviewer's desktop. | Format builds and payload checks (`check-format-payloads.py`, packaging consistency, Nix VM test workflow, AppImage/RPM/DEB smoke steps in CI), signed artifact checks, and `scripts/recommend-format.sh` dry-run guidance. | Install the release artifact for your target format on a disposable VM or host account, launch it, confirm `--version`, host ClamAV detection, scan, quarantine/restore, tray/desktop entry, and uninstall/upgrade retain user data. |
 | Live service changes (systemd user units, timers, FreshClam/clamd) | Enabling, disabling, or starting services is a host state change and can affect unrelated workloads; tests use temporary HOME/unit fixtures. | Scheduler/Host tests, `audit/services.rs` allowlist tests, desktop flows with mocked service IPC, FreshClam discovery/ownership checks, and docs parity. | In a disposable user session or VM, create a schedule, verify the generated user unit/cron entry and timer next-run, start/stop an installed allowlisted service through the UI, then remove the schedule and confirm no stray unit or timer remains. |
 | Live desktop pointer/tray/portal interaction | Headless checks cannot click a real SNI tray, move a window between monitors, or exercise a compositor portal dialog; Sway/XFCE/Thunar/KDE/GNOME rendering and pointer routing vary by desktop. | Pure-Rust tray/DBus tests, harness/Playwright flows, desktop axe runs, real WebKitGTK screenshot capture, `scripts/validate-sway.sh` helper, `check-integration-parity.py`, and an initial recorded nested Sway session pass. | Run the app in each desktop you support: left-click and right-click tray actions, hide/minimize/restore during a scan, open/close a portal file dialog, trigger a file-manager action with multiple selected files, and check small-window layout. |
 | Live external submissions (VirusTotal, urlscan, store uploads, IndexNow) | Submitting real files/URLs or publishing to third-party stores needs explicit consent, personal API keys/accounts, and can retain data publicly; tests must never send data. | Consent/cancellation/limits tests in core + desktop, keyring tests with mocks, `check-release-copy.py` store-claim guard, CSP/site checks, and `docs/release/STORES.md` procedure. | With a personal key and disposable non-private sample/URL, confirm the confirmation dialog, submit once, observe progress/cancel, then delete the remote analysis if the provider supports it; for stores, complete the account-owner review steps in `STORES.md`. |
@@ -371,7 +376,7 @@ Stop and report exact facts instead of guessing when:
   is not exactly `main`, or an expected CI run on the release commit is red;
 - `release-readiness.py` refuses or the signer/release workflow fails, the tag
   already exists locally or remotely, or the signature does not verify;
-- the draft does not contain all 20 expected non-zero assets, `SHA256SUMS`
+- the draft does not contain all 22 expected non-zero assets, `SHA256SUMS`
   fails, any signature fails, or the release notes do not match the version;
 - a store account, credential, or external service is unavailable;
 - a human-only boundary above has not been exercised and you are about to claim
