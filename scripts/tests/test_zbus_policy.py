@@ -2,7 +2,7 @@
 
 zbus 5 is still required by ksni, secret-service 5 and two Tauri plugins, while
 the desktop crate uses zbus 6 directly. Both lines must stay on the crates.io
-releases carrying the RUSTSEC-2026-0724/0740/0741 fixes, with no local zbus path
+releases carrying the RUSTSEC-2026-0724/0740/0741/0752 fixes, with no local zbus path
 override and no stale advisory exception.
 """
 from __future__ import annotations
@@ -16,13 +16,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 GUARD = ROOT / "scripts/check-build-wiring.py"
-ZBUS5_MIN = (5, 19, 2)
-ZBUS6_MIN = (6, 10, 0)
+ZBUS5_MIN = (5, 19, 3)
+ZBUS6_MIN = (6, 12, 0)
 ZVARIANT5_MIN = (5, 15, 2)
 RESOLVED_ZBUS_ADVISORIES = (
     "RUSTSEC-2026-0724",
     "RUSTSEC-2026-0740",
     "RUSTSEC-2026-0741",
+    "RUSTSEC-2026-0752",
 )
 POLICY_FILES = (
     ".cargo/audit.toml",

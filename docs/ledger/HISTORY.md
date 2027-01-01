@@ -1,3 +1,22 @@
+## 2027-01-01 Post-push OSV advisory fix: zbus 5.19.3/6.12.0 and ws 8.23.4
+
+Commit `19c03d98` pushed the Arch helper and ClamUI parity work; the
+exact-tip OSV Scan failed on newly published advisories rather than a regression
+in the change: `RUSTSEC-2026-0752` (zbus service object-tree deadlock) for zbus
+5.19.2/6.11.0, plus npm `ws` advisories GHSA-25qv-j4h4-x525,
+GHSA-8862-65x6-997w, GHSA-rx28-c24h-x234 and GHSA-w7p6-25gg-jppr for ws
+8.23.1/8.23.2. Updated `Cargo.lock` and `fuzz/Cargo.lock` to zbus 5.19.3 and
+6.12.0, raised the workspace/desktop floors and `check-build-wiring.py` guard
+plus `test_zbus_policy.py` minimums to 5.19.3/6.12.0 with advisory 0752 in the
+resolved list, refreshed `deny.toml`/`.cargo/audit.toml`/OSV comments, updated
+`desktop/bun.lock`, `website/bun.lock` and `desktop/yarn.lock` to ws 8.23.4,
+regenerated `flathub/cargo-sources.json`, `flathub/bun-sources.json` and
+`dependencies.txt`, and synced SECURITY and the website security guide,
+parity matrix, readiness, changelog and ledgers. `cargo audit`,
+`check-advisory-policy.py`, `check-build-wiring.py`, `test_zbus_policy.py`,
+`zbus_security` and full workspace tests pass. No app version bump, tag,
+release or store upload; published `v0.8.5` remains immutable.
+
 ## 2027-01-01 ClamUI d6e60fbf review: Arch privileged helper port, tray lock fix and v0.7.0 tracker refresh
 
 The freshness check reported nine drifted surfaces after ClamUI advanced from

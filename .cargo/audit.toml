@@ -6,9 +6,9 @@
 # Informational unmaintained/unsound notices stay visible as non-fatal warnings
 # and are deliberately not listed here.
 #
-# No vulnerability exceptions are needed: zbus 5.19.2 and 6.10+ include the
-# header-parsing and peer-message fixes, and zvariant 5.15.2 includes the
-# malformed-value fix. scripts/check-build-wiring.py keeps those minimum safe
+# No vulnerability exceptions are needed: zbus 5.19.3 and 6.12+ include the
+# header-parsing, peer-message and deadlock fixes, and zvariant 5.15.2 includes
+# the malformed-value fix. scripts/check-build-wiring.py keeps those minimum safe
 # versions locked and the old vendored zbus path patch removed.
 [advisories]
 ignore = []

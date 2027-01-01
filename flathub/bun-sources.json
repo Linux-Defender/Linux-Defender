@@ -680,9 +680,9 @@
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/ws/-/ws-8.23.2.tgz",
-        "sha512": "93c65cec7b2aa513876caa501ca2ebc219b10a3b508e29d068cd3ef4a4e632fc25fa42af2ca4b70d95af25870155c7356d15f4968f53d33815c2699c950f55ee",
-        "dest-filename": "ws-8.23.2.tgz",
+        "url": "https://registry.npmjs.org/ws/-/ws-8.23.4.tgz",
+        "sha512": "7c2bc15bde74b023d0771b7d867c4cbc135f12ea155feca85f8ec07c557596b3641f65156b9d5e93d338e0c6cd62a27cc8be9a901dc935dcd26068de0efdc333",
+        "dest-filename": "ws-8.23.4.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {

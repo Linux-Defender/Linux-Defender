@@ -20,15 +20,16 @@ ROOT = Path(__file__).resolve().parent.parent
 # Hash of every tracked file in the vendored glib crate (sorted path + content).
 # Any change to the reviewed upstream tree must be deliberate and refresh this.
 VENDORED_GLIB_HASH = "15aaa6110a293a37a73ca6201fc75204b406838becd9712890592f92d2ff2dec"
-# zbus 5/6 and zvariant must stay on releases with the RUSTSEC-2026-0740/0741
-# fixes; zbus 5.19.2 also carries the RUSTSEC-2026-0724 parser fix.
-MIN_ZBUS_5 = (5, 19, 2)
-MIN_ZBUS_6 = (6, 10, 0)
+# zbus 5/6 and zvariant must stay on releases with the RUSTSEC-2026-0724/0740/0741
+# fixes and the RUSTSEC-2026-0752 deadlock fix (5.19.3 / 6.12.0).
+MIN_ZBUS_5 = (5, 19, 3)
+MIN_ZBUS_6 = (6, 12, 0)
 MIN_ZVARIANT_5 = (5, 15, 2)
 RESOLVED_ZBUS_ADVISORIES = (
     "RUSTSEC-2026-0724",
     "RUSTSEC-2026-0740",
     "RUSTSEC-2026-0741",
+    "RUSTSEC-2026-0752",
 )
 
 

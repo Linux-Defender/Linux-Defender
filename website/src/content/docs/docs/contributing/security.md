@@ -37,16 +37,16 @@ patched version available: `chrono` (RUSTSEC-2026-0543), `proc-macro-error`
 (RUSTSEC-2024-0370, via the EOL GTK 0.18 macro stack), `zvariant`, `zbus_names`
 and `zvariant_derive` (RUSTSEC-2026-0372; with RUSTSEC-2026-0370 and RUSTSEC-2026-0371 for `zvariant` and `zbus_names`, via the zbus 5 chain still
 used by `ksni`, `secret-service` 5 and two Tauri plugins). The direct `zbus`
-dependency is on the patched 6.10+ line, the zbus 5 chain is on 5.19.2 and
+dependency is on the patched 6.12+ line, the zbus 5 chain is on 5.19.3 and
 `zvariant` is on 5.15.2. These are allowed warnings, not vulnerabilities; GitHub
 Dependabot has zero open alerts. Revisit when a maintained release exists or
 when the GTK/zbus 5 stacks can be migrated with locked, tested changes.
 
 The zbus/zvariant security advisories (`RUSTSEC-2026-0724`,
-`RUSTSEC-2026-0740` and `RUSTSEC-2026-0741`) are fixed by those patched
-crates.io releases rather than ignored. zbus 5.19.2/6.10+ ignore unknown header
-field codes and flag bits, bound malformed peer messages and return errors
-instead of cutting connections or exhausting memory; zvariant 5.15.2 fixes
+`RUSTSEC-2026-0740`, `RUSTSEC-2026-0741` and `RUSTSEC-2026-0752`) are fixed by those patched
+crates.io releases rather than ignored. zbus 5.19.3/6.12+ ignore unknown header
+field codes and flag bits, bound malformed peer messages, avoid object-tree
+deadlocks and return errors instead of cutting connections or exhausting memory; zvariant 5.15.2 fixes
 malformed `Value` memory exhaustion and panics. Both `Cargo.lock` and
 `fuzz/Cargo.lock` resolve the fixed registry versions, the old vendored
 `vendor/zbus-5.19.0` path patch is gone, and no vulnerability exception remains

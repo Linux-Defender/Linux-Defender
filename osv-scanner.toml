@@ -3,7 +3,7 @@
 #
 # Every entry below was reviewed against Cargo.lock on 2026-12-30. Informational
 # unmaintained notices stay visible to cargo audit; the zbus security advisories
-# are fixed by the locked zbus 5.19.2/6.10+ and zvariant 5.15.2 releases, so no
+# are fixed by the locked zbus 5.19.3/6.12+ and zvariant 5.15.2 releases, so no
 # vulnerability exception remains. Remove an entry as soon as its dependency
 # chain moves on. This is adapted from the upstream ClamUI configuration.
 
@@ -24,7 +24,7 @@ reason = "Informational unmaintained notice. Compile-time transitive dependency 
 
 # The zbus 5 chain is pulled in by ksni, secret-service 5 and two Tauri plugins.
 # Our direct zbus and notify-rust are on patched zbus 6.10+; zbus 5 is on the
-# patched 5.19.2 release.
+# patched 5.19.3 release.
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0370"
 reason = "Informational unmaintained notice for zvariant (merged into zbus 6). No vulnerability; waits on ksni/secret-service/Tauri plugins."
