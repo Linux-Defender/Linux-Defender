@@ -1,3 +1,31 @@
+## 2027-01-01 Follow-up resync: ClamAV boundary tests, site signing copy, AI docs and workflow triage
+
+Follow-up audit after the ClamAV UI merge; all prior features, formats and
+workflows remain in place. Corrected live site copy that still said release or
+Flatpak bundles were not GPG-signed: `InstallTabs.astro` now distinguishes the
+published `v0.8.5` checksum-only bundles from the next release cut's detached
+`.flatpak.asc` signatures and `SHA256SUMS.asc`, and the installation guide plus
+its MDX mirror explain both states with commented `gpg --verify` commands.
+`scripts/check-release-copy.py` now fails closed on the stale unqualified
+claim, with a negative test in `scripts/tests/test_release_copy.py`; removed a
+duplicated verification sentence from `docs/release/BLOG-POST-TEMPLATE.md`.
+Added all-nine-tool and on-access lifecycle/log coverage to the published docs
+index and installation guide (and both MDX mirrors), and synced
+`ai/skills/linux-defender-integrations/SKILL.md` plus `ai/CONTEXT.md` to the
+new `clamav.rs`, `config.rs`, `logs.rs` ownership and all host tools. Hardened
+`clamav::tests` for exact output limits, multibyte truncation and cap constants
+and simplified the cap loop; extended host tests so all nine tools have safe
+install plans across all eight package-manager families, NixOS has no
+command-line install for them, and Components status lists every tool.
+Regenerated POT/catalogs/translation review and doc map (2,296 messages, 13
+translations, 0 new/0 empty slots, 244 docs). Actions triage: the current main
+tip `4e349d8d` has all 11 main-push workflows green and PR #81 had 39/39 green
+checks before merge; the visible red/grey entries were obsolete runs from the
+closed Dependabot PR #79 and the superseded first PR #81 head `5e2ce1b6`, not
+current code. No release, tag, store upload, live privileged action, package
+install, service change, desktop/tray click, external submission or malware
+sample was performed; `v0.8.5` remains published at 20 assets.
+
 ## 2027-01-01 Full ClamAV UI coverage: all host tools, on-access lifecycle/logs, and every safe config directive
 
 Linux Defender now gives every host ClamAV tool a GUI path without removing any

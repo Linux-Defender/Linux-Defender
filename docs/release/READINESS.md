@@ -6,7 +6,35 @@ Date: 2027-01-01. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2027-01-01, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records the full ClamAV UI coverage expansion (all nine host tools, opt-in `clamonacc` lifecycle and On-Access detection logs, and every safe `clamd.conf`/`freshclam.conf` directive with read-only hooks/identities); the preceding update records release trust hardening (signed Flatpak bundles and checksum manifest, release verifier, dry-run, Debian reproducibility check, AUR readiness and branch-protection enforcement); earlier updates record the ClamUI issue #705 tracker review, the deterministic POT header-merge fix and the client-neutral MCP assistant; the preceding update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the update before that records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records the follow-up resync (ClamAV boundary/host-plan tests, corrected Flatpak signing copy and guard, all-tool docs and AI sync, regenerated catalogs/doc map and Actions triage); the preceding update records the full ClamAV UI coverage expansion (all nine host tools, opt-in `clamonacc` lifecycle and On-Access detection logs, and every safe `clamd.conf`/`freshclam.conf` directive with read-only hooks/identities); the preceding update records release trust hardening (signed Flatpak bundles and checksum manifest, release verifier, dry-run, Debian reproducibility check, AUR readiness and branch-protection enforcement); earlier updates record the ClamUI issue #705 tracker review, the deterministic POT header-merge fix and the client-neutral MCP assistant; the preceding update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the update before that records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+
+### Update 2027-01-01 (Follow-up resync: ClamAV boundary/host-plan tests, site signing copy, AI docs and workflow triage)
+
+- Hardened `crates/linux-defender-core/src/clamav.rs` output-cap coverage (exact
+  limit, multibyte truncation, 128/256 KiB cap constants) and simplified the
+  char-boundary loop; extended host install-plan tests to all nine ClamAV tools
+  across every package-manager family, asserted NixOS has no command-line
+  install for them, and added a Components-status all-nine-tool row test.
+- Corrected live site copy that still claimed release/Flatpak bundles were not
+  GPG-signed: `InstallTabs.astro` and the installation guide/mirror now
+  distinguish published `v0.8.5` checksum-only bundles from the next cut's
+  `.flatpak.asc` and `SHA256SUMS.asc`, with commented `gpg --verify` commands.
+  Added a fail-closed stale-signing pattern and negative test to
+  `scripts/check-release-copy.py`; fixed the duplicate verification sentence in
+  `docs/release/BLOG-POST-TEMPLATE.md`.
+- Added all-nine-tool and on-access lifecycle/log coverage to the published docs
+  index and installation guide (plus MDX mirrors); synced the integration skill
+  and `ai/CONTEXT.md` to the full host ClamAV module set.
+- Regenerated POT/catalogs/translation review and doc map (2,296 messages, 13
+  translations, 0 new/0 empty slots, 244 docs). Targeted docs/guard tests pass;
+  full audit and all PR/main workflows are verified on the follow-up commit.
+- Actions triage: current main `4e349d8d` had 11/11 main-push workflows green
+  and PR #81 had 39/39 checks green before merge. The visible red/grey runs were
+  obsolete runs from closed Dependabot PR #79 and superseded first PR #81 head
+  `5e2ce1b6`, not current code.
+- Boundary unchanged: no version bump, tag, draft, release, store upload, live
+  privileged/Polkit action, package install, service change, desktop/tray click,
+  external submission or malware sample; `v0.8.5` remains published at 20 assets.
 
 ### Update 2027-01-01 (Full ClamAV UI coverage: all host tools, opt-in clamonacc lifecycle/logs and complete safe config editor)
 

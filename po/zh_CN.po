@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2027-01-01 15:08-0500\n"
+"POT-Creation-Date: 2027-01-01 17:23-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -1379,7 +1379,7 @@ msgid "Profile not found: {name}"
 msgstr "未找到配置文件：{name}"
 
 #: crates/linux-defender-core/src/cli.rs:1038
-#: crates/linux-defender-core/src/logs.rs:2029
+#: crates/linux-defender-core/src/logs.rs:2031
 #: desktop/src/pages/Results.tsx:281 desktop/src/scanOutput.ts:39
 msgid "Excluded by rules"
 msgstr "已被规则排除"
@@ -1400,13 +1400,13 @@ msgid "pattern"
 msgstr "模式"
 
 #: crates/linux-defender-core/src/cli.rs:1056
-#: crates/linux-defender-core/src/logs.rs:2039
+#: crates/linux-defender-core/src/logs.rs:2041
 #: desktop/src/pages/Results.tsx:282 desktop/src/scanOutput.ts:49
 msgid "Skipped symlinks"
 msgstr "已跳过的符号链接"
 
 #: crates/linux-defender-core/src/cli.rs:1060
-#: crates/linux-defender-core/src/logs.rs:2049
+#: crates/linux-defender-core/src/logs.rs:2051
 #: desktop/src/pages/Results.tsx:280 desktop/src/scanOutput.ts:51
 msgid "Not accessible"
 msgstr "无法访问"
@@ -1478,7 +1478,7 @@ msgstr ""
 "隔离失败："
 
 #: crates/linux-defender-core/src/cli.rs:1234
-#: crates/linux-defender-core/src/logs.rs:1926
+#: crates/linux-defender-core/src/logs.rs:1928
 #: desktop/src/pages/Overview.tsx:177 desktop/src/pages/Statistics.tsx:137
 #: desktop/src/pages/Statistics.tsx:191
 msgid "Threats Detected"
@@ -1529,12 +1529,12 @@ msgid "No quarantined files."
 msgstr "没有已隔离的文件。"
 
 #: crates/linux-defender-core/src/cli.rs:1324
-#: crates/linux-defender-core/src/logs.rs:1571 desktop/src/pages/Logs.tsx:112
+#: crates/linux-defender-core/src/logs.rs:1573 desktop/src/pages/Logs.tsx:112
 msgid "ID"
 msgstr "ID"
 
 #: crates/linux-defender-core/src/cli.rs:1325
-#: crates/linux-defender-core/src/logs.rs:1594 desktop/src/pages/Logs.tsx:117
+#: crates/linux-defender-core/src/logs.rs:1596 desktop/src/pages/Logs.tsx:117
 #: desktop/src/pages/Results.tsx:333
 #: desktop/src/pages/SettingsPreferences.tsx:653
 msgid "File"
@@ -1856,19 +1856,19 @@ msgid "No scan history found."
 msgstr "未找到扫描历史记录。"
 
 #: crates/linux-defender-core/src/cli.rs:2238
-#: crates/linux-defender-core/src/logs.rs:1581 desktop/src/pages/Logs.tsx:114
+#: crates/linux-defender-core/src/logs.rs:1583 desktop/src/pages/Logs.tsx:114
 msgid "Type"
 msgstr "类型"
 
 #: crates/linux-defender-core/src/cli.rs:2239
-#: crates/linux-defender-core/src/logs.rs:1586 desktop/src/pages/Logs.tsx:115
+#: crates/linux-defender-core/src/logs.rs:1588 desktop/src/pages/Logs.tsx:115
 #: desktop/src/pages/SettingsPreferences.tsx:347
 #: desktop/src/pages/SettingsPreferences.tsx:733
 msgid "Status"
 msgstr "状态"
 
 #: crates/linux-defender-core/src/cli.rs:2240
-#: crates/linux-defender-core/src/logs.rs:1617 desktop/src/pages/Logs.tsx:123
+#: crates/linux-defender-core/src/logs.rs:1619 desktop/src/pages/Logs.tsx:123
 msgid "Summary"
 msgstr "摘要"
 
@@ -2134,36 +2134,36 @@ msgid ""
 "distribution."
 msgstr "未安装 {binary}。请为您使用的发行版安装所需的 ClamAV 软件包。"
 
-#: crates/linux-defender-core/src/logs.rs:1562 desktop/src/pages/Logs.tsx:103
+#: crates/linux-defender-core/src/logs.rs:1564 desktop/src/pages/Logs.tsx:103
 msgid "SCAN LOG"
 msgstr "扫描日志"
 
-#: crates/linux-defender-core/src/logs.rs:1563 desktop/src/pages/Logs.tsx:104
+#: crates/linux-defender-core/src/logs.rs:1565 desktop/src/pages/Logs.tsx:104
 msgid "VIRUSTOTAL LOG"
 msgstr "VIRUSTOTAL LOG"
 
-#: crates/linux-defender-core/src/logs.rs:1564 desktop/src/pages/Logs.tsx:105
+#: crates/linux-defender-core/src/logs.rs:1566 desktop/src/pages/Logs.tsx:105
 msgid "URLSCAN LOG"
 msgstr "URLSCAN LOG"
 
-#: crates/linux-defender-core/src/logs.rs:1565 desktop/src/pages/Logs.tsx:106
+#: crates/linux-defender-core/src/logs.rs:1567 desktop/src/pages/Logs.tsx:106
 msgid "UPDATE LOG"
 msgstr "更新日志"
 
-#: crates/linux-defender-core/src/logs.rs:1566 desktop/src/pages/Logs.tsx:107
+#: crates/linux-defender-core/src/logs.rs:1568 desktop/src/pages/Logs.tsx:107
 msgid "LOG"
 msgstr "日志"
 
-#: crates/linux-defender-core/src/logs.rs:1576 desktop/src/pages/Logs.tsx:113
+#: crates/linux-defender-core/src/logs.rs:1578 desktop/src/pages/Logs.tsx:113
 msgid "Timestamp"
 msgstr "时间戳"
 
-#: crates/linux-defender-core/src/logs.rs:1591 desktop/src/pages/Logs.tsx:116
+#: crates/linux-defender-core/src/logs.rs:1593 desktop/src/pages/Logs.tsx:116
 #: desktop/src/pages/Profiles.tsx:110 desktop/src/pages/Quarantine.tsx:450
 msgid "Path"
 msgstr "路径"
 
-#: crates/linux-defender-core/src/logs.rs:1600 desktop/src/pages/Logs.tsx:119
+#: crates/linux-defender-core/src/logs.rs:1602 desktop/src/pages/Logs.tsx:119
 #: desktop/src/pages/Results.tsx:333 desktop/src/pages/Results.tsx:348
 #: desktop/src/pages/Scan.tsx:448 desktop/src/pages/Urlscan.tsx:394
 #: desktop/src/pages/Urlscan.tsx:418 desktop/src/pages/Urlscan.tsx:463
@@ -2171,61 +2171,61 @@ msgstr "路径"
 msgid "Duration"
 msgstr "耗时"
 
-#: crates/linux-defender-core/src/logs.rs:1603 desktop/src/pages/Logs.tsx:120
+#: crates/linux-defender-core/src/logs.rs:1605 desktop/src/pages/Logs.tsx:120
 #: desktop/src/pages/Logs.tsx:616 desktop/src/pages/Preferences.tsx:46
 msgid "Scheduled"
 msgstr "定时扫描"
 
-#: crates/linux-defender-core/src/logs.rs:1611 desktop/src/pages/Logs.tsx:122
+#: crates/linux-defender-core/src/logs.rs:1613 desktop/src/pages/Logs.tsx:122
 msgid "Full Output"
 msgstr "完整输出"
 
-#: crates/linux-defender-core/src/logs.rs:1642
+#: crates/linux-defender-core/src/logs.rs:1644
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} 秒"
 
-#: crates/linux-defender-core/src/logs.rs:1651
+#: crates/linux-defender-core/src/logs.rs:1653
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1663
+#: crates/linux-defender-core/src/logs.rs:1665
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1913
+#: crates/linux-defender-core/src/logs.rs:1915
 #: desktop/src-tauri/src/notifications.rs:92 desktop/src/App.tsx:1391
 msgid "Scan Complete"
 msgstr "扫描完成"
 
-#: crates/linux-defender-core/src/logs.rs:1916
+#: crates/linux-defender-core/src/logs.rs:1918
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "发现 {count} 个威胁{suffix}"
 
-#: crates/linux-defender-core/src/logs.rs:1931
+#: crates/linux-defender-core/src/logs.rs:1933
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "扫描已取消"
 
-#: crates/linux-defender-core/src/logs.rs:1934
+#: crates/linux-defender-core/src/logs.rs:1936
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "扫描出错"
 
-#: crates/linux-defender-core/src/logs.rs:1950
+#: crates/linux-defender-core/src/logs.rs:1952
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "已扫描：{count} 个文件"
 
-#: crates/linux-defender-core/src/logs.rs:1957
+#: crates/linux-defender-core/src/logs.rs:1959
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} 个目录"
 
-#: crates/linux-defender-core/src/logs.rs:1968
+#: crates/linux-defender-core/src/logs.rs:1970
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "发现威胁：{count} 个"
@@ -5268,7 +5268,10 @@ msgid ""
 "Install missing ClamAV tools, start or stop ClamAV services, and review "
 "setup commands for your distribution. Actions ask for administrator "
 "authorization and run only when you choose them."
-msgstr "Install missing ClamAV tools, start or stop ClamAV services, and review setup commands for your distribution. Actions ask for administrator authorization and run only when you choose them."
+msgstr ""
+"Install missing ClamAV tools, start or stop ClamAV services, and review "
+"setup commands for your distribution. Actions ask for administrator "
+"authorization and run only when you choose them."
 
 #: desktop/src/pages/Components.tsx:472 desktop/src/pages/Database.tsx:473
 #: desktop/src/pages/Scan.tsx:1038

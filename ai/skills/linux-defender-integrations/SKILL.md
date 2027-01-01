@@ -14,7 +14,7 @@ They are security-sensitive: keep every crossing narrow, explicit, and tested.
 |---|---|---|
 | File-manager actions | `data/`, `assets/integrations-native/`, `crates/linux-defender-core/assets/integrations/`, `scripts/install-nemo-actions.sh`, `scripts/linux-defender-*-nautilus.sh`, `crates/linux-defender-core/src/platform.rs` | Nautilus scripts, Nemo actions, Dolphin `.desktop`; pre-rename `clamui` launcher fallback is a compatibility contract. |
 | Tray / D-Bus | `desktop/src-tauri/src/tray.rs`, `crates/linux-defender-core/src/platform.rs` | Rust SNI/DBusMenu; no Python tray runtime. |
-| Host ClamAV | `crates/linux-defender-core/src/{scanner,host,host_probe,updater,urlhaus}.rs` | `clamscan`, `clamdscan`, `freshclam`; Flatpak uses `flatpak-spawn --host`. Never bundle an engine or database. `scripts/check-signatures.py` verifies database age and EICAR detection; `scripts/check-signature-feeds.py` verifies the product-default URLhaus export with the Auth-Key redacted; the `Signature Database` workflow runs both weekly. |
+| Host ClamAV | `crates/linux-defender-core/src/{scanner,host,host_probe,updater,urlhaus,config,logs,clamav}.rs` | All nine host tools (`clamscan`, `clamdscan`, `clamd`, `freshclam`, `clamonacc`, `sigtool`, `clamsubmit`, `clamconf`, `clamdtop`), guarded `clamd.conf`/`freshclam.conf` directives, and on-access status/detection logs; Flatpak uses `flatpak-spawn --host`. Never bundle an engine or database. `scripts/check-signatures.py` verifies database age and EICAR detection; `scripts/check-signature-feeds.py` verifies the product-default URLhaus export with the Auth-Key redacted; the `Signature Database` workflow runs both weekly. |
 | Privileged helper | `crates/linux-defender-core/src/privileged.rs`, `data/*.policy`, `debian/*helper*`, `rpm/` | protocol-v4, destination allowlists, `PKEXEC_UID`; pre-rename helper path accepted. |
 | Native open/export/clipboard | `desktop/src-tauri/src/runtime.rs` (`open_with_desktop`, `save_export`, `copy_text`) | Explicit user requests only; snap routes `xdg-open` through the host environment. |
 | Online reputation | `crates/linux-defender-core/src/{virustotal,urlscan,network}.rs`, `desktop/src/pages/Scan.tsx`, `Urlscan.tsx` | Explicit submission; keys stay in the OS keyring, never in settings/errors/logs. |
@@ -54,6 +54,7 @@ They are security-sensitive: keep every crossing narrow, explicit, and tested.
 ```bash
 cargo test -p linux-defender-core --test platform
 cargo test -p linux-defender-core --test privileged
+cargo test -p linux-defender-core --test clamav
 cargo test -p linux-defender-core --test snap
 python3 scripts/check-integration-parity.py
 python3 scripts/check-ipc-operations.py
