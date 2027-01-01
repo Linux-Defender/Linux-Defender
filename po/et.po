@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-29 18:32-0500\n"
+"POT-Creation-Date: 2026-12-31 23:56-0500\n"
 "PO-Revision-Date: 2026-12-13 09:00+0000\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: Estonian\n"
@@ -2263,63 +2263,63 @@ msgid "Failed to remove {path}: {error}"
 msgstr "{path} eemaldamine ebaõnnestus: {error}"
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1328
+#: crates/linux-defender-core/src/privileged.rs:1392
 msgid "Authorization was cancelled while {operation}."
 msgstr "Autoriseerimine katkestati tegevuse {operation} ajal."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1334
+#: crates/linux-defender-core/src/privileged.rs:1398
 msgid "The privileged helper is unavailable while {operation}."
 msgstr "Privilegeeritud abiprogramm pole tegevuse {operation} ajal saadaval."
 
 #. Translators: PKEXEC_UID is a technical environment-variable name; keep it unchanged.
-#: crates/linux-defender-core/src/privileged.rs:1340
+#: crates/linux-defender-core/src/privileged.rs:1404
 msgid "The privileged helper rejected PKEXEC_UID while {operation}."
 msgstr ""
 "Privilegeeritud abiprogramm lükkas PKEXEC_UID tagasi tegevuse {operation} "
 "ajal."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1346
+#: crates/linux-defender-core/src/privileged.rs:1410
 msgid "The privileged helper reported a protocol mismatch while {operation}."
 msgstr ""
 "Privilegeeritud abiprogramm teatas protokolli mittevastavusest tegevuse "
 "{operation} ajal."
 
 #. Translators: keep {operation}, numeric {code}, and sanitized diagnostic {detail}.
-#: crates/linux-defender-core/src/privileged.rs:1352
+#: crates/linux-defender-core/src/privileged.rs:1416
 msgid "The privileged helper failed while {operation} (exit {code}): {detail}."
 msgstr ""
 "Privilegeeritud abiprogramm ebaõnnestus tegevuse {operation} ajal (väljumine "
 "{code}): {detail}."
 
 #. Translators: keep the {operation} and numeric {code} placeholders.
-#: crates/linux-defender-core/src/privileged.rs:1360
+#: crates/linux-defender-core/src/privileged.rs:1424
 msgid "The privileged helper failed while {operation} (exit {code})."
 msgstr ""
 "Privilegeeritud abiprogramm ebaõnnestus tegevuse {operation} ajal (väljumine "
 "{code})."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1367
+#: crates/linux-defender-core/src/privileged.rs:1431
 msgid "The privileged helper was terminated while {operation}."
 msgstr "Privilegeeritud abiprogramm lõpetati tegevuse {operation} ajal."
 
-#: crates/linux-defender-core/src/privileged.rs:1430
+#: crates/linux-defender-core/src/privileged.rs:1494
 msgid "Applying configuration"
 msgstr "Seadistuse rakendamine"
 
 #. Translators: keep {message}; it is the complete preceding helper error.
-#: crates/linux-defender-core/src/privileged.rs:1432
+#: crates/linux-defender-core/src/privileged.rs:1496
 msgid "{message} One or more earlier replacements may have succeeded."
 msgstr "{message} Üks või mitu varasemat asendust võisid õnnestuda."
 
-#: crates/linux-defender-core/src/privileged.rs:1674
+#: crates/linux-defender-core/src/privileged.rs:1738
 msgid "Reading configuration"
 msgstr "Seadistuse lugemine"
 
 #. Translators: "privileged-helper" identifies the Linux Defender helper component.
-#: crates/linux-defender-core/src/privileged.rs:3438
+#: crates/linux-defender-core/src/privileged.rs:3602
 msgid ""
 "The privileged-helper installation failed. Try again or install it manually."
 msgstr ""
@@ -3230,66 +3230,66 @@ msgstr "Seadme skaneerimine"
 msgid "Device Scan Complete"
 msgstr "Seadme skaneerimine lõpetatud"
 
-#: desktop/src-tauri/src/runtime.rs:646 desktop/src/App.tsx:1196
+#: desktop/src-tauri/src/runtime.rs:648 desktop/src/App.tsx:1196
 #: desktop/src/pages/Overview.tsx:320 desktop/src/profilePresentation.ts:14
 msgid "Quick Scan"
 msgstr "Kiirskaneerimine"
 
-#: desktop/src-tauri/src/runtime.rs:647 desktop/src/profilePresentation.ts:16
+#: desktop/src-tauri/src/runtime.rs:649 desktop/src/profilePresentation.ts:16
 msgid "Full Scan"
 msgstr "Täielik skaneerimine"
 
-#: desktop/src-tauri/src/runtime.rs:648 desktop/src/profilePresentation.ts:18
+#: desktop/src-tauri/src/runtime.rs:650 desktop/src/profilePresentation.ts:18
 msgid "Home Folder"
 msgstr "Kodukataloog"
 
-#: desktop/src-tauri/src/runtime.rs:649 desktop/src/App.tsx:1355
+#: desktop/src-tauri/src/runtime.rs:651 desktop/src/App.tsx:1355
 #: desktop/src/pages/Overview.tsx:326
 msgid "Update Database"
 msgstr "Uuenda andmebaasi"
 
-#: desktop/src-tauri/src/runtime.rs:650 desktop/src/appIndex.ts:20
+#: desktop/src-tauri/src/runtime.rs:652 desktop/src/appIndex.ts:20
 #: desktop/src/pages/Scan.tsx:1082
 msgid "Scan Profile"
 msgstr "Skaneerimisprofiil"
 
-#: desktop/src-tauri/src/runtime.rs:651 desktop/src/App.tsx:1240
+#: desktop/src-tauri/src/runtime.rs:653 desktop/src/App.tsx:1240
 #: desktop/src/App.tsx:1357 desktop/src/App.tsx:1389
 msgid "Quit"
 msgstr "Välju"
 
-#: desktop/src-tauri/src/runtime.rs:652 desktop/src/pages/Scan.tsx:330
+#: desktop/src-tauri/src/runtime.rs:654 desktop/src/pages/Scan.tsx:330
 #: desktop/src/pages/Scan.tsx:1100
 msgid "Scanning…"
 msgstr "Skaneerimine…"
 
-#: desktop/src-tauri/src/runtime.rs:653 desktop/src/pages/Database.tsx:394
+#: desktop/src-tauri/src/runtime.rs:655 desktop/src/pages/Database.tsx:394
 msgid "Updating…"
 msgstr "Uuendamine…"
 
-#: desktop/src-tauri/src/runtime.rs:1094
+#: desktop/src-tauri/src/runtime.rs:1096
 #: desktop/src/pages/ConfigPreferences.tsx:661
 msgid "Select a .conf configuration file."
 msgstr "Vali .conf seadistusfail."
 
-#: desktop/src-tauri/src/runtime.rs:1096 desktop/src/pages/Profiles.tsx:102
+#: desktop/src-tauri/src/runtime.rs:1098 desktop/src/pages/Profiles.tsx:102
 #: desktop/src/pages/Scan.tsx:1093
 #: desktop/src/pages/SettingsPreferences.tsx:644
 msgid "Add Folders"
 msgstr "Lisa katalooge"
 
-#: desktop/src-tauri/src/runtime.rs:1098 desktop/src/pages/Profiles.tsx:102
+#: desktop/src-tauri/src/runtime.rs:1100 desktop/src/pages/Profiles.tsx:102
 #: desktop/src/pages/Scan.tsx:1093
 #: desktop/src/pages/SettingsPreferences.tsx:643
 msgid "Add Files"
 msgstr "Lisa faile"
 
-#: desktop/src-tauri/src/runtime.rs:1192 desktop/src/pages/Profiles.tsx:255
+#: desktop/src-tauri/src/runtime.rs:1194 desktop/src/pages/Profiles.tsx:255
 #: desktop/src/pages/SettingsPreferences.tsx:899
 msgid "Export"
 msgstr "Ekspordi"
 
-#: desktop/src-tauri/src/runtime.rs:1475 desktop/src/pages/Audit.tsx:947
+#: desktop/src-tauri/src/runtime.rs:1477 desktop/src/pages/Audit.tsx:947
 #: desktop/src/pages/Overview.tsx:301
 #: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Open"

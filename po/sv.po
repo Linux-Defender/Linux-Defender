@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-29 18:32-0500\n"
+"POT-Creation-Date: 2026-12-31 23:56-0500\n"
 "PO-Revision-Date: 2026-12-06 07:11+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
@@ -2286,63 +2286,63 @@ msgid "Failed to remove {path}: {error}"
 msgstr "Misslyckades att ta bort {path}: {error}"
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1328
+#: crates/linux-defender-core/src/privileged.rs:1392
 msgid "Authorization was cancelled while {operation}."
 msgstr "Behörighetsbegäran avbröts under {operation}."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1334
+#: crates/linux-defender-core/src/privileged.rs:1398
 msgid "The privileged helper is unavailable while {operation}."
 msgstr ""
 "Det privilegierade hjälpprogrammet är inte tillgängligt under {operation}."
 
 #. Translators: PKEXEC_UID is a technical environment-variable name; keep it unchanged.
-#: crates/linux-defender-core/src/privileged.rs:1340
+#: crates/linux-defender-core/src/privileged.rs:1404
 msgid "The privileged helper rejected PKEXEC_UID while {operation}."
 msgstr ""
 "Det privilegierade hjälpprogrammet avvisade PKEXEC_UID under {operation}."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1346
+#: crates/linux-defender-core/src/privileged.rs:1410
 msgid "The privileged helper reported a protocol mismatch while {operation}."
 msgstr ""
 "Det privilegierade hjälpprogrammet rapporterade att protokollet inte stämmer "
 "under {operation}."
 
 #. Translators: keep {operation}, numeric {code}, and sanitized diagnostic {detail}.
-#: crates/linux-defender-core/src/privileged.rs:1352
+#: crates/linux-defender-core/src/privileged.rs:1416
 msgid "The privileged helper failed while {operation} (exit {code}): {detail}."
 msgstr ""
 "Det privilegierade hjälpprogrammet misslyckades under {operation} "
 "(avslutningskod {code}): {detail}."
 
 #. Translators: keep the {operation} and numeric {code} placeholders.
-#: crates/linux-defender-core/src/privileged.rs:1360
+#: crates/linux-defender-core/src/privileged.rs:1424
 msgid "The privileged helper failed while {operation} (exit {code})."
 msgstr ""
 "Det privilegierade hjälpprogrammet misslyckades under {operation} "
 "(avslutningskod {code})."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1367
+#: crates/linux-defender-core/src/privileged.rs:1431
 msgid "The privileged helper was terminated while {operation}."
 msgstr "Det privilegierade hjälpprogrammet avslutades under {operation}."
 
-#: crates/linux-defender-core/src/privileged.rs:1430
+#: crates/linux-defender-core/src/privileged.rs:1494
 msgid "Applying configuration"
 msgstr "Tillämpar konfiguration"
 
 #. Translators: keep {message}; it is the complete preceding helper error.
-#: crates/linux-defender-core/src/privileged.rs:1432
+#: crates/linux-defender-core/src/privileged.rs:1496
 msgid "{message} One or more earlier replacements may have succeeded."
 msgstr "{message} En eller flera tidigare ersättningar kan ha lyckats."
 
-#: crates/linux-defender-core/src/privileged.rs:1674
+#: crates/linux-defender-core/src/privileged.rs:1738
 msgid "Reading configuration"
 msgstr "Läser konfiguration"
 
 #. Translators: "privileged-helper" identifies the Linux Defender helper component.
-#: crates/linux-defender-core/src/privileged.rs:3438
+#: crates/linux-defender-core/src/privileged.rs:3602
 msgid ""
 "The privileged-helper installation failed. Try again or install it manually."
 msgstr ""
@@ -3262,66 +3262,66 @@ msgstr "Genomsöker enhet"
 msgid "Device Scan Complete"
 msgstr "Enhetsgenomsökning klar"
 
-#: desktop/src-tauri/src/runtime.rs:646 desktop/src/App.tsx:1196
+#: desktop/src-tauri/src/runtime.rs:648 desktop/src/App.tsx:1196
 #: desktop/src/pages/Overview.tsx:320 desktop/src/profilePresentation.ts:14
 msgid "Quick Scan"
 msgstr "Snabbgenomsökning"
 
-#: desktop/src-tauri/src/runtime.rs:647 desktop/src/profilePresentation.ts:16
+#: desktop/src-tauri/src/runtime.rs:649 desktop/src/profilePresentation.ts:16
 msgid "Full Scan"
 msgstr "Fullständig genomsökning"
 
-#: desktop/src-tauri/src/runtime.rs:648 desktop/src/profilePresentation.ts:18
+#: desktop/src-tauri/src/runtime.rs:650 desktop/src/profilePresentation.ts:18
 msgid "Home Folder"
 msgstr "Hemmapp"
 
-#: desktop/src-tauri/src/runtime.rs:649 desktop/src/App.tsx:1355
+#: desktop/src-tauri/src/runtime.rs:651 desktop/src/App.tsx:1355
 #: desktop/src/pages/Overview.tsx:326
 msgid "Update Database"
 msgstr "Uppdatera databasen"
 
-#: desktop/src-tauri/src/runtime.rs:650 desktop/src/appIndex.ts:20
+#: desktop/src-tauri/src/runtime.rs:652 desktop/src/appIndex.ts:20
 #: desktop/src/pages/Scan.tsx:1082
 msgid "Scan Profile"
 msgstr "Genomsökningsprofil"
 
-#: desktop/src-tauri/src/runtime.rs:651 desktop/src/App.tsx:1240
+#: desktop/src-tauri/src/runtime.rs:653 desktop/src/App.tsx:1240
 #: desktop/src/App.tsx:1357 desktop/src/App.tsx:1389
 msgid "Quit"
 msgstr "Avsluta"
 
-#: desktop/src-tauri/src/runtime.rs:652 desktop/src/pages/Scan.tsx:330
+#: desktop/src-tauri/src/runtime.rs:654 desktop/src/pages/Scan.tsx:330
 #: desktop/src/pages/Scan.tsx:1100
 msgid "Scanning…"
 msgstr "Genomsöker…"
 
-#: desktop/src-tauri/src/runtime.rs:653 desktop/src/pages/Database.tsx:394
+#: desktop/src-tauri/src/runtime.rs:655 desktop/src/pages/Database.tsx:394
 msgid "Updating…"
 msgstr "Uppdaterar…"
 
-#: desktop/src-tauri/src/runtime.rs:1094
+#: desktop/src-tauri/src/runtime.rs:1096
 #: desktop/src/pages/ConfigPreferences.tsx:661
 msgid "Select a .conf configuration file."
 msgstr "Välj en .conf-konfigurationsfil."
 
-#: desktop/src-tauri/src/runtime.rs:1096 desktop/src/pages/Profiles.tsx:102
+#: desktop/src-tauri/src/runtime.rs:1098 desktop/src/pages/Profiles.tsx:102
 #: desktop/src/pages/Scan.tsx:1093
 #: desktop/src/pages/SettingsPreferences.tsx:644
 msgid "Add Folders"
 msgstr "Lägg till mappar"
 
-#: desktop/src-tauri/src/runtime.rs:1098 desktop/src/pages/Profiles.tsx:102
+#: desktop/src-tauri/src/runtime.rs:1100 desktop/src/pages/Profiles.tsx:102
 #: desktop/src/pages/Scan.tsx:1093
 #: desktop/src/pages/SettingsPreferences.tsx:643
 msgid "Add Files"
 msgstr "Lägg till filer"
 
-#: desktop/src-tauri/src/runtime.rs:1192 desktop/src/pages/Profiles.tsx:255
+#: desktop/src-tauri/src/runtime.rs:1194 desktop/src/pages/Profiles.tsx:255
 #: desktop/src/pages/SettingsPreferences.tsx:899
 msgid "Export"
 msgstr "Exportera"
 
-#: desktop/src-tauri/src/runtime.rs:1475 desktop/src/pages/Audit.tsx:947
+#: desktop/src-tauri/src/runtime.rs:1477 desktop/src/pages/Audit.tsx:947
 #: desktop/src/pages/Overview.tsx:301
 #: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Open"
