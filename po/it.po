@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2027-01-01 15:08-0500\n"
+"POT-Creation-Date: 2027-01-01 17:23-0500\n"
 "PO-Revision-Date: 2026-04-03 19:20+0200\n"
 "Last-Translator: Albano Battistella\n"
 "Language-Team: Italian\n"
@@ -1509,7 +1509,7 @@ msgid "Profile not found: {name}"
 msgstr "Profilo non trovato: {name}"
 
 #: crates/linux-defender-core/src/cli.rs:1038
-#: crates/linux-defender-core/src/logs.rs:2029
+#: crates/linux-defender-core/src/logs.rs:2031
 #: desktop/src/pages/Results.tsx:281 desktop/src/scanOutput.ts:39
 msgid "Excluded by rules"
 msgstr "Esclusi dalle regole"
@@ -1530,13 +1530,13 @@ msgid "pattern"
 msgstr "modello"
 
 #: crates/linux-defender-core/src/cli.rs:1056
-#: crates/linux-defender-core/src/logs.rs:2039
+#: crates/linux-defender-core/src/logs.rs:2041
 #: desktop/src/pages/Results.tsx:282 desktop/src/scanOutput.ts:49
 msgid "Skipped symlinks"
 msgstr "Collegamenti simbolici saltati"
 
 #: crates/linux-defender-core/src/cli.rs:1060
-#: crates/linux-defender-core/src/logs.rs:2049
+#: crates/linux-defender-core/src/logs.rs:2051
 #: desktop/src/pages/Results.tsx:280 desktop/src/scanOutput.ts:51
 msgid "Not accessible"
 msgstr "Non accessibile"
@@ -1623,7 +1623,7 @@ msgstr ""
 "Impossibile mettere in quarantena:"
 
 #: crates/linux-defender-core/src/cli.rs:1234
-#: crates/linux-defender-core/src/logs.rs:1926
+#: crates/linux-defender-core/src/logs.rs:1928
 #: desktop/src/pages/Overview.tsx:177 desktop/src/pages/Statistics.tsx:137
 #: desktop/src/pages/Statistics.tsx:191
 msgid "Threats Detected"
@@ -1674,12 +1674,12 @@ msgid "No quarantined files."
 msgstr "Nessun file in quarantena."
 
 #: crates/linux-defender-core/src/cli.rs:1324
-#: crates/linux-defender-core/src/logs.rs:1571 desktop/src/pages/Logs.tsx:112
+#: crates/linux-defender-core/src/logs.rs:1573 desktop/src/pages/Logs.tsx:112
 msgid "ID"
 msgstr "ID"
 
 #: crates/linux-defender-core/src/cli.rs:1325
-#: crates/linux-defender-core/src/logs.rs:1594 desktop/src/pages/Logs.tsx:117
+#: crates/linux-defender-core/src/logs.rs:1596 desktop/src/pages/Logs.tsx:117
 #: desktop/src/pages/Results.tsx:333
 #: desktop/src/pages/SettingsPreferences.tsx:653
 msgid "File"
@@ -2017,19 +2017,19 @@ msgid "No scan history found."
 msgstr "Nessuna cronologia di scansione trovata."
 
 #: crates/linux-defender-core/src/cli.rs:2238
-#: crates/linux-defender-core/src/logs.rs:1581 desktop/src/pages/Logs.tsx:114
+#: crates/linux-defender-core/src/logs.rs:1583 desktop/src/pages/Logs.tsx:114
 msgid "Type"
 msgstr "Tipo"
 
 #: crates/linux-defender-core/src/cli.rs:2239
-#: crates/linux-defender-core/src/logs.rs:1586 desktop/src/pages/Logs.tsx:115
+#: crates/linux-defender-core/src/logs.rs:1588 desktop/src/pages/Logs.tsx:115
 #: desktop/src/pages/SettingsPreferences.tsx:347
 #: desktop/src/pages/SettingsPreferences.tsx:733
 msgid "Status"
 msgstr "Stato"
 
 #: crates/linux-defender-core/src/cli.rs:2240
-#: crates/linux-defender-core/src/logs.rs:1617 desktop/src/pages/Logs.tsx:123
+#: crates/linux-defender-core/src/logs.rs:1619 desktop/src/pages/Logs.tsx:123
 msgid "Summary"
 msgstr "Riepilogo"
 
@@ -2310,36 +2310,36 @@ msgstr ""
 "{binary} non è installato. Installa il pacchetto ClamAV richiesto per la tua "
 "distribuzione."
 
-#: crates/linux-defender-core/src/logs.rs:1562 desktop/src/pages/Logs.tsx:103
+#: crates/linux-defender-core/src/logs.rs:1564 desktop/src/pages/Logs.tsx:103
 msgid "SCAN LOG"
 msgstr "LOG SCANSIONE"
 
-#: crates/linux-defender-core/src/logs.rs:1563 desktop/src/pages/Logs.tsx:104
+#: crates/linux-defender-core/src/logs.rs:1565 desktop/src/pages/Logs.tsx:104
 msgid "VIRUSTOTAL LOG"
 msgstr "VIRUSTOTAL LOG"
 
-#: crates/linux-defender-core/src/logs.rs:1564 desktop/src/pages/Logs.tsx:105
+#: crates/linux-defender-core/src/logs.rs:1566 desktop/src/pages/Logs.tsx:105
 msgid "URLSCAN LOG"
 msgstr "URLSCAN LOG"
 
-#: crates/linux-defender-core/src/logs.rs:1565 desktop/src/pages/Logs.tsx:106
+#: crates/linux-defender-core/src/logs.rs:1567 desktop/src/pages/Logs.tsx:106
 msgid "UPDATE LOG"
 msgstr "LOG AGGIORNAMENTO"
 
-#: crates/linux-defender-core/src/logs.rs:1566 desktop/src/pages/Logs.tsx:107
+#: crates/linux-defender-core/src/logs.rs:1568 desktop/src/pages/Logs.tsx:107
 msgid "LOG"
 msgstr "LOG"
 
-#: crates/linux-defender-core/src/logs.rs:1576 desktop/src/pages/Logs.tsx:113
+#: crates/linux-defender-core/src/logs.rs:1578 desktop/src/pages/Logs.tsx:113
 msgid "Timestamp"
 msgstr "Marca Temporale"
 
-#: crates/linux-defender-core/src/logs.rs:1591 desktop/src/pages/Logs.tsx:116
+#: crates/linux-defender-core/src/logs.rs:1593 desktop/src/pages/Logs.tsx:116
 #: desktop/src/pages/Profiles.tsx:110 desktop/src/pages/Quarantine.tsx:450
 msgid "Path"
 msgstr "Percorso"
 
-#: crates/linux-defender-core/src/logs.rs:1600 desktop/src/pages/Logs.tsx:119
+#: crates/linux-defender-core/src/logs.rs:1602 desktop/src/pages/Logs.tsx:119
 #: desktop/src/pages/Results.tsx:333 desktop/src/pages/Results.tsx:348
 #: desktop/src/pages/Scan.tsx:448 desktop/src/pages/Urlscan.tsx:394
 #: desktop/src/pages/Urlscan.tsx:418 desktop/src/pages/Urlscan.tsx:463
@@ -2347,74 +2347,74 @@ msgstr "Percorso"
 msgid "Duration"
 msgstr "Durata"
 
-#: crates/linux-defender-core/src/logs.rs:1603 desktop/src/pages/Logs.tsx:120
+#: crates/linux-defender-core/src/logs.rs:1605 desktop/src/pages/Logs.tsx:120
 #: desktop/src/pages/Logs.tsx:616 desktop/src/pages/Preferences.tsx:46
 msgid "Scheduled"
 msgstr "Pianificate"
 
-#: crates/linux-defender-core/src/logs.rs:1611 desktop/src/pages/Logs.tsx:122
+#: crates/linux-defender-core/src/logs.rs:1613 desktop/src/pages/Logs.tsx:122
 msgid "Full Output"
 msgstr "Output completo"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1642
+#: crates/linux-defender-core/src/logs.rs:1644
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} secondo"
 msgstr[1] "{count} secondi"
 
-#: crates/linux-defender-core/src/logs.rs:1651
+#: crates/linux-defender-core/src/logs.rs:1653
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 msgstr[1] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1663
+#: crates/linux-defender-core/src/logs.rs:1665
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 msgstr[1] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1913
+#: crates/linux-defender-core/src/logs.rs:1915
 #: desktop/src-tauri/src/notifications.rs:92 desktop/src/App.tsx:1391
 msgid "Scan Complete"
 msgstr "Scansione Completata"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1916
+#: crates/linux-defender-core/src/logs.rs:1918
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "Trovata {count} minaccia{suffix}"
 msgstr[1] "Trovate {count} minacce{suffix}"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1931
+#: crates/linux-defender-core/src/logs.rs:1933
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "Scansione annullata"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1934
+#: crates/linux-defender-core/src/logs.rs:1936
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "Errore di scansione"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1950
+#: crates/linux-defender-core/src/logs.rs:1952
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "Analizzato: {count} file"
 msgstr[1] "Analizzati: {count} file"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1957
+#: crates/linux-defender-core/src/logs.rs:1959
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} directory"
 msgstr[1] "{count} directory"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1968
+#: crates/linux-defender-core/src/logs.rs:1970
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "Minaccia trovata: {count}"
@@ -5628,7 +5628,10 @@ msgid ""
 "Install missing ClamAV tools, start or stop ClamAV services, and review "
 "setup commands for your distribution. Actions ask for administrator "
 "authorization and run only when you choose them."
-msgstr "Install missing ClamAV tools, start or stop ClamAV services, and review setup commands for your distribution. Actions ask for administrator authorization and run only when you choose them."
+msgstr ""
+"Install missing ClamAV tools, start or stop ClamAV services, and review "
+"setup commands for your distribution. Actions ask for administrator "
+"authorization and run only when you choose them."
 
 #: desktop/src/pages/Components.tsx:472 desktop/src/pages/Database.tsx:473
 #: desktop/src/pages/Scan.tsx:1038

@@ -30,7 +30,7 @@ const formats: Format[] = [
 sha256sum --ignore-missing -c SHA256SUMS
 flatpak install --user ./linux-defender-x86_64.flatpak
 flatpak run ${flatpakId}`,
-    note: "The release bundles are not GPG-signed, so verify SHA256SUMS before installing. Protected host ClamAV settings need the version-matched privileged helper and graphical Polkit authorization; Flatpak can fetch and install that host helper only through an explicit authorized host action on supported Debian, Fedora, and Arch Linux hosts, while scanning, quarantine and the rest work without it. A Flathub listing, once published, will update the same app id.",
+    note: "Verify SHA256SUMS before installing. The published v0.8.5 Flatpak bundles are checksum-verified; the next release cut adds detached Flatpak .asc signatures and SHA256SUMS.asc. Protected host ClamAV settings need the version-matched privileged helper and graphical Polkit authorization; Flatpak can fetch and install that host helper only through an explicit authorized host action on supported Debian, Fedora, and Arch Linux hosts, while scanning, quarantine and the rest work without it. A Flathub listing, once published, will update the same app id.",
     links: [{ label: "Flatpak installation guide", href: `${base}/docs/installation/` }],
   },
   {

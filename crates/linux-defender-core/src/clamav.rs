@@ -44,7 +44,7 @@ fn cap_output(value: &str, limit: usize) -> String {
         return value.to_owned();
     }
     let mut end = limit;
-    while end > 0 && !value.is_char_boundary(end) {
+    while !value.is_char_boundary(end) {
         end -= 1;
     }
     format!("{}\n… [output truncated]", &value[..end])
@@ -516,7 +516,10 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
 
 #[cfg(test)]
 mod tests {
-    use super::{cap_output, logs, submit_arguments, validate_email};
+    use super::{
+        cap_output, logs, submit_arguments, validate_email, SEARCH_OUTPUT_LIMIT,
+        SOCKET_OUTPUT_LIMIT,
+    };
     use crate::common::Paths;
     use crate::{dispatch, Context};
     use serde_json::json;
@@ -614,7 +617,15 @@ mod tests {
     fn output_cap_respects_character_boundaries() {
         let value = "é".repeat(100);
         let capped = cap_output(&value, 15);
-        assert!(capped.starts_with('é'));
-        assert!(capped.contains("truncated"));
+        assert_eq!(capped, format!("{}\n… [output truncated]", "é".repeat(7)));
+        let exact = "a".repeat(SOCKET_OUTPUT_LIMIT);
+        assert_eq!(cap_output(&exact, SOCKET_OUTPUT_LIMIT), exact);
+        let over = "a".repeat(SOCKET_OUTPUT_LIMIT + 1);
+        assert_eq!(
+            cap_output(&over, SOCKET_OUTPUT_LIMIT),
+            format!("{}\n… [output truncated]", "a".repeat(SOCKET_OUTPUT_LIMIT))
+        );
+        assert_eq!(SOCKET_OUTPUT_LIMIT, 128 * 1024);
+        assert_eq!(SEARCH_OUTPUT_LIMIT, 256 * 1024);
     }
 }

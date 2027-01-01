@@ -2294,7 +2294,18 @@ mod tests {
         assert_eq!(parse_distro(derivative), None);
         // The module installs ClamAV and keeps its services running; a package
         // installed beside the generation would be invisible to it.
-        for target in ["clamav", "freshclam", "clamd", "lynis", "rkhunter"] {
+        for target in [
+            "clamav",
+            "freshclam",
+            "clamd",
+            "clamonacc",
+            "sigtool",
+            "clamsubmit",
+            "clamconf",
+            "clamdtop",
+            "lynis",
+            "rkhunter",
+        ] {
             assert_eq!(install_command_for(Distro::NixOS, target), None);
         }
     }
@@ -2307,6 +2318,11 @@ mod tests {
             "freshclam",
             "clamdscan",
             "clamd",
+            "clamonacc",
+            "sigtool",
+            "clamsubmit",
+            "clamconf",
+            "clamdtop",
             "intrusion_prevention",
             "lynis",
             "chkrootkit",
@@ -2354,6 +2370,26 @@ mod tests {
         let debian = install_plan(Distro::Debian, "clamd").expect("Debian clamd plan");
         assert_eq!(debian.program, "apt-get");
         assert!(debian.args.iter().any(|arg| arg == "-y"));
+    }
+
+    #[test]
+    fn component_status_lists_every_supported_clamav_tool() {
+        let status = components_status(None);
+        let rows = status["components"].as_array().expect("components rows");
+        let ids: Vec<&str> = rows.iter().filter_map(|row| row["id"].as_str()).collect();
+        for tool in [
+            "clamscan",
+            "clamdscan",
+            "clamd",
+            "freshclam",
+            "clamonacc",
+            "sigtool",
+            "clamsubmit",
+            "clamconf",
+            "clamdtop",
+        ] {
+            assert!(ids.contains(&tool), "components status is missing {tool}");
+        }
     }
 
     #[test]

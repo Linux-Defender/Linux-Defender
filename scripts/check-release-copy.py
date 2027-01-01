@@ -62,6 +62,12 @@ STORE_CLAIMS = [
     r"aur package is (?:live|available|published)",
 ]
 
+STALE_SIGNING = [
+    r"the release bundles are not gpg-signed",
+    r"the bundles are not gpg-signed, so verify the checksum",
+    r"flatpak bundles are checksum-verified and installed with\s+flatpak; they are not gpg-signed release assets",
+]
+
 RELEASE_NOTES = ROOT / "RELEASE_NOTES.md"
 NOTES_DIR = Path("docs/release")
 SELF_REFERENCES = [
@@ -137,6 +143,12 @@ def main() -> int:
                 line = text[: match.start()].count("\n") + 1
                 problems.append(
                     str(path.relative_to(ROOT)) + ":" + str(line) + ": unverified store claim: " + match.group(0)
+                )
+        for pattern in STALE_SIGNING:
+            for match in re.finditer(pattern, text):
+                line = text[: match.start()].count("\n") + 1
+                problems.append(
+                    str(path.relative_to(ROOT)) + ":" + str(line) + ": stale signing claim: " + match.group(0)
                 )
     problems.extend(release_notes_problems())
     if problems:

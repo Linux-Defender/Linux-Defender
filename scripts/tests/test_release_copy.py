@@ -60,6 +60,19 @@ class ReleaseCopyTests(TestCase):
             self.assertEqual(code, 1)
             self.assertIn("unverified store claim", err)
 
+    def test_unqualified_stale_flatpak_signing_copy_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / "docs/page.md").write_text(
+                "The release bundles are not GPG-signed, so verify SHA256SUMS before installing.\n",
+                encoding="utf-8",
+            )
+            (root / "RELEASE_NOTES.md").write_text("# Linux Defender 0.7.6\n", encoding="utf-8")
+            code, err = self.run_main(root)
+            self.assertEqual(code, 1)
+            self.assertIn("stale signing claim", err)
+
     def test_self_referential_release_notes_fail(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
