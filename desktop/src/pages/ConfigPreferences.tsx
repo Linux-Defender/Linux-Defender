@@ -14,6 +14,8 @@ import { addNewestFirst, moveEntry, moveVisibleEntry, parseListDraft } from "../
 import { partitionByElevation, pendingProposals } from "../savePlan";
 import { errorMessage } from "../errorMessage";
 import { scannerSummaryText } from "../scannerSummary";
+import { CLAMD_FIELDS, FRESHCLAM_FIELDS, type ConfigFieldSpec } from "../clamavConfigFields";
+import { serviceControlAvailable } from "../componentsView";
 
 type ConfigKind = "freshclam" | "clamd";
 type ConfigValues = Record<string, string[]>;
@@ -43,6 +45,11 @@ type DetectResult = {
   exists?: boolean;
   readable?: boolean;
   error?: string;
+};
+
+type ComponentsStatus = {
+  components: Array<{ id: string; status: string; detail?: string | null }>;
+  clamonacc_service?: string | null;
 };
 
 type ScannerStatus = {
@@ -103,6 +110,31 @@ const FREQUENCY_LABELS: Record<Schedule["schedule_frequency"], () => string> = {
 const FREQUENCIES: Schedule["schedule_frequency"][] = ["hourly", "daily", "weekly", "monthly"];
 const FILE_TYPE_FIELDS = ["ScanPE", "ScanELF", "ScanOLE2", "ScanPDF", "ScanHTML", "ScanArchive"] as const;
 const SCANNER_BOOLEAN_FIELDS = ["LogVerbose", "LogSyslog"] as const;
+const CLAMD_CURATED_KEYS = new Set<string>([
+  ...FILE_TYPE_FIELDS,
+  ...SCANNER_BOOLEAN_FIELDS,
+  "MaxFileSize",
+  "MaxScanSize",
+  "MaxRecursion",
+  "MaxFiles",
+  "LogFile",
+]);
+const FRESHCLAM_CURATED_KEYS = new Set<string>([
+  "DatabaseDirectory",
+  "UpdateLogFile",
+  "PidFile",
+  "NotifyClamd",
+  "LogTime",
+  "LogVerbose",
+  "LogSyslog",
+  "Checks",
+  "DatabaseMirror",
+  "DatabaseCustomURL",
+  "HTTPProxyServer",
+  "HTTPProxyPort",
+  "HTTPProxyUsername",
+  "HTTPProxyPassword",
+]);
 // URLhaus stopped serving anonymous ClamAV signatures; the feed now lives
 // behind an abuse.ch Auth-Key that forms part of the export path. Display the
 // parsed value so quoted config values and inline comments cannot bypass the
@@ -357,6 +389,84 @@ function StringListField({ label, field, values, onChange, placeholder }: {
   </div>;
 }
 
+function AdvancedNumberField({ label, field, value: currentValue, min, max, placeholder, onChange }: {
+  label: string;
+  field: string;
+  value: string;
+  min?: number;
+  max?: number;
+  placeholder?: string;
+  onChange: (next: string) => void;
+}) {
+  const id = fieldId(field);
+  return <label className="field field-control" htmlFor={id}>
+    <span>{label}</span>
+    <input id={id} type="number" min={min} max={max} step="1" value={currentValue} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} />
+  </label>;
+}
+
+function AdvancedConfigFields({ fields, values, setSingle, setMany, exclude, excludePrefix, prefix }: {
+  fields: readonly ConfigFieldSpec[];
+  values: ConfigValues;
+  setSingle: (key: string, next: string) => void;
+  setMany: (key: string, next: string[]) => void;
+  exclude: ReadonlySet<string>;
+  excludePrefix?: string;
+  prefix: string;
+}) {
+  const visible = fields.filter((field) => !exclude.has(field.key)
+    && !(excludePrefix && field.key.startsWith(excludePrefix))
+    && !(field.kind === "readonly" && !["User", "DatabaseOwner", "VirusEvent", "OnErrorExecute", "OnOutdatedExecute", "OnUpdateExecute"].includes(field.key)));
+  if (visible.length === 0) return null;
+  return <div className="advanced-config-fields">
+    {visible.map((field) => {
+      const fieldName = `${prefix}-${field.key}`;
+      if (field.kind === "readonly") {
+        const hook = field.key === "VirusEvent" || field.key.startsWith("On") && field.key.endsWith("Execute");
+        return <div className="preference-row setting-row" key={field.key}>
+          <span className="row-copy">
+            <strong className="monospace">{field.key}</strong>
+            <small className="muted">{hook
+              ? _("Command hooks are preserved but cannot be edited in Linux Defender.")
+              : _("Privilege identity directives are preserved but cannot be edited in Linux Defender.")}</small>
+          </span>
+          <code className="monospace">{value(values, field.key) || _("Not set")}</code>
+        </div>;
+      }
+      if (field.kind === "boolean") {
+        return <BooleanField key={field.key} label={field.key} field={fieldName}
+          checked={enabled(values, field.key, field.defaultYes === true)}
+          onChange={(next) => setSingle(field.key, next ? "yes" : "no")} />;
+      }
+      if (field.kind === "number") {
+        return <AdvancedNumberField key={field.key} label={field.key} field={fieldName}
+          value={value(values, field.key)} min={field.min} max={field.max}
+          placeholder={field.placeholder} onChange={(next) => setSingle(field.key, next)} />;
+      }
+      if (field.kind === "list") {
+        return <StringListField key={field.key} label={field.key} field={fieldName}
+          values={values[field.key] ?? []} placeholder={field.placeholder ?? ""}
+          onChange={(next) => setMany(field.key, next)} />;
+      }
+      if (field.kind === "select") {
+        const id = fieldId(fieldName);
+        const current = value(values, field.key);
+        return <label className="field field-control" htmlFor={id} key={field.key}>
+          <span>{field.key}</span>
+          <select id={id} value={current} onChange={(event) => setSingle(field.key, event.target.value)}>
+            <option value="">{_("Not set")}</option>
+            {field.options?.map((option) => <option key={option} value={option}>{option}</option>)}
+            {current && !field.options?.includes(current) && <option value={current}>{current}</option>}
+          </select>
+        </label>;
+      }
+      return <TextField key={field.key} label={field.key} field={fieldName}
+        value={value(values, field.key)} placeholder={field.placeholder}
+        onChange={(next) => setSingle(field.key, next)} />;
+    })}
+  </div>;
+}
+
 function parseCustomUrls(raw: string): string[] {
   const allowedSchemes = ["http://", "https://", "ftp://", "ftps://", "file://"];
   const parsed: string[] = [];
@@ -505,6 +615,10 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, ConfigPreferencesP
   const [freshclam, setFreshclam] = useState<ConfigDocument | null>(null);
   const [clamd, setClamd] = useState<ConfigDocument | null>(null);
   const [scanner, setScanner] = useState<ScannerStatus | null>(null);
+  const [onAccessStatus, setOnAccessStatus] = useState<string>("unknown");
+  const [onAccessDetail, setOnAccessDetail] = useState<string | null>(null);
+  const [onAccessService, setOnAccessService] = useState<string | null | undefined>(undefined);
+  const [onAccessBusy, setOnAccessBusy] = useState(false);
   const [backend, setBackend] = useState<ScannerStatus["configured_backend"]>("auto");
   const [schedule, setSchedule] = useState<Schedule>(defaultSchedule);
   const [scheduleBaseline, setScheduleBaseline] = useState<Schedule>(defaultSchedule);
@@ -576,6 +690,38 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, ConfigPreferencesP
       notify(errorMessage(error), "error");
     }
   }, []);
+
+  const refreshOnAccessStatus = useCallback(async () => {
+    try {
+      const result = await request<ComponentsStatus>("components.status");
+      const row = result.components.find((component) => component.id === "clamonacc");
+      setOnAccessStatus(row?.status ?? "unknown");
+      setOnAccessDetail(row?.detail ?? null);
+      setOnAccessService(result.clamonacc_service);
+    } catch (error) {
+      setOnAccessStatus("unknown");
+      setOnAccessDetail(errorMessage(error));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (section === "onaccess") void refreshOnAccessStatus();
+  }, [refreshOnAccessStatus, section]);
+
+  const controlOnAccess = useCallback(async (action: "start" | "stop") => {
+    if (onAccessBusy) return;
+    setOnAccessBusy(true);
+    try {
+      const result = await request<{ ok?: boolean; cancelled?: boolean }>("audit.service_action", { service: "clamonacc", action });
+      if (result.cancelled) notify(_("Authorization was cancelled."), "warning");
+      else if (result.ok !== false) notify(action === "start" ? _("Started {name}", { name: "clamonacc" }) : _("Stopped {name}", { name: "clamonacc" }), "success");
+      await refreshOnAccessStatus();
+    } catch (error) {
+      notify(errorMessage(error), "error");
+    } finally {
+      setOnAccessBusy(false);
+    }
+  }, [onAccessBusy, refreshOnAccessStatus]);
 
   useEffect(() => {
     void (async () => {
@@ -825,7 +971,8 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, ConfigPreferencesP
       return;
     }
     const clamdProposed = changedConfigs.some((config) => config.kind === "clamd");
-    const onAccessIncluded = clamdProposed && (clamdSnapshot?.values.OnAccessIncludePath?.length ?? 0) > 0;
+    const onAccessIncluded = clamdProposed && ((clamdSnapshot?.values.OnAccessIncludePath?.length ?? 0) > 0
+      || (clamdSnapshot?.values.OnAccessMountPath?.length ?? 0) > 0);
     const hasLoopPrevention = Boolean(
       value(clamdSnapshot?.values ?? EMPTY_VALUES, "OnAccessExcludeUname").trim()
       || value(clamdSnapshot?.values ?? EMPTY_VALUES, "OnAccessExcludeUID").trim()
@@ -1156,6 +1303,14 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, ConfigPreferencesP
         <TextField label={_("Proxy Username")} field="HTTPProxyUsername" value={value(freshclamValues, "HTTPProxyUsername")} onChange={(next) => setFreshclamField("HTTPProxyUsername", next)} />
         <TextField label={_("Proxy Password")} field="HTTPProxyPassword" type="password" value={value(freshclamValues, "HTTPProxyPassword")} onChange={(next) => setFreshclamField("HTTPProxyPassword", next)} />
       </section>
+      <section className="preference-section form-section">
+        <h3 className="section-heading">{_("Advanced Database Settings")}</h3>
+        <p className="muted">{_("Every safe freshclam.conf directive has a control here. Leave a field empty to remove it; command hooks and the database owner identity are shown read-only.")}</p>
+        <AdvancedConfigFields fields={FRESHCLAM_FIELDS} values={freshclamValues}
+          setSingle={(key, next) => setFreshclamField(key, next)}
+          setMany={(key, next) => updateConfig("freshclam", (values) => valuesForMany(values, key, next))}
+          exclude={FRESHCLAM_CURATED_KEYS} prefix="freshclam-advanced" />
+      </section>
     </>}
 
     {section === "scanner" && <>
@@ -1188,6 +1343,14 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, ConfigPreferencesP
         <TextField label={_("Log File Path")} field="clamd-LogFile" value={value(clamdValues, "LogFile")} onChange={(next) => setClamdField("LogFile", next)} />
         {SCANNER_BOOLEAN_FIELDS.map((key) => <BooleanField key={key} label={key === "LogVerbose" ? _("Verbose Logging") : _("Syslog Logging")} field={`clamd-${key}`} checked={enabled(clamdValues, key)} onChange={(next) => setClamdField(key, next ? "yes" : "no")} />)}
       </section>
+      <section className="preference-section form-section">
+        <h3 className="section-heading">{_("Advanced Scanner and Daemon Settings")}</h3>
+        <p className="muted">{_("Every safe clamd.conf directive has a control here. Leave a field empty to remove it; command hooks and the daemon user identity are shown read-only.")}</p>
+        <AdvancedConfigFields fields={CLAMD_FIELDS} values={clamdValues}
+          setSingle={(key, next) => setClamdField(key, next)}
+          setMany={(key, next) => updateConfig("clamd", (values) => valuesForMany(values, key, next))}
+          exclude={CLAMD_CURATED_KEYS} excludePrefix="OnAccess" prefix="clamd-advanced" />
+      </section>
     </>}
 
     {section === "onaccess" && <>
@@ -1196,9 +1359,29 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, ConfigPreferencesP
         // Translators: Keep clamd.conf unchanged; it is a configuration file name.
         "clamd.conf",
       )} kind="clamd" document={clamd} onDetect={detectConfig} onBrowse={browseConfig} onAuthorize={authorizeRead} />
+      <section className="preference-section form-section">
+        <h3 className="section-heading">{_("On-Access Service")}</h3>
+        <div className="setting-row">
+          <span className="row-copy">
+            <strong>{_("On-Access Scanner")}</strong>
+            <small className="muted">{onAccessDetail || _("Checking on-access scanner status…")}</small>
+          </span>
+          <div className="actions">
+            <span className={`status-badge ${onAccessStatus === "running" ? "success" : onAccessStatus === "stopped" ? "warning" : onAccessStatus === "not_installed" ? "error" : ""}`}>
+              {onAccessStatus === "running" ? _("Running") : onAccessStatus === "stopped" ? _("Stopped") : onAccessStatus === "not_installed" ? _("Not installed") : _("Unknown")}
+            </span>
+            <button className="button" type="button" disabled={onAccessBusy} onClick={() => void refreshOnAccessStatus()}>{_("Refresh Status")}</button>
+            {serviceControlAvailable(onAccessService) && onAccessStatus === "stopped" && <button className="button primary" type="button" disabled={onAccessBusy} onClick={() => void controlOnAccess("start")}>{_("Start")}</button>}
+            {serviceControlAvailable(onAccessService) && onAccessStatus === "running" && <button className="button danger" type="button" disabled={onAccessBusy} onClick={() => void controlOnAccess("stop")}>{_("Stop")}</button>}
+          </div>
+        </div>
+        <p className="muted">{_("Starting clamonacc requires administrator authorization and only runs when you choose it. Saving this page restarts the service only if it is already running.")}</p>
+        <p className="muted">{_("Detection history and logs are available on the Logs page.")}</p>
+      </section>
       <section className="preference-section form-section"><h3 className="section-heading">{_("Monitored Paths")}</h3>
         <StringListField label={_("Include Paths")} field="OnAccessIncludePath" values={clamdValues.OnAccessIncludePath ?? []} placeholder="/home" onChange={(next) => setClamdMany("OnAccessIncludePath", next)} />
         <StringListField label={_("Exclude Paths")} field="OnAccessExcludePath" values={clamdValues.OnAccessExcludePath ?? []} placeholder="/proc" onChange={(next) => setClamdMany("OnAccessExcludePath", next)} />
+        <StringListField label={_("Mount Paths")} field="OnAccessMountPath" values={clamdValues.OnAccessMountPath ?? []} placeholder="/" onChange={(next) => setClamdMany("OnAccessMountPath", next)} />
       </section>
       <section className="preference-section form-section">
         <h3 className="section-heading">{_("Behavior Settings")}</h3>
@@ -1224,8 +1407,8 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, ConfigPreferencesP
       </section>
       <section className="preference-section form-section warning"><h3 className="section-heading">{_("Scan Loop Prevention")}</h3>
         <p>{_("At least one loop-prevention exclusion is required. Exclude the clamav service account, its UID, or root to prevent recursive scans.")}</p>
-        <TextField label={_("Exclude Username")} field="OnAccessExcludeUname" value={value(clamdValues, "OnAccessExcludeUname")} onChange={(next) => setClamdField("OnAccessExcludeUname", next)} />
-        <NumberField label={_("Exclude User ID")} field="OnAccessExcludeUID" value={numberValue(clamdValues, "OnAccessExcludeUID", 0)} min={0} max={65534} onChange={(next) => setClamdField("OnAccessExcludeUID", String(next))} />
+        <StringListField label={_("Exclude Username")} field="OnAccessExcludeUname" values={clamdValues.OnAccessExcludeUname ?? []} placeholder="clamav" onChange={(next) => setClamdMany("OnAccessExcludeUname", next)} />
+        <StringListField label={_("Exclude User ID")} field="OnAccessExcludeUID" values={clamdValues.OnAccessExcludeUID ?? []} placeholder="1000" onChange={(next) => setClamdMany("OnAccessExcludeUID", next)} />
         <BooleanField label={_("Exclude Root User")} field="OnAccessExcludeRootUID" checked={enabled(clamdValues, "OnAccessExcludeRootUID")} onChange={(next) => setClamdField("OnAccessExcludeRootUID", next ? "yes" : "no")} />
       </section>
     </>}

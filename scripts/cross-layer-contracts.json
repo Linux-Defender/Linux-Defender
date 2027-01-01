@@ -846,6 +846,95 @@
           "linux-defender://docs/"
         ]
       }
+    },
+    {
+      "id": "clamonacc-on-access",
+      "why": "On-access scanning must be explicitly configurable, status/lifecycle controlled, and its log/detection history viewable across core, runtime, UI, site, and docs without automatic enablement.",
+      "layers": {
+        "core": [
+          "clamonacc",
+          "on_access",
+          "OnAccessMountPath"
+        ],
+        "runtime": [
+          "logs.on_access",
+          "clamav."
+        ],
+        "frontend": [
+          "logs.on_access",
+          "clamonacc",
+          "OnAccessMountPath"
+        ],
+        "site": [
+          "clamonacc",
+          "On-Access"
+        ],
+        "docs": [
+          "clamonacc",
+          "OnAccessMountPath"
+        ]
+      }
+    },
+    {
+      "id": "clamav-auxiliary-tools",
+      "why": "Every ClamAV tool must have a bounded, safe GUI workflow: sigtool inspection/search/hash, clamsubmit explicit confirmation, clamconf diagnostics, and clamdtop-equivalent daemon statistics.",
+      "layers": {
+        "core": [
+          "sigtool",
+          "clamsubmit",
+          "clamconf",
+          "clamdtop"
+        ],
+        "runtime": [
+          "clamav.signature_info",
+          "clamav.signature_search",
+          "clamav.file_hash",
+          "clamav.submit",
+          "clamav.config_report",
+          "clamav.daemon_monitor"
+        ],
+        "frontend": [
+          "sigtool",
+          "clamsubmit",
+          "clamconf",
+          "clamdtop"
+        ],
+        "site": [
+          "sigtool",
+          "clamsubmit",
+          "clamconf",
+          "clamdtop"
+        ],
+        "docs": [
+          "sigtool",
+          "clamsubmit",
+          "clamconf",
+          "clamdtop"
+        ]
+      }
+    },
+    {
+      "id": "clamav-full-config",
+      "why": "The graphical editor must cover every safe clamd.conf/freshclam.conf directive while keeping command hooks and privilege identities read-only and dangerous directives blocked.",
+      "layers": {
+        "core": [
+          "SAFE_CLAMD_DIRECTIVES",
+          "SAFE_FRESHCLAM_DIRECTIVES"
+        ],
+        "frontend": [
+          "CLAMD_FIELDS",
+          "FRESHCLAM_FIELDS"
+        ],
+        "site": [
+          "every safe",
+          "read-only"
+        ],
+        "docs": [
+          "advanced scanner and daemon settings",
+          "advanced database settings",
+          "read-only"
+        ]
+      }
     }
   ]
 }

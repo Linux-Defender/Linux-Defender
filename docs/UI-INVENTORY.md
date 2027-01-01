@@ -53,8 +53,8 @@ accessibility work while adopting safe upstream ideas additively.
   Chips and the select focus a visible-outlined target; a missing target shows a
   visible notice. At 440px and narrower the **Guide index** button collapses to
   its icon while keeping its accessible name.
-  Logs keeps both tab panels mounted (inactive panel `hidden`) so section jumps
-  switch to the ClamAV Daemon or Historical Logs tab; Scan chips preserve
+  Logs keeps all three tab panels mounted (inactive panels `hidden`) so section jumps
+  switch to the Historical Logs, ClamAV Daemon or On-Access tab; Scan chips preserve
   Website URL for the shared overview and switch to Files & Folders for panel
   sections; Preferences category panels carry the category id as a focus target.
   The canonical user-facing list lives in the website keyboard-shortcuts reference. The About dialog also lists every shortcut in-app; keep both in sync.
@@ -138,12 +138,20 @@ accessibility work while adopting safe upstream ideas additively.
   remains separate from that status. The button opens
   **Preferences → Database → Custom Signature Databases**, highlights the matching
   URL (including a URLhaus/provider row hidden by **Suggested**) and scrolls it into
-  view; API keys, credentials, paths and query tokens are never exposed.
+  view; API keys, credentials, paths and query tokens are never exposed. Below the
+  database sections, read-only **ClamAV Signature Tools** expose bounded `sigtool`
+  inventory/verification info, signature search and MD5/SHA-1/SHA-256 hashes for a
+  natively selected regular file, plus **Submit a Sample** (`clamsubmit`) with an
+  explicit confirmation dialog, validated metadata and a native file grant. No
+  mutating `sigtool` commands or automatic uploads are exposed.
 - **Logs** (`pages/Logs.tsx`): a **Log overview** summary card (saved logs, ClamAV daemon,
-  export formats), Historical/ClamAV Daemon tabs, CSV/JSON/text export, clear-all, live
-  daemon refresh with a localized one-second **Refresh in N s** countdown next to daemon
-  status whenever a refresh is scheduled (hidden otherwise), fullscreen log viewport. Both tab panels stay mounted with the inactive
-  one `hidden` so On this page section jumps select the matching tab. Keep the visible note
+  on-access scanner, export formats), Historical/ClamAV Daemon/On-Access tabs, CSV/JSON/text
+  export, clear-all, live daemon and on-access refresh with a localized one-second
+  **Refresh in N s** countdown next to status whenever a refresh is scheduled (hidden
+  otherwise), fullscreen log viewport. All three tab panels stay mounted with inactive
+  panels `hidden` so On this page section jumps select the matching tab. The **On-Access**
+  tab reads bounded `clamonacc` log/detection history through `logs.on_access`, shows
+  source and detection count, and keeps live updates opt-in. Keep the visible note
   that history is local to each installation format and that **Clear All** affects only
   that installation. Saved scan records include redacted coverage detail lines (excluded
   rules, skipped symlinks, inaccessible paths and non-fatal warnings) without raw target
@@ -155,17 +163,22 @@ accessibility work while adopting safe upstream ideas additively.
   urlscan.io type, **URLSCAN LOG** heading and URL SHA-256, never a raw URL or file name.
   The **Saved logs** count comes from `logs.count` so it stays the total under a filter,
   and export/clear remain available when the filtered list is empty.
-- **Components** (`pages/Components.tsx`): host-tool status, a **Host environment**
-  summary card (host family, installation/package format, automatic-install availability)
-  above **Component status**, per-component **Install {name}** actions for missing ClamAV
-  tools, **Start/Stop clamd** for an installed daemon, and copyable per-distro commands
-  as the manual fallback. Keep the header and per-component **Learn more** links
+- **Components** (`pages/Components.tsx`): host-tool status for `clamscan`, `clamdscan`,
+  `clamd`, `freshclam`, `clamonacc`, `sigtool`, `clamsubmit`, `clamconf` and `clamdtop`, a
+  **Host environment** summary card (host family, installation/package format,
+  automatic-install availability) above **Component status**, per-component
+  **Install {name}** actions for missing ClamAV tools, **Start/Stop clamd** and
+  **Start/Stop clamonacc** for installed services, and copyable per-distro commands as
+  the manual fallback. Keep the header and per-component **Learn more** links
   (`HelpLink.tsx`) to the ClamAV manual; do not add an Audit cross-link or a copy-only
   warning here. Install and service actions use `audit.install_target` and
   `audit.service_action` with explicit administrator authorization only. When the host
   reports no automatic installer (for example NixOS or an unknown distribution) or no
   supported ClamAV service manager, keep the automatic action unavailable and explain
-  which setup command in the row details is the manual path.
+  which setup command in the row details is the manual path. Two diagnostics cards sit
+  below the rows: **ClamAV Diagnostics** (`clamconf` non-default/full report with copy)
+  and **ClamAV Monitor** (bounded `clamd` socket version/stats with connection state,
+  refresh and copy; never spawns the interactive `clamdtop` TUI).
 - **Quarantine** (`pages/Quarantine.tsx`): a **Quarantine Storage** summary card (total
   size, item count, search state) with **Refresh** in the page header, search debounce,
   paging, rescan-all, restore/delete confirmation, focus-to-banner, and a backend
@@ -372,7 +385,16 @@ accessibility work while adopting safe upstream ideas additively.
   `scannerSummaryText` to say **Daemon connected**, **Using clamscan because the
   daemon is unavailable** for Auto's fallback, or **Using clamscan** when that
   backend was chosen explicitly; the clamd connection error appears only for an
-  explicit daemon choice or when clamscan cannot take over.
+  explicit daemon choice or when clamscan cannot take over. **Advanced Scanner and Daemon Settings**
+  renders every safe `clamd.conf` directive and **Advanced Database Settings** renders
+  every safe `freshclam.conf` directive: curated fields remain in
+  their dedicated sections, command hooks (`VirusEvent`, `OnErrorExecute`,
+  `OnOutdatedExecute`, `OnUpdateExecute`) and privilege identities (`User`,
+  `DatabaseOwner`) stay visible read-only, and dangerous directives remain
+  fail-closed in the core allowlist. **On-Access** adds an explicit `clamonacc`
+  status/Refresh/Start/Stop card (no automatic start or boot enable), monitored
+  include/exclude/mount path lists, every safe on-access behavior/performance/loop-
+  prevention field, and a Logs pointer.
 
 ## Shared UI components and visual language
 

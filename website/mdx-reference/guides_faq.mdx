@@ -9,7 +9,9 @@ No. Linux Defender is the desktop interface; [ClamAV](https://www.clamav.net/) p
 
 ## Does Linux Defender protect in real time?
 
-Real-time protection is available only through ClamAV on-access scanning (`clamonacc`) configured in **Preferences → On-Access**. Otherwise Linux Defender is on-demand and scheduled: it scans when you start a scan or a timer fires. On-access configuration requires the trusted host helper and a supported host `clamd` setup.
+Real-time protection is available through ClamAV on-access scanning (`clamonacc`). Configure it in **Preferences → On-Access**, then use the explicit **Start** control there to start it; Linux Defender shows its running state and offers **Stop** without starting it automatically on app launch, save, or exit. **Logs → On-Access** shows `clamonacc` log output and detections in the loaded lines. Otherwise Linux Defender is on-demand and scheduled: it scans when you start a scan or a timer fires. On-access configuration and service control require the trusted host helper and a supported host `clamd` setup.
+
+**What about the other ClamAV tools?** Linux Defender surfaces them in the GUI: **Components** lists every host ClamAV tool (`clamscan`, `clamdscan`, `clamd`, `freshclam`, `clamonacc`, `sigtool`, `clamsubmit`, `clamconf`, `clamdtop`), installs missing ClamAV packages, controls `clamd` and `clamonacc` explicitly, and provides read-only `clamconf` reports and bounded `clamdtop`-equivalent daemon statistics; **Database** provides read-only `sigtool` information/search/hashing and an explicit review-and-confirm `clamsubmit` reporting flow. **Preferences → Database**, **Scanner**, and **On-Access** expose all safe `freshclam.conf` and `clamd.conf` directives, keeping command hooks and privilege identities read-only.
 
 See [configuration](/Linux-Defender/docs/reference/configuration/) for the on-access directives.
 

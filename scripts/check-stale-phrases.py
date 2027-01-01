@@ -375,6 +375,27 @@ STALE = {
     "v0.8.5 remains untagged": (
         "use the v0.8.5 release wording"
     ),
+    "does not install, enable or start clamonacc": (
+        "Components and Preferences now install, show status, and explicitly start/stop clamonacc"
+    ),
+    "does not show clamonacc's detections": (
+        "Logs now has an On-Access tab showing clamonacc log output and detections"
+    ),
+    "does not expose `OnAccessMountPath`": (
+        "OnAccessMountPath is now exposed in Preferences and validated by the core"
+    ),
+    "Reported from the host | Yes, configured in Preferences": (
+        "Linux Defender manages clamonacc status, explicit Start/Stop, and detection logs"
+    ),
+    "Not every ClamAV config directive has a form field": (
+        "Preferences exposes every safe clamd.conf/freshclam.conf directive and keeps hooks/identities read-only"
+    ),
+    "The app exposes a curated allowlist for common scanner/database/on-access settings": (
+        "Preferences now exposes every safe ClamAV config directive plus read-only hooks"
+    ),
+    "sigtool`, `clamsubmit`, `clamconf`, `clamdtop` | **No** — not called anywhere in the app": (
+        "all four tools are now wired through GUI operations with explicit guards"
+    ),
 }
 
 

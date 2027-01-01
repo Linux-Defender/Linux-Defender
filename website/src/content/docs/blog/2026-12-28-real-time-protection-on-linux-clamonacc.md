@@ -88,23 +88,25 @@ Then start clamonacc with root rights. Many distributions ship a systemd unit fo
 
 Everything else on the machine stays with on-demand and scheduled scans.
 
-## What Linux Defender does for on-access scanning today
+## What Linux Defender does for on-access scanning
 
-Linux Defender does not have its own real-time scanner. It configures ClamAV's.
+Linux Defender does not have its own real-time scanner. It configures and controls ClamAV's.
 
 **What it does:**
 
-- **Preferences → On-Access** edits the on-access options in the host's `clamd.conf`: include and exclude paths, prevention, extra scanning, deny on error, DDD, threads, maximum file size, timeout, retry attempts, and the excluded user name, user ID or root user.
+- **Preferences → On-Access** edits every safe on-access directive in the host's `clamd.conf`, including include, exclude and mount paths (`OnAccessMountPath`), prevention, extra scanning, deny on error, DDD, threads, maximum file size, curl timeout, retry attempts, and the excluded user name, user ID or root user. The same page exposes the remaining safe `clamd.conf` directives as an advanced form while command hooks stay read-only.
+- It shows whether `clamonacc` is running, stopped or not installed and offers explicit **Start** and **Stop** actions through the trusted host helper and Polkit authorization. It never starts `clamonacc` automatically when the app opens, when settings are saved, or when the app exits.
 - It refuses to save include paths unless at least one loop-prevention exclusion is set (user name, user ID or root).
 - It writes the file through a small privileged helper that you approve once through polkit, also from the Flatpak. The helper accepts only allowlisted options.
 - After saving, it restarts the ClamAV daemon and the `clamav-clamonacc` service if they are already running, so the new settings take effect.
+- **Logs → On-Access** reads `clamonacc`'s log file or journal unit, shows the source and the detection count in the loaded lines, and supports refresh, live polling, copy, fullscreen and text export. **Components** installs missing ClamAV tools and exposes read-only `clamconf` and `clamdtop`-style diagnostic views.
 - On NixOS, where `clamd.conf` is managed by the system configuration, Linux Defender shows the settings read-only and points to `services.clamav` in the NixOS configuration instead.
 
-**What it does not do (yet):**
+**What it does not do:**
 
-- It does not install, enable or start clamonacc. If clamonacc is not running, saving these settings changes the file and nothing else.
-- It does not show clamonacc's detections. They go to clamonacc's log or to wherever your distribution's service sends them, not to Linux Defender's history or notifications.
-- It does not expose `OnAccessMountPath`, the alternative mode that watches whole mounts in notify-only mode.
+- It does not enable the `clamonacc` service at boot. Starting it in Linux Defender is a one-time explicit action; enable your distribution's unit separately if you want it started after reboot.
+- It does not run `clamdtop` as an interactive terminal application; the Components page reads bounded daemon version and statistics over the local socket instead.
+- It does not execute `VirusEvent` or other command hooks, and it preserves those directives read-only rather than exposing command execution to the renderer.
 
 Everything else in Linux Defender, such as scheduled scans, Device Scan and Quick Scan, is on-demand scanning. If you want a file checked as it arrives, on-access scanning is the tool. If you want to know whether anything bad is already on the disk, a scheduled scan is.
 

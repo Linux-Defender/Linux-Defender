@@ -59,12 +59,12 @@ export const features: Feature[] = [
     title: "Security audit and host components",
     eyebrow: "Host status",
     blurb:
-      "Review a clear audit summary with Deep scans near the top, Essentials that decide Protected status, and compact attention-first hardening groups whose descriptions and guidance stay visible while checks open on demand. Optional administrator-authorized deep scans keep saved results folded, and Components detects the host family and package format so ClamAV tool status and explicit setup actions work across formats.",
+      "Review a clear audit summary with Deep scans near the top, Essentials that decide Protected status, and compact attention-first hardening groups whose descriptions and guidance stay visible while checks open on demand. Optional administrator-authorized deep scans keep saved results folded, and Components detects the host family and package format so every ClamAV tool and explicit setup action work across formats.",
     bullets: [
       "Protected status card with labeled issue, warning, pass, and unknown counts",
       "Optional limited local malware scan shared by Audit, Overview, and Preferences",
-      "Host family, package format, and ClamAV tool status in every format",
-      "Explicit Install, Start/Stop, and Lynis, chkrootkit, or rkhunter actions",
+      "All ClamAV tools, clamconf diagnostics, and bounded clamdtop-style daemon statistics",
+      "Explicit Install, Start/Stop for clamd and clamonacc, and Lynis, chkrootkit, or rkhunter actions",
     ],
   },
   {
@@ -93,11 +93,11 @@ export const features: Feature[] = [
     title: "Host-aware preferences",
     eyebrow: "Configured safely",
     blurb:
-      "Inspect and edit ClamAV, FreshClam, and on-access settings through a guarded preferences UI: user settings autosave per key, while protected host files stay pending for one authorized privileged apply.",
+      "Inspect and edit every safe ClamAV, FreshClam, and on-access setting through a guarded preferences UI: user settings autosave per key, while protected host files stay pending for one authorized privileged apply.",
     bullets: [
-      "Detects host ClamAV configuration paths",
-      "Optional authorized helper for protected files",
-      "Declarative read-only configuration views on NixOS",
+      "Every safe clamd.conf and freshclam.conf directive, with hooks and identities read-only",
+      "Explicit clamonacc start/stop, status, and on-access log/detection history",
+      "Optional authorized helper for protected files and declarative read-only NixOS views",
     ],
   },
   {

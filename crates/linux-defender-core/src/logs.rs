@@ -169,6 +169,7 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
             Ok(json!({"total_entries": entry_count_of_type(ctx, &logs_dir(ctx), log_type)?}))
         }
         "daemon" => daemon(ctx, &args),
+        "on_access" => on_access(ctx, &args),
         "debug_info" => debug_info(ctx),
         "debug_list" => debug_list(ctx),
         "debug_read" => debug_read(ctx, &args),
@@ -627,6 +628,167 @@ fn daemon(ctx: &Context, args: &Value) -> AppResult<Value> {
         }
     }
     Ok(json!({"success": false, "content": "Daemon log file not found.", "source": Value::Null}))
+}
+
+fn tail_lines(content: &str, lines: usize) -> String {
+    if lines >= content.lines().count() {
+        content.to_string()
+    } else {
+        content
+            .lines()
+            .rev()
+            .take(lines)
+            .collect::<Vec<_>>()
+            .into_iter()
+            .rev()
+            .collect::<Vec<_>>()
+            .join("\n")
+    }
+}
+
+fn log_path_token(line: &str, long: &str, short: &str) -> Vec<String> {
+    let tokens = line.split_whitespace().collect::<Vec<_>>();
+    let mut paths = Vec::new();
+    for (index, token) in tokens.iter().enumerate() {
+        if let Some(value) = token.strip_prefix(&format!("{long}=")) {
+            paths.push(value.trim_matches('"').to_owned());
+        } else if *token == long || *token == short {
+            if let Some(value) = tokens.get(index + 1) {
+                paths.push(value.trim_matches('"').to_owned());
+            }
+        }
+    }
+    paths
+}
+
+fn safe_log_candidate(path: &str) -> bool {
+    Path::new(path).is_absolute()
+        && !path.chars().any(char::is_control)
+        && !path.contains("..")
+        && !path.trim().is_empty()
+}
+
+fn add_clamonacc_candidates(candidates: &mut Vec<String>) {
+    for unit in [
+        "/etc/systemd/system/clamav-clamonacc.service",
+        "/usr/lib/systemd/system/clamav-clamonacc.service",
+        "/lib/systemd/system/clamav-clamonacc.service",
+        "/etc/systemd/system/clamonacc.service",
+        "/usr/lib/systemd/system/clamonacc.service",
+    ] {
+        if let Ok(bytes) = crate::host::read_host_bytes(unit) {
+            let content = String::from_utf8_lossy(&bytes);
+            for line in content.lines() {
+                let line = line.trim();
+                if line.starts_with("ExecStart") {
+                    candidates.extend(log_path_token(line, "--log", "-l"));
+                }
+            }
+        }
+    }
+    if let Ok(output) = crate::host::run_host(
+        "ps",
+        &["-eo".to_owned(), "pid=,comm=,args=".to_owned()],
+        Some(5),
+    ) {
+        for line in String::from_utf8_lossy(&output.stdout).lines() {
+            let mut parts = line.split_whitespace();
+            let _pid = parts.next();
+            let comm = parts.next().unwrap_or_default();
+            if comm == "clamonacc" {
+                candidates.extend(log_path_token(line, "--log", "-l"));
+            }
+        }
+    }
+    #[cfg(target_os = "linux")]
+    for pid in crate::host::pids_named("clamonacc") {
+        if let Ok(bytes) = std::fs::read(format!("/proc/{pid}/cmdline")) {
+            let parts = bytes
+                .split(|byte| *byte == 0)
+                .filter_map(|part| std::str::from_utf8(part).ok())
+                .collect::<Vec<_>>();
+            for (index, part) in parts.iter().enumerate() {
+                if let Some(value) = part.strip_prefix("--log=") {
+                    candidates.push(value.to_owned());
+                } else if (*part == "--log" || *part == "-l")
+                    && parts.get(index + 1).is_some_and(|next| !next.is_empty())
+                {
+                    candidates.push(parts[index + 1].to_owned());
+                }
+            }
+        }
+    }
+}
+
+fn on_access(ctx: &Context, args: &Value) -> AppResult<Value> {
+    let lines = args
+        .get("lines")
+        .and_then(Value::as_u64)
+        .unwrap_or(100)
+        .clamp(1, 10_000) as usize;
+    let mut candidates = vec![
+        "/var/log/clamav/clamonacc.log".to_owned(),
+        "/var/log/clamonacc.log".to_owned(),
+        "/var/log/clamav/onaccess.log".to_owned(),
+        "/var/log/clamav/on-access.log".to_owned(),
+    ];
+    add_clamonacc_candidates(&mut candidates);
+    candidates.sort();
+    candidates.dedup();
+    for path in candidates {
+        if !safe_log_candidate(&path) {
+            continue;
+        }
+        if let Ok(bytes) = crate::host::read_host_bytes(&path) {
+            let content = String::from_utf8_lossy(&bytes);
+            let tail = private_text(&tail_lines(&content, lines));
+            let detections = tail
+                .lines()
+                .filter(|line| line.to_ascii_uppercase().contains("FOUND"))
+                .count();
+            return Ok(json!({
+                "success": true,
+                "content": if tail.trim().is_empty() { "(Log file is empty)" } else { &tail },
+                "source": "file",
+                "detections": detections,
+            }));
+        }
+    }
+    for unit in ["clamav-clamonacc", "clamonacc"] {
+        let output = crate::common::host_command(
+            "journalctl",
+            &[
+                "-u".into(),
+                unit.into(),
+                "-n".into(),
+                lines.to_string(),
+                "--no-pager".into(),
+                "-q".into(),
+            ],
+        )
+        .output()
+        .map_err(|error| format!("reading on-access journal: {error}"))?;
+        if output.status.success() && !output.stdout.is_empty() {
+            let content = private_text(&String::from_utf8_lossy(&output.stdout));
+            let detections = content
+                .lines()
+                .filter(|line| line.to_ascii_uppercase().contains("FOUND"))
+                .count();
+            return Ok(json!({
+                "success": true,
+                "content": content,
+                "source": "journal",
+                "detections": detections,
+            }));
+        }
+    }
+    let _ = ctx;
+    Ok(json!({
+        "success": false,
+        "content": "On-access log file not found.",
+        "source": Value::Null,
+        "detections": 0,
+    }))
 }
 
 fn debug_info(ctx: &Context) -> AppResult<Value> {
@@ -2180,6 +2342,16 @@ pub fn redact(value: &str) -> String {
     let output = URL.replace_all(value, "[REDACTED_URL]");
     let output = HASH.replace_all(&output, "[REDACTED_HASH]");
     let mut output = redact_paths(&output);
+    redact_secrets(&mut output);
+    redact_registered_secrets(&mut output);
+    output
+}
+
+/// Sanitize diagnostic output that intentionally names host paths while still
+/// removing URLs (which can embed provider API keys) and registered secrets.
+pub(crate) fn redact_tool_output(value: &str) -> String {
+    let sanitized = crate::common::sanitize_text(value);
+    let mut output = URL.replace_all(&sanitized, "[REDACTED_URL]").into_owned();
     redact_secrets(&mut output);
     redact_registered_secrets(&mut output);
     output

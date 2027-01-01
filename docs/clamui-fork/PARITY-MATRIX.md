@@ -706,7 +706,7 @@ Reviewed all 30 commits above the previous `9792a045` parity pin. The CI hardeni
 | #426 unreadable ClamAV database | Covered: `host.rs` reports unreadable database files before a standalone scan. |
 | #427 FreshClam custom signature failures, #458 verify service updates | **Covered:** updater parsing handles custom-feed `up-to-date` lines, versioned database names, host/file diagnostics with URL secrets redacted, the structured abort-gated `failed_custom_source` (origin, fingerprint, HTTP status) that powers the Database warning and **Open database settings** jump, and service restarts now require the database marker to change (with cancellation honoured); regression tests cover each path, and the post-save helper recheck catches version-mismatched trusted helpers. |
 | #428 keep window open until restart confirms | Not adopted: our restart path already exits through `app_restart` and restores the window through `StartupBoundary`; the upstream confirmation protocol needs its own runtime socket. |
-| #430 FreshClam config discovery and protected paths | Covered: `FRESHCLAM_CONFIGS` (`/etc/clamav/freshclam.conf`, `/etc/freshclam.conf`, `/usr/local/etc/freshclam.conf`) drives `detect_freshclam_conf_path`/`resolve_freshclam_conf_path`, while `is_allowed_freshclam_conf_path` and `is_allowed_clamd_conf_path` keep a webview-supplied path from turning the privileged update prompt into arbitrary root execution. The `/usr/local/etc/freshclam.conf` entry was added during the final 2026-12-28 PR #701 parity review to match upstream. Upstream's remaining delta asks `clamconf` for defaults; that stays out because `clamconf` reports compiled defaults rather than the user's configuration, and claiming a database path the host may not use would mislead the diagnostics. |
+| #430 FreshClam config discovery and protected paths | Covered: `FRESHCLAM_CONFIGS` (`/etc/clamav/freshclam.conf`, `/etc/freshclam.conf`, `/usr/local/etc/freshclam.conf`) drives `detect_freshclam_conf_path`/`resolve_freshclam_conf_path`, while `is_allowed_freshclam_conf_path` and `is_allowed_clamd_conf_path` keep a webview-supplied path from turning the privileged update prompt into arbitrary root execution. The `/usr/local/etc/freshclam.conf` entry was added during the final 2026-12-28 PR #701 parity review to match upstream. Upstream's remaining delta asks `clamconf` for database path defaults; that stays out of path discovery because `clamconf` reports compiled defaults rather than the user's configuration, and claiming a database path the host may not use would mislead the diagnostics. Read-only `clamconf` reports are instead exposed as diagnostics in Components. |
 | #448 network table/per-program/admin views | Adopted the per-program view and the reachability/service metadata: the Network page toggles between individual sockets and program-group cards with PID and socket counts, unattributed sockets remain in an unknown-owner group, and every socket carries `reachability` (network, local, connection), a well-known `service`, and the identifying `port`, rendered as a colour-and-words pill plus a `HTTPS · 443` badge. Interface-bound wildcards (`*%eth0`) and `%lo` scopes are classified exactly as `ss` prints them. The snapshot also names its session scope on the wire (`scope: user` for the only listing this app can take, with `privileged` reserved for an escalated read), so a client never has to infer which session produced it. The separate administrator process snapshot stays out of scope on purpose: it would shell out through `pkexec` on the user's desktop, and this app only prompts for elevation through the packaging helpers it already documents. |
 | #449 @babel/parser 8.1.3 | Adopted: `desktop/package.json`, `desktop/bun.lock`, and Flatpak sources all pin 8.1.3. |
 | #452 contrast and small-screen hero | Adopted selectively: footer meta and nav version chip raised to `text-white/60`. |
@@ -1671,3 +1671,27 @@ telemetry remains a deliberate non-goal. Consolidated all AUR recipes under `arc
 unified the Arch release helper and AUR source helper metadata/install contract (same package name, description,
 license, depends incl. `libgcc`, helper and PolicyKit paths) with a
 fail-closed parity guard and tests while preserving both build modes.
+
+
+## Local ClamAV UI coverage expansion (2027-01-01)
+
+Beyond the upstream parity pin, Linux Defender now exposes every ClamAV host
+tool and every safe configuration directive without weakening the host-owned
+engine boundary. **Components** covers `clamscan`, `clamdscan`, `clamd`,
+`freshclam`, `clamonacc`, `sigtool`, `clamsubmit`, `clamconf` and `clamdtop`
+with per-distro guidance/install plans, explicit authorized installs, explicit
+`clamd`/`clamonacc` Start/Stop, read-only `clamconf` diagnostics and bounded
+`clamd` socket statistics (never an interactive `clamdtop` TUI). **Database**
+adds read-only `sigtool` database info/search and MD5/SHA-1/SHA-256 hashing
+plus an explicit review-and-confirm `clamsubmit` flow with exact native file
+grants; mutating `sigtool` commands and automatic uploads stay unexposed.
+**Preferences → On-Access** adds opt-in `clamonacc` status/Start/Stop (never
+auto-start or boot-enable) and **Logs → On-Access** reads bounded detection and
+log output. Scanner/Database/On-Access Preferences expose every safe
+`clamd.conf`/`freshclam.conf` directive (140/36 plus `ExcludeFile`/`LogFile`)
+with read-only hooks and privilege identities; unknown/dangerous keys and
+arbitrary paths remain fail-closed. Guarded by Rust/desktop/a11y tests, updated
+script host-tool coverage, cross-layer contracts and stale-phrase denylist.
+Boundary unchanged: no live privileged/Polkit action, package install, service
+change, desktop/tray click, external submission, store upload or malware
+sample; `v0.8.5` remains published at 20 assets.

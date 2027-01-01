@@ -102,6 +102,8 @@ select {
 }
 
 select:dir(rtl) { background-position: left 8px center; }
+#sigtool-hash-algorithm { min-inline-size: 110px; }
+.submit-kind-field { grid-column: 1 / -1; }
 input[type="number"] { appearance: textfield; }
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
@@ -3054,6 +3056,8 @@ button.log-row:hover:not(:disabled),
   .segmented-control { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
   .tab-list button,
   .segmented-control button { flex: 1 0 auto; }
+  .logs-page .logs-tab-list { flex-wrap: wrap; overflow-x: visible; }
+  .logs-page .logs-tab-list button { flex: 1 1 auto; }
   .logs-page .log-type-filter {
     flex-wrap: wrap;
     overflow-x: hidden;

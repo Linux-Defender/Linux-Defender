@@ -33,7 +33,10 @@ class ClamavUpgradeTests(unittest.TestCase):
         for marker in ("pacman -Q clamav", "dpkg-query", "dnf -q list", "zypper -q info",
                        "clamav-daemon clamd@scan clamd", "check-signatures.py"):
             self.assertIn(marker, text)
-        self.assertIn("for tool in clamscan clamd freshclam", text)
+        self.assertIn("for tool in clamscan clamdscan clamd freshclam clamonacc sigtool clamsubmit clamconf clamdtop", text)
+        self.assertIn("clamav-clamonacc", text)
+        self.assertIn('"$tool" --help', text)
+        self.assertIn('"$tool" -v', text)
         self.assertIn("check-signatures.py", text)
         self.assertNotIn("sudo pacman", text)
         self.assertIn("scripts/check-clamav-host.sh", (ROOT / "docs/documentation/SCRIPTS.md").read_text())

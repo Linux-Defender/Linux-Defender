@@ -14,19 +14,19 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 2152 translated messages. | 162 |
-| es | 2152 translated messages. | 163 |
-| et | 2152 translated messages. | 81 |
-| fr | 2152 translated messages. | 163 |
-| hu | 2152 translated messages. | 163 |
-| it | 2152 translated messages. | 163 |
-| ja (draft, not shipped) | 1408 translated messages, 744 untranslated messages. | n/a |
-| nb | 2152 translated messages. | 163 |
-| pt_BR | 2152 translated messages. | 163 |
-| vi | 2152 translated messages. | 171 |
-| zh_CN | 2152 translated messages. | 163 |
-| sv | 2152 translated messages. | 85 |
-| tr | 2152 translated messages. | 2 |
+| de | 2296 translated messages. | 219 |
+| es | 2296 translated messages. | 220 |
+| et | 2296 translated messages. | 138 |
+| fr | 2296 translated messages. | 220 |
+| hu | 2296 translated messages. | 220 |
+| it | 2296 translated messages. | 220 |
+| ja (draft, not shipped) | 1407 translated messages, 889 untranslated messages. | n/a |
+| nb | 2296 translated messages. | 220 |
+| pt_BR | 2296 translated messages. | 220 |
+| vi | 2296 translated messages. | 228 |
+| zh_CN | 2296 translated messages. | 220 |
+| sv | 2296 translated messages. | 142 |
+| tr | 2296 translated messages. | 60 |
 
 ## de
 
@@ -39,6 +39,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
+- `Advanced Scanner and Daemon Settings`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
@@ -51,26 +52,25 @@ expected state, not a gap in a shipped language.
 - `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Available from the Database page for read-only database inspection and searches.`
+- `Available from the Database page; nothing is uploaded until you confirm.`
+- `Available on this page as a bounded daemon monitor.`
+- `Available on this page as a read-only configuration report.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
-- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Check virus definitions, update them through FreshClam, inspect signatures with sigtool, and submit samples explicitly.`
+- `Checking on-access scanner status…`
+- `Choose MD5, SHA-1, or SHA-256.`
+- `Choose a local regular file and compute its digest without uploading anything.`
+- `Choose a readable regular file to hash.`
+- `Choose a readable regular file to submit.`
+- `Choose a regular file (not a symlink) to hash.`
+- `Choose a regular file (not a symlink) to submit.`
+- `Choose a valid file to submit.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
-- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
-- `Confirm submission to both services`
-- `Contributor Covenant 2.1 and its enforcement process.`
-- `Could not copy example rules: {error}`
-- `Could not save the automatic hash check preference: {error}`
-- `Could not save the limited scan preference: {error}`
-- `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 122 more
+- … 179 more
 
 ## es
 
@@ -83,6 +83,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
+- `Advanced Scanner and Daemon Settings`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
@@ -95,32 +96,32 @@ expected state, not a gap in a shipped language.
 - `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Available from the Database page for read-only database inspection and searches.`
+- `Available from the Database page; nothing is uploaded until you confirm.`
+- `Available on this page as a bounded daemon monitor.`
+- `Available on this page as a read-only configuration report.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
-- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Check virus definitions, update them through FreshClam, inspect signatures with sigtool, and submit samples explicitly.`
+- `Checking on-access scanner status…`
+- `Choose MD5, SHA-1, or SHA-256.`
+- `Choose a local regular file and compute its digest without uploading anything.`
+- `Choose a readable regular file to hash.`
+- `Choose a readable regular file to submit.`
+- `Choose a regular file (not a symlink) to hash.`
+- `Choose a regular file (not a symlink) to submit.`
+- `Choose a valid file to submit.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
-- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
-- `Confirm submission to both services`
-- `Contributor Covenant 2.1 and its enforcement process.`
-- `Could not copy example rules: {error}`
-- `Could not save the automatic hash check preference: {error}`
-- `Could not save the limited scan preference: {error}`
-- `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 123 more
+- … 180 more
 
 ## et
 
 - `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
+- `Advanced Scanner and Daemon Settings`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Applies to this scan and is saved for the next one.`
 - `Automate recurring scans without losing control of detections.`
@@ -130,35 +131,34 @@ expected state, not a gap in a shipped language.
 - `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Available from the Database page for read-only database inspection and searches.`
+- `Available from the Database page; nothing is uploaded until you confirm.`
+- `Available on this page as a bounded daemon monitor.`
+- `Available on this page as a read-only configuration report.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
-- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Check virus definitions, update them through FreshClam, inspect signatures with sigtool, and submit samples explicitly.`
+- `Checking on-access scanner status…`
+- `Choose MD5, SHA-1, or SHA-256.`
+- `Choose a local regular file and compute its digest without uploading anything.`
+- `Choose a readable regular file to hash.`
+- `Choose a readable regular file to submit.`
+- `Choose a regular file (not a symlink) to hash.`
+- `Choose a regular file (not a symlink) to submit.`
+- `Choose a valid file to submit.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
+- `Compiled defaults and non-default settings reported by clamconf. Values reflect the host configuration files this tool reads, not a live edit preview.`
+- `Configuration report (clamconf)`
 - `Contributor Covenant 2.1 and its enforcement process.`
+- `Could not list the signature database: {error}`
+- `Could not run clamconf: {error}`
+- `Could not run clamsubmit: {error}`
+- `Could not run sigtool: {error}`
 - `Could not save the automatic hash check preference: {error}`
 - `Could not save the limited scan preference: {error}`
-- `Could not save the shut-down preference: {error}`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- `Every keyboard shortcut, focus rule, and modal behavior.`
-- `Every website guide, reference, and contributing page opens in your browser.`
-- `Find your way with the Guide index`
-- `Inspect listening sockets and connections, filter them, or group them by program.`
-- `Inspect scan and update records, daemon output, and exports.`
-- `Large result set: displaying files in batches.`
-- `Larger than the automatic hash size limit`
-- `Learn more about hardening checks`
-- `Move between tabs in a tab strip`
-- `Nested deeper than the profile recursion limit`
-- `No eligible scanned files were found for automatic hash checks.`
-- `No matches. Try a different word or clear the search.`
-- `No scanned files needed an automatic hash check.`
-- `One starting point for every Linux desktop and package format.`
-- `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
-- `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
-- `Practical answers for scanning, detections, performance, and external drives.`
-- … 41 more
+- … 98 more
 
 ## fr
 
@@ -171,6 +171,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
+- `Advanced Scanner and Daemon Settings`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
@@ -183,26 +184,25 @@ expected state, not a gap in a shipped language.
 - `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Available from the Database page for read-only database inspection and searches.`
+- `Available from the Database page; nothing is uploaded until you confirm.`
+- `Available on this page as a bounded daemon monitor.`
+- `Available on this page as a read-only configuration report.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
-- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Check virus definitions, update them through FreshClam, inspect signatures with sigtool, and submit samples explicitly.`
+- `Checking on-access scanner status…`
+- `Choose MD5, SHA-1, or SHA-256.`
+- `Choose a local regular file and compute its digest without uploading anything.`
+- `Choose a readable regular file to hash.`
+- `Choose a readable regular file to submit.`
+- `Choose a regular file (not a symlink) to hash.`
+- `Choose a regular file (not a symlink) to submit.`
+- `Choose a valid file to submit.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
-- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
-- `Confirm submission to both services`
-- `Contributor Covenant 2.1 and its enforcement process.`
-- `Could not copy example rules: {error}`
-- `Could not save the automatic hash check preference: {error}`
-- `Could not save the limited scan preference: {error}`
-- `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 123 more
+- … 180 more
 
 ## hu
 
@@ -215,6 +215,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
+- `Advanced Scanner and Daemon Settings`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
@@ -227,26 +228,25 @@ expected state, not a gap in a shipped language.
 - `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Available from the Database page for read-only database inspection and searches.`
+- `Available from the Database page; nothing is uploaded until you confirm.`
+- `Available on this page as a bounded daemon monitor.`
+- `Available on this page as a read-only configuration report.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
-- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Check virus definitions, update them through FreshClam, inspect signatures with sigtool, and submit samples explicitly.`
+- `Checking on-access scanner status…`
+- `Choose MD5, SHA-1, or SHA-256.`
+- `Choose a local regular file and compute its digest without uploading anything.`
+- `Choose a readable regular file to hash.`
+- `Choose a readable regular file to submit.`
+- `Choose a regular file (not a symlink) to hash.`
+- `Choose a regular file (not a symlink) to submit.`
+- `Choose a valid file to submit.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
-- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
-- `Confirm submission to both services`
-- `Contributor Covenant 2.1 and its enforcement process.`
-- `Could not copy example rules: {error}`
-- `Could not save the automatic hash check preference: {error}`
-- `Could not save the limited scan preference: {error}`
-- `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 123 more
+- … 180 more
 
 ## it
 
@@ -259,6 +259,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
+- `Advanced Scanner and Daemon Settings`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
@@ -271,26 +272,25 @@ expected state, not a gap in a shipped language.
 - `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Available from the Database page for read-only database inspection and searches.`
+- `Available from the Database page; nothing is uploaded until you confirm.`
+- `Available on this page as a bounded daemon monitor.`
+- `Available on this page as a read-only configuration report.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
-- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Check virus definitions, update them through FreshClam, inspect signatures with sigtool, and submit samples explicitly.`
+- `Checking on-access scanner status…`
+- `Choose MD5, SHA-1, or SHA-256.`
+- `Choose a local regular file and compute its digest without uploading anything.`
+- `Choose a readable regular file to hash.`
+- `Choose a readable regular file to submit.`
+- `Choose a regular file (not a symlink) to hash.`
+- `Choose a regular file (not a symlink) to submit.`
+- `Choose a valid file to submit.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
-- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
-- `Confirm submission to both services`
-- `Contributor Covenant 2.1 and its enforcement process.`
-- `Could not copy example rules: {error}`
-- `Could not save the automatic hash check preference: {error}`
-- `Could not save the limited scan preference: {error}`
-- `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 123 more
+- … 180 more
 
 ## nb
 
@@ -303,6 +303,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
+- `Advanced Scanner and Daemon Settings`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
@@ -315,26 +316,25 @@ expected state, not a gap in a shipped language.
 - `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Available from the Database page for read-only database inspection and searches.`
+- `Available from the Database page; nothing is uploaded until you confirm.`
+- `Available on this page as a bounded daemon monitor.`
+- `Available on this page as a read-only configuration report.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
-- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Check virus definitions, update them through FreshClam, inspect signatures with sigtool, and submit samples explicitly.`
+- `Checking on-access scanner status…`
+- `Choose MD5, SHA-1, or SHA-256.`
+- `Choose a local regular file and compute its digest without uploading anything.`
+- `Choose a readable regular file to hash.`
+- `Choose a readable regular file to submit.`
+- `Choose a regular file (not a symlink) to hash.`
+- `Choose a regular file (not a symlink) to submit.`
+- `Choose a valid file to submit.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
-- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
-- `Confirm submission to both services`
-- `Contributor Covenant 2.1 and its enforcement process.`
-- `Could not copy example rules: {error}`
-- `Could not save the automatic hash check preference: {error}`
-- `Could not save the limited scan preference: {error}`
-- `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 123 more
+- … 180 more
 
 ## pt_BR
 
@@ -347,6 +347,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
+- `Advanced Scanner and Daemon Settings`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
@@ -359,26 +360,25 @@ expected state, not a gap in a shipped language.
 - `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Available from the Database page for read-only database inspection and searches.`
+- `Available from the Database page; nothing is uploaded until you confirm.`
+- `Available on this page as a bounded daemon monitor.`
+- `Available on this page as a read-only configuration report.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
-- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Check virus definitions, update them through FreshClam, inspect signatures with sigtool, and submit samples explicitly.`
+- `Checking on-access scanner status…`
+- `Choose MD5, SHA-1, or SHA-256.`
+- `Choose a local regular file and compute its digest without uploading anything.`
+- `Choose a readable regular file to hash.`
+- `Choose a readable regular file to submit.`
+- `Choose a regular file (not a symlink) to hash.`
+- `Choose a regular file (not a symlink) to submit.`
+- `Choose a valid file to submit.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
-- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
-- `Confirm submission to both services`
-- `Contributor Covenant 2.1 and its enforcement process.`
-- `Could not copy example rules: {error}`
-- `Could not save the automatic hash check preference: {error}`
-- `Could not save the limited scan preference: {error}`
-- `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 123 more
+- … 180 more
 
 ## vi
 
@@ -391,6 +391,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
+- `Advanced Scanner and Daemon Settings`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
@@ -405,24 +406,23 @@ expected state, not a gap in a shipped language.
 - `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Available from the Database page for read-only database inspection and searches.`
+- `Available from the Database page; nothing is uploaded until you confirm.`
+- `Available on this page as a bounded daemon monitor.`
+- `Available on this page as a read-only configuration report.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
-- `Check virus definitions, update them through FreshClam, and review the update log.`
-- `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
-- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
-- `Confirm submission to both services`
-- `Connection error. Please check your network connection.`
-- `Connection timed out. Please check your network connection.`
-- `Contributor Covenant 2.1 and its enforcement process.`
-- `Could not copy example rules: {error}`
-- `Could not save the automatic hash check preference: {error}`
-- `Could not save the limited scan preference: {error}`
-- `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- … 131 more
+- `Check virus definitions, update them through FreshClam, inspect signatures with sigtool, and submit samples explicitly.`
+- `Checking on-access scanner status…`
+- `Choose MD5, SHA-1, or SHA-256.`
+- `Choose a local regular file and compute its digest without uploading anything.`
+- `Choose a readable regular file to hash.`
+- `Choose a readable regular file to submit.`
+- `Choose a regular file (not a symlink) to hash.`
+- `Choose a regular file (not a symlink) to submit.`
+- … 188 more
 
 ## zh_CN
 
@@ -435,6 +435,7 @@ expected state, not a gap in a shipped language.
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
+- `Advanced Scanner and Daemon Settings`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
@@ -447,32 +448,32 @@ expected state, not a gap in a shipped language.
 - `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Available from the Database page for read-only database inspection and searches.`
+- `Available from the Database page; nothing is uploaded until you confirm.`
+- `Available on this page as a bounded daemon monitor.`
+- `Available on this page as a read-only configuration report.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
-- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Check virus definitions, update them through FreshClam, inspect signatures with sigtool, and submit samples explicitly.`
+- `Checking on-access scanner status…`
+- `Choose MD5, SHA-1, or SHA-256.`
+- `Choose a local regular file and compute its digest without uploading anything.`
+- `Choose a readable regular file to hash.`
+- `Choose a readable regular file to submit.`
+- `Choose a regular file (not a symlink) to hash.`
+- `Choose a regular file (not a symlink) to submit.`
+- `Choose a valid file to submit.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
-- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
-- `Confirm submission to both services`
-- `Contributor Covenant 2.1 and its enforcement process.`
-- `Could not copy example rules: {error}`
-- `Could not save the automatic hash check preference: {error}`
-- `Could not save the limited scan preference: {error}`
-- `Could not save the shut-down preference: {error}`
-- `CrowdSec is active with community threat intelligence`
-- `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- … 123 more
+- … 180 more
 
 ## sv
 
 - `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `Adaptive coverage uses the active profile's recursion, hidden-file, symlink, size, and exclusion rules, skips empty, duplicate, oversized, deep, and inaccessible files, and caps one scan at 100 files, 100 MiB per file, and 512 MiB total. It runs after UI, scheduled, and command-line scans, and skipped files and reasons appear in Results.`
+- `Advanced Scanner and Daemon Settings`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
@@ -483,43 +484,81 @@ expected state, not a gap in a shipped language.
 - `Automatic hash check was skipped`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Available from the Database page for read-only database inspection and searches.`
+- `Available from the Database page; nothing is uploaded until you confirm.`
+- `Available on this page as a bounded daemon monitor.`
+- `Available on this page as a read-only configuration report.`
 - `Beyond the per-scan file limit`
 - `Beyond the per-scan total size limit`
 - `Build and validate the core, desktop app, packages, tests, and website.`
 - `Cancelled after {count} file hash check`
-- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Check virus definitions, update them through FreshClam, inspect signatures with sigtool, and submit samples explicitly.`
+- `Checking on-access scanner status…`
+- `Choose MD5, SHA-1, or SHA-256.`
+- `Choose a local regular file and compute its digest without uploading anything.`
+- `Choose a readable regular file to hash.`
+- `Choose a readable regular file to submit.`
+- `Choose a regular file (not a symlink) to hash.`
+- `Choose a regular file (not a symlink) to submit.`
+- `Choose a valid file to submit.`
 - `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
+- `Compiled defaults and non-default settings reported by clamconf. Values reflect the host configuration files this tool reads, not a live edit preview.`
+- `Configuration report (clamconf)`
 - `Contributor Covenant 2.1 and its enforcement process.`
+- `Could not list the signature database: {error}`
+- `Could not run clamconf: {error}`
+- `Could not run clamsubmit: {error}`
+- `Could not run sigtool: {error}`
 - `Could not save the automatic hash check preference: {error}`
-- `Could not save the limited scan preference: {error}`
-- `Could not save the shut-down preference: {error}`
-- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
-- `Every keyboard shortcut, focus rule, and modal behavior.`
-- `Every website guide, reference, and contributing page opens in your browser.`
-- `Find your way with the Guide index`
-- `Inspect listening sockets and connections, filter them, or group them by program.`
-- `Inspect scan and update records, daemon output, and exports.`
-- `Large result set: displaying files in batches.`
-- `Larger than the automatic hash size limit`
-- `Learn more about hardening checks`
-- `Move between tabs in a tab strip`
-- `Nested deeper than the profile recursion limit`
-- `No eligible scanned files were found for automatic hash checks.`
-- `No matches. Try a different word or clear the search.`
-- `No scanned files needed an automatic hash check.`
-- `One starting point for every Linux desktop and package format.`
-- `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
-- … 45 more
+- … 102 more
 
 ## tr
 
-- `linux-defender {name} — {summary}\n`
-- `{engines} checked the selected targets and found nothing to report.`
+- `Advanced Scanner and Daemon Settings`
+- `Available from the Database page for read-only database inspection and searches.`
+- `Available from the Database page; nothing is uploaded until you confirm.`
+- `Available on this page as a bounded daemon monitor.`
+- `Available on this page as a read-only configuration report.`
+- `Check virus definitions, update them through FreshClam, inspect signatures with sigtool, and submit samples explicitly.`
+- `Checking on-access scanner status…`
+- `Choose MD5, SHA-1, or SHA-256.`
+- `Choose a local regular file and compute its digest without uploading anything.`
+- `Choose a readable regular file to hash.`
+- `Choose a readable regular file to submit.`
+- `Choose a regular file (not a symlink) to hash.`
+- `Choose a regular file (not a symlink) to submit.`
+- `Choose a valid file to submit.`
+- `Compiled defaults and non-default settings reported by clamconf. Values reflect the host configuration files this tool reads, not a live edit preview.`
+- `Configuration report (clamconf)`
+- `Could not list the signature database: {error}`
+- `Could not run clamconf: {error}`
+- `Could not run clamsubmit: {error}`
+- `Could not run sigtool: {error}`
+- `Detection history and logs are available on the Logs page.`
+- `Enter a signature search pattern without control characters.`
+- `Enter a signature search pattern.`
+- `Enter the detected virus name.`
+- `Enter your email address and name.`
+- `Every safe clamd.conf directive has a control here. Leave a field empty to remove it; command hooks and the daemon user identity are shown read-only.`
+- `Every safe freshclam.conf directive has a control here. Leave a field empty to remove it; command hooks and the database owner identity are shown read-only.`
+- `External submission requires explicit confirmation.`
+- `Failed to export on-access logs`
+- `Inspect each CVD, CLD, and CUD file reported by sigtool and verify its database metadata.`
+- `Missed detection (false negative)`
+- `No configuration report content was returned.`
+- `No signature database files were found.`
+- `No signatures matched this pattern.`
+- `On-Access scanning stays off until you start it explicitly. Detection history is shown on the Logs page.`
+- `On-access logs and detections will appear here after a successful read.`
+- `On-access logs are not available yet. Start clamonacc or check its log file.`
+- `Read-only database inspection, signature search, and file hashing. Unpack, build, sign, and mutating sigtool commands are never exposed.`
+- `Reads bounded clamd version and statistics over the local daemon socket instead of opening an interactive terminal.`
+- `Search loaded signature databases with a sigtool regular expression. Results are bounded.`
+- … 20 more
 
 ## Draft catalogs
 
-- `ja` — 1408 translated messages, 744 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1407 translated messages, 889 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

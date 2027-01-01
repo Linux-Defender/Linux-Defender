@@ -29,16 +29,20 @@ const PAGE_SECTION_DEFS: Record<IndexedPage, readonly LabeledSection[]> = {
     { id: "definition-status-heading", label: () => _("Virus definitions") },
     { id: "update-database-heading", label: () => _("Update database") },
     { id: "update-log-heading", label: () => _("Update log") },
+    { id: "signature-tools-heading", label: () => _("Signature database tools") },
+    { id: "submit-sample-heading", label: () => _("Submit a sample") },
   ],
   logs: [
     { id: "logs-summary-heading", label: () => _("Log overview") },
     { id: "history-heading", label: () => _("Historical Logs") },
     { id: "details-heading", label: () => _("Log Details") },
     { id: "daemon-heading", label: () => _("ClamAV Daemon") },
+    { id: "onaccess-heading", label: () => _("On-Access Detection History") },
   ],
   components: [
     { id: "components-context-heading", label: () => _("Host environment") },
     { id: "components-status-heading", label: () => _("Component status") },
+    { id: "components-diagnostics-heading", label: () => _("ClamAV diagnostics") },
   ],
   quarantine: [
     { id: "storage-heading", label: () => _("Quarantine Storage") },
@@ -90,9 +94,9 @@ export type GuideView = {
 export const GUIDE_VIEWS: readonly GuideView[] = [
   { page: "overview", icon: "home", title: () => _("Overview"), description: () => _("Your protection at a glance, latest scan, statistics, protection checks, and quick actions.") },
   { page: "scan", icon: "folder", title: () => _("Scan"), description: () => _("Select targets, choose a profile, run a scan, test detection, or inspect a website URL.") },
-  { page: "database", icon: "database", title: () => _("Database"), description: () => _("Check virus definitions, update them through FreshClam, and review the update log.") },
-  { page: "logs", icon: "logs", title: () => _("Logs"), description: () => _("Review previous operations and live host ClamAV daemon output.") },
-  { page: "components", icon: "components", title: () => _("Components"), description: () => _("Inspect host tools, install missing ClamAV components, and start or stop clamd.") },
+  { page: "database", icon: "database", title: () => _("Database"), description: () => _("Check virus definitions, update them through FreshClam, inspect signatures with sigtool, and submit samples explicitly.") },
+  { page: "logs", icon: "logs", title: () => _("Logs"), description: () => _("Review previous operations, live host ClamAV daemon output, and on-access detection history.") },
+  { page: "components", icon: "components", title: () => _("Components"), description: () => _("Inspect all host ClamAV tools, install missing components, control clamd and clamonacc, and read diagnostics.") },
   { page: "quarantine", icon: "shield", title: () => _("Quarantine"), description: () => _("Review isolated files, rescan them, restore them, or delete them safely.") },
   { page: "statistics", icon: "statistics", title: () => _("Statistics"), description: () => _("Read protection status, trends, and scan metrics by timeframe.") },
   { page: "audit", icon: "audit", title: () => _("Audit"), description: () => _("Review security posture, run deep scans, install missing tools, and manage service controls.") },

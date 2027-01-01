@@ -1977,6 +1977,7 @@ fn restart_services(destinations: &[PathBuf]) -> AppResult<()> {
                 "clamd.service",
                 "clamd@scan.service",
                 "clamav-clamonacc.service",
+                "clamonacc.service",
             ]);
         }
     }

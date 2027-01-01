@@ -14,7 +14,7 @@ import {
 } from "../componentsView";
 import { errorMessage } from "../errorMessage";
 
-type ComponentId = "clamscan" | "freshclam" | "clamdscan" | "clamd";
+type ComponentId = "clamscan" | "freshclam" | "clamdscan" | "clamd" | "clamonacc" | "sigtool" | "clamsubmit" | "clamconf" | "clamdtop";
 type ComponentState = "installed" | "missing" | "not_installed" | "running" | "stopped" | "unknown";
 
 type ComponentStatus = {
@@ -30,6 +30,7 @@ type ComponentsStatus = {
   components: ComponentStatus[];
   database: { available: boolean; detail: string | null; path: string | null };
   clamd_service?: string | null;
+  clamonacc_service?: string | null;
 };
 
 type InstallCommands = {
@@ -49,6 +50,18 @@ type ComponentDefinition = {
   id: ComponentId;
   guides: Guide[];
 };
+
+const CLAMAV_PACKAGE_GUIDES: Guide[] = [
+  { distro: "Ubuntu/Debian", command: "sudo apt install clamav clamav-daemon" },
+  { distro: "Fedora Workstation", command: "sudo dnf install clamav clamd" },
+  { distro: "Fedora Atomic", command: "sudo rpm-ostree install clamav clamd\nsudo systemctl reboot" },
+  { distro: "Arch Linux", command: "sudo pacman -S clamav" },
+  { distro: "openSUSE Tumbleweed/Leap", command: "sudo zypper install clamav" },
+  { distro: "NixOS / Nix", command: "nix profile install nixpkgs#clamav" },
+  { distro: "Alpine Linux", command: "sudo apk add clamav" },
+  { distro: "Gentoo", command: "sudo emerge app-antivirus/clamav" },
+  { distro: "Void Linux", command: "sudo xbps-install clamav" },
+];
 
 const DEFINITIONS: ComponentDefinition[] = [
   {
@@ -111,6 +124,11 @@ const DEFINITIONS: ComponentDefinition[] = [
       { distro: "Void Linux", command: "sudo xbps-install clamav\nsudo ln -s /etc/sv/clamd /var/service/" },
     ],
   },
+  { id: "clamonacc", guides: CLAMAV_PACKAGE_GUIDES },
+  { id: "sigtool", guides: CLAMAV_PACKAGE_GUIDES },
+  { id: "clamsubmit", guides: CLAMAV_PACKAGE_GUIDES },
+  { id: "clamconf", guides: CLAMAV_PACKAGE_GUIDES },
+  { id: "clamdtop", guides: CLAMAV_PACKAGE_GUIDES },
 ];
 
 function componentDocumentation(id: ComponentId): string {
@@ -122,6 +140,16 @@ function componentDocumentation(id: ComponentId): string {
     case "clamdscan":
     case "clamd":
       return "https://docs.clamav.net/manual/Usage/Scanning.html#clamd";
+    case "clamonacc":
+      return "https://docs.clamav.net/manual/Usage/OnAccess.html";
+    case "sigtool":
+      return "https://docs.clamav.net/manual/Tools/sigtool.html";
+    case "clamsubmit":
+      return "https://docs.clamav.net/manual/Tools/clamsubmit.html";
+    case "clamconf":
+      return "https://docs.clamav.net/manual/Tools/clamconf.html";
+    case "clamdtop":
+      return "https://docs.clamav.net/manual/Tools/clamdtop.html";
   }
 }
 
@@ -135,6 +163,16 @@ function componentTitle(id: ComponentId): string {
       return _("Daemon Scanner Client");
     case "clamd":
       return _("Scanner Daemon");
+    case "clamonacc":
+      return _("On-Access Scanner");
+    case "sigtool":
+      return _("Signature Tool");
+    case "clamsubmit":
+      return _("Sample Submission Tool");
+    case "clamconf":
+      return _("Configuration Tool");
+    case "clamdtop":
+      return _("Daemon Monitor");
   }
 }
 
@@ -143,6 +181,11 @@ const INSTALL_NAMES: Record<ComponentId, string> = {
   freshclam: "freshclam",
   clamdscan: "clamdscan",
   clamd: "clamd",
+  clamonacc: "clamonacc",
+  sigtool: "sigtool",
+  clamsubmit: "clamsubmit",
+  clamconf: "clamconf",
+  clamdtop: "clamdtop",
 };
 
 function componentDescription(id: ComponentId): string {
@@ -166,6 +209,31 @@ function componentDescription(id: ComponentId): string {
       return _(
         // Translators: Keep clamd unchanged; it is the daemon service name.
         "clamd is the ClamAV daemon for faster scans.",
+      );
+    case "clamonacc":
+      return _(
+        // Translators: Keep clamonacc unchanged; it is the on-access scanner command name.
+        "clamonacc watches configured paths in real time and scans files when they are accessed.",
+      );
+    case "sigtool":
+      return _(
+        // Translators: Keep sigtool unchanged; it is the signature utility command name.
+        "sigtool inspects, verifies, and searches ClamAV signature databases and computes file hashes.",
+      );
+    case "clamsubmit":
+      return _(
+        // Translators: Keep clamsubmit unchanged; it is the sample submission command name.
+        "clamsubmit reports suspected false positives or missed detections to the ClamAV team after explicit confirmation.",
+      );
+    case "clamconf":
+      return _(
+        // Translators: Keep clamconf unchanged; it is the configuration diagnostics command name.
+        "clamconf prints ClamAV's compiled defaults and active configuration for diagnostics.",
+      );
+    case "clamdtop":
+      return _(
+        // Translators: Keep clamdtop and clamd unchanged; they are command and daemon names.
+        "clamdtop presents live clamd daemon statistics; Linux Defender reads the same daemon statistics safely without an interactive terminal.",
       );
   }
 }
@@ -192,6 +260,16 @@ function componentNote(id: ComponentId): string {
         // Translators: Keep the embedded file path, command, and command-line options unchanged.
         "Configuration is auto-detected in Preferences. On Fedora, Linux Defender uses /etc/clamd.d/scan.conf. If clamd is running but unavailable, verify socket permissions and run: clamdscan --config-file=/etc/clamd.d/scan.conf --ping 3",
       );
+    case "clamonacc":
+      return _("On-Access scanning stays off until you start it explicitly. Detection history is shown on the Logs page.");
+    case "sigtool":
+      return _("Available from the Database page for read-only database inspection and searches.");
+    case "clamsubmit":
+      return _("Available from the Database page; nothing is uploaded until you confirm.");
+    case "clamconf":
+      return _("Available on this page as a read-only configuration report.");
+    case "clamdtop":
+      return _("Available on this page as a bounded daemon monitor.");
   }
 }
 
@@ -213,6 +291,15 @@ export default function Components(): JSX.Element {
   const [installCommands, setInstallCommands] = useState<InstallCommands | null>(null);
   const [systemInfo, setSystemInfo] = useState<SystemInfo | null>(null);
   const [clamdService, setClamdService] = useState<string | null | undefined>(undefined);
+  const [clamonaccService, setClamonaccService] = useState<string | null | undefined>(undefined);
+  const [configReport, setConfigReport] = useState<{ full: boolean; content: string } | null>(null);
+  const [configReportFull, setConfigReportFull] = useState(false);
+  const [reportBusy, setReportBusy] = useState(false);
+  const [reportError, setReportError] = useState<string | null>(null);
+  const [monitor, setMonitor] = useState<{ available: boolean; connected?: boolean; socket?: string | null; version?: string; stats?: string; detail?: string } | null>(null);
+  const [monitorBusy, setMonitorBusy] = useState(false);
+  const [monitorError, setMonitorError] = useState<string | null>(null);
+  const [diagnosticCopied, setDiagnosticCopied] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<ComponentId | null>(null);
   const [checking, setChecking] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -233,6 +320,7 @@ export default function Components(): JSX.Element {
       setInstallCommands(commands);
       setSystemInfo(info);
       setClamdService(status.clamd_service);
+      setClamonaccService(status.clamonacc_service);
     } catch (requestError) {
       setError(_("Could not check component status: {error}", { error: errorMessage(requestError) }));
     } finally {
@@ -240,9 +328,46 @@ export default function Components(): JSX.Element {
     }
   };
 
+  const loadConfigReport = async (full: boolean): Promise<void> => {
+    setReportBusy(true);
+    setReportError(null);
+    try {
+      const result = await request<{ success: boolean; full: boolean; content: string }>("clamav.config_report", { full });
+      setConfigReport({ full: result.full, content: result.content });
+    } catch (requestError) {
+      setReportError(errorMessage(requestError));
+    } finally {
+      setReportBusy(false);
+    }
+  };
+
+  const loadMonitor = async (): Promise<void> => {
+    setMonitorBusy(true);
+    setMonitorError(null);
+    try {
+      setMonitor(await request<{ available: boolean; connected?: boolean; socket?: string | null; version?: string; stats?: string; detail?: string }>("clamav.daemon_monitor"));
+    } catch (requestError) {
+      setMonitorError(errorMessage(requestError));
+    } finally {
+      setMonitorBusy(false);
+    }
+  };
+
   useEffect(() => {
     void refresh();
+    void loadConfigReport(false);
+    void loadMonitor();
   }, []);
+
+  const copyDiagnostic = async (key: string, text: string): Promise<void> => {
+    try {
+      await copyText(text);
+      setDiagnosticCopied(key);
+      window.setTimeout(() => setDiagnosticCopied((value) => value === key ? null : value), 1500);
+    } catch (copyError) {
+      notify(_("Could not copy command: {error}", { error: errorMessage(copyError) }), "error");
+    }
+  };
 
   const copyCommand = async (command: string): Promise<void> => {
     try {
@@ -283,13 +408,13 @@ export default function Components(): JSX.Element {
     }
   };
 
-  const controlClamd = async (action: "start" | "stop"): Promise<void> => {
+  const controlService = async (component: "clamd" | "clamonacc", action: "start" | "stop"): Promise<void> => {
     if (installing || serviceBusy) return;
-    setServiceBusy("clamd");
+    setServiceBusy(component);
     setError(null);
     try {
       const response = await request<{ ok: boolean; cancelled: boolean }>("audit.service_action", {
-        service: "clamd",
+        service: component,
         action,
       });
       if (response.cancelled) {
@@ -305,12 +430,12 @@ export default function Components(): JSX.Element {
           ? _(
             // Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
             "Started {name}",
-            { name: "clamd" },
+            { name: component },
           )
           : _(
             // Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
             "Stopped {name}",
-            { name: "clamd" },
+            { name: component },
           ),
         "success",
       );
@@ -327,6 +452,7 @@ export default function Components(): JSX.Element {
     : null;
   const installSupported = automaticInstall === true;
   const serviceControllable = serviceControlAvailable(clamdService);
+  const onAccessControllable = serviceControlAvailable(clamonaccService);
   const familyLabel = distroLabel(detectedDistro) ?? (checking ? _("Checking…") : _("Unknown distribution"));
   const formatLabel = systemInfo?.installation_type || (checking ? _("Checking…") : _("Unknown"));
   const installLabel = automaticInstall === null
@@ -338,7 +464,7 @@ export default function Components(): JSX.Element {
       <header className="page-header">
         <div>
           <h1 id="components-title">{_("ClamAV components")}</h1>
-          <p>{_("Install missing ClamAV tools, start or stop the daemon, and review setup commands for your distribution. Actions ask for administrator authorization and run only when you choose them.")}</p>
+          <p>{_("Install missing ClamAV tools, start or stop ClamAV services, and review setup commands for your distribution. Actions ask for administrator authorization and run only when you choose them.")}</p>
         </div>
         <div className="actions">
           <HelpLink href="https://docs.clamav.net/" />
@@ -385,12 +511,17 @@ export default function Components(): JSX.Element {
             const needsInstall = state === "missing" || state === "not_installed";
             const canInstall = needsInstall && installSupported;
             const manualInstall = needsInstall && installCommands !== null && !installSupported;
-            const clamdAction = definition.id === "clamd" && serviceControllable && state === "stopped"
+            const serviceAction = definition.id === "clamd" && serviceControllable && state === "stopped"
               ? "start"
               : definition.id === "clamd" && serviceControllable && state === "running"
                 ? "stop"
-                : null;
-            const manualService = definition.id === "clamd" && !serviceControllable && (state === "stopped" || state === "running");
+                : definition.id === "clamonacc" && onAccessControllable && state === "stopped"
+                  ? "start"
+                  : definition.id === "clamonacc" && onAccessControllable && state === "running"
+                    ? "stop"
+                    : null;
+            const manualService = ((definition.id === "clamd" && !serviceControllable) || (definition.id === "clamonacc" && !onAccessControllable))
+              && (state === "stopped" || state === "running");
             const busy = installing !== null || serviceBusy !== null || checking;
             return (
               <article className="group-row component-row" key={definition.id} role="listitem">
@@ -407,7 +538,7 @@ export default function Components(): JSX.Element {
                   </div>
                   <div className="actions">
                     <span className={`status-badge ${statusClass(state)}`}>{statusLabel(state)}</span>
-                    {canInstall && <button className={`button${clamdAction ? "" : " primary"}`} disabled={busy} onClick={() => void installComponent(definition)} type="button">
+                    {canInstall && <button className={`button${serviceAction ? "" : " primary"}`} disabled={busy} onClick={() => void installComponent(definition)} type="button">
                       <Icon name="download" />{installing === definition.id
                         ? _("Installing…")
                         : _(
@@ -416,17 +547,17 @@ export default function Components(): JSX.Element {
                           { name: INSTALL_NAMES[definition.id] },
                         )}
                     </button>}
-                    {clamdAction && <button className={`button${clamdAction === "start" ? " primary" : ""}`} disabled={busy} onClick={() => void controlClamd(clamdAction)} type="button">
-                      {clamdAction === "start"
+                    {serviceAction && <button className={`button${serviceAction === "start" ? " primary" : ""}`} disabled={busy} onClick={() => void controlService(definition.id as "clamd" | "clamonacc", serviceAction)} type="button">
+                      {serviceAction === "start"
                         ? _(
                           // Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
                           "Start {name}",
-                          { name: "clamd" },
+                          { name: definition.id },
                         )
                         : _(
                           // Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
                           "Stop {name}",
-                          { name: "clamd" },
+                          { name: definition.id },
                         )}
                     </button>}
                     <button aria-controls={detailId} aria-expanded={open} className="button" onClick={() => setExpanded(open ? null : definition.id)} type="button">
@@ -458,6 +589,48 @@ export default function Components(): JSX.Element {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section aria-labelledby="components-diagnostics-heading">
+        <header className="section-header">
+          <div>
+            <h2 className="section-heading" id="components-diagnostics-heading">{_("ClamAV diagnostics")}</h2>
+            <p>{_("Read-only reports and bounded daemon statistics from ClamAV's own tools.")}</p>
+          </div>
+        </header>
+        <div className="grouped-list">
+          <div className="group-row">
+            <div className="row-copy">
+              <strong className="row-title">{_("Configuration report (clamconf)")}</strong>
+              <p className="row-description">{_("Compiled defaults and non-default settings reported by clamconf. Values reflect the host configuration files this tool reads, not a live edit preview.")}</p>
+            </div>
+            <div className="actions">
+              <button className="button" type="button" disabled={reportBusy} onClick={() => void loadConfigReport(configReportFull)}>{reportBusy ? _("Loading…") : _("Refresh")}</button>
+              <button className="button" type="button" disabled={reportBusy} onClick={() => { const next = !configReportFull; setConfigReportFull(next); void loadConfigReport(next); }}>{configReportFull ? _("Show non-default only") : _("Show full defaults")}</button>
+              <button className="button" type="button" disabled={!configReport} onClick={() => configReport && void copyDiagnostic("config", configReport.content)}>{diagnosticCopied === "config" ? _("Copied") : _("Copy")}</button>
+            </div>
+          </div>
+          {reportError && <p className="notice error" role="alert">{reportError}</p>}
+          {configReport && <pre className="monospace" aria-label={_("ClamAV configuration report")}>{configReport.content || _("No configuration report content was returned.")}</pre>}
+          <div className="group-row">
+            <div className="row-copy">
+              <strong className="row-title">{_("Daemon monitor (clamdtop)")}</strong>
+              <p className="row-description">{_("Reads bounded clamd version and statistics over the local daemon socket instead of opening an interactive terminal.")}</p>
+              {monitor?.socket && <p className="row-description monospace">{monitor.socket}</p>}
+              {monitor?.version && <p className="row-description monospace">{monitor.version}</p>}
+            </div>
+            <div className="actions">
+              <span className={`status-badge ${monitor?.available ? "success" : monitor ? "warning" : ""}`}>
+                {monitor?.available ? _("Connected") : monitor ? _("Unavailable") : _("Unknown")}
+              </span>
+              <button className="button" type="button" disabled={monitorBusy} onClick={() => void loadMonitor()}>{monitorBusy ? _("Loading…") : _("Refresh")}</button>
+              <button className="button" type="button" disabled={!monitor?.stats} onClick={() => monitor?.stats && void copyDiagnostic("stats", monitor.stats)}>{diagnosticCopied === "stats" ? _("Copied") : _("Copy")}</button>
+            </div>
+          </div>
+          {monitorError && <p className="notice error" role="alert">{monitorError}</p>}
+          {monitor && !monitor.available && <p className="notice warning">{monitor.detail || _("The ClamAV daemon monitor is unavailable.")}</p>}
+          {monitor?.stats && <pre className="monospace" aria-label={_("ClamAV daemon statistics")}>{monitor.stats}</pre>}
         </div>
       </section>
     </section>

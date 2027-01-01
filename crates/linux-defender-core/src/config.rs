@@ -23,37 +23,90 @@ const MAX_CHOSEN_CONFIG_PATHS: usize = 4096;
 /// must not become a privileged execution or file-write primitive.
 const SAFE_CLAMD_DIRECTIVES: &[&str] = &[
     "AlertBrokenExecutables",
+    "AlertBrokenMedia",
+    "AlertEncrypted",
+    "AlertEncryptedArchive",
+    "AlertEncryptedDoc",
+    "AlertExceedsMax",
+    "AlertOLE2Macros",
+    "AlertPartitionIntersection",
+    "AlertPhishingCloak",
+    "AlertPhishingSSLMismatch",
+    "AlgorithmicDetection",
+    "AllowAllMatchScan",
+    "ArchiveBlockEncrypted",
+    "BlockMax",
+    "Bytecode",
+    "BytecodeMode",
+    "BytecodeSecurity",
+    "BytecodeTimeout",
+    "BytecodeUnsigned",
+    "CVDCertsDirectory",
+    "CacheSize",
     "CommandReadTimeout",
+    "ConcurrentDatabaseReload",
     "CrossFilesystems",
     "DatabaseDirectory",
+    "Debug",
     "DetectPUA",
+    "DisableCache",
+    "DisableCertCheck",
+    "EnableReloadCommand",
+    "EnableShutdownCommand",
+    "EnableStatsCommand",
+    "EnableVersionCommand",
     "ExcludeFile",
+    "ExcludePUA",
     "ExcludePath",
+    "ExitOnOOM",
+    "ExtendedDetectionInfo",
+    "FIPSCryptoHashLimits",
+    "FailIfCvdOlderThan",
+    "FixStaleSocket",
     "FollowDirectorySymlinks",
     "FollowFileSymlinks",
+    "ForceToDisk",
     "Foreground",
+    "GenerateMetadataJson",
+    "HeuristicAlerts",
+    "HeuristicScanPrecedence",
     "IdleTimeout",
+    "IncludePUA",
+    "JsonStoreExtraHashes",
+    "JsonStoreHTMLURIs",
+    "JsonStorePDFURIs",
+    "LeaveTemporaryFiles",
     "LocalSocket",
+    "LocalSocketGroup",
+    "LocalSocketMode",
+    "LogClean",
+    "LogFacility",
     "LogFile",
     "LogFileMaxSize",
+    "LogFileUnlock",
     "LogRotate",
     "LogSyslog",
     "LogTime",
     "LogVerbose",
+    "MaxConnectionQueueLength",
     "MaxDirectoryRecursion",
     "MaxEmbeddedPE",
     "MaxFileSize",
     "MaxFiles",
-    "MaxHTMLNormalize",
     "MaxHTMLNoTags",
+    "MaxHTMLNormalize",
     "MaxIconsPE",
     "MaxPartitions",
+    "MaxQueue",
+    "MaxRecHWP3",
     "MaxRecursion",
     "MaxScanSize",
     "MaxScanTime",
     "MaxScriptNormalize",
     "MaxThreads",
     "MaxZipTypeRcg",
+    "OLE2BlockMacros",
+    "OfficialDatabaseOnly",
     "OnAccessCurlTimeout",
     "OnAccessDenyOnError",
     "OnAccessDisableDDD",
@@ -68,36 +121,74 @@ const SAFE_CLAMD_DIRECTIVES: &[&str] = &[
     "OnAccessMountPath",
     "OnAccessPrevention",
     "OnAccessRetryAttempts",
+    "PCREMatchLimit",
+    "PCREMaxFileSize",
+    "PCRERecMatchLimit",
+    "PartitionIntersection",
+    "PhishingAlwaysBlockCloak",
+    "PhishingAlwaysBlockSSLMismatch",
+    "PhishingScanURLs",
+    "PhishingSignatures",
     "PidFile",
+    "PreludeAnalyzerName",
+    "PreludeEnable",
     "ReadTimeout",
     "ScanArchive",
     "ScanELF",
     "ScanHTML",
+    "ScanHWP3",
+    "ScanImage",
+    "ScanImageFuzzyHash",
     "ScanMail",
     "ScanOLE2",
+    "ScanOneNote",
     "ScanPDF",
     "ScanPE",
+    "ScanPartialMessages",
     "ScanSWF",
+    "ScanXMLDOCS",
+    "SelfCheck",
     "SendBufTimeout",
     "StreamMaxLength",
+    "StreamMaxPort",
+    "StreamMinPort",
+    "StructuredCCOnly",
+    "StructuredDataDetection",
+    "StructuredMinCreditCardCount",
+    "StructuredMinSSNCount",
+    "StructuredSSNFormatNormal",
+    "StructuredSSNFormatStripped",
+    "TCPAddr",
+    "TCPSocket",
     "TemporaryDirectory",
     "User",
 ];
 
 const SAFE_FRESHCLAM_DIRECTIVES: &[&str] = &[
+    "Bytecode",
+    "CVDCertsDirectory",
     "Checks",
+    "CompressLocalDatabase",
     "ConnectTimeout",
+    "DNSDatabaseInfo",
     "DatabaseCustomURL",
     "DatabaseDirectory",
     "DatabaseMirror",
     "DatabaseOwner",
+    "Debug",
+    "ExcludeDatabase",
+    "ExtraDatabase",
+    "FIPSCryptoHashLimits",
+    "Foreground",
     "HTTPProxyPassword",
     "HTTPProxyPort",
     "HTTPProxyServer",
     "HTTPProxyUsername",
+    "HTTPUserAgent",
+    "LocalIPAddress",
+    "LogFacility",
     "LogFile",
     "LogFileMaxSize",
-    "LogFacility",
     "LogRotate",
     "LogSyslog",
     "LogTime",
@@ -108,39 +199,101 @@ const SAFE_FRESHCLAM_DIRECTIVES: &[&str] = &[
     "PrivateMirror",
     "ReceiveTimeout",
     "ScriptedUpdates",
+    "TestDatabases",
     "UpdateLogFile",
 ];
 
 /// freshclam runs these after a database update. A renderer-supplied value here
 /// would turn a normal update prompt into root command execution.
-const COMMAND_HOOK_DIRECTIVES: &[&str] =
-    &["OnErrorExecute", "OnOutdatedExecute", "OnUpdateExecute"];
+const COMMAND_HOOK_DIRECTIVES: &[&str] = &[
+    "OnErrorExecute",
+    "OnOutdatedExecute",
+    "OnUpdateExecute",
+    "VirusEvent",
+];
 
 const BOOLEAN_DIRECTIVES: &[&str] = &[
-    "LogVerbose",
-    "LogSyslog",
-    "LogTime",
-    "LogRotate",
-    "Foreground",
-    "ScanArchive",
-    "ScanPDF",
-    "ScanHTML",
-    "ScanMail",
-    "ScanOLE2",
-    "ScanPE",
-    "ScanELF",
-    "ScanSWF",
-    "DetectPUA",
     "AlertBrokenExecutables",
+    "AlertBrokenMedia",
+    "AlertEncrypted",
+    "AlertEncryptedArchive",
+    "AlertEncryptedDoc",
+    "AlertExceedsMax",
+    "AlertOLE2Macros",
+    "AlertPartitionIntersection",
+    "AlertPhishingCloak",
+    "AlertPhishingSSLMismatch",
+    "AlgorithmicDetection",
+    "AllowAllMatchScan",
+    "ArchiveBlockEncrypted",
+    "BlockMax",
+    "Bytecode",
+    "BytecodeUnsigned",
+    "CompressLocalDatabase",
+    "ConcurrentDatabaseReload",
+    "CrossFilesystems",
+    "Debug",
+    "DetectPUA",
+    "DisableCache",
+    "DisableCertCheck",
+    "EnableReloadCommand",
+    "EnableShutdownCommand",
+    "EnableStatsCommand",
+    "EnableVersionCommand",
+    "ExitOnOOM",
+    "ExtendedDetectionInfo",
+    "FIPSCryptoHashLimits",
+    "FixStaleSocket",
     "FollowDirectorySymlinks",
     "FollowFileSymlinks",
-    "CrossFilesystems",
-    "ScriptedUpdates",
-    "OnAccessPrevention",
-    "OnAccessExtraScanning",
+    "ForceToDisk",
+    "Foreground",
+    "GenerateMetadataJson",
+    "HeuristicAlerts",
+    "HeuristicScanPrecedence",
+    "JsonStoreExtraHashes",
+    "JsonStoreHTMLURIs",
+    "JsonStorePDFURIs",
+    "LeaveTemporaryFiles",
+    "LogClean",
+    "LogFileUnlock",
+    "LogRotate",
+    "LogSyslog",
+    "LogTime",
+    "LogVerbose",
+    "OLE2BlockMacros",
+    "OfficialDatabaseOnly",
     "OnAccessDenyOnError",
     "OnAccessDisableDDD",
     "OnAccessExcludeRootUID",
+    "OnAccessExtraScanning",
+    "OnAccessPrevention",
+    "PartitionIntersection",
+    "PhishingAlwaysBlockCloak",
+    "PhishingAlwaysBlockSSLMismatch",
+    "PhishingScanURLs",
+    "PhishingSignatures",
+    "PreludeEnable",
+    "ScanArchive",
+    "ScanELF",
+    "ScanHTML",
+    "ScanHWP3",
+    "ScanImage",
+    "ScanImageFuzzyHash",
+    "ScanMail",
+    "ScanOLE2",
+    "ScanOneNote",
+    "ScanPDF",
+    "ScanPE",
+    "ScanPartialMessages",
+    "ScanSWF",
+    "ScanXMLDOCS",
+    "ScriptedUpdates",
+    "StructuredCCOnly",
+    "StructuredDataDetection",
+    "StructuredSSNFormatNormal",
+    "StructuredSSNFormatStripped",
+    "TestDatabases",
 ];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -1442,9 +1595,12 @@ fn validate_cross_key_constraints(
     values: &BTreeMap<String, Vec<String>>,
 ) -> Vec<String> {
     if kind.resolved_kind() == ConfigKind::Clamd
-        && values
+        && (values
             .get("OnAccessIncludePath")
             .is_some_and(|paths| !paths.is_empty())
+            || values
+                .get("OnAccessMountPath")
+                .is_some_and(|paths| !paths.is_empty()))
         && !has_onaccess_loop_prevention(values)
     {
         return vec![crate::i18n::translate(
@@ -1515,6 +1671,7 @@ fn path_directive_stays_safe(key: &str, value: &str) -> bool {
         "TemporaryDirectory" => path.starts_with("/tmp") || path.starts_with("/var/tmp"),
         "DatabaseDirectory" => host::is_allowed_database_dir(value),
         "NotifyClamd" => host::is_allowed_clamd_conf_path(value),
+        "CVDCertsDirectory" => value != "/etc/clamav" && path.starts_with("/etc/clamav"),
         _ => true,
     }
 }
@@ -1535,22 +1692,75 @@ fn validate_option(ctx: &Context, key: &str, value: &str) -> Option<String> {
                 .replace("{value}", value),
         );
     }
+    if key == "BytecodeMode" && !matches!(value, "Auto" | "ForceJIT" | "ForceInterpreter" | "Test")
+    {
+        return Some(
+            crate::i18n::translate(ctx, "{key}: invalid bytecode mode: {value}")
+                .replace("{key}", key)
+                .replace("{value}", value),
+        );
+    }
+    if key == "BytecodeSecurity" && !matches!(value, "TrustSigned" | "Paranoid") {
+        return Some(
+            crate::i18n::translate(ctx, "{key}: invalid bytecode security level: {value}")
+                .replace("{key}", key)
+                .replace("{value}", value),
+        );
+    }
+    if key == "LocalSocketMode"
+        && (!(3..=4).contains(&value.len())
+            || !value.bytes().all(|byte| matches!(byte, b'0'..=b'7')))
+    {
+        return Some(
+            crate::i18n::translate(
+                ctx,
+                "{key}: value must be a three- or four-digit octal permission",
+            )
+            .replace("{key}", key),
+        );
+    }
+    if key == "LogFacility"
+        && !value.strip_prefix("LOG_").is_some_and(|rest| {
+            !rest.is_empty()
+                && rest
+                    .bytes()
+                    .all(|byte| byte.is_ascii_uppercase() || byte.is_ascii_digit() || byte == b'_')
+        })
+    {
+        return Some(
+            crate::i18n::translate(ctx, "{key}: invalid syslog facility: {value}")
+                .replace("{key}", key)
+                .replace("{value}", value),
+        );
+    }
     let (minimum, maximum) = match key {
         "Checks" => (Some(0), Some(50)),
-        "HTTPProxyPort" | "TCPSocket" => (Some(1), Some(65535)),
+        "HTTPProxyPort" | "TCPSocket" => (Some(0), Some(65535)),
+        "StreamMinPort" | "StreamMaxPort" => (Some(1), Some(65535)),
         "MaxRecursion" => (Some(1), Some(100)),
         "MaxFiles" => (Some(0), Some(1_000_000)),
         "MaxThreads" => (Some(1), Some(256)),
-        "MaxDirectoryRecursion"
-        | "MaxPartitions"
-        | "MaxIconsPE"
-        | "IdleTimeout"
+        "MaxQueue" | "MaxConnectionQueueLength" => (Some(1), Some(1_000_000)),
+        "MaxDirectoryRecursion" | "MaxPartitions" | "MaxIconsPE" => (Some(0), Some(10_000)),
+        "MaxRecHWP3" | "StructuredMinCreditCardCount" | "StructuredMinSSNCount" => {
+            (Some(1), Some(1_000))
+        }
+        "SelfCheck" => (Some(0), Some(86_400)),
+        "IdleTimeout"
         | "ReadTimeout"
         | "CommandReadTimeout"
         | "SendBufTimeout"
-        | "MaxScanTime" => (Some(0), None),
+        | "MaxScanTime"
+        | "BytecodeTimeout"
+        | "OnAccessCurlTimeout"
+        | "ConnectTimeout"
+        | "ReceiveTimeout" => (Some(0), Some(3_600_000)),
+        "CacheSize" => (Some(0), Some(10_000_000)),
+        "FailIfCvdOlderThan" => (Some(-1), Some(36_500)),
+        "PCREMatchLimit" => (Some(0), Some(100_000_000)),
+        "PCRERecMatchLimit" => (Some(0), Some(1_000_000)),
+        "MaxAttempts" => (Some(1), Some(100)),
         "OnAccessMaxThreads" => (Some(1), Some(64)),
-        "OnAccessCurlTimeout" => (Some(0), Some(3600)),
         "OnAccessRetryAttempts" => (Some(0), Some(10)),
         "OnAccessExcludeUID" => (Some(0), Some(65534)),
         _ => (None, None),
@@ -1606,6 +1816,7 @@ fn validate_option(ctx: &Context, key: &str, value: &str) -> Option<String> {
             | "PidFile"
             | "LocalSocket"
             | "TemporaryDirectory"
+            | "CVDCertsDirectory"
     ) && (value.trim().is_empty() || value.split('/').any(|part| part == ".."))
     {
         return Some(
@@ -1626,6 +1837,7 @@ fn validate_option(ctx: &Context, key: &str, value: &str) -> Option<String> {
             | "PidFile"
             | "LocalSocket"
             | "TemporaryDirectory"
+            | "CVDCertsDirectory"
     ) && !path_directive_stays_safe(key, value)
     {
         return Some(
@@ -1646,6 +1858,22 @@ fn validate_option(ctx: &Context, key: &str, value: &str) -> Option<String> {
             | "DatabaseOwner"
             | "User"
             | "OnAccessExcludeUname"
+            | "LocalSocketGroup"
+            | "TCPAddr"
+            | "PreludeAnalyzerName"
+            | "DNSDatabaseInfo"
+            | "HTTPUserAgent"
+            | "LocalIPAddress"
+            | "LogFacility"
+            | "ExcludePath"
+            | "ExcludePUA"
+            | "IncludePUA"
+            | "OnAccessIncludePath"
+            | "OnAccessExcludePath"
+            | "OnAccessMountPath"
+            | "ExtraDatabase"
+            | "ExcludeDatabase"
+            | "PrivateMirror"
     ) && value.trim().is_empty()
     {
         return Some(
@@ -1690,6 +1918,7 @@ fn is_size_directive(key: &str) -> bool {
             | "MaxFileSize"
             | "StreamMaxLength"
             | "OnAccessMaxFileSize"
+            | "PCREMaxFileSize"
     )
 }
 
@@ -1779,6 +2008,104 @@ mod tests {
         if let Some(uid) = passwd_uid("root") {
             assert_eq!(uid, 0);
         }
+    }
+
+    #[test]
+    fn every_host_generated_directive_is_classified_and_blocked_hooks_stay_blocked() {
+        for (kind, file) in [
+            (ConfigKind::Clamd, "clamd.conf"),
+            (ConfigKind::Freshclam, "freshclam.conf"),
+        ] {
+            let Ok(output) = std::process::Command::new("clamconf")
+                .args(["-g", file])
+                .output()
+            else {
+                continue;
+            };
+            if !output.status.success() {
+                continue;
+            }
+            let generated = String::from_utf8_lossy(&output.stdout);
+            for line in generated.lines() {
+                let trimmed = line.trim_start_matches('#');
+                let Some(key) = trimmed.split([' ', '=']).next().filter(|key| {
+                    !key.is_empty()
+                        && key
+                            .chars()
+                            .next()
+                            .is_some_and(|character| character.is_ascii_uppercase())
+                }) else {
+                    continue;
+                };
+                if key == "Example" {
+                    continue;
+                }
+                assert!(
+                    is_safe_directive(kind, key)
+                        || COMMAND_HOOK_DIRECTIVES.contains(&key)
+                        || matches!(key, "User" | "DatabaseOwner" | "ExcludeFile" | "LogFile"),
+                    "{file}: generated directive {key} is not classified"
+                );
+            }
+        }
+        for hook in COMMAND_HOOK_DIRECTIVES {
+            assert!(
+                validate_key(&test_context(), hook, &["/bin/true".to_owned()])
+                    .iter()
+                    .any(|error| error.contains("command hooks are not allowed"))
+            );
+        }
+        for identity in ["User", "DatabaseOwner"] {
+            assert!(validate_proposed_changes(
+                &test_context(),
+                ConfigKind::Clamd,
+                &BTreeMap::new(),
+                &BTreeMap::from([(identity.to_owned(), vec!["clamav".to_owned()])]),
+            )
+            .iter()
+            .any(|error| error.contains("cannot be changed")));
+        }
+    }
+
+    #[test]
+    fn on_access_mount_paths_require_loop_prevention() {
+        let ctx = test_context();
+        let values = BTreeMap::from([("OnAccessMountPath".to_owned(), vec!["/home".to_owned()])]);
+        assert!(validate_cross_key_constraints(&ctx, ConfigKind::Clamd, &values).len() == 1);
+        let values = BTreeMap::from([
+            ("OnAccessMountPath".to_owned(), vec!["/home".to_owned()]),
+            ("OnAccessExcludeUname".to_owned(), vec!["clamav".to_owned()]),
+        ]);
+        assert!(validate_cross_key_constraints(&ctx, ConfigKind::Clamd, &values).is_empty());
+    }
+
+    #[test]
+    fn local_socket_mode_requires_three_or_four_octal_digits() {
+        let ctx = test_context();
+        for valid in ["660", "0660", "0644"] {
+            assert!(
+                validate_option(&ctx, "LocalSocketMode", valid).is_none(),
+                "{valid}"
+            );
+        }
+        for invalid in ["66", "06600", "888", "0x660"] {
+            assert!(
+                validate_option(&ctx, "LocalSocketMode", invalid).is_some(),
+                "{invalid}"
+            );
+        }
+    }
+
+    fn test_context() -> Context {
+        let temp = tempfile::TempDir::new().unwrap();
+        let ctx = Context::with_paths(crate::common::Paths {
+            home: temp.path().join("home"),
+            config_dir: temp.path().join("config"),
+            data_dir: temp.path().join("data"),
+        })
+        .unwrap();
+        std::mem::forget(temp);
+        ctx
     }
 
     #[test]

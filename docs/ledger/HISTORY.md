@@ -1,3 +1,37 @@
+## 2027-01-01 Full ClamAV UI coverage: all host tools, on-access lifecycle/logs, and every safe config directive
+
+Linux Defender now gives every host ClamAV tool a GUI path without removing any
+earlier workflow, and corrects both earlier limitations. Added the core
+`clamav` domain and narrow IPC/runtime grants for read-only `clamconf` reports,
+bounded `clamd` socket statistics (`clamdtop`-equivalent), read-only `sigtool`
+database inspection/search/MD5-SHA1-SHA256 hashing, and explicitly confirmed
+`clamsubmit` false-positive/false-negative reporting with exact native file
+selection; mutating `sigtool` commands, automatic uploads and interactive TUIs
+stay unexposed. `clamonacc` is now opt-in lifecycle-managed through explicit
+Status/Refresh/Start/Stop controls in Components and Preferences → On-Access,
+never auto-started on launch/save/exit and never boot-enabled; `Logs → On-Access`
+reads bounded host log/journal output with detections, source, live refresh,
+copy/export and fullscreen. Expanded the guarded config editor from a curated
+set to every safe `clamd.conf` (140 directives + `ExcludeFile`) and
+`freshclam.conf` (36 + `LogFile`) directive, with complete typed metadata,
+value bounds/options, on-access mount-path loop prevention, read-only command
+hooks and privilege identities, and fail-closed handling for unknown or
+dangerous keys and arbitrary paths. Components now lists `clamscan`,
+`clamdscan`, `clamd`, `freshclam`, `clamonacc`, `sigtool`, `clamsubmit`,
+`clamconf` and `clamdtop` with install/service/diagnostic actions; host-tool
+guidance, scripts, docs, site/MDX pages, features, translations and
+cross-layer/stale-phrase guards are synced. Proof: Rust fmt/clippy/workspace
+tests (core 437 passed/2 ignored, runtime 85+2, new clamav integration 6 and
+unit tests), desktop typecheck/build + 239 Bun tests (46 files/864 expects),
+83 Playwright flows, 56 desktop axe runs, 40 website axe runs, website
+check/build (58 pages), `check-clamav-host.sh`, CLI status/history/EICAR scan,
+translation/POT checks (2,296 messages; Japanese draft 1,407/2,296),
+full static/deep audit, and recaptured/reviewed `components_view`,
+`database_view` and `history_view` with refreshed manifest/verified digest
+(AppStream pin in the follow-up pin commit). Boundary unchanged: no release,
+tag, store upload, live privileged/Polkit action, package install, service
+change, desktop/tray click, external submission or real malware sample.
+
 ## 2027-01-01 Release trust hardening: Flatpak signatures, signed checksums, verifier, dry-run and reproducibility
 
 Implemented the approved Flatpak-only signing/release hardening package. The

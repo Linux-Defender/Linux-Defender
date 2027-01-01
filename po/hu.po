@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-31 23:56-0500\n"
+"POT-Creation-Date: 2027-01-01 15:08-0500\n"
 "PO-Revision-Date: 2026-09-13 09:59+0200\n"
 "Last-Translator: Kálmán „KAMI” Szalai <kami911@gmail.com>\n"
 "Language-Team: Hungarian\n"
@@ -102,9 +102,9 @@ msgstr "Vírusadatbázis letöltése"
 #: crates/linux-defender-core/src/audit.rs:596
 #: crates/linux-defender-core/src/audit.rs:608
 #: crates/linux-defender-core/src/audit.rs:617
-#: crates/linux-defender-core/src/audit.rs:625 desktop/src/appIndex.ts:37
-#: desktop/src/pages/Logs.tsx:464 desktop/src/pages/Logs.tsx:490
-#: desktop/src/pages/Logs.tsx:532
+#: crates/linux-defender-core/src/audit.rs:625 desktop/src/appIndex.ts:39
+#: desktop/src/pages/Logs.tsx:569 desktop/src/pages/Logs.tsx:596
+#: desktop/src/pages/Logs.tsx:639
 msgid "ClamAV Daemon"
 msgstr "ClamAV démon"
 
@@ -151,7 +151,7 @@ msgstr "Automatikus adatbázis-frissítések engedélyezése"
 #: crates/linux-defender-core/src/audit.rs:697
 #: crates/linux-defender-core/src/audit.rs:705
 #: crates/linux-defender-core/src/audit.rs:718
-#: desktop/src/pages/ConfigPreferences.tsx:1234
+#: desktop/src/pages/ConfigPreferences.tsx:1417
 msgid "Scheduled Scans"
 msgstr "Ütemezett vizsgálatok"
 
@@ -1007,13 +1007,13 @@ msgstr "Az OpenSnitch grafikus felülete nem érhető el."
 msgid "Could not launch OpenSnitch graphical interface: {error}"
 msgstr "Az OpenSnitch grafikus felületét nem sikerült elindítani: {error}"
 
-#: crates/linux-defender-core/src/audit/packages.rs:36
+#: crates/linux-defender-core/src/audit/packages.rs:41
 msgid "Administrator authorization for installing packages is unavailable."
 msgstr ""
 "A csomagok telepítéséhez szükséges rendszergazdai engedélyezés nem érhető el."
 
-#: crates/linux-defender-core/src/audit/packages.rs:42
-#: crates/linux-defender-core/src/audit/packages.rs:48
+#: crates/linux-defender-core/src/audit/packages.rs:47
+#: crates/linux-defender-core/src/audit/packages.rs:53
 msgid ""
 "No automatic installer is available for this system. Copy the setup command "
 "instead."
@@ -1021,19 +1021,19 @@ msgstr ""
 "Ehhez a rendszerhez nem érhető el automatikus telepítő. Másolja inkább a "
 "beállítási parancsot."
 
-#: crates/linux-defender-core/src/audit/packages.rs:54
+#: crates/linux-defender-core/src/audit/packages.rs:59
 msgid "The package manager was not found at a trusted system path."
 msgstr "A csomagkezelő nem található megbízható rendszerútvonalon."
 
-#: crates/linux-defender-core/src/audit/packages.rs:64
+#: crates/linux-defender-core/src/audit/packages.rs:69
 msgid "The package install request could not be started."
 msgstr "A csomagtelepítési kérés nem indítható el."
 
-#: crates/linux-defender-core/src/audit/packages.rs:70
+#: crates/linux-defender-core/src/audit/packages.rs:75
 msgid "The package install request timed out."
 msgstr "A csomagtelepítési kérés időtúllépése történt."
 
-#: crates/linux-defender-core/src/audit/packages.rs:75
+#: crates/linux-defender-core/src/audit/packages.rs:80
 msgid ""
 "Administrator authorization for installing packages was denied or "
 "unavailable."
@@ -1041,15 +1041,15 @@ msgstr ""
 "A csomagok telepítéséhez szükséges rendszergazdai engedélyezést "
 "elutasították vagy nem érhető el."
 
-#: crates/linux-defender-core/src/audit/packages.rs:89
+#: crates/linux-defender-core/src/audit/packages.rs:94
 msgid "Could not install the requested packages (exit {code})"
 msgstr "Nem sikerült telepíteni a kért csomagokat (kilépési kód: {code})."
 
-#: crates/linux-defender-core/src/audit/packages.rs:95
+#: crates/linux-defender-core/src/audit/packages.rs:100
 msgid "Could not install the requested packages: {detail}"
 msgstr "Nem sikerült telepíteni a kért csomagokat: {detail}"
 
-#: crates/linux-defender-core/src/audit/packages.rs:102
+#: crates/linux-defender-core/src/audit/packages.rs:107
 msgid "The package install request returned incomplete or invalid output."
 msgstr ""
 "A csomagtelepítési kérés hiányos vagy érvénytelen kimenetet adott vissza."
@@ -1058,26 +1058,30 @@ msgstr ""
 msgid "The ClamAV daemon service is not installed."
 msgstr "A ClamAV démon szolgáltatás nincs telepítve."
 
-#: crates/linux-defender-core/src/audit/services.rs:41
+#: crates/linux-defender-core/src/audit/services.rs:40
+msgid "The ClamAV on-access service is not installed."
+msgstr "The ClamAV on-access service is not installed."
+
+#: crates/linux-defender-core/src/audit/services.rs:48
 msgid "Administrator authorization for changing service state is unavailable."
 msgstr ""
 "A szolgáltatás állapotának módosításához szükséges rendszergazdai "
 "engedélyezés nem érhető el."
 
-#: crates/linux-defender-core/src/audit/services.rs:47
+#: crates/linux-defender-core/src/audit/services.rs:54
 msgid "The system service manager was not found at a trusted system path."
 msgstr ""
 "A rendszerszolgáltatás-kezelő nem található megbízható rendszerútvonalon."
 
-#: crates/linux-defender-core/src/audit/services.rs:57
+#: crates/linux-defender-core/src/audit/services.rs:64
 msgid "The service request could not be started."
 msgstr "A szolgáltatási kérés nem indítható el."
 
-#: crates/linux-defender-core/src/audit/services.rs:59
+#: crates/linux-defender-core/src/audit/services.rs:66
 msgid "The service request timed out."
 msgstr "A szolgáltatási kérés időtúllépése történt."
 
-#: crates/linux-defender-core/src/audit/services.rs:64
+#: crates/linux-defender-core/src/audit/services.rs:71
 msgid ""
 "Administrator authorization for changing service state was denied or "
 "unavailable."
@@ -1085,18 +1089,129 @@ msgstr ""
 "A szolgáltatás állapotának módosításához szükséges rendszergazdai "
 "engedélyezést elutasították vagy nem érhető el."
 
-#: crates/linux-defender-core/src/audit/services.rs:75
+#: crates/linux-defender-core/src/audit/services.rs:82
 msgid "Could not change the {service} service (exit {code})"
 msgstr ""
 "Nem sikerült módosítani a(z) {service} szolgáltatást (kilépési kód: {code})"
 
-#: crates/linux-defender-core/src/audit/services.rs:84
+#: crates/linux-defender-core/src/audit/services.rs:91
 msgid "Could not change the {service} service: {detail}"
 msgstr "Nem sikerült módosítani a(z) {service} szolgáltatást: {detail}"
 
-#: crates/linux-defender-core/src/audit/services.rs:91
+#: crates/linux-defender-core/src/audit/services.rs:98
 msgid "The service request returned incomplete or invalid output."
 msgstr "A szolgáltatási kérés hiányos vagy érvénytelen kimenetet adott vissza."
+
+#: crates/linux-defender-core/src/clamav.rs:36
+msgid "{binary} is not available on the host."
+msgstr "{binary} is not available on the host."
+
+#: crates/linux-defender-core/src/clamav.rs:131
+msgid "Could not run clamconf: {error}"
+msgstr "Could not run clamconf: {error}"
+
+#: crates/linux-defender-core/src/clamav.rs:135
+msgid "clamconf failed: {detail}"
+msgstr "clamconf failed: {detail}"
+
+#: crates/linux-defender-core/src/clamav.rs:147
+#: crates/linux-defender-core/src/clamav.rs:232
+msgid "No ClamAV database directory with signature files was found."
+msgstr "No ClamAV database directory with signature files was found."
+
+#: crates/linux-defender-core/src/clamav.rs:153
+msgid "Could not list the signature database: {error}"
+msgstr "Could not list the signature database: {error}"
+
+#: crates/linux-defender-core/src/clamav.rs:226
+msgid "Enter a signature search pattern without control characters."
+msgstr "Enter a signature search pattern without control characters."
+
+#: crates/linux-defender-core/src/clamav.rs:245
+#: crates/linux-defender-core/src/clamav.rs:287
+msgid "Could not run sigtool: {error}"
+msgstr "Could not run sigtool: {error}"
+
+#: crates/linux-defender-core/src/clamav.rs:248
+#: crates/linux-defender-core/src/clamav.rs:291
+msgid "sigtool failed: {detail}"
+msgstr "sigtool failed: {detail}"
+
+#: crates/linux-defender-core/src/clamav.rs:268
+msgid "Choose MD5, SHA-1, or SHA-256."
+msgstr "Choose MD5, SHA-1, or SHA-256."
+
+#: crates/linux-defender-core/src/clamav.rs:273
+#: desktop/src/pages/Database.tsx:379
+msgid "Choose a file to hash."
+msgstr "Choose a file to hash."
+
+#: crates/linux-defender-core/src/clamav.rs:275
+msgid "Choose a valid file to hash."
+msgstr "Choose a valid file to hash."
+
+#: crates/linux-defender-core/src/clamav.rs:277
+msgid "Choose a readable regular file to hash."
+msgstr "Choose a readable regular file to hash."
+
+#: crates/linux-defender-core/src/clamav.rs:279
+msgid "Choose a regular file (not a symlink) to hash."
+msgstr "Choose a regular file (not a symlink) to hash."
+
+#: crates/linux-defender-core/src/clamav.rs:364
+msgid "The ClamAV daemon socket was not found."
+msgstr "The ClamAV daemon socket was not found."
+
+#: crates/linux-defender-core/src/clamav.rs:383
+msgid "Could not read the ClamAV daemon statistics: {error}"
+msgstr "Could not read the ClamAV daemon statistics: {error}"
+
+#: crates/linux-defender-core/src/clamav.rs:448
+msgid "External submission requires explicit confirmation."
+msgstr "External submission requires explicit confirmation."
+
+#: crates/linux-defender-core/src/clamav.rs:456
+#: crates/linux-defender-core/src/clamav.rs:482
+msgid "Choose a submission type."
+msgstr "Choose a submission type."
+
+#: crates/linux-defender-core/src/clamav.rs:460
+#: desktop/src/pages/Database.tsx:411
+msgid "Choose a file to submit."
+msgstr "Choose a file to submit."
+
+#: crates/linux-defender-core/src/clamav.rs:462
+msgid "Choose a valid file to submit."
+msgstr "Choose a valid file to submit."
+
+#: crates/linux-defender-core/src/clamav.rs:464
+msgid "Choose a readable regular file to submit."
+msgstr "Choose a readable regular file to submit."
+
+#: crates/linux-defender-core/src/clamav.rs:466
+msgid "Choose a regular file (not a symlink) to submit."
+msgstr "Choose a regular file (not a symlink) to submit."
+
+#: crates/linux-defender-core/src/clamav.rs:484
+msgid "Enter a valid email address."
+msgstr "Enter a valid email address."
+
+#: crates/linux-defender-core/src/clamav.rs:485
+msgid "Enter your name."
+msgstr "Enter your name."
+
+#: crates/linux-defender-core/src/clamav.rs:487
+#: desktop/src/pages/Database.tsx:419
+msgid "Enter the detected virus name."
+msgstr "Enter the detected virus name."
+
+#: crates/linux-defender-core/src/clamav.rs:489
+msgid "Invalid submission details."
+msgstr "Invalid submission details."
+
+#: crates/linux-defender-core/src/clamav.rs:495
+msgid "Could not run clamsubmit: {error}"
+msgstr "Could not run clamsubmit: {error}"
 
 #: crates/linux-defender-core/src/cli.rs:116
 #: crates/linux-defender-core/src/cli.rs:374
@@ -1341,7 +1456,7 @@ msgid "Profile not found: {name}"
 msgstr "A profil nem található: {name}"
 
 #: crates/linux-defender-core/src/cli.rs:1038
-#: crates/linux-defender-core/src/logs.rs:1867
+#: crates/linux-defender-core/src/logs.rs:2029
 #: desktop/src/pages/Results.tsx:281 desktop/src/scanOutput.ts:39
 msgid "Excluded by rules"
 msgstr "Szabályok alapján kizárva"
@@ -1362,13 +1477,13 @@ msgid "pattern"
 msgstr "minta"
 
 #: crates/linux-defender-core/src/cli.rs:1056
-#: crates/linux-defender-core/src/logs.rs:1877
+#: crates/linux-defender-core/src/logs.rs:2039
 #: desktop/src/pages/Results.tsx:282 desktop/src/scanOutput.ts:49
 msgid "Skipped symlinks"
 msgstr "Kihagyott szimbolikus hivatkozások"
 
 #: crates/linux-defender-core/src/cli.rs:1060
-#: crates/linux-defender-core/src/logs.rs:1887
+#: crates/linux-defender-core/src/logs.rs:2049
 #: desktop/src/pages/Results.tsx:280 desktop/src/scanOutput.ts:51
 msgid "Not accessible"
 msgstr "Nem hozzáférhető"
@@ -1452,7 +1567,7 @@ msgstr ""
 "Karanténba helyezés sikertelen:"
 
 #: crates/linux-defender-core/src/cli.rs:1234
-#: crates/linux-defender-core/src/logs.rs:1764
+#: crates/linux-defender-core/src/logs.rs:1926
 #: desktop/src/pages/Overview.tsx:177 desktop/src/pages/Statistics.tsx:137
 #: desktop/src/pages/Statistics.tsx:191
 msgid "Threats Detected"
@@ -1503,12 +1618,12 @@ msgid "No quarantined files."
 msgstr "Nincs karanténba helyezett fájl."
 
 #: crates/linux-defender-core/src/cli.rs:1324
-#: crates/linux-defender-core/src/logs.rs:1409 desktop/src/pages/Logs.tsx:111
+#: crates/linux-defender-core/src/logs.rs:1571 desktop/src/pages/Logs.tsx:112
 msgid "ID"
 msgstr "Azonosító"
 
 #: crates/linux-defender-core/src/cli.rs:1325
-#: crates/linux-defender-core/src/logs.rs:1432 desktop/src/pages/Logs.tsx:116
+#: crates/linux-defender-core/src/logs.rs:1594 desktop/src/pages/Logs.tsx:117
 #: desktop/src/pages/Results.tsx:333
 #: desktop/src/pages/SettingsPreferences.tsx:653
 msgid "File"
@@ -1770,7 +1885,7 @@ msgid "  Daemon:   {daemon}"
 msgstr "  Démon:   {daemon}"
 
 #: crates/linux-defender-core/src/cli.rs:2027 desktop/src/App.tsx:133
-#: desktop/src/appIndex.ts:96 desktop/src/pages/Index.tsx:129
+#: desktop/src/appIndex.ts:100 desktop/src/pages/Index.tsx:129
 #: desktop/src/pages/Overview.tsx:294 desktop/src/pages/Overview.tsx:332
 #: desktop/src/pages/Quarantine.tsx:414 desktop/src/pages/Results.tsx:303
 #: desktop/src/pages/Results.tsx:314
@@ -1832,19 +1947,19 @@ msgid "No scan history found."
 msgstr "Nem található vizsgálati előzmény."
 
 #: crates/linux-defender-core/src/cli.rs:2238
-#: crates/linux-defender-core/src/logs.rs:1419 desktop/src/pages/Logs.tsx:113
+#: crates/linux-defender-core/src/logs.rs:1581 desktop/src/pages/Logs.tsx:114
 msgid "Type"
 msgstr "Típus"
 
 #: crates/linux-defender-core/src/cli.rs:2239
-#: crates/linux-defender-core/src/logs.rs:1424 desktop/src/pages/Logs.tsx:114
+#: crates/linux-defender-core/src/logs.rs:1586 desktop/src/pages/Logs.tsx:115
 #: desktop/src/pages/SettingsPreferences.tsx:347
 #: desktop/src/pages/SettingsPreferences.tsx:733
 msgid "Status"
 msgstr "Állapot"
 
 #: crates/linux-defender-core/src/cli.rs:2240
-#: crates/linux-defender-core/src/logs.rs:1455 desktop/src/pages/Logs.tsx:122
+#: crates/linux-defender-core/src/logs.rs:1617 desktop/src/pages/Logs.tsx:123
 msgid "Summary"
 msgstr "Összegzés"
 
@@ -1889,90 +2004,90 @@ msgstr "Nagy fájlok kihagyva: {count}"
 msgid "Skipped virtual files: {count}"
 msgstr "Virtuális fájlok kihagyva: {count}"
 
-#: crates/linux-defender-core/src/config.rs:458
-#: crates/linux-defender-core/src/config.rs:482
+#: crates/linux-defender-core/src/config.rs:611
+#: crates/linux-defender-core/src/config.rs:635
 msgid "Configuration file not found"
 msgstr "A konfigurációs fájl nem található"
 
-#: crates/linux-defender-core/src/config.rs:561
+#: crates/linux-defender-core/src/config.rs:714
 msgid "Invalid scheduled scan configuration: {error}"
 msgstr "Érvénytelen ütemezett vizsgálati konfiguráció: {error}"
 
-#: crates/linux-defender-core/src/config.rs:622
-#: crates/linux-defender-core/src/config.rs:682
+#: crates/linux-defender-core/src/config.rs:775
+#: crates/linux-defender-core/src/config.rs:835
 msgid "Not attempted because an earlier direct configuration write failed"
 msgstr ""
 "Nincs megkísérelve, mert egy korábbi közvetlen konfigurációírás sikertelen "
 "volt"
 
-#: crates/linux-defender-core/src/config.rs:661
+#: crates/linux-defender-core/src/config.rs:814
 msgid "Protected configuration write failed"
 msgstr "A védett konfiguráció írása sikertelen"
 
-#: crates/linux-defender-core/src/config.rs:759
+#: crates/linux-defender-core/src/config.rs:912
 msgid "Cannot save configuration paths: {error}"
 msgstr "Nem menthetők a konfigurációs elérési utak: {error}"
 
-#: crates/linux-defender-core/src/config.rs:789
-#: crates/linux-defender-core/src/config.rs:823
+#: crates/linux-defender-core/src/config.rs:942
+#: crates/linux-defender-core/src/config.rs:976
 msgid "Cannot save scheduled scan preferences: {error}"
 msgstr "Nem menthetők az ütemezett vizsgálat beállításai: {error}"
 
-#: crates/linux-defender-core/src/config.rs:802
-#: crates/linux-defender-core/src/config.rs:811
+#: crates/linux-defender-core/src/config.rs:955
+#: crates/linux-defender-core/src/config.rs:964
 msgid "Failed to apply scheduled scan configuration: {error}"
 msgstr ""
 "Nem sikerült alkalmazni az ütemezett vizsgálat konfigurációját: {error}"
 
-#: crates/linux-defender-core/src/config.rs:886
+#: crates/linux-defender-core/src/config.rs:1039
 msgid "Configuration path appears more than once: {path}"
 msgstr "A konfigurációs elérési út többször szerepel: {path}"
 
-#: crates/linux-defender-core/src/config.rs:894
+#: crates/linux-defender-core/src/config.rs:1047
 msgid "Configuration kinds sharing {setting} must use the same path"
 msgstr ""
 "A(z) {setting} beállítást megosztó konfigurációtípusoknak ugyanazt az "
 "elérési utat kell használniuk"
 
-#: crates/linux-defender-core/src/config.rs:915
-#: crates/linux-defender-core/src/config.rs:1527
+#: crates/linux-defender-core/src/config.rs:1068
+#: crates/linux-defender-core/src/config.rs:1684
 msgid "{key}: value contains a control character"
 msgstr "{key}: value contains a control character"
 
-#: crates/linux-defender-core/src/config.rs:922
+#: crates/linux-defender-core/src/config.rs:1075
 msgid "Cannot prepare {path}: {error}"
 msgstr "Nem készíthető elő: {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:1022
+#: crates/linux-defender-core/src/config.rs:1175
 msgid "Cannot read {path}: {error}"
 msgstr "Nem olvasható: {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:1032
+#: crates/linux-defender-core/src/config.rs:1185
 msgid "Configuration is not a regular file: {path}"
 msgstr "A konfiguráció nem szabályos fájl: {path}"
 
-#: crates/linux-defender-core/src/config.rs:1038
+#: crates/linux-defender-core/src/config.rs:1191
 msgid "Cannot create {path}: {error}"
 msgstr "Nem hozható létre: {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:1047
+#: crates/linux-defender-core/src/config.rs:1200
 msgid "Cannot write {path}: {error}"
 msgstr "Nem írható: {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:1389
-#: crates/linux-defender-core/src/config.rs:1399
+#: crates/linux-defender-core/src/config.rs:1542
+#: crates/linux-defender-core/src/config.rs:1552
 msgid "Configuration directive {key} cannot be changed through Linux Defender"
 msgstr "Configuration directive {key} cannot be changed through Linux Defender"
 
-#: crates/linux-defender-core/src/config.rs:1414
+#: crates/linux-defender-core/src/config.rs:1567
 msgid "{key}: command hooks are not allowed in Linux Defender configuration"
 msgstr "{key}: command hooks are not allowed in Linux Defender configuration"
 
-#: crates/linux-defender-core/src/config.rs:1426
+#: crates/linux-defender-core/src/config.rs:1579
 msgid "{key}: running ClamAV as root is not allowed"
 msgstr "{key}: running ClamAV as root is not allowed"
 
-#: crates/linux-defender-core/src/config.rs:1450
+#: crates/linux-defender-core/src/config.rs:1606
 msgid ""
 "On-Access scanning requires at least one loop-prevention exclusion: Exclude "
 "Username, Exclude User ID, or Exclude Root User"
@@ -1981,41 +2096,57 @@ msgstr ""
 "szolgáló kizárás szükséges: Felhasználónév kizárása, Felhasználói azonosító "
 "kizárása vagy Root felhasználó kizárása"
 
-#: crates/linux-defender-core/src/config.rs:1533
+#: crates/linux-defender-core/src/config.rs:1690
 msgid "{key}: invalid boolean value: {value}"
 msgstr "{key}: érvénytelen logikai érték: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1563
+#: crates/linux-defender-core/src/config.rs:1698
+msgid "{key}: invalid bytecode mode: {value}"
+msgstr "{key}: invalid bytecode mode: {value}"
+
+#: crates/linux-defender-core/src/config.rs:1705
+msgid "{key}: invalid bytecode security level: {value}"
+msgstr "{key}: invalid bytecode security level: {value}"
+
+#: crates/linux-defender-core/src/config.rs:1715
+msgid "{key}: value must be a three- or four-digit octal permission"
+msgstr "{key}: value must be a three- or four-digit octal permission"
+
+#: crates/linux-defender-core/src/config.rs:1731
+msgid "{key}: invalid syslog facility: {value}"
+msgstr "{key}: invalid syslog facility: {value}"
+
+#: crates/linux-defender-core/src/config.rs:1773
 msgid "{key}: value {value} is below minimum {minimum}"
 msgstr "{key}: a(z) {value} érték kisebb a(z) {minimum} minimumnál"
 
-#: crates/linux-defender-core/src/config.rs:1574
+#: crates/linux-defender-core/src/config.rs:1784
 msgid "{key}: value {value} exceeds maximum {maximum}"
 msgstr "{key}: a(z) {value} érték meghaladja a(z) {maximum} maximumot"
 
-#: crates/linux-defender-core/src/config.rs:1586
+#: crates/linux-defender-core/src/config.rs:1796
 msgid "{key}: not a valid integer: {value}"
 msgstr "{key}: nem érvényes egész szám: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1595
+#: crates/linux-defender-core/src/config.rs:1805
 msgid "{key}: size must start with a number: {value}"
 msgstr "{key}: a méretnek számmal kell kezdődnie: {value}"
 
 #. Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
-#: crates/linux-defender-core/src/config.rs:1612
+#: crates/linux-defender-core/src/config.rs:1823
 msgid "{key}: path must be non-empty and cannot traverse with '..'"
 msgstr "{key}: path must be non-empty and cannot traverse with '..'"
 
 #. Translators: {key} is a setting name; the quoted paths are fixed locations.
-#: crates/linux-defender-core/src/config.rs:1632
+#: crates/linux-defender-core/src/config.rs:1844
 msgid "{key}: path must stay inside the standard ClamAV directories"
 msgstr "{key}: path must stay inside the standard ClamAV directories"
 
-#: crates/linux-defender-core/src/config.rs:1652
+#: crates/linux-defender-core/src/config.rs:1880
 msgid "{key}: string value cannot be empty"
 msgstr "{key}: a karakterláncérték nem lehet üres"
 
-#: crates/linux-defender-core/src/config.rs:1663
+#: crates/linux-defender-core/src/config.rs:1891
 msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr ""
 "{key}: az URL-nek http(s)://, ftp(s):// vagy file:// előtaggal kell kezdődnie"
@@ -2031,27 +2162,43 @@ msgstr ""
 msgid "translator-credits"
 msgstr "Kálmán „KAMI” Szalai"
 
-#: crates/linux-defender-core/src/host.rs:684
+#: crates/linux-defender-core/src/host.rs:802
+msgid "clamonacc on-access scanner is running"
+msgstr "clamonacc on-access scanner is running"
+
+#: crates/linux-defender-core/src/host.rs:808
+msgid "clamonacc service is installed but not active"
+msgstr "clamonacc service is installed but not active"
+
+#: crates/linux-defender-core/src/host.rs:814
+msgid "clamonacc is not installed"
+msgstr "clamonacc is not installed"
+
+#: crates/linux-defender-core/src/host.rs:819
+msgid "clamonacc on-access scanner is not running"
+msgstr "clamonacc on-access scanner is not running"
+
+#: crates/linux-defender-core/src/host.rs:834
 msgid "clamd daemon is running"
 msgstr "A clamd démon fut"
 
-#: crates/linux-defender-core/src/host.rs:690
+#: crates/linux-defender-core/src/host.rs:840
 msgid "clamd service is installed but not active"
 msgstr "A clamd szolgáltatás telepítve van, de nem aktív"
 
-#: crates/linux-defender-core/src/host.rs:696
+#: crates/linux-defender-core/src/host.rs:846
 msgid "clamd is not installed"
 msgstr "A clamd nincs telepítve"
 
-#: crates/linux-defender-core/src/host.rs:701
+#: crates/linux-defender-core/src/host.rs:851
 msgid "clamd daemon is not running"
 msgstr "A clamd démon nem fut"
 
-#: crates/linux-defender-core/src/host.rs:1684
+#: crates/linux-defender-core/src/host.rs:1924
 msgid "Could not find clamd socket. Is clamav-daemon installed?"
 msgstr "A clamd socket nem található. Telepítve van a clamav-daemon?"
 
-#: crates/linux-defender-core/src/host.rs:1690
+#: crates/linux-defender-core/src/host.rs:1930
 msgid ""
 "Virus database files exist but are not readable by this user. Use the ClamAV "
 "daemon backend or grant this user read access through your system's ClamAV "
@@ -2061,31 +2208,31 @@ msgstr ""
 "daemon backend or grant this user read access through your system's ClamAV "
 "configuration."
 
-#: crates/linux-defender-core/src/host.rs:1696
+#: crates/linux-defender-core/src/host.rs:1936
 msgid "Daemon not responding: {error}"
 msgstr "A démon nem válaszol: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1699
+#: crates/linux-defender-core/src/host.rs:1939
 msgid "{binary} found but returned error: {error}"
 msgstr "A(z) {binary} megtalálható, de hibát adott vissza: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1704
+#: crates/linux-defender-core/src/host.rs:1944
 msgid "{service} is active"
 msgstr "A(z) {service} aktív"
 
-#: crates/linux-defender-core/src/host.rs:1707
+#: crates/linux-defender-core/src/host.rs:1947
 msgid "No virus database files found in {path}"
 msgstr "Nem találhatók vírusadatbázis-fájlok itt: {path}"
 
-#: crates/linux-defender-core/src/host.rs:1713
+#: crates/linux-defender-core/src/host.rs:1953
 msgid "Error accessing database {path}: {error}"
 msgstr "Hiba az adatbázis elérésekor ({path}): {error}"
 
-#: crates/linux-defender-core/src/host.rs:1719
+#: crates/linux-defender-core/src/host.rs:1959
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "A(z) {binary} nincs telepítve. Telepítse ezzel: {command}"
 
-#: crates/linux-defender-core/src/host.rs:1729
+#: crates/linux-defender-core/src/host.rs:1969
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -2093,36 +2240,36 @@ msgstr ""
 "A(z) {binary} nincs telepítve. Telepítse a disztribúciójához szükséges "
 "ClamAV-csomagot."
 
-#: crates/linux-defender-core/src/logs.rs:1400 desktop/src/pages/Logs.tsx:102
+#: crates/linux-defender-core/src/logs.rs:1562 desktop/src/pages/Logs.tsx:103
 msgid "SCAN LOG"
 msgstr "VIZSGÁLATI NAPLÓ"
 
-#: crates/linux-defender-core/src/logs.rs:1401 desktop/src/pages/Logs.tsx:103
+#: crates/linux-defender-core/src/logs.rs:1563 desktop/src/pages/Logs.tsx:104
 msgid "VIRUSTOTAL LOG"
 msgstr "VIRUSTOTAL LOG"
 
-#: crates/linux-defender-core/src/logs.rs:1402 desktop/src/pages/Logs.tsx:104
+#: crates/linux-defender-core/src/logs.rs:1564 desktop/src/pages/Logs.tsx:105
 msgid "URLSCAN LOG"
 msgstr "URLSCAN LOG"
 
-#: crates/linux-defender-core/src/logs.rs:1403 desktop/src/pages/Logs.tsx:105
+#: crates/linux-defender-core/src/logs.rs:1565 desktop/src/pages/Logs.tsx:106
 msgid "UPDATE LOG"
 msgstr "FRISSÍTÉSI NAPLÓ"
 
-#: crates/linux-defender-core/src/logs.rs:1404 desktop/src/pages/Logs.tsx:106
+#: crates/linux-defender-core/src/logs.rs:1566 desktop/src/pages/Logs.tsx:107
 msgid "LOG"
 msgstr "NAPLÓ"
 
-#: crates/linux-defender-core/src/logs.rs:1414 desktop/src/pages/Logs.tsx:112
+#: crates/linux-defender-core/src/logs.rs:1576 desktop/src/pages/Logs.tsx:113
 msgid "Timestamp"
 msgstr "Időbélyeg"
 
-#: crates/linux-defender-core/src/logs.rs:1429 desktop/src/pages/Logs.tsx:115
+#: crates/linux-defender-core/src/logs.rs:1591 desktop/src/pages/Logs.tsx:116
 #: desktop/src/pages/Profiles.tsx:110 desktop/src/pages/Quarantine.tsx:450
 msgid "Path"
 msgstr "Útvonal"
 
-#: crates/linux-defender-core/src/logs.rs:1438 desktop/src/pages/Logs.tsx:118
+#: crates/linux-defender-core/src/logs.rs:1600 desktop/src/pages/Logs.tsx:119
 #: desktop/src/pages/Results.tsx:333 desktop/src/pages/Results.tsx:348
 #: desktop/src/pages/Scan.tsx:448 desktop/src/pages/Urlscan.tsx:394
 #: desktop/src/pages/Urlscan.tsx:418 desktop/src/pages/Urlscan.tsx:463
@@ -2130,67 +2277,67 @@ msgstr "Útvonal"
 msgid "Duration"
 msgstr "Időtartam"
 
-#: crates/linux-defender-core/src/logs.rs:1441 desktop/src/pages/Logs.tsx:119
-#: desktop/src/pages/Logs.tsx:509 desktop/src/pages/Preferences.tsx:46
+#: crates/linux-defender-core/src/logs.rs:1603 desktop/src/pages/Logs.tsx:120
+#: desktop/src/pages/Logs.tsx:616 desktop/src/pages/Preferences.tsx:46
 msgid "Scheduled"
 msgstr "Ütemezett"
 
-#: crates/linux-defender-core/src/logs.rs:1449 desktop/src/pages/Logs.tsx:121
+#: crates/linux-defender-core/src/logs.rs:1611 desktop/src/pages/Logs.tsx:122
 msgid "Full Output"
 msgstr "Teljes kimenet"
 
-#: crates/linux-defender-core/src/logs.rs:1480
+#: crates/linux-defender-core/src/logs.rs:1642
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} másodperc"
 msgstr[1] "{count} másodperc"
 
-#: crates/linux-defender-core/src/logs.rs:1489
+#: crates/linux-defender-core/src/logs.rs:1651
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 msgstr[1] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1501
+#: crates/linux-defender-core/src/logs.rs:1663
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 msgstr[1] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1751
+#: crates/linux-defender-core/src/logs.rs:1913
 #: desktop/src-tauri/src/notifications.rs:92 desktop/src/App.tsx:1391
 msgid "Scan Complete"
 msgstr "Vizsgálat befejezve"
 
-#: crates/linux-defender-core/src/logs.rs:1754
+#: crates/linux-defender-core/src/logs.rs:1916
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "Talált fenyegetés: {count}{suffix}"
 msgstr[1] "Talált fenyegetések: {count}{suffix}"
 
-#: crates/linux-defender-core/src/logs.rs:1769
+#: crates/linux-defender-core/src/logs.rs:1931
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "Vizsgálat megszakítva"
 
-#: crates/linux-defender-core/src/logs.rs:1772
+#: crates/linux-defender-core/src/logs.rs:1934
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "Vizsgálati hiba"
 
-#: crates/linux-defender-core/src/logs.rs:1788
+#: crates/linux-defender-core/src/logs.rs:1950
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "Megvizsgálva: {count} fájl"
 msgstr[1] "Megvizsgálva: {count} fájl"
 
-#: crates/linux-defender-core/src/logs.rs:1795
+#: crates/linux-defender-core/src/logs.rs:1957
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} könyvtár"
 msgstr[1] "{count} könyvtár"
 
-#: crates/linux-defender-core/src/logs.rs:1806
+#: crates/linux-defender-core/src/logs.rs:1968
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "Talált fenyegetés: {count}"
@@ -2245,10 +2392,12 @@ msgstr ""
 #: crates/linux-defender-core/src/platform.rs:733
 #: desktop/src/databaseStatus.ts:33 desktop/src/i18n.ts:108
 #: desktop/src/pages/Audit.tsx:115 desktop/src/pages/Audit.tsx:672
-#: desktop/src/pages/Audit.tsx:853 desktop/src/pages/Components.tsx:202
-#: desktop/src/pages/Components.tsx:331 desktop/src/pages/Components.tsx:333
-#: desktop/src/pages/Logs.tsx:98 desktop/src/pages/Logs.tsx:133
-#: desktop/src/pages/Logs.tsx:148 desktop/src/pages/Logs.tsx:464
+#: desktop/src/pages/Audit.tsx:853 desktop/src/pages/Components.tsx:280
+#: desktop/src/pages/Components.tsx:457 desktop/src/pages/Components.tsx:459
+#: desktop/src/pages/Components.tsx:625
+#: desktop/src/pages/ConfigPreferences.tsx:1371 desktop/src/pages/Logs.tsx:99
+#: desktop/src/pages/Logs.tsx:134 desktop/src/pages/Logs.tsx:149
+#: desktop/src/pages/Logs.tsx:569 desktop/src/pages/Logs.tsx:570
 #: desktop/src/pages/Overview.tsx:57 desktop/src/pages/Overview.tsx:270
 #: desktop/src/pages/Results.tsx:91 desktop/src/pages/Results.tsx:105
 #: desktop/src/pages/Results.tsx:112 desktop/src/pages/Scan.tsx:1047
@@ -2352,7 +2501,7 @@ msgid "Reading configuration"
 msgstr "Konfiguráció olvasása"
 
 #. Translators: "privileged-helper" identifies the Linux Defender helper component.
-#: crates/linux-defender-core/src/privileged.rs:3602
+#: crates/linux-defender-core/src/privileged.rs:3603
 msgid ""
 "The privileged-helper installation failed. Try again or install it manually."
 msgstr ""
@@ -2982,7 +3131,7 @@ msgstr "urlscan: Submission failed"
 #: crates/linux-defender-core/src/urlscan.rs:431
 #: crates/linux-defender-core/src/virustotal.rs:2008
 #: crates/linux-defender-core/src/virustotal.rs:2068
-#: desktop/src/UiErrorBoundary.tsx:34 desktop/src/pages/Database.tsx:115
+#: desktop/src/UiErrorBoundary.tsx:34 desktop/src/pages/Database.tsx:132
 msgid "Error: {error}"
 msgstr "Hiba: {error}"
 
@@ -3270,122 +3419,122 @@ msgstr "Eszköz vizsgálata"
 msgid "Device Scan Complete"
 msgstr "Eszközvizsgálat befejezve"
 
-#: desktop/src-tauri/src/runtime.rs:648 desktop/src/App.tsx:1196
+#: desktop/src-tauri/src/runtime.rs:667 desktop/src/App.tsx:1196
 #: desktop/src/pages/Overview.tsx:320 desktop/src/profilePresentation.ts:14
 msgid "Quick Scan"
 msgstr "Gyors vizsgálat"
 
-#: desktop/src-tauri/src/runtime.rs:649 desktop/src/profilePresentation.ts:16
+#: desktop/src-tauri/src/runtime.rs:668 desktop/src/profilePresentation.ts:16
 msgid "Full Scan"
 msgstr "Teljes vizsgálat"
 
-#: desktop/src-tauri/src/runtime.rs:650 desktop/src/profilePresentation.ts:18
+#: desktop/src-tauri/src/runtime.rs:669 desktop/src/profilePresentation.ts:18
 msgid "Home Folder"
 msgstr "Saját mappa"
 
-#: desktop/src-tauri/src/runtime.rs:651 desktop/src/App.tsx:1355
+#: desktop/src-tauri/src/runtime.rs:670 desktop/src/App.tsx:1355
 #: desktop/src/pages/Overview.tsx:326
 msgid "Update Database"
 msgstr "Adatbázis frissítése"
 
-#: desktop/src-tauri/src/runtime.rs:652 desktop/src/appIndex.ts:20
+#: desktop/src-tauri/src/runtime.rs:671 desktop/src/appIndex.ts:20
 #: desktop/src/pages/Scan.tsx:1082
 msgid "Scan Profile"
 msgstr "Vizsgálati profil"
 
-#: desktop/src-tauri/src/runtime.rs:653 desktop/src/App.tsx:1240
+#: desktop/src-tauri/src/runtime.rs:672 desktop/src/App.tsx:1240
 #: desktop/src/App.tsx:1357 desktop/src/App.tsx:1389
 msgid "Quit"
 msgstr "Kilépés"
 
-#: desktop/src-tauri/src/runtime.rs:654 desktop/src/pages/Scan.tsx:330
+#: desktop/src-tauri/src/runtime.rs:673 desktop/src/pages/Scan.tsx:330
 #: desktop/src/pages/Scan.tsx:1100
 msgid "Scanning…"
 msgstr "Vizsgálat folyamatban…"
 
-#: desktop/src-tauri/src/runtime.rs:655 desktop/src/pages/Database.tsx:394
+#: desktop/src-tauri/src/runtime.rs:674 desktop/src/pages/Database.tsx:565
 msgid "Updating…"
 msgstr "Frissítés…"
 
-#: desktop/src-tauri/src/runtime.rs:1096
-#: desktop/src/pages/ConfigPreferences.tsx:661
+#: desktop/src-tauri/src/runtime.rs:1115
+#: desktop/src/pages/ConfigPreferences.tsx:807
 msgid "Select a .conf configuration file."
 msgstr "Válasszon egy .conf konfigurációs fájlt."
 
-#: desktop/src-tauri/src/runtime.rs:1098 desktop/src/pages/Profiles.tsx:102
+#: desktop/src-tauri/src/runtime.rs:1117 desktop/src/pages/Profiles.tsx:102
 #: desktop/src/pages/Scan.tsx:1093
 #: desktop/src/pages/SettingsPreferences.tsx:644
 msgid "Add Folders"
 msgstr "Mappák hozzáadása"
 
-#: desktop/src-tauri/src/runtime.rs:1100 desktop/src/pages/Profiles.tsx:102
+#: desktop/src-tauri/src/runtime.rs:1119 desktop/src/pages/Profiles.tsx:102
 #: desktop/src/pages/Scan.tsx:1093
 #: desktop/src/pages/SettingsPreferences.tsx:643
 msgid "Add Files"
 msgstr "Fájlok hozzáadása"
 
-#: desktop/src-tauri/src/runtime.rs:1194 desktop/src/pages/Profiles.tsx:255
+#: desktop/src-tauri/src/runtime.rs:1213 desktop/src/pages/Profiles.tsx:255
 #: desktop/src/pages/SettingsPreferences.tsx:899
 msgid "Export"
 msgstr "Exportálás"
 
-#: desktop/src-tauri/src/runtime.rs:1477 desktop/src/pages/Audit.tsx:947
+#: desktop/src-tauri/src/runtime.rs:1496 desktop/src/pages/Audit.tsx:947
 #: desktop/src/pages/Overview.tsx:301
 #: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Open"
 msgstr "Megnyitás"
 
-#: desktop/src/App.tsx:123 desktop/src/appIndex.ts:91
+#: desktop/src/App.tsx:123 desktop/src/appIndex.ts:95
 #: desktop/src/pages/Overview.tsx:183
 msgid "Overview"
 msgstr "Áttekintés"
 
-#: desktop/src/App.tsx:125 desktop/src/App.tsx:1354 desktop/src/appIndex.ts:92
-#: desktop/src/pages/Logs.tsx:94 desktop/src/pages/Logs.tsx:503
+#: desktop/src/App.tsx:125 desktop/src/App.tsx:1354 desktop/src/appIndex.ts:96
+#: desktop/src/pages/Logs.tsx:95 desktop/src/pages/Logs.tsx:610
 #: desktop/src/pages/Scan.tsx:1035 desktop/src/pages/Scan.tsx:1037
 msgid "Scan"
 msgstr "Vizsgálat"
 
-#: desktop/src/App.tsx:127 desktop/src/appIndex.ts:93
-#: desktop/src/pages/Database.tsx:296 desktop/src/pages/Preferences.tsx:44
+#: desktop/src/App.tsx:127 desktop/src/appIndex.ts:97
+#: desktop/src/pages/Database.tsx:467 desktop/src/pages/Preferences.tsx:44
 msgid "Database"
 msgstr "Adatbázis"
 
-#: desktop/src/App.tsx:129 desktop/src/appIndex.ts:94
-#: desktop/src/pages/Logs.tsx:458
+#: desktop/src/App.tsx:129 desktop/src/appIndex.ts:98
+#: desktop/src/pages/Logs.tsx:563
 msgid "Logs"
 msgstr "Naplók"
 
-#: desktop/src/App.tsx:131 desktop/src/appIndex.ts:95
+#: desktop/src/App.tsx:131 desktop/src/appIndex.ts:99
 #: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:1079
 msgid "Components"
 msgstr "Összetevők"
 
-#: desktop/src/App.tsx:135 desktop/src/appIndex.ts:97
+#: desktop/src/App.tsx:135 desktop/src/appIndex.ts:101
 #: desktop/src/pages/Overview.tsx:214 desktop/src/pages/Statistics.tsx:144
 msgid "Statistics"
 msgstr "Statisztikák"
 
-#: desktop/src/App.tsx:137 desktop/src/appIndex.ts:98
+#: desktop/src/App.tsx:137 desktop/src/appIndex.ts:102
 msgid "Audit"
 msgstr "Audit"
 
-#: desktop/src/App.tsx:139 desktop/src/appIndex.ts:99
+#: desktop/src/App.tsx:139 desktop/src/appIndex.ts:103
 msgid "Network"
 msgstr "Hálózat"
 
 #: desktop/src/App.tsx:141 desktop/src/App.tsx:1134 desktop/src/App.tsx:1236
-#: desktop/src/App.tsx:1356 desktop/src/appIndex.ts:102
+#: desktop/src/App.tsx:1356 desktop/src/appIndex.ts:106
 #: desktop/src/pages/Preferences.tsx:241
 msgid "Preferences"
 msgstr "Beállítások"
 
-#: desktop/src/App.tsx:143 desktop/src/appIndex.ts:101
+#: desktop/src/App.tsx:143 desktop/src/appIndex.ts:105
 #: desktop/src/pages/Profiles.tsx:239
 msgid "Profiles"
 msgstr "Profilok"
 
-#: desktop/src/App.tsx:145 desktop/src/appIndex.ts:100
+#: desktop/src/App.tsx:145 desktop/src/appIndex.ts:104
 #: desktop/src/pages/Results.tsx:528 desktop/src/pages/Results.tsx:529
 msgid "Results"
 msgstr "Eredmények"
@@ -3395,7 +3544,7 @@ msgstr "Eredmények"
 msgid "Guide index"
 msgstr "Guide index"
 
-#: desktop/src/App.tsx:321 desktop/src/pages/ConfigPreferences.tsx:748
+#: desktop/src/App.tsx:321 desktop/src/pages/ConfigPreferences.tsx:894
 msgid "Could not open link"
 msgstr "Nem sikerült megnyitni a hivatkozást"
 
@@ -3441,7 +3590,7 @@ msgid "Back"
 msgstr "Vissza"
 
 #: desktop/src/App.tsx:1139 desktop/src/App.tsx:1140 desktop/src/App.tsx:1142
-#: desktop/src/pages/ConfigPreferences.tsx:1266
+#: desktop/src/pages/ConfigPreferences.tsx:1449
 #: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:333
 msgid "Saving…"
 msgstr "Mentés…"
@@ -3581,7 +3730,7 @@ msgstr ""
 msgid "Install the helper from Preferences"
 msgstr "A segédprogram telepítése a beállításokból"
 
-#: desktop/src/App.tsx:1351 desktop/src/appIndex.ts:147
+#: desktop/src/App.tsx:1351 desktop/src/appIndex.ts:151
 msgid "Keyboard shortcuts"
 msgstr "Billentyűparancsok"
 
@@ -3597,7 +3746,7 @@ msgstr "Move between tabs in a tab strip"
 msgid "Project website"
 msgstr "Projekt webhelye"
 
-#: desktop/src/App.tsx:1364 desktop/src/pages/ConfigPreferences.tsx:1172
+#: desktop/src/App.tsx:1364 desktop/src/pages/ConfigPreferences.tsx:1327
 msgid "Documentation"
 msgstr "Dokumentáció"
 
@@ -3638,12 +3787,12 @@ msgid "Remember my choice"
 msgstr "Válaszom megjegyzése"
 
 #: desktop/src/App.tsx:1389 desktop/src/App.tsx:1393
-#: desktop/src/ScanProgressPanel.tsx:54 desktop/src/pages/Database.tsx:396
-#: desktop/src/pages/Database.tsx:428 desktop/src/pages/Logs.tsx:545
-#: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
-#: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/Results.tsx:314 desktop/src/pages/Scan.tsx:326
-#: desktop/src/pages/Scan.tsx:1168
+#: desktop/src/ScanProgressPanel.tsx:54 desktop/src/pages/Database.tsx:567
+#: desktop/src/pages/Database.tsx:695 desktop/src/pages/Database.tsx:702
+#: desktop/src/pages/Logs.tsx:668 desktop/src/pages/Network.tsx:578
+#: desktop/src/pages/Profiles.tsx:263 desktop/src/pages/Profiles.tsx:264
+#: desktop/src/pages/Quarantine.tsx:477 desktop/src/pages/Results.tsx:314
+#: desktop/src/pages/Scan.tsx:326 desktop/src/pages/Scan.tsx:1168
 #: desktop/src/pages/SettingsPreferences.tsx:748
 #: desktop/src/pages/SettingsPreferences.tsx:905
 #: desktop/src/pages/Urlscan.tsx:539
@@ -3714,7 +3863,7 @@ msgid "Not now"
 msgstr "Most nem"
 
 #: desktop/src/App.tsx:1406 desktop/src/HelperTrustErrorDialog.tsx:48
-#: desktop/src/pages/Audit.tsx:929 desktop/src/pages/Components.tsx:412
+#: desktop/src/pages/Audit.tsx:929 desktop/src/pages/Components.tsx:543
 msgid "Installing…"
 msgstr "Telepítés…"
 
@@ -3895,8 +4044,8 @@ msgstr ""
 "megkerüléséhez."
 
 #: desktop/src/HelperTrustErrorDialog.tsx:95 desktop/src/UiErrorBoundary.tsx:36
-#: desktop/src/pages/ConfigPreferences.tsx:1277
-#: desktop/src/pages/Database.tsx:354
+#: desktop/src/pages/ConfigPreferences.tsx:1460
+#: desktop/src/pages/Database.tsx:525
 msgid "Technical details"
 msgstr "Műszaki részletek"
 
@@ -3906,7 +4055,7 @@ msgstr "Javítási útmutató megnyitása"
 
 #. Translators: This button opens the failed native configuration snapshot.
 #: desktop/src/HelperTrustErrorDialog.tsx:103
-#: desktop/src/pages/ConfigPreferences.tsx:1281
+#: desktop/src/pages/ConfigPreferences.tsx:1464
 msgid "See Configuration"
 msgstr "Konfiguráció megtekintése"
 
@@ -4089,18 +4238,18 @@ msgstr "Only HTTPS addresses without credentials may be opened externally"
 msgid "Choose a file or folder first"
 msgstr "Előbb válasszon ki egy fájlt vagy mappát"
 
-#: desktop/src/appIndex.ts:12 desktop/src/appIndex.ts:49
+#: desktop/src/appIndex.ts:12 desktop/src/appIndex.ts:53
 #: desktop/src/pages/Overview.tsx:198 desktop/src/pages/Statistics.tsx:170
 msgid "Protection Status"
 msgstr "Védelmi állapot"
 
 #: desktop/src/appIndex.ts:13 desktop/src/appIndex.ts:22
-#: desktop/src/appIndex.ts:48 desktop/src/pages/Overview.tsx:223
+#: desktop/src/appIndex.ts:52 desktop/src/pages/Overview.tsx:223
 #: desktop/src/pages/Scan.tsx:1107 desktop/src/pages/Statistics.tsx:152
 msgid "Latest scan"
 msgstr "Legutóbbi vizsgálat"
 
-#: desktop/src/appIndex.ts:14 desktop/src/appIndex.ts:52
+#: desktop/src/appIndex.ts:14 desktop/src/appIndex.ts:56
 #: desktop/src/pages/Overview.tsx:247 desktop/src/pages/Statistics.tsx:186
 msgid "Scan Statistics"
 msgstr "Vizsgálati statisztikák"
@@ -4117,12 +4266,12 @@ msgstr "Gyorsműveletek"
 msgid "Scan overview"
 msgstr "Scan overview"
 
-#: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1241
+#: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1424
 #: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:1093
 msgid "Scan Targets"
 msgstr "Vizsgálati célok"
 
-#: desktop/src/appIndex.ts:23 desktop/src/appIndex.ts:68
+#: desktop/src/appIndex.ts:23 desktop/src/appIndex.ts:72
 #: desktop/src/pages/Results.tsx:394 desktop/src/pages/Scan.tsx:1113
 msgid "Automatic VirusTotal hash check"
 msgstr "Automatic VirusTotal hash check"
@@ -4135,170 +4284,190 @@ msgstr "Shut Down When Done"
 msgid "Full System Check"
 msgstr "Full System Check"
 
-#: desktop/src/appIndex.ts:28 desktop/src/pages/Database.tsx:327
+#: desktop/src/appIndex.ts:28 desktop/src/pages/Database.tsx:498
 msgid "Database overview"
 msgstr "Database overview"
 
-#: desktop/src/appIndex.ts:29 desktop/src/pages/Database.tsx:333
+#: desktop/src/appIndex.ts:29 desktop/src/pages/Database.tsx:504
 #: desktop/src/pages/Overview.tsx:278
 msgid "Virus definitions"
 msgstr "Vírusdefiníciók"
 
-#: desktop/src/appIndex.ts:30 desktop/src/pages/Database.tsx:387
-#: desktop/src/pages/Database.tsx:394
+#: desktop/src/appIndex.ts:30 desktop/src/pages/Database.tsx:558
+#: desktop/src/pages/Database.tsx:565
 msgid "Update database"
 msgstr "Adatbázis frissítése"
 
-#: desktop/src/appIndex.ts:31 desktop/src/pages/Database.tsx:406
-#: desktop/src/pages/Database.tsx:409
+#: desktop/src/appIndex.ts:31 desktop/src/pages/Database.tsx:577
+#: desktop/src/pages/Database.tsx:580
 msgid "Update log"
 msgstr "Frissítési napló"
 
-#: desktop/src/appIndex.ts:34 desktop/src/pages/Logs.tsx:467
+#: desktop/src/appIndex.ts:32
+msgid "Signature database tools"
+msgstr "Signature database tools"
+
+#: desktop/src/appIndex.ts:33
+msgid "Submit a sample"
+msgstr "Submit a sample"
+
+#: desktop/src/appIndex.ts:36 desktop/src/pages/Logs.tsx:573
 msgid "Log overview"
 msgstr "Log overview"
 
-#: desktop/src/appIndex.ts:35 desktop/src/pages/Logs.tsx:489
-#: desktop/src/pages/Logs.tsx:495
+#: desktop/src/appIndex.ts:37 desktop/src/pages/Logs.tsx:595
+#: desktop/src/pages/Logs.tsx:602
 msgid "Historical Logs"
 msgstr "Előzmény-naplók"
 
-#: desktop/src/appIndex.ts:36 desktop/src/pages/Logs.tsx:520
-#: desktop/src/pages/Logs.tsx:525
+#: desktop/src/appIndex.ts:38 desktop/src/pages/Logs.tsx:627
+#: desktop/src/pages/Logs.tsx:632
 msgid "Log Details"
 msgstr "Napló részletei"
 
-#: desktop/src/appIndex.ts:40 desktop/src/pages/Components.tsx:362
+#: desktop/src/appIndex.ts:40 desktop/src/pages/Logs.tsx:653
+msgid "On-Access Detection History"
+msgstr "On-Access Detection History"
+
+#: desktop/src/appIndex.ts:43 desktop/src/pages/Components.tsx:488
 msgid "Host environment"
 msgstr "Host environment"
 
-#: desktop/src/appIndex.ts:41 desktop/src/pages/Components.tsx:369
+#: desktop/src/appIndex.ts:44 desktop/src/pages/Components.tsx:495
 msgid "Component status"
 msgstr "Component status"
 
-#: desktop/src/appIndex.ts:44 desktop/src/pages/Quarantine.tsx:435
+#: desktop/src/appIndex.ts:45 desktop/src/pages/Components.tsx:598
+msgid "ClamAV diagnostics"
+msgstr "ClamAV diagnostics"
+
+#: desktop/src/appIndex.ts:48 desktop/src/pages/Quarantine.tsx:435
 msgid "Quarantine Storage"
 msgstr "Karanténtároló"
 
-#: desktop/src/appIndex.ts:45 desktop/src/pages/Quarantine.tsx:440
+#: desktop/src/appIndex.ts:49 desktop/src/pages/Quarantine.tsx:440
 msgid "Quarantined Files"
 msgstr "Karanténba helyezett fájlok"
 
-#: desktop/src/appIndex.ts:50 desktop/src/pages/Statistics.tsx:178
+#: desktop/src/appIndex.ts:54 desktop/src/pages/Statistics.tsx:178
 msgid "Timeframe"
 msgstr "Időszak"
 
-#: desktop/src/appIndex.ts:51 desktop/src/pages/Statistics.tsx:182
+#: desktop/src/appIndex.ts:55 desktop/src/pages/Statistics.tsx:182
 msgid "Scan Activity"
 msgstr "Vizsgálati tevékenység"
 
-#: desktop/src/appIndex.ts:55
+#: desktop/src/appIndex.ts:59
 msgid "Audit status"
 msgstr "Audit status"
 
-#: desktop/src/appIndex.ts:56 desktop/src/pages/Audit.tsx:679
+#: desktop/src/appIndex.ts:60 desktop/src/pages/Audit.tsx:679
 msgid "Deep scans"
 msgstr "Mély vizsgálatok"
 
-#: desktop/src/appIndex.ts:57 desktop/src/pages/Audit.tsx:732
+#: desktop/src/appIndex.ts:61 desktop/src/pages/Audit.tsx:732
 msgid "Essentials"
 msgstr "Legfontosabb ellenőrzések"
 
-#: desktop/src/appIndex.ts:58 desktop/src/pages/Audit.tsx:749
+#: desktop/src/appIndex.ts:62 desktop/src/pages/Audit.tsx:749
 msgid "Hardening checks"
 msgstr "Hardening checks"
 
-#: desktop/src/appIndex.ts:59 desktop/src/pages/Audit.tsx:762
+#: desktop/src/appIndex.ts:63 desktop/src/pages/Audit.tsx:762
 msgid "Acknowledged"
 msgstr "Nyugtázva"
 
-#: desktop/src/appIndex.ts:62 desktop/src/pages/Network.tsx:513
+#: desktop/src/appIndex.ts:66 desktop/src/pages/Network.tsx:513
 msgid "Network snapshot"
 msgstr "Network snapshot"
 
-#: desktop/src/appIndex.ts:63
+#: desktop/src/appIndex.ts:67
 msgid "Filters and sockets"
 msgstr "Filters and sockets"
 
-#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:269
+#: desktop/src/appIndex.ts:70 desktop/src/pages/Results.tsx:269
 msgid "Scan Results"
 msgstr "Vizsgálati eredmények"
 
-#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:298
+#: desktop/src/appIndex.ts:71 desktop/src/pages/Results.tsx:298
 msgid "Detected Threats"
 msgstr "Észlelt fenyegetések"
 
-#: desktop/src/appIndex.ts:69 desktop/src/pages/Results.tsx:333
+#: desktop/src/appIndex.ts:73 desktop/src/pages/Results.tsx:333
 msgid "VirusTotal Results"
 msgstr "VirusTotal-eredmények"
 
-#: desktop/src/appIndex.ts:70 desktop/src/pages/Results.tsx:336
+#: desktop/src/appIndex.ts:74 desktop/src/pages/Results.tsx:336
 msgid "Detection Details"
 msgstr "Észlelés részletei"
 
-#: desktop/src/appIndex.ts:73 desktop/src/pages/Profiles.tsx:243
+#: desktop/src/appIndex.ts:77 desktop/src/pages/Profiles.tsx:243
 msgid "Profile overview"
 msgstr "Profile overview"
 
-#: desktop/src/appIndex.ts:74
+#: desktop/src/appIndex.ts:78
 msgid "Profile list"
 msgstr "Profile list"
 
-#: desktop/src/appIndex.ts:91
-msgid ""
-"Your protection at a glance, latest scan, statistics, protection checks, and "
-"quick actions."
-msgstr ""
-"Your protection at a glance, latest scan, statistics, protection checks, and "
-"quick actions."
-
-#: desktop/src/appIndex.ts:92
-msgid ""
-"Select targets, choose a profile, run a scan, test detection, or inspect a "
-"website URL."
-msgstr ""
-"Select targets, choose a profile, run a scan, test detection, or inspect a "
-"website URL."
-
-#: desktop/src/appIndex.ts:93
-msgid ""
-"Check virus definitions, update them through FreshClam, and review the "
-"update log."
-msgstr ""
-"Check virus definitions, update them through FreshClam, and review the "
-"update log."
-
-#: desktop/src/appIndex.ts:94
-msgid "Review previous operations and live host ClamAV daemon output."
-msgstr "Review previous operations and live host ClamAV daemon output."
-
 #: desktop/src/appIndex.ts:95
 msgid ""
-"Inspect host tools, install missing ClamAV components, and start or stop "
-"clamd."
+"Your protection at a glance, latest scan, statistics, protection checks, and "
+"quick actions."
 msgstr ""
-"Inspect host tools, install missing ClamAV components, and start or stop "
-"clamd."
+"Your protection at a glance, latest scan, statistics, protection checks, and "
+"quick actions."
 
 #: desktop/src/appIndex.ts:96
 msgid ""
-"Review isolated files, rescan them, restore them, or delete them safely."
+"Select targets, choose a profile, run a scan, test detection, or inspect a "
+"website URL."
 msgstr ""
-"Review isolated files, rescan them, restore them, or delete them safely."
+"Select targets, choose a profile, run a scan, test detection, or inspect a "
+"website URL."
 
 #: desktop/src/appIndex.ts:97
-msgid "Read protection status, trends, and scan metrics by timeframe."
-msgstr "Read protection status, trends, and scan metrics by timeframe."
+msgid ""
+"Check virus definitions, update them through FreshClam, inspect signatures "
+"with sigtool, and submit samples explicitly."
+msgstr ""
+"Check virus definitions, update them through FreshClam, inspect signatures "
+"with sigtool, and submit samples explicitly."
 
 #: desktop/src/appIndex.ts:98
 msgid ""
+"Review previous operations, live host ClamAV daemon output, and on-access "
+"detection history."
+msgstr ""
+"Review previous operations, live host ClamAV daemon output, and on-access "
+"detection history."
+
+#: desktop/src/appIndex.ts:99
+msgid ""
+"Inspect all host ClamAV tools, install missing components, control clamd and "
+"clamonacc, and read diagnostics."
+msgstr ""
+"Inspect all host ClamAV tools, install missing components, control clamd and "
+"clamonacc, and read diagnostics."
+
+#: desktop/src/appIndex.ts:100
+msgid ""
+"Review isolated files, rescan them, restore them, or delete them safely."
+msgstr ""
+"Review isolated files, rescan them, restore them, or delete them safely."
+
+#: desktop/src/appIndex.ts:101
+msgid "Read protection status, trends, and scan metrics by timeframe."
+msgstr "Read protection status, trends, and scan metrics by timeframe."
+
+#: desktop/src/appIndex.ts:102
+msgid ""
 "Review security posture, run deep scans, install missing tools, and manage "
 "service controls."
 msgstr ""
 "Review security posture, run deep scans, install missing tools, and manage "
 "service controls."
 
-#: desktop/src/appIndex.ts:99
+#: desktop/src/appIndex.ts:103
 msgid ""
 "Inspect listening sockets and connections, filter them, or group them by "
 "program."
@@ -4306,16 +4475,16 @@ msgstr ""
 "Inspect listening sockets and connections, filter them, or group them by "
 "program."
 
-#: desktop/src/appIndex.ts:100
+#: desktop/src/appIndex.ts:104
 msgid "Review scan findings, VirusTotal reports, and detected threats."
 msgstr "Review scan findings, VirusTotal reports, and detected threats."
 
-#: desktop/src/appIndex.ts:101 desktop/src/pages/Profiles.tsx:234
+#: desktop/src/appIndex.ts:105 desktop/src/pages/Profiles.tsx:234
 msgid "Save targets, exclusions, and scan options for reuse."
 msgstr ""
 "Célok, kizárások és vizsgálati beállítások mentése későbbi használatra."
 
-#: desktop/src/appIndex.ts:102
+#: desktop/src/appIndex.ts:106
 msgid ""
 "Configure app behavior, ClamAV options, online checks, YARA rules, and "
 "diagnostics."
@@ -4323,59 +4492,59 @@ msgstr ""
 "Configure app behavior, ClamAV options, online checks, YARA rules, and "
 "diagnostics."
 
-#: desktop/src/appIndex.ts:114 desktop/src/pages/Index.tsx:114
+#: desktop/src/appIndex.ts:118 desktop/src/pages/Index.tsx:114
 msgid "Start here"
 msgstr "Start here"
 
-#: desktop/src/appIndex.ts:116
+#: desktop/src/appIndex.ts:120
 msgid "Linux Defender documentation"
 msgstr "Linux Defender documentation"
 
-#: desktop/src/appIndex.ts:116
+#: desktop/src/appIndex.ts:120
 msgid "Task-focused help for Linux Defender and its host ClamAV installation."
 msgstr "Task-focused help for Linux Defender and its host ClamAV installation."
 
-#: desktop/src/appIndex.ts:117
+#: desktop/src/appIndex.ts:121
 msgid "Get Linux Defender"
 msgstr "Get Linux Defender"
 
-#: desktop/src/appIndex.ts:117
+#: desktop/src/appIndex.ts:121
 msgid "One starting point for every Linux desktop and package format."
 msgstr "One starting point for every Linux desktop and package format."
 
-#: desktop/src/appIndex.ts:118
+#: desktop/src/appIndex.ts:122
 msgid "Installation and testing"
 msgstr "Installation and testing"
 
-#: desktop/src/appIndex.ts:118
+#: desktop/src/appIndex.ts:122
 msgid "Release status, per-format choices, and source-build guidance."
 msgstr "Release status, per-format choices, and source-build guidance."
 
-#: desktop/src/appIndex.ts:119
+#: desktop/src/appIndex.ts:123
 msgid "Getting started"
 msgstr "Getting started"
 
-#: desktop/src/appIndex.ts:119
+#: desktop/src/appIndex.ts:123
 msgid "Update ClamAV, run a first scan, and handle its result."
 msgstr "Update ClamAV, run a first scan, and handle its result."
 
-#: desktop/src/appIndex.ts:120
+#: desktop/src/appIndex.ts:124
 msgid "Troubleshooting"
 msgstr "Troubleshooting"
 
-#: desktop/src/appIndex.ts:120
+#: desktop/src/appIndex.ts:124
 msgid "Resolve host ClamAV, Wayland, daemon, helper, and scan issues."
 msgstr "Resolve host ClamAV, Wayland, daemon, helper, and scan issues."
 
-#: desktop/src/appIndex.ts:125
+#: desktop/src/appIndex.ts:129
 msgid "Guides"
 msgstr "Guides"
 
-#: desktop/src/appIndex.ts:127
+#: desktop/src/appIndex.ts:131
 msgid "Find your way with the Guide index"
 msgstr "Find your way with the Guide index"
 
-#: desktop/src/appIndex.ts:127
+#: desktop/src/appIndex.ts:131
 msgid ""
 "Use the in-app Guide index and On this page bars to reach every view, "
 "section, preference, and guide."
@@ -4383,11 +4552,11 @@ msgstr ""
 "Use the in-app Guide index and On this page bars to reach every view, "
 "section, preference, and guide."
 
-#: desktop/src/appIndex.ts:128
+#: desktop/src/appIndex.ts:132
 msgid "Start on the overview"
 msgstr "Start on the overview"
 
-#: desktop/src/appIndex.ts:128
+#: desktop/src/appIndex.ts:132
 msgid ""
 "Read protection posture, totals, and readiness checks without over-trusting "
 "them."
@@ -4395,89 +4564,89 @@ msgstr ""
 "Read protection posture, totals, and readiness checks without over-trusting "
 "them."
 
-#: desktop/src/appIndex.ts:129
+#: desktop/src/appIndex.ts:133
 msgid "Scan files and folders"
 msgstr "Scan files and folders"
 
-#: desktop/src/appIndex.ts:129
+#: desktop/src/appIndex.ts:133
 msgid "Select targets, interpret results, and test detection safely."
 msgstr "Select targets, interpret results, and test detection safely."
 
-#: desktop/src/appIndex.ts:130
+#: desktop/src/appIndex.ts:134
 msgid "Use scan profiles"
 msgstr "Use scan profiles"
 
-#: desktop/src/appIndex.ts:130
+#: desktop/src/appIndex.ts:134
 msgid "Reuse targets and exclusions safely."
 msgstr "Reuse targets and exclusions safely."
 
-#: desktop/src/appIndex.ts:131
+#: desktop/src/appIndex.ts:135
 msgid "Manage quarantine"
 msgstr "Manage quarantine"
 
-#: desktop/src/appIndex.ts:131
+#: desktop/src/appIndex.ts:135
 msgid "Review, restore, or permanently delete detected files."
 msgstr "Review, restore, or permanently delete detected files."
 
-#: desktop/src/appIndex.ts:132
+#: desktop/src/appIndex.ts:136
 msgid "Schedule scans"
 msgstr "Schedule scans"
 
-#: desktop/src/appIndex.ts:132
+#: desktop/src/appIndex.ts:136
 msgid "Automate recurring scans without losing control of detections."
 msgstr "Automate recurring scans without losing control of detections."
 
-#: desktop/src/appIndex.ts:133
+#: desktop/src/appIndex.ts:137
 msgid "Set preferences"
 msgstr "Set preferences"
 
-#: desktop/src/appIndex.ts:133
+#: desktop/src/appIndex.ts:137
 msgid ""
 "Choose app behavior, host ClamAV options, device scans, and diagnostics."
 msgstr ""
 "Choose app behavior, host ClamAV options, device scans, and diagnostics."
 
-#: desktop/src/appIndex.ts:134
+#: desktop/src/appIndex.ts:138
 msgid "Scan with YARA rules"
 msgstr "Scan with YARA rules"
 
-#: desktop/src/appIndex.ts:134
+#: desktop/src/appIndex.ts:138
 msgid ""
 "Add YARA-X and community rules, or use a local rules folder with ClamAV."
 msgstr ""
 "Add YARA-X and community rules, or use a local rules folder with ClamAV."
 
-#: desktop/src/appIndex.ts:135
+#: desktop/src/appIndex.ts:139
 msgid "Review logs and history"
 msgstr "Review logs and history"
 
-#: desktop/src/appIndex.ts:135
+#: desktop/src/appIndex.ts:139
 msgid "Inspect scan and update records, daemon output, and exports."
 msgstr "Inspect scan and update records, daemon output, and exports."
 
-#: desktop/src/appIndex.ts:136
+#: desktop/src/appIndex.ts:140
 msgid "Read statistics"
 msgstr "Read statistics"
 
-#: desktop/src/appIndex.ts:136
+#: desktop/src/appIndex.ts:140
 msgid ""
 "Use protection status, trends, and quick actions without over-reading them."
 msgstr ""
 "Use protection status, trends, and quick actions without over-reading them."
 
-#: desktop/src/appIndex.ts:137
+#: desktop/src/appIndex.ts:141
 msgid "Use the system tray"
 msgstr "Use the system tray"
 
-#: desktop/src/appIndex.ts:137
+#: desktop/src/appIndex.ts:141
 msgid "Run Linux Defender in the background when the desktop supports SNI."
 msgstr "Run Linux Defender in the background when the desktop supports SNI."
 
-#: desktop/src/appIndex.ts:138
+#: desktop/src/appIndex.ts:142
 msgid "Run the security audit"
 msgstr "Run the security audit"
 
-#: desktop/src/appIndex.ts:138
+#: desktop/src/appIndex.ts:142
 msgid ""
 "Review host-security signals, setup actions, service controls, and deep "
 "scans."
@@ -4485,141 +4654,142 @@ msgstr ""
 "Review host-security signals, setup actions, service controls, and deep "
 "scans."
 
-#: desktop/src/appIndex.ts:139
+#: desktop/src/appIndex.ts:143
 msgid "Frequently asked questions"
 msgstr "Frequently asked questions"
 
-#: desktop/src/appIndex.ts:139
+#: desktop/src/appIndex.ts:143
 msgid ""
 "Practical answers for scanning, detections, performance, and external drives."
 msgstr ""
 "Practical answers for scanning, detections, performance, and external drives."
 
-#: desktop/src/appIndex.ts:144
+#: desktop/src/appIndex.ts:148
 msgid "Reference"
 msgstr "Reference"
 
-#: desktop/src/appIndex.ts:146
+#: desktop/src/appIndex.ts:150
 msgid "Command-line reference"
 msgstr "Command-line reference"
 
-#: desktop/src/appIndex.ts:146
+#: desktop/src/appIndex.ts:150
 msgid ""
 "Run Linux Defender from a terminal or pass files and folders to the scanner."
 msgstr ""
 "Run Linux Defender from a terminal or pass files and folders to the scanner."
 
-#: desktop/src/appIndex.ts:147
+#: desktop/src/appIndex.ts:151
 msgid "Every keyboard shortcut, focus rule, and modal behavior."
 msgstr "Every keyboard shortcut, focus rule, and modal behavior."
 
-#: desktop/src/appIndex.ts:148
+#: desktop/src/appIndex.ts:152
 msgid "Desktop integrations"
 msgstr "Desktop integrations"
 
-#: desktop/src/appIndex.ts:148
+#: desktop/src/appIndex.ts:152
 msgid "File-manager actions, tray behavior, and the host-ClamAV boundary."
 msgstr "File-manager actions, tray behavior, and the host-ClamAV boundary."
 
-#: desktop/src/appIndex.ts:149
+#: desktop/src/appIndex.ts:153
 msgid "Configuration reference"
 msgstr "Configuration reference"
 
-#: desktop/src/appIndex.ts:149
+#: desktop/src/appIndex.ts:153
 msgid "XDG data, settings, profiles, and the protected host ClamAV boundary."
 msgstr "XDG data, settings, profiles, and the protected host ClamAV boundary."
 
-#: desktop/src/appIndex.ts:150
+#: desktop/src/appIndex.ts:154
 msgid "Polkit approvals"
 msgstr "Polkit approvals"
 
-#: desktop/src/appIndex.ts:150
+#: desktop/src/appIndex.ts:154
 msgid "What Linux Defender asks Polkit to approve and how to check the helper."
 msgstr ""
 "What Linux Defender asks Polkit to approve and how to check the helper."
 
-#: desktop/src/appIndex.ts:151
+#: desktop/src/appIndex.ts:155
 msgid "Scan backends"
 msgstr "Scan backends"
 
-#: desktop/src/appIndex.ts:151
+#: desktop/src/appIndex.ts:155
 msgid "Choose auto, daemon, or standalone ClamAV scanning."
 msgstr "Choose auto, daemon, or standalone ClamAV scanning."
 
-#: desktop/src/appIndex.ts:152
+#: desktop/src/appIndex.ts:156
 msgid "Release notes"
 msgstr "Release notes"
 
-#: desktop/src/appIndex.ts:152
+#: desktop/src/appIndex.ts:156
 msgid "What changed in each Linux Defender release."
 msgstr "What changed in each Linux Defender release."
 
-#: desktop/src/appIndex.ts:153
+#: desktop/src/appIndex.ts:157
 msgid "Changelog"
 msgstr "Changelog"
 
-#: desktop/src/appIndex.ts:153
+#: desktop/src/appIndex.ts:157
 msgid "Published from the canonical release change history."
 msgstr "Published from the canonical release change history."
 
-#: desktop/src/appIndex.ts:158
+#: desktop/src/appIndex.ts:162
 msgid "Contributing"
 msgstr "Contributing"
 
-#: desktop/src/appIndex.ts:160
+#: desktop/src/appIndex.ts:164
 msgid "Development and packaging"
 msgstr "Development and packaging"
 
-#: desktop/src/appIndex.ts:160
+#: desktop/src/appIndex.ts:164
 msgid "Build and validate the core, desktop app, packages, tests, and website."
 msgstr ""
 "Build and validate the core, desktop app, packages, tests, and website."
 
-#: desktop/src/appIndex.ts:161
+#: desktop/src/appIndex.ts:165
 msgid "Translate Linux Defender"
 msgstr "Translate Linux Defender"
 
-#: desktop/src/appIndex.ts:161
+#: desktop/src/appIndex.ts:165
 msgid "Maintain Linux Defender's gettext catalogs for the core and frontend."
 msgstr "Maintain Linux Defender's gettext catalogs for the core and frontend."
 
-#: desktop/src/appIndex.ts:162
+#: desktop/src/appIndex.ts:166
 msgid "Release verification"
 msgstr "Release verification"
 
-#: desktop/src/appIndex.ts:162
+#: desktop/src/appIndex.ts:166
 msgid "Release status and verification rules for signed packages."
 msgstr "Release status and verification rules for signed packages."
 
-#: desktop/src/appIndex.ts:163
+#: desktop/src/appIndex.ts:167
 msgid "Rust/Tauri desktop and tray architecture"
 msgstr "Rust/Tauri desktop and tray architecture"
 
-#: desktop/src/appIndex.ts:163
+#: desktop/src/appIndex.ts:167
 msgid "How the headless Rust core, Tauri UI, and native SNI tray fit together."
 msgstr ""
 "How the headless Rust core, Tauri UI, and native SNI tray fit together."
 
-#: desktop/src/appIndex.ts:164
+#: desktop/src/appIndex.ts:168
 msgid "Code of conduct"
 msgstr "Code of conduct"
 
-#: desktop/src/appIndex.ts:164
+#: desktop/src/appIndex.ts:168
 msgid "Contributor Covenant 2.1 and its enforcement process."
 msgstr "Contributor Covenant 2.1 and its enforcement process."
 
-#: desktop/src/appIndex.ts:165
+#: desktop/src/appIndex.ts:169
 msgid "Security policy"
 msgstr "Security policy"
 
-#: desktop/src/appIndex.ts:165
+#: desktop/src/appIndex.ts:169
 msgid "Report vulnerabilities privately and use Linux Defender securely."
 msgstr "Report vulnerabilities privately and use Linux Defender securely."
 
 #: desktop/src/databaseStatus.ts:28 desktop/src/databaseStatus.ts:44
 #: desktop/src/databaseStatus.ts:51 desktop/src/pages/Audit.tsx:865
-#: desktop/src/pages/Database.tsx:316 desktop/src/pages/Database.tsx:342
-#: desktop/src/pages/Overview.tsx:59 desktop/src/pages/Scan.tsx:1047
+#: desktop/src/pages/Components.tsx:625 desktop/src/pages/Database.tsx:487
+#: desktop/src/pages/Database.tsx:513 desktop/src/pages/Overview.tsx:59
+#: desktop/src/pages/Scan.tsx:1047
 msgid "Unavailable"
 msgstr "Nem érhető el"
 
@@ -4645,7 +4815,7 @@ msgstr "Nem található olvasható vírusadatbázis"
 msgid "Virus database available"
 msgstr "Vírusadatbázis elérhető"
 
-#: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:139
+#: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:140
 #: desktop/src/pages/Overview.tsx:37 desktop/src/pages/Results.tsx:98
 #: desktop/src/pages/Statistics.tsx:36
 msgid "Clean"
@@ -4754,7 +4924,7 @@ msgstr "Figyelmeztetés"
 msgid "Fail"
 msgstr "Sikertelen"
 
-#: desktop/src/pages/Audit.tsx:114 desktop/src/pages/Logs.tsx:147
+#: desktop/src/pages/Audit.tsx:114 desktop/src/pages/Logs.tsx:148
 #: desktop/src/pages/Results.tsx:402 desktop/src/virusTotalAuto.ts:219
 msgid "Skipped"
 msgstr "Kihagyva"
@@ -4812,33 +4982,35 @@ msgid "Portmaster authorization was not granted."
 msgstr "A Portmaster nem kapott engedélyt."
 
 #: desktop/src/pages/Audit.tsx:543 desktop/src/pages/Audit.tsx:577
-#: desktop/src/pages/Components.tsx:264 desktop/src/pages/Components.tsx:296
+#: desktop/src/pages/Components.tsx:389 desktop/src/pages/Components.tsx:421
 msgid "Administrator authorization was cancelled."
 msgstr "A rendszergazdai engedélyezés megszakadt."
 
-#: desktop/src/pages/Audit.tsx:547 desktop/src/pages/Components.tsx:300
+#: desktop/src/pages/Audit.tsx:547 desktop/src/pages/Components.tsx:425
 msgid "The service request did not complete."
 msgstr "A szolgáltatási kérés nem fejeződött be."
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:552 desktop/src/pages/Components.tsx:305
+#: desktop/src/pages/Audit.tsx:552 desktop/src/pages/Components.tsx:430
+#: desktop/src/pages/ConfigPreferences.tsx:717
 msgid "Started {name}"
 msgstr "{name} elindítva"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:557 desktop/src/pages/Components.tsx:310
+#: desktop/src/pages/Audit.tsx:557 desktop/src/pages/Components.tsx:435
+#: desktop/src/pages/ConfigPreferences.tsx:717
 msgid "Stopped {name}"
 msgstr "{name} leállítva"
 
-#: desktop/src/pages/Audit.tsx:581 desktop/src/pages/Components.tsx:268
+#: desktop/src/pages/Audit.tsx:581 desktop/src/pages/Components.tsx:393
 msgid "The package install did not complete."
 msgstr "A csomagtelepítés nem fejeződött be."
 
-#: desktop/src/pages/Audit.tsx:587 desktop/src/pages/Components.tsx:274
+#: desktop/src/pages/Audit.tsx:587 desktop/src/pages/Components.tsx:399
 msgid "Installed {name}. Reboot to finish."
 msgstr "Telepítve: {name}. A befejezéshez indítsa újra a rendszert."
 
-#: desktop/src/pages/Audit.tsx:588 desktop/src/pages/Components.tsx:275
+#: desktop/src/pages/Audit.tsx:588 desktop/src/pages/Components.tsx:400
 msgid "Installed {name}"
 msgstr "{name} telepítve"
 
@@ -5067,27 +5239,28 @@ msgstr "Kötés"
 msgid "Process"
 msgstr "Folyamat"
 
-#: desktop/src/pages/Audit.tsx:912 desktop/src/pages/Components.tsx:251
+#: desktop/src/pages/Audit.tsx:912 desktop/src/pages/Components.tsx:376
 msgid "Command copied to clipboard"
 msgstr "A parancs a vágólapra másolva"
 
-#: desktop/src/pages/Audit.tsx:914 desktop/src/pages/Components.tsx:254
+#: desktop/src/pages/Audit.tsx:914 desktop/src/pages/Components.tsx:368
+#: desktop/src/pages/Components.tsx:379 desktop/src/pages/Database.tsx:457
 msgid "Could not copy command: {error}"
 msgstr "Nem másolható a parancs: {error}"
 
 #. Translators: Keep {name} as the tool or package name, for example fail2ban, rkhunter, or ClamAV.
 #. Translators: Keep {name} as the package or command name, for example ClamAV, freshclam, or clamdscan.
-#: desktop/src/pages/Audit.tsx:930 desktop/src/pages/Components.tsx:413
+#: desktop/src/pages/Audit.tsx:930 desktop/src/pages/Components.tsx:544
 msgid "Install {name}"
 msgstr "{name} telepítése"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:936 desktop/src/pages/Components.tsx:421
+#: desktop/src/pages/Audit.tsx:936 desktop/src/pages/Components.tsx:552
 msgid "Start {name}"
 msgstr "{name} indítása"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:941 desktop/src/pages/Components.tsx:426
+#: desktop/src/pages/Audit.tsx:941 desktop/src/pages/Components.tsx:557
 msgid "Stop {name}"
 msgstr "{name} leállítása"
 
@@ -5107,57 +5280,126 @@ msgstr "Nyugtázás…"
 msgid "Acknowledge"
 msgstr "Nyugtázás"
 
-#: desktop/src/pages/Audit.tsx:951 desktop/src/pages/Components.tsx:468
-#: desktop/src/pages/Logs.tsx:521 desktop/src/pages/Logs.tsx:546
-#: desktop/src/pages/Scan.tsx:1107 desktop/src/pages/Scan.tsx:1171
+#: desktop/src/pages/Audit.tsx:951 desktop/src/pages/Components.tsx:611
+#: desktop/src/pages/Components.tsx:628 desktop/src/pages/Components.tsx:641
+#: desktop/src/pages/Database.tsx:611 desktop/src/pages/Database.tsx:634
+#: desktop/src/pages/Logs.tsx:628 desktop/src/pages/Logs.tsx:657
+#: desktop/src/pages/Logs.tsx:669 desktop/src/pages/Scan.tsx:1107
+#: desktop/src/pages/Scan.tsx:1171
 #: desktop/src/pages/SettingsPreferences.tsx:903
 msgid "Copy"
 msgstr "Másolás"
 
-#: desktop/src/pages/Components.tsx:131
+#: desktop/src/pages/Components.tsx:159
 msgid "Virus Scanner"
 msgstr "Víruskereső"
 
-#: desktop/src/pages/Components.tsx:133
+#: desktop/src/pages/Components.tsx:161
 msgid "Database Updater"
 msgstr "Adatbázis-frissítő"
 
-#: desktop/src/pages/Components.tsx:135
+#: desktop/src/pages/Components.tsx:163
 msgid "Daemon Scanner Client"
 msgstr "Démonkereső kliens"
 
-#: desktop/src/pages/Components.tsx:137
+#: desktop/src/pages/Components.tsx:165
 msgid "Scanner Daemon"
 msgstr "Keresődémon"
 
+#: desktop/src/pages/Components.tsx:167
+#: desktop/src/pages/ConfigPreferences.tsx:1366 desktop/src/pages/Logs.tsx:570
+msgid "On-Access Scanner"
+msgstr "On-Access Scanner"
+
+#: desktop/src/pages/Components.tsx:169
+msgid "Signature Tool"
+msgstr "Signature Tool"
+
+#: desktop/src/pages/Components.tsx:171
+msgid "Sample Submission Tool"
+msgstr "Sample Submission Tool"
+
+#: desktop/src/pages/Components.tsx:173
+msgid "Configuration Tool"
+msgstr "Configuration Tool"
+
+#: desktop/src/pages/Components.tsx:175
+msgid "Daemon Monitor"
+msgstr "Daemon Monitor"
+
 #. Translators: Keep clamscan unchanged; it is the scanner command name.
-#: desktop/src/pages/Components.tsx:151
+#: desktop/src/pages/Components.tsx:194
 msgid "clamscan performs on-demand virus scans."
 msgstr "A clamscan igény szerinti vírusvizsgálatokat végez."
 
 #. Translators: Keep freshclam unchanged; it is the database-updater command name.
-#: desktop/src/pages/Components.tsx:156
+#: desktop/src/pages/Components.tsx:199
 msgid "freshclam downloads current virus definitions."
 msgstr "A freshclam letölti az aktuális vírusdefiníciókat."
 
 #. Translators: Keep clamdscan and clamd unchanged; they are command and service names.
-#: desktop/src/pages/Components.tsx:161
+#: desktop/src/pages/Components.tsx:204
 msgid "clamdscan uses the clamd daemon for faster scanning."
 msgstr "A clamdscan a gyorsabb vizsgálathoz a clamd démont használja."
 
 #. Translators: Keep clamd unchanged; it is the daemon service name.
-#: desktop/src/pages/Components.tsx:166
+#: desktop/src/pages/Components.tsx:209
 msgid "clamd is the ClamAV daemon for faster scans."
 msgstr "A clamd a ClamAV démona a gyorsabb vizsgálatokhoz."
 
+#. Translators: Keep clamonacc unchanged; it is the on-access scanner command name.
+#: desktop/src/pages/Components.tsx:214
+msgid ""
+"clamonacc watches configured paths in real time and scans files when they "
+"are accessed."
+msgstr ""
+"clamonacc watches configured paths in real time and scans files when they "
+"are accessed."
+
+#. Translators: Keep sigtool unchanged; it is the signature utility command name.
+#: desktop/src/pages/Components.tsx:219
+msgid ""
+"sigtool inspects, verifies, and searches ClamAV signature databases and "
+"computes file hashes."
+msgstr ""
+"sigtool inspects, verifies, and searches ClamAV signature databases and "
+"computes file hashes."
+
+#. Translators: Keep clamsubmit unchanged; it is the sample submission command name.
+#: desktop/src/pages/Components.tsx:224
+msgid ""
+"clamsubmit reports suspected false positives or missed detections to the "
+"ClamAV team after explicit confirmation."
+msgstr ""
+"clamsubmit reports suspected false positives or missed detections to the "
+"ClamAV team after explicit confirmation."
+
+#. Translators: Keep clamconf unchanged; it is the configuration diagnostics command name.
+#: desktop/src/pages/Components.tsx:229
+msgid ""
+"clamconf prints ClamAV's compiled defaults and active configuration for "
+"diagnostics."
+msgstr ""
+"clamconf prints ClamAV's compiled defaults and active configuration for "
+"diagnostics."
+
+#. Translators: Keep clamdtop and clamd unchanged; they are command and daemon names.
+#: desktop/src/pages/Components.tsx:234
+msgid ""
+"clamdtop presents live clamd daemon statistics; Linux Defender reads the "
+"same daemon statistics safely without an interactive terminal."
+msgstr ""
+"clamdtop presents live clamd daemon statistics; Linux Defender reads the "
+"same daemon statistics safely without an interactive terminal."
+
 #. Translators: Keep freshclam unchanged; it is the database-updater command name.
-#: desktop/src/pages/Components.tsx:176
+#: desktop/src/pages/Components.tsx:244
 msgid "After installation, update virus definitions with freshclam."
 msgstr ""
 "Telepítés után frissítse a vírusdefiníciókat a freshclam használatával."
 
 #. Translators: Keep the embedded shell commands and service name unchanged.
-#: desktop/src/pages/Components.tsx:181
+#: desktop/src/pages/Components.tsx:249
 msgid ""
 "Enable the service for automatic updates: sudo systemctl enable clamav-"
 "freshclam; sudo systemctl start clamav-freshclam"
@@ -5166,12 +5408,12 @@ msgstr ""
 "enable clamav-freshclam; sudo systemctl start clamav-freshclam"
 
 #. Translators: Keep clamd unchanged; it is the daemon service name.
-#: desktop/src/pages/Components.tsx:186
+#: desktop/src/pages/Components.tsx:254
 msgid "Requires the clamd daemon to be running."
 msgstr "A clamd démon futását igényli."
 
 #. Translators: Keep the embedded file path, command, and command-line options unchanged.
-#: desktop/src/pages/Components.tsx:191
+#: desktop/src/pages/Components.tsx:259
 msgid ""
 "Configuration is auto-detected in Preferences. On Fedora, Linux Defender "
 "uses /etc/clamd.d/scan.conf. If clamd is running but unavailable, verify "
@@ -5183,69 +5425,99 @@ msgstr ""
 "socket permissions and run: clamdscan --config-file=/etc/clamd.d/scan.conf --"
 "ping 3"
 
-#: desktop/src/pages/Components.tsx:199 desktop/src/pages/Logs.tsx:127
+#: desktop/src/pages/Components.tsx:264
+msgid ""
+"On-Access scanning stays off until you start it explicitly. Detection "
+"history is shown on the Logs page."
+msgstr ""
+"On-Access scanning stays off until you start it explicitly. Detection "
+"history is shown on the Logs page."
+
+#: desktop/src/pages/Components.tsx:266
+msgid ""
+"Available from the Database page for read-only database inspection and "
+"searches."
+msgstr ""
+"Available from the Database page for read-only database inspection and "
+"searches."
+
+#: desktop/src/pages/Components.tsx:268
+msgid ""
+"Available from the Database page; nothing is uploaded until you confirm."
+msgstr ""
+"Available from the Database page; nothing is uploaded until you confirm."
+
+#: desktop/src/pages/Components.tsx:270
+msgid "Available on this page as a read-only configuration report."
+msgstr "Available on this page as a read-only configuration report."
+
+#: desktop/src/pages/Components.tsx:272
+msgid "Available on this page as a bounded daemon monitor."
+msgstr "Available on this page as a bounded daemon monitor."
+
+#: desktop/src/pages/Components.tsx:277
+#: desktop/src/pages/ConfigPreferences.tsx:1371 desktop/src/pages/Logs.tsx:128
 msgid "Running"
 msgstr "Fut"
 
-#: desktop/src/pages/Components.tsx:199
+#: desktop/src/pages/Components.tsx:277
 #: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Installed"
 msgstr "Telepítve"
 
-#: desktop/src/pages/Components.tsx:200 desktop/src/pages/Logs.tsx:129
+#: desktop/src/pages/Components.tsx:278
+#: desktop/src/pages/ConfigPreferences.tsx:1371 desktop/src/pages/Logs.tsx:130
 msgid "Stopped"
 msgstr "Leállítva"
 
-#: desktop/src/pages/Components.tsx:201 desktop/src/pages/Logs.tsx:131
+#: desktop/src/pages/Components.tsx:279
+#: desktop/src/pages/ConfigPreferences.tsx:1371 desktop/src/pages/Logs.tsx:132
 #: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Not installed"
 msgstr "Nincs telepítve"
 
-#: desktop/src/pages/Components.tsx:237
+#: desktop/src/pages/Components.tsx:325
 msgid "Could not check component status: {error}"
 msgstr "Nem ellenőrizhető az összetevő állapota: {error}"
 
-#: desktop/src/pages/Components.tsx:330 desktop/src/pages/Components.tsx:331
-#: desktop/src/pages/Components.tsx:333 desktop/src/pages/Components.tsx:346
-#: desktop/src/pages/Components.tsx:382 desktop/src/pages/Database.tsx:302
-#: desktop/src/pages/Database.tsx:316 desktop/src/pages/Database.tsx:320
-#: desktop/src/pages/Database.tsx:324 desktop/src/pages/Database.tsx:346
+#: desktop/src/pages/Components.tsx:456 desktop/src/pages/Components.tsx:457
+#: desktop/src/pages/Components.tsx:459 desktop/src/pages/Components.tsx:472
+#: desktop/src/pages/Components.tsx:508 desktop/src/pages/Database.tsx:473
+#: desktop/src/pages/Database.tsx:487 desktop/src/pages/Database.tsx:491
+#: desktop/src/pages/Database.tsx:495 desktop/src/pages/Database.tsx:517
 #: desktop/src/virusTotalAuto.ts:205
 msgid "Checking…"
 msgstr "Ellenőrzés…"
 
-#: desktop/src/pages/Components.tsx:330
+#: desktop/src/pages/Components.tsx:456
 msgid "Unknown distribution"
 msgstr "Unknown distribution"
 
-#: desktop/src/pages/Components.tsx:334
+#: desktop/src/pages/Components.tsx:460
 msgid "Available for this host"
 msgstr "Available for this host"
 
-#: desktop/src/pages/Components.tsx:334
+#: desktop/src/pages/Components.tsx:460
 msgid "Manual setup only"
 msgstr "Manual setup only"
 
-#: desktop/src/pages/Components.tsx:340
+#: desktop/src/pages/Components.tsx:466
 msgid "ClamAV components"
 msgstr "ClamAV-összetevők"
 
-#: desktop/src/pages/Components.tsx:341
+#: desktop/src/pages/Components.tsx:467
 msgid ""
-"Install missing ClamAV tools, start or stop the daemon, and review setup "
-"commands for your distribution. Actions ask for administrator authorization "
-"and run only when you choose them."
-msgstr ""
-"Telepítse a hiányzó ClamAV eszközöket, indítsa vagy állítsa le a démont, és "
-"tekintse át a disztribúciójához tartozó beállítási parancsokat. A műveletek "
-"rendszergazdai engedélyezést kérnek, és csak az Ön választására futnak."
+"Install missing ClamAV tools, start or stop ClamAV services, and review "
+"setup commands for your distribution. Actions ask for administrator "
+"authorization and run only when you choose them."
+msgstr "Install missing ClamAV tools, start or stop ClamAV services, and review setup commands for your distribution. Actions ask for administrator authorization and run only when you choose them."
 
-#: desktop/src/pages/Components.tsx:346 desktop/src/pages/Database.tsx:302
+#: desktop/src/pages/Components.tsx:472 desktop/src/pages/Database.tsx:473
 #: desktop/src/pages/Scan.tsx:1038
 msgid "Refresh status"
 msgstr "Állapot frissítése"
 
-#: desktop/src/pages/Components.tsx:356
+#: desktop/src/pages/Components.tsx:482
 msgid ""
 "ClamAV tools are detected on the host in every package format, including "
 "Flatpak, AppImage, Snap, DEB, RPM, AUR, and Nix packages."
@@ -5253,23 +5525,23 @@ msgstr ""
 "ClamAV tools are detected on the host in every package format, including "
 "Flatpak, AppImage, Snap, DEB, RPM, AUR, and Nix packages."
 
-#: desktop/src/pages/Components.tsx:358
+#: desktop/src/pages/Components.tsx:484
 msgid "Host family"
 msgstr "Host family"
 
-#: desktop/src/pages/Components.tsx:359
+#: desktop/src/pages/Components.tsx:485
 msgid "Package format"
 msgstr "Package format"
 
-#: desktop/src/pages/Components.tsx:360
+#: desktop/src/pages/Components.tsx:486
 msgid "Automatic install"
 msgstr "Automatic install"
 
-#: desktop/src/pages/Components.tsx:382
+#: desktop/src/pages/Components.tsx:508
 msgid "Version unavailable"
 msgstr "A verzió nem érhető el"
 
-#: desktop/src/pages/Components.tsx:405
+#: desktop/src/pages/Components.tsx:536
 msgid ""
 "Automatic installation is unavailable for this host. Use the setup command "
 "in details below."
@@ -5277,7 +5549,7 @@ msgstr ""
 "Automatic installation is unavailable for this host. Use the setup command "
 "in details below."
 
-#: desktop/src/pages/Components.tsx:406
+#: desktop/src/pages/Components.tsx:537
 msgid ""
 "Automatic service control is unavailable for this host. Use the command in "
 "details below."
@@ -5285,109 +5557,191 @@ msgstr ""
 "Automatic service control is unavailable for this host. Use the command in "
 "details below."
 
-#: desktop/src/pages/Components.tsx:433
+#: desktop/src/pages/Components.tsx:564
 msgid "Hide details"
 msgstr "Részletek elrejtése"
 
-#: desktop/src/pages/Components.tsx:433
+#: desktop/src/pages/Components.tsx:564
 msgid "Show details"
 msgstr "Részletek megjelenítése"
 
 #. Translators: Keep ClamAV unchanged; it is the scanner product name.
-#: desktop/src/pages/Components.tsx:440
+#: desktop/src/pages/Components.tsx:571
 msgid "ClamAV documentation"
 msgstr "ClamAV dokumentáció"
 
-#: desktop/src/pages/Components.tsx:446
+#: desktop/src/pages/Components.tsx:577
 msgid "Suggested for the detected system:"
 msgstr "Javasolt az észlelt rendszerhez:"
 
-#: desktop/src/pages/Components.tsx:449
+#: desktop/src/pages/Components.tsx:580
 msgid "Commands for supported distributions:"
 msgstr "Parancsok a támogatott disztribúciókhoz:"
 
-#: desktop/src/pages/Components.tsx:468
-msgid "Copied: {command}"
-msgstr "Copied: {command}"
+#: desktop/src/pages/Components.tsx:599
+msgid ""
+"Read-only reports and bounded daemon statistics from ClamAV's own tools."
+msgstr ""
+"Read-only reports and bounded daemon statistics from ClamAV's own tools."
 
-#: desktop/src/pages/Components.tsx:468
-msgid "Copy command: {command}"
-msgstr "Copy command: {command}"
+#: desktop/src/pages/Components.tsx:605
+msgid "Configuration report (clamconf)"
+msgstr "Configuration report (clamconf)"
 
-#: desktop/src/pages/Components.tsx:468
+#: desktop/src/pages/Components.tsx:606
+msgid ""
+"Compiled defaults and non-default settings reported by clamconf. Values "
+"reflect the host configuration files this tool reads, not a live edit "
+"preview."
+msgstr ""
+"Compiled defaults and non-default settings reported by clamconf. Values "
+"reflect the host configuration files this tool reads, not a live edit "
+"preview."
+
+#: desktop/src/pages/Components.tsx:609 desktop/src/pages/Components.tsx:627
+#: desktop/src/pages/Database.tsx:610 desktop/src/pages/Logs.tsx:568
+#: desktop/src/pages/Network.tsx:495 desktop/src/pages/Overview.tsx:173
+#: desktop/src/pages/Overview.tsx:257 desktop/src/pages/Profiles.tsx:239
+#: desktop/src/pages/Profiles.tsx:240 desktop/src/pages/Profiles.tsx:241
+#: desktop/src/pages/SettingsPreferences.tsx:895
+#: desktop/src/pages/SettingsPreferences.tsx:898
+msgid "Loading…"
+msgstr "Betöltés…"
+
+#: desktop/src/pages/Components.tsx:609 desktop/src/pages/Components.tsx:627
+#: desktop/src/pages/Logs.tsx:603 desktop/src/pages/Logs.tsx:641
+#: desktop/src/pages/Logs.tsx:655 desktop/src/pages/Network.tsx:495
+#: desktop/src/pages/Overview.tsx:187 desktop/src/pages/Quarantine.tsx:419
+#: desktop/src/pages/SettingsPreferences.tsx:734
+#: desktop/src/pages/SettingsPreferences.tsx:898
+#: desktop/src/pages/Statistics.tsx:145
+msgid "Refresh"
+msgstr "Frissítés"
+
+#: desktop/src/pages/Components.tsx:610
+msgid "Show non-default only"
+msgstr "Show non-default only"
+
+#: desktop/src/pages/Components.tsx:610
+msgid "Show full defaults"
+msgstr "Show full defaults"
+
+#: desktop/src/pages/Components.tsx:611 desktop/src/pages/Components.tsx:628
+#: desktop/src/pages/Components.tsx:641 desktop/src/pages/Database.tsx:611
+#: desktop/src/pages/Database.tsx:634
 msgid "Copied"
 msgstr "Másolva"
 
-#: desktop/src/pages/ConfigPreferences.tsx:89
+#: desktop/src/pages/Components.tsx:615
+msgid "ClamAV configuration report"
+msgstr "ClamAV configuration report"
+
+#: desktop/src/pages/Components.tsx:615
+msgid "No configuration report content was returned."
+msgstr "No configuration report content was returned."
+
+#: desktop/src/pages/Components.tsx:618
+msgid "Daemon monitor (clamdtop)"
+msgstr "Daemon monitor (clamdtop)"
+
+#: desktop/src/pages/Components.tsx:619
+msgid ""
+"Reads bounded clamd version and statistics over the local daemon socket "
+"instead of opening an interactive terminal."
+msgstr ""
+"Reads bounded clamd version and statistics over the local daemon socket "
+"instead of opening an interactive terminal."
+
+#: desktop/src/pages/Components.tsx:625
+msgid "Connected"
+msgstr "Connected"
+
+#: desktop/src/pages/Components.tsx:632
+msgid "The ClamAV daemon monitor is unavailable."
+msgstr "The ClamAV daemon monitor is unavailable."
+
+#: desktop/src/pages/Components.tsx:633
+msgid "ClamAV daemon statistics"
+msgstr "ClamAV daemon statistics"
+
+#: desktop/src/pages/Components.tsx:641
+msgid "Copied: {command}"
+msgstr "Copied: {command}"
+
+#: desktop/src/pages/Components.tsx:641
+msgid "Copy command: {command}"
+msgstr "Copy command: {command}"
+
+#: desktop/src/pages/ConfigPreferences.tsx:96
 msgid "Monday"
 msgstr "Hétfő"
 
-#: desktop/src/pages/ConfigPreferences.tsx:90
+#: desktop/src/pages/ConfigPreferences.tsx:97
 msgid "Tuesday"
 msgstr "Kedd"
 
-#: desktop/src/pages/ConfigPreferences.tsx:91
+#: desktop/src/pages/ConfigPreferences.tsx:98
 msgid "Wednesday"
 msgstr "Szerda"
 
-#: desktop/src/pages/ConfigPreferences.tsx:92
+#: desktop/src/pages/ConfigPreferences.tsx:99
 msgid "Thursday"
 msgstr "Csütörtök"
 
-#: desktop/src/pages/ConfigPreferences.tsx:93
+#: desktop/src/pages/ConfigPreferences.tsx:100
 msgid "Friday"
 msgstr "Péntek"
 
-#: desktop/src/pages/ConfigPreferences.tsx:94
+#: desktop/src/pages/ConfigPreferences.tsx:101
 msgid "Saturday"
 msgstr "Szombat"
 
-#: desktop/src/pages/ConfigPreferences.tsx:95
+#: desktop/src/pages/ConfigPreferences.tsx:102
 msgid "Sunday"
 msgstr "Vasárnap"
 
-#: desktop/src/pages/ConfigPreferences.tsx:98
+#: desktop/src/pages/ConfigPreferences.tsx:105
 msgid "Hourly"
 msgstr "Óránként"
 
-#: desktop/src/pages/ConfigPreferences.tsx:99
+#: desktop/src/pages/ConfigPreferences.tsx:106
 msgid "Daily"
 msgstr "Naponta"
 
-#: desktop/src/pages/ConfigPreferences.tsx:100
+#: desktop/src/pages/ConfigPreferences.tsx:107
 msgid "Weekly"
 msgstr "Hetente"
 
-#: desktop/src/pages/ConfigPreferences.tsx:101
+#: desktop/src/pages/ConfigPreferences.tsx:108
 msgid "Monthly"
 msgstr "Havonta"
 
-#: desktop/src/pages/ConfigPreferences.tsx:112
+#: desktop/src/pages/ConfigPreferences.tsx:144
 msgid "URLhaus feed (malware URL blocklist)"
 msgstr "URLhaus-feed (kártevő URL-blokklista)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:225
+#: desktop/src/pages/ConfigPreferences.tsx:257
 msgid "No configuration file selected"
 msgstr "Nincs konfigurációs fájl kiválasztva"
 
-#: desktop/src/pages/ConfigPreferences.tsx:232
+#: desktop/src/pages/ConfigPreferences.tsx:264
 msgid "The file is not currently readable."
 msgstr "A fájl jelenleg nem olvasható."
 
-#: desktop/src/pages/ConfigPreferences.tsx:235
+#: desktop/src/pages/ConfigPreferences.tsx:267
 msgid "Detect"
 msgstr "Felismerés"
 
-#: desktop/src/pages/ConfigPreferences.tsx:236
+#: desktop/src/pages/ConfigPreferences.tsx:268
 msgid "Browse"
 msgstr "Tallózás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:237
+#: desktop/src/pages/ConfigPreferences.tsx:269
 msgid "Authorize read"
 msgstr "Olvasás engedélyezése"
 
 #. Translators: Save & Apply and Authorize read are button labels; use their translations.
-#: desktop/src/pages/ConfigPreferences.tsx:240
+#: desktop/src/pages/ConfigPreferences.tsx:272
 msgid ""
 "Selecting a file keeps the path in this pending proposal. Save & Apply "
 "persists it only after the complete proposal is valid. Authorization is "
@@ -5398,71 +5752,92 @@ msgstr ""
 "érvényes. Engedélykérés csak akkor történik, ha kifejezetten az Olvasás "
 "engedélyezése lehetőséget választja."
 
-#: desktop/src/pages/ConfigPreferences.tsx:334
-#: desktop/src/pages/ConfigPreferences.tsx:460
+#: desktop/src/pages/ConfigPreferences.tsx:366
+#: desktop/src/pages/ConfigPreferences.tsx:570
 #: desktop/src/pages/SettingsPreferences.tsx:648
 msgid "Add"
 msgstr "Hozzáadás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:351
-#: desktop/src/pages/ConfigPreferences.tsx:484
+#: desktop/src/pages/ConfigPreferences.tsx:383
+#: desktop/src/pages/ConfigPreferences.tsx:594
 msgid "Move {item} up"
 msgstr "Move {item} up"
 
-#: desktop/src/pages/ConfigPreferences.tsx:351
-#: desktop/src/pages/ConfigPreferences.tsx:484
+#: desktop/src/pages/ConfigPreferences.tsx:383
+#: desktop/src/pages/ConfigPreferences.tsx:594
 msgid "Move up"
 msgstr "Mozgatás felfelé"
 
-#: desktop/src/pages/ConfigPreferences.tsx:352
-#: desktop/src/pages/ConfigPreferences.tsx:485
+#: desktop/src/pages/ConfigPreferences.tsx:384
+#: desktop/src/pages/ConfigPreferences.tsx:595
 msgid "Move {item} down"
 msgstr "Move {item} down"
 
-#: desktop/src/pages/ConfigPreferences.tsx:352
-#: desktop/src/pages/ConfigPreferences.tsx:485
+#: desktop/src/pages/ConfigPreferences.tsx:384
+#: desktop/src/pages/ConfigPreferences.tsx:595
 msgid "Move down"
 msgstr "Mozgatás lefelé"
 
-#: desktop/src/pages/ConfigPreferences.tsx:353
-#: desktop/src/pages/ConfigPreferences.tsx:486
+#: desktop/src/pages/ConfigPreferences.tsx:385
+#: desktop/src/pages/ConfigPreferences.tsx:596
 msgid "Remove {item}"
 msgstr "Remove {item}"
 
-#: desktop/src/pages/ConfigPreferences.tsx:353
-#: desktop/src/pages/ConfigPreferences.tsx:486
+#: desktop/src/pages/ConfigPreferences.tsx:385
+#: desktop/src/pages/ConfigPreferences.tsx:596
 #: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Profiles.tsx:110
 #: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:1094
 #: desktop/src/pages/SettingsPreferences.tsx:574
 msgid "Remove"
 msgstr "Eltávolítás"
 
+#: desktop/src/pages/ConfigPreferences.tsx:430
+msgid "Command hooks are preserved but cannot be edited in Linux Defender."
+msgstr "Command hooks are preserved but cannot be edited in Linux Defender."
+
+#: desktop/src/pages/ConfigPreferences.tsx:431
+msgid ""
+"Privilege identity directives are preserved but cannot be edited in Linux "
+"Defender."
+msgstr ""
+"Privilege identity directives are preserved but cannot be edited in Linux "
+"Defender."
+
+#: desktop/src/pages/ConfigPreferences.tsx:433
+#: desktop/src/pages/ConfigPreferences.tsx:457
+msgid "Not set"
+msgstr "Not set"
+
 #. Translators: Keep the URI schemes unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:446
+#: desktop/src/pages/ConfigPreferences.tsx:556
 msgid "Enter an http, https, ftp, ftps, or file URL."
 msgstr "Adjon meg http, https, ftp, ftps vagy file URL-t."
 
-#: desktop/src/pages/ConfigPreferences.tsx:458
+#: desktop/src/pages/ConfigPreferences.tsx:568
 msgid "Add URLs"
 msgstr "URL-ek hozzáadása"
 
-#: desktop/src/pages/ConfigPreferences.tsx:461
-#: desktop/src/pages/ConfigPreferences.tsx:1131
+#: desktop/src/pages/ConfigPreferences.tsx:571
+#: desktop/src/pages/ConfigPreferences.tsx:1278
 msgid "Custom Signature Databases"
 msgstr "Egyéni aláírás-adatbázisok"
 
+#: desktop/src/pages/ConfigPreferences.tsx:716
+msgid "Authorization was cancelled."
+msgstr "Authorization was cancelled."
+
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:613
+#: desktop/src/pages/ConfigPreferences.tsx:759
 msgid "Configuration file selection is pending Save & Apply."
 msgstr ""
 "A konfigurációs fájl kiválasztása a Mentés és alkalmazás műveletre vár."
 
-#: desktop/src/pages/ConfigPreferences.tsx:636
-#: desktop/src/pages/ConfigPreferences.tsx:644
+#: desktop/src/pages/ConfigPreferences.tsx:782
+#: desktop/src/pages/ConfigPreferences.tsx:790
 msgid "No configuration file was found."
 msgstr "Nem található konfigurációs fájl."
 
-#: desktop/src/pages/ConfigPreferences.tsx:649
+#: desktop/src/pages/ConfigPreferences.tsx:795
 msgid ""
 "Detected {path}, but it cannot be read yet. Use Authorize read to edit it as "
 "this user."
@@ -5470,7 +5845,7 @@ msgstr ""
 "Detected {path}, but it cannot be read yet. Use Authorize read to edit it as "
 "this user."
 
-#: desktop/src/pages/ConfigPreferences.tsx:695
+#: desktop/src/pages/ConfigPreferences.tsx:841
 msgid ""
 "Configuration authorized. Your unsaved changes were kept; use Save & Apply "
 "to persist them."
@@ -5478,15 +5853,15 @@ msgstr ""
 "Configuration authorized. Your unsaved changes were kept; use Save & Apply "
 "to persist them."
 
-#: desktop/src/pages/ConfigPreferences.tsx:741
+#: desktop/src/pages/ConfigPreferences.tsx:887
 msgid "URLhaus feed added to the draft. Save & Apply to write it."
 msgstr "URLhaus feed added to the draft. Save & Apply to write it."
 
-#: desktop/src/pages/ConfigPreferences.tsx:765
+#: desktop/src/pages/ConfigPreferences.tsx:911
 msgid "Scan backend saved."
 msgstr "Vizsgálati háttérprogram mentve."
 
-#: desktop/src/pages/ConfigPreferences.tsx:776
+#: desktop/src/pages/ConfigPreferences.tsx:922
 msgid ""
 "This host builds its ClamAV configuration from configuration.nix; change the "
 "value there and rebuild."
@@ -5494,16 +5869,16 @@ msgstr ""
 "Ez a gép a configuration.nix fájlból állítja elő a ClamAV konfigurációját; "
 "ott módosítsa az értéket, majd építse újra."
 
-#: desktop/src/pages/ConfigPreferences.tsx:781
+#: desktop/src/pages/ConfigPreferences.tsx:927
 msgid "Still loading configuration files. Try Save & Apply again in a moment."
 msgstr "Still loading configuration files. Try Save & Apply again in a moment."
 
-#: desktop/src/pages/ConfigPreferences.tsx:815
-#: desktop/src/pages/ConfigPreferences.tsx:822
+#: desktop/src/pages/ConfigPreferences.tsx:961
+#: desktop/src/pages/ConfigPreferences.tsx:968
 msgid "Choose a configuration file before applying its changes."
 msgstr "A módosítások alkalmazása előtt válasszon ki egy konfigurációs fájlt."
 
-#: desktop/src/pages/ConfigPreferences.tsx:835
+#: desktop/src/pages/ConfigPreferences.tsx:982
 msgid ""
 "On-Access scanning requires an excluded username, UID, or root user to "
 "prevent scan loops."
@@ -5511,63 +5886,63 @@ msgstr ""
 "A valós idejű vizsgálathoz a vizsgálati hurkok elkerülése érdekében ki kell "
 "zárni egy felhasználónevet, UID-t vagy a root felhasználót."
 
-#: desktop/src/pages/ConfigPreferences.tsx:843
-#: desktop/src/pages/ConfigPreferences.tsx:936
+#: desktop/src/pages/ConfigPreferences.tsx:990
+#: desktop/src/pages/ConfigPreferences.tsx:1083
 msgid "No changes to apply."
 msgstr "Nincsenek alkalmazandó módosítások."
 
-#: desktop/src/pages/ConfigPreferences.tsx:859
-#: desktop/src/pages/ConfigPreferences.tsx:1030
+#: desktop/src/pages/ConfigPreferences.tsx:1006
+#: desktop/src/pages/ConfigPreferences.tsx:1177
 msgid "Configuration validation failed."
 msgstr "A konfiguráció ellenőrzése sikertelen."
 
-#: desktop/src/pages/ConfigPreferences.tsx:936
+#: desktop/src/pages/ConfigPreferences.tsx:1083
 msgid "Configuration saved and applied."
 msgstr "A konfiguráció mentve és alkalmazva."
 
-#: desktop/src/pages/ConfigPreferences.tsx:936
-#: desktop/src/pages/ConfigPreferences.tsx:966
+#: desktop/src/pages/ConfigPreferences.tsx:1083
+#: desktop/src/pages/ConfigPreferences.tsx:1113
 msgid "Some changes could not be applied."
 msgstr "Egyes módosításokat nem sikerült alkalmazni."
 
-#: desktop/src/pages/ConfigPreferences.tsx:937
+#: desktop/src/pages/ConfigPreferences.tsx:1084
 msgid "Saved groups"
 msgstr "Mentett csoportok"
 
-#: desktop/src/pages/ConfigPreferences.tsx:983
+#: desktop/src/pages/ConfigPreferences.tsx:1130
 msgid "Scan PE Files"
 msgstr "PE-fájlok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:984
+#: desktop/src/pages/ConfigPreferences.tsx:1131
 msgid "Scan ELF Files"
 msgstr "ELF-fájlok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:985
+#: desktop/src/pages/ConfigPreferences.tsx:1132
 msgid "Scan OLE2 Files"
 msgstr "OLE2-fájlok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:986
+#: desktop/src/pages/ConfigPreferences.tsx:1133
 msgid "Scan PDF Files"
 msgstr "PDF-fájlok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:987
+#: desktop/src/pages/ConfigPreferences.tsx:1134
 msgid "Scan HTML Files"
 msgstr "HTML-fájlok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:988
+#: desktop/src/pages/ConfigPreferences.tsx:1135
 msgid "Scan Archive Files"
 msgstr "Archív fájlok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1051
+#: desktop/src/pages/ConfigPreferences.tsx:1198
 msgid "Changes saved."
 msgstr "Módosítások mentve."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1106
+#: desktop/src/pages/ConfigPreferences.tsx:1253
 msgid "This host builds the ClamAV configuration from configuration.nix"
 msgstr ""
 "Ez a gép a configuration.nix fájlból állítja elő a ClamAV konfigurációját"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1107
+#: desktop/src/pages/ConfigPreferences.tsx:1254
 msgid ""
 "The files below come from the Nix store, so the next build would undo an "
 "edit made here. Change the matching option and rebuild instead."
@@ -5576,7 +5951,7 @@ msgstr ""
 "visszavonná az itt végzett módosítást. Inkább a megfelelő beállítást "
 "módosítsa, majd építsen újra."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1108
+#: desktop/src/pages/ConfigPreferences.tsx:1255
 msgid ""
 "Mail scanning: services.clamav.clamscan. Scanner and daemon: "
 "services.clamav.daemon. Signature updates: services.clamav.updater."
@@ -5584,77 +5959,77 @@ msgstr ""
 "Levélvizsgálat: services.clamav.clamscan. Vizsgáló és démon: "
 "services.clamav.daemon. Aláírás-frissítések: services.clamav.updater."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1109
+#: desktop/src/pages/ConfigPreferences.tsx:1256
 msgid ""
 "Changes staged in this session are not written to the configuration files."
 msgstr ""
 "Az ebben a munkamenetben előkészített módosítások nem kerülnek a "
 "konfigurációs fájlokba."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1113
+#: desktop/src/pages/ConfigPreferences.tsx:1260
 #: desktop/src/pages/SettingsPreferences.tsx:546
 msgid "Database Updates"
 msgstr "Adatbázis-frissítések"
 
 #. Translators: Keep freshclam.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1114
+#: desktop/src/pages/ConfigPreferences.tsx:1261
 msgid "freshclam.conf"
 msgstr "freshclam.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1118
+#: desktop/src/pages/ConfigPreferences.tsx:1265
 msgid "Paths"
 msgstr "Elérési utak"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1119
+#: desktop/src/pages/ConfigPreferences.tsx:1266
 msgid "Database Directory"
 msgstr "Adatbáziskönyvtár"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1120
+#: desktop/src/pages/ConfigPreferences.tsx:1267
 msgid "Update Log File"
 msgstr "Frissítési naplófájl"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1121
+#: desktop/src/pages/ConfigPreferences.tsx:1268
 msgid "PID File"
 msgstr "PID-fájl"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1122
+#: desktop/src/pages/ConfigPreferences.tsx:1269
 msgid "Notify ClamD Config"
 msgstr "ClamD-konfiguráció értesítése"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1123
+#: desktop/src/pages/ConfigPreferences.tsx:1270
 msgid "Log timestamps"
 msgstr "Időbélyegek a naplóban"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1124
+#: desktop/src/pages/ConfigPreferences.tsx:1271
 msgid "Verbose logging"
 msgstr "Részletes naplózás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1125
+#: desktop/src/pages/ConfigPreferences.tsx:1272
 msgid "Syslog logging"
 msgstr "Syslog-naplózás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1127
+#: desktop/src/pages/ConfigPreferences.tsx:1274
 msgid "Update Behavior"
 msgstr "Frissítési viselkedés"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1128
+#: desktop/src/pages/ConfigPreferences.tsx:1275
 msgid "Checks per day"
 msgstr "Ellenőrzések naponta"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1128
+#: desktop/src/pages/ConfigPreferences.tsx:1275
 msgid "0 disables automatic checks."
 msgstr "A 0 letiltja az automatikus ellenőrzéseket."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1129
+#: desktop/src/pages/ConfigPreferences.tsx:1276
 msgid "Database Mirror"
 msgstr "Adatbázistükör"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1133
+#: desktop/src/pages/ConfigPreferences.tsx:1280
 msgid "Suggested"
 msgstr "Javasolt"
 
 #. Translators: Keep the button labels Suggested and Save & Apply translated, and keep RFXN and InterServer unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:1134
+#: desktop/src/pages/ConfigPreferences.tsx:1281
 msgid ""
 "Suggested reveals the RFXN and InterServer entries already in this draft. "
 "Remove any entry you do not want, then use Save & Apply to write the draft."
@@ -5663,7 +6038,7 @@ msgstr ""
 "Remove any entry you do not want, then use Save & Apply to write the draft."
 
 #. Translators: Keep the URI schemes unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:1138
+#: desktop/src/pages/ConfigPreferences.tsx:1285
 msgid ""
 "Supported URL schemes: http, https, ftp, ftps, and file. Paste each provider "
 "URL as a separate entry."
@@ -5671,24 +6046,24 @@ msgstr ""
 "Támogatott URL-sémák: http, https, ftp, ftps és file. Minden szolgáltatói "
 "URL-t külön bejegyzésként illesszen be."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1143
+#: desktop/src/pages/ConfigPreferences.tsx:1290
 msgid "Signature Providers"
 msgstr "Aláírásszolgáltatók"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1144
+#: desktop/src/pages/ConfigPreferences.tsx:1291
 msgid "Registration is required; URLs include your personal API key."
 msgstr "Regisztráció szükséges; az URL-ek tartalmazzák személyes API-kulcsát."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1144
-#: desktop/src/pages/ConfigPreferences.tsx:1148
-#: desktop/src/pages/ConfigPreferences.tsx:1149
-#: desktop/src/pages/ConfigPreferences.tsx:1150
-#: desktop/src/pages/ConfigPreferences.tsx:1151
+#: desktop/src/pages/ConfigPreferences.tsx:1291
+#: desktop/src/pages/ConfigPreferences.tsx:1295
+#: desktop/src/pages/ConfigPreferences.tsx:1296
+#: desktop/src/pages/ConfigPreferences.tsx:1297
+#: desktop/src/pages/ConfigPreferences.tsx:1298
 msgid "Open provider"
 msgstr "Szolgáltató megnyitása"
 
 #. Translators: Keep fangfrisch and clamav-unofficial-sigs unchanged; they are tool names.
-#: desktop/src/pages/ConfigPreferences.tsx:1145
+#: desktop/src/pages/ConfigPreferences.tsx:1292
 msgid ""
 "Use fangfrisch or clamav-unofficial-sigs; it is not a direct custom URL "
 "provider."
@@ -5696,7 +6071,7 @@ msgstr ""
 "Használja a fangfrisch vagy a clamav-unofficial-sigs eszközt; ez nem "
 "közvetlen egyéni URL-szolgáltató."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1149
+#: desktop/src/pages/ConfigPreferences.tsx:1296
 msgid ""
 "Free Linux malware and web-shell hash and heuristic signatures from Linux "
 "Malware Detect."
@@ -5704,11 +6079,11 @@ msgstr ""
 "Ingyenes Linux-malware és webshell hash- és heurisztikus aláírások a Linux "
 "Malware Detecttől."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1150
+#: desktop/src/pages/ConfigPreferences.tsx:1297
 msgid "Community hash, web-shell, and general malware signature databases."
 msgstr "Közösségi hash-, webhéj- és általános kártevő-aláírás-adatbázisok."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1151
+#: desktop/src/pages/ConfigPreferences.tsx:1298
 msgid ""
 "Free malware URL blocklist, enabled by default. Added to Custom Signature "
 "Databases automatically."
@@ -5716,140 +6091,201 @@ msgstr ""
 "Ingyenes kártevő URL-blokklista, alapértelmezés szerint engedélyezve. "
 "Automatikusan hozzáadva az egyéni aláírás-adatbázisokhoz."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1153
+#: desktop/src/pages/ConfigPreferences.tsx:1300
 msgid "Proxy Settings"
 msgstr "Proxybeállítások"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1154
+#: desktop/src/pages/ConfigPreferences.tsx:1301
 msgid "Proxy Server"
 msgstr "Proxyszerver"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1155
+#: desktop/src/pages/ConfigPreferences.tsx:1302
 msgid "Proxy Port"
 msgstr "Proxyport"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1155
+#: desktop/src/pages/ConfigPreferences.tsx:1302
 msgid "0 disables the proxy port."
 msgstr "A 0 letiltja a proxyportot."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1156
+#: desktop/src/pages/ConfigPreferences.tsx:1303
 msgid "Proxy Username"
 msgstr "Proxy felhasználónév"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1157
+#: desktop/src/pages/ConfigPreferences.tsx:1304
 msgid "Proxy Password"
 msgstr "Proxyjelszó"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1162
+#: desktop/src/pages/ConfigPreferences.tsx:1307
+msgid "Advanced Database Settings"
+msgstr "Advanced Database Settings"
+
+#: desktop/src/pages/ConfigPreferences.tsx:1308
+msgid ""
+"Every safe freshclam.conf directive has a control here. Leave a field empty "
+"to remove it; command hooks and the database owner identity are shown read-"
+"only."
+msgstr ""
+"Every safe freshclam.conf directive has a control here. Leave a field empty "
+"to remove it; command hooks and the database owner identity are shown read-"
+"only."
+
+#: desktop/src/pages/ConfigPreferences.tsx:1317
 msgid "Scanner Settings"
 msgstr "Keresőbeállítások"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1164
+#: desktop/src/pages/ConfigPreferences.tsx:1319
 msgid "Scan Backend"
 msgstr "Vizsgálati háttérprogram"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1164
+#: desktop/src/pages/ConfigPreferences.tsx:1319
 msgid "Auto (prefer daemon)"
 msgstr "Automatikus (a démont részesíti előnyben)"
 
 #. Translators: Keep clamd unchanged; it is the daemon command and service name.
-#: desktop/src/pages/ConfigPreferences.tsx:1164
+#: desktop/src/pages/ConfigPreferences.tsx:1319
 msgid "ClamAV Daemon (clamd)"
 msgstr "ClamAV démon (clamd)"
 
 #. Translators: Keep clamscan unchanged; it is the scanner command name.
-#: desktop/src/pages/ConfigPreferences.tsx:1167
+#: desktop/src/pages/ConfigPreferences.tsx:1322
 msgid "Standalone Scanner (clamscan)"
 msgstr "Önálló kereső (clamscan)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1171
+#: desktop/src/pages/ConfigPreferences.tsx:1326
 msgid "Daemon Status"
 msgstr "Démon állapota"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1171
+#: desktop/src/pages/ConfigPreferences.tsx:1326
+#: desktop/src/pages/ConfigPreferences.tsx:1373
 msgid "Refresh Status"
 msgstr "Állapot frissítése"
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1174
-#: desktop/src/pages/ConfigPreferences.tsx:1195
+#: desktop/src/pages/ConfigPreferences.tsx:1329
+#: desktop/src/pages/ConfigPreferences.tsx:1358
 msgid "clamd.conf"
 msgstr "clamd.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1178
+#: desktop/src/pages/ConfigPreferences.tsx:1333
 msgid "File Type Scanning"
 msgstr "Fájltípusok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1181
+#: desktop/src/pages/ConfigPreferences.tsx:1336
 msgid "Performance and Limits"
 msgstr "Teljesítmény és korlátok"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1182
-#: desktop/src/pages/ConfigPreferences.tsx:1221
+#: desktop/src/pages/ConfigPreferences.tsx:1337
+#: desktop/src/pages/ConfigPreferences.tsx:1404
 msgid "Max File Size (MB)"
 msgstr "Max. fájlméret (MB)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1182
-#: desktop/src/pages/ConfigPreferences.tsx:1183
-#: desktop/src/pages/ConfigPreferences.tsx:1185
-#: desktop/src/pages/ConfigPreferences.tsx:1221
+#: desktop/src/pages/ConfigPreferences.tsx:1337
+#: desktop/src/pages/ConfigPreferences.tsx:1338
+#: desktop/src/pages/ConfigPreferences.tsx:1340
+#: desktop/src/pages/ConfigPreferences.tsx:1404
 msgid "0 means unlimited."
 msgstr "A 0 korlátlant jelent."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1183
+#: desktop/src/pages/ConfigPreferences.tsx:1338
 msgid "Max Scan Size (MB)"
 msgstr "Max. vizsgálati méret (MB)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1184
+#: desktop/src/pages/ConfigPreferences.tsx:1339
 msgid "Max Archive Recursion"
 msgstr "Max. archívumrekurzió"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1185
+#: desktop/src/pages/ConfigPreferences.tsx:1340
 msgid "Max Files in Archive"
 msgstr "Max. fájlszám az archívumban"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1187
+#: desktop/src/pages/ConfigPreferences.tsx:1342
 msgid "Logging"
 msgstr "Naplózás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1188
+#: desktop/src/pages/ConfigPreferences.tsx:1343
 msgid "Log File Path"
 msgstr "Naplófájl elérési útja"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1189
+#: desktop/src/pages/ConfigPreferences.tsx:1344
 msgid "Verbose Logging"
 msgstr "Részletes naplózás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1189
+#: desktop/src/pages/ConfigPreferences.tsx:1344
 msgid "Syslog Logging"
 msgstr "Syslog-naplózás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1194
+#: desktop/src/pages/ConfigPreferences.tsx:1347
+msgid "Advanced Scanner and Daemon Settings"
+msgstr "Advanced Scanner and Daemon Settings"
+
+#: desktop/src/pages/ConfigPreferences.tsx:1348
+msgid ""
+"Every safe clamd.conf directive has a control here. Leave a field empty to "
+"remove it; command hooks and the daemon user identity are shown read-only."
+msgstr ""
+"Every safe clamd.conf directive has a control here. Leave a field empty to "
+"remove it; command hooks and the daemon user identity are shown read-only."
+
+#: desktop/src/pages/ConfigPreferences.tsx:1357
 msgid "On-Access Scanning"
 msgstr "Hozzáféréskori vizsgálat"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1199
+#: desktop/src/pages/ConfigPreferences.tsx:1363
+msgid "On-Access Service"
+msgstr "On-Access Service"
+
+#: desktop/src/pages/ConfigPreferences.tsx:1367
+msgid "Checking on-access scanner status…"
+msgstr "Checking on-access scanner status…"
+
+#: desktop/src/pages/ConfigPreferences.tsx:1374
+msgid "Start"
+msgstr "Start"
+
+#: desktop/src/pages/ConfigPreferences.tsx:1375
+msgid "Stop"
+msgstr "Stop"
+
+#: desktop/src/pages/ConfigPreferences.tsx:1378
+msgid ""
+"Starting clamonacc requires administrator authorization and only runs when "
+"you choose it. Saving this page restarts the service only if it is already "
+"running."
+msgstr ""
+"Starting clamonacc requires administrator authorization and only runs when "
+"you choose it. Saving this page restarts the service only if it is already "
+"running."
+
+#: desktop/src/pages/ConfigPreferences.tsx:1379
+msgid "Detection history and logs are available on the Logs page."
+msgstr "Detection history and logs are available on the Logs page."
+
+#: desktop/src/pages/ConfigPreferences.tsx:1381
 msgid "Monitored Paths"
 msgstr "Figyelt elérési utak"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1200
+#: desktop/src/pages/ConfigPreferences.tsx:1382
 msgid "Include Paths"
 msgstr "Beleértett elérési utak"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1201
+#: desktop/src/pages/ConfigPreferences.tsx:1383
 msgid "Exclude Paths"
 msgstr "Kizárt elérési utak"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1204
+#: desktop/src/pages/ConfigPreferences.tsx:1384
+msgid "Mount Paths"
+msgstr "Mount Paths"
+
+#: desktop/src/pages/ConfigPreferences.tsx:1387
 msgid "Behavior Settings"
 msgstr "Működési beállítások"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1205
+#: desktop/src/pages/ConfigPreferences.tsx:1388
 msgid "Prevention Mode"
 msgstr "Megelőzési mód"
 
 #. Translators: Keep fanotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:1205
+#: desktop/src/pages/ConfigPreferences.tsx:1388
 msgid ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
@@ -5857,33 +6293,33 @@ msgstr ""
 "A fertőzött fájlokhoz való hozzáférés blokkolása a puszta jelentés helyett. "
 "A fanotify segítségével megtagadja a fájlok megnyitását."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1209
+#: desktop/src/pages/ConfigPreferences.tsx:1392
 msgid "Extra Scanning"
 msgstr "Extra vizsgálat"
 
 #. Translators: Keep inotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:1209
+#: desktop/src/pages/ConfigPreferences.tsx:1392
 msgid ""
 "Also scan newly created or moved files in monitored directories via inotify."
 msgstr ""
 "Az újonnan létrehozott vagy áthelyezett fájlok vizsgálata is a figyelt "
 "könyvtárakban az inotify segítségével."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1213
+#: desktop/src/pages/ConfigPreferences.tsx:1396
 msgid "Deny on Error"
 msgstr "Hiba esetén tiltás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1213
+#: desktop/src/pages/ConfigPreferences.tsx:1396
 msgid "Block file access if scanning fails or encounters an error."
 msgstr ""
 "Fájlhozzáférés blokkolása, ha a vizsgálat sikertelen vagy hibába ütközik."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1214
+#: desktop/src/pages/ConfigPreferences.tsx:1397
 msgid "Disable DDD"
 msgstr "DDD letiltása"
 
 #. Translators: Keep DDD and inotify unchanged; they are ClamAV and Linux kernel terms.
-#: desktop/src/pages/ConfigPreferences.tsx:1214
+#: desktop/src/pages/ConfigPreferences.tsx:1397
 msgid ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
@@ -5892,31 +6328,31 @@ msgstr ""
 "követéséhez. Hasznos, ha nagy könyvtárfák elérik az inotify figyelési "
 "korlátait."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1219
+#: desktop/src/pages/ConfigPreferences.tsx:1402
 msgid "Performance Settings"
 msgstr "Teljesítménybeállítások"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1220
+#: desktop/src/pages/ConfigPreferences.tsx:1403
 msgid "Max Threads"
 msgstr "Max. szálak"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1222
+#: desktop/src/pages/ConfigPreferences.tsx:1405
 msgid "Curl Timeout (seconds)"
 msgstr "Curl időtúllépés (másodperc)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1222
+#: desktop/src/pages/ConfigPreferences.tsx:1405
 msgid "0 disables the timeout."
 msgstr "A 0 letiltja az időtúllépést."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1223
+#: desktop/src/pages/ConfigPreferences.tsx:1406
 msgid "Retry Attempts"
 msgstr "Újrapróbálkozási kísérletek"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1225
+#: desktop/src/pages/ConfigPreferences.tsx:1408
 msgid "Scan Loop Prevention"
 msgstr "Vizsgálati ciklusok megelőzése"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1226
+#: desktop/src/pages/ConfigPreferences.tsx:1409
 msgid ""
 "At least one loop-prevention exclusion is required. Exclude the clamav "
 "service account, its UID, or root to prevent recursive scans."
@@ -5925,51 +6361,51 @@ msgstr ""
 "megelőzéséhez zárja ki a clamav szolgáltatásfiókot, annak UID-ját vagy a "
 "root felhasználót."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1227
+#: desktop/src/pages/ConfigPreferences.tsx:1410
 msgid "Exclude Username"
 msgstr "Felhasználónév kizárása"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1228
+#: desktop/src/pages/ConfigPreferences.tsx:1411
 msgid "Exclude User ID"
 msgstr "Felhasználói azonosító kizárása"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1229
+#: desktop/src/pages/ConfigPreferences.tsx:1412
 msgid "Exclude Root User"
 msgstr "Root felhasználó kizárása"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1235
+#: desktop/src/pages/ConfigPreferences.tsx:1418
 msgid "Schedule"
 msgstr "Ütemezés"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1236
+#: desktop/src/pages/ConfigPreferences.tsx:1419
 msgid "Enable Scheduled Scans"
 msgstr "Ütemezett vizsgálatok engedélyezése"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1237
+#: desktop/src/pages/ConfigPreferences.tsx:1420
 msgid "Scan Frequency"
 msgstr "Vizsgálat gyakorisága"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1238
+#: desktop/src/pages/ConfigPreferences.tsx:1421
 msgid "Scan Time (24-hour)"
 msgstr "Vizsgálat ideje (24 órás)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1239
+#: desktop/src/pages/ConfigPreferences.tsx:1422
 msgid "Day of Week"
 msgstr "A hét napja"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1239
+#: desktop/src/pages/ConfigPreferences.tsx:1422
 msgid "Used for weekly scans."
 msgstr "Heti vizsgálatokhoz használatos."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1240
+#: desktop/src/pages/ConfigPreferences.tsx:1423
 msgid "Day of Month"
 msgstr "A hónap napja"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1240
+#: desktop/src/pages/ConfigPreferences.tsx:1423
 msgid "Used for monthly scans."
 msgstr "Havi vizsgálatokhoz használatos."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1242
+#: desktop/src/pages/ConfigPreferences.tsx:1425
 msgid ""
 "No targets are configured. The scheduled scan will use your home directory "
 "without saving it as an explicit target."
@@ -5977,34 +6413,34 @@ msgstr ""
 "Nincsenek célok beállítva. Az ütemezett vizsgálat a saját könyvtárát "
 "használja anélkül, hogy azt külön célként mentené."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1243
+#: desktop/src/pages/ConfigPreferences.tsx:1426
 #: desktop/src/pages/SettingsPreferences.tsx:674
 msgid "Skip on Battery"
 msgstr "Kihagyás akkumulátoros használatkor"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1243
+#: desktop/src/pages/ConfigPreferences.tsx:1426
 msgid "Do not start scheduled scans while on battery power."
 msgstr "Ne indítsa el az ütemezett vizsgálatokat akkumulátoros üzemmódban."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1244
+#: desktop/src/pages/ConfigPreferences.tsx:1427
 msgid "Auto-Quarantine"
 msgstr "Automatikus karantén"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1244
+#: desktop/src/pages/ConfigPreferences.tsx:1427
 msgid "Automatically quarantine threats found by scheduled scans."
 msgstr ""
 "Az ütemezett vizsgálatok által talált fenyegetések automatikus karanténba "
 "helyezése."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1246
+#: desktop/src/pages/ConfigPreferences.tsx:1429
 msgid "After a Scan"
 msgstr "Egy vizsgálat után"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1248
+#: desktop/src/pages/ConfigPreferences.tsx:1431
 msgid "Shut Down After a Scheduled Scan"
 msgstr "Leállítás ütemezett vizsgálat után"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1248
+#: desktop/src/pages/ConfigPreferences.tsx:1431
 msgid ""
 "When a scheduled scan finishes and finds no threats, a one-minute countdown "
 "offers to power the machine off and can be cancelled. Cancelled, failed, and "
@@ -6015,11 +6451,11 @@ msgstr ""
 "megszakított, sikertelen és befejezetlen vizsgálatok, valamint a fenyegetést "
 "találók soha nem kapcsolják ki a gépet."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1249
+#: desktop/src/pages/ConfigPreferences.tsx:1432
 msgid "Also After Manual Scans"
 msgstr "Kézi vizsgálatok után is"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1249
+#: desktop/src/pages/ConfigPreferences.tsx:1432
 msgid ""
 "Apply the same countdown to scans you start from the app, not only scheduled "
 "ones."
@@ -6027,7 +6463,7 @@ msgstr ""
 "Ugyanezt a visszaszámlálást alkalmazza az alkalmazásból indított "
 "vizsgálatokra is, ne csak az ütemezettekre."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1251
+#: desktop/src/pages/ConfigPreferences.tsx:1434
 msgid ""
 "These values are applied with the rest of the configuration. The Scan screen "
 "has the same switch and saves it immediately."
@@ -6035,17 +6471,17 @@ msgstr ""
 "Ezek az értékek a többi beállítással együtt lépnek érvénybe. A Vizsgálat "
 "képernyőn ugyanez a kapcsoló van, és azonnal menti."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1256
-#: desktop/src/pages/ConfigPreferences.tsx:1266
+#: desktop/src/pages/ConfigPreferences.tsx:1439
+#: desktop/src/pages/ConfigPreferences.tsx:1449
 msgid "Save & Apply"
 msgstr "Mentés és alkalmazás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1257
+#: desktop/src/pages/ConfigPreferences.tsx:1440
 msgid "Apply Configuration"
 msgstr "Konfiguráció alkalmazása"
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:1258
+#: desktop/src/pages/ConfigPreferences.tsx:1441
 msgid ""
 "All edited forms are captured at the moment you click Save & Apply. Every "
 "configured file is validated before any write or authorization request."
@@ -6055,7 +6491,7 @@ msgstr ""
 "jogosultságkérési művelet előtt."
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1262
+#: desktop/src/pages/ConfigPreferences.tsx:1445
 msgid ""
 "Scanner and On-Access changes share one clamd.conf proposal; neither form "
 "can overwrite the other's detached changes."
@@ -6064,23 +6500,23 @@ msgstr ""
 "javaslatban osztoznak; egyik űrlap sem írhatja felül a másik különálló "
 "módosításait."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1268
+#: desktop/src/pages/ConfigPreferences.tsx:1451
 msgid "Loading configuration files…"
 msgstr "Loading configuration files…"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1270
+#: desktop/src/pages/ConfigPreferences.tsx:1453
 msgid "Unsaved edits in this session."
 msgstr "Unsaved edits in this session."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1271
+#: desktop/src/pages/ConfigPreferences.tsx:1454
 msgid "Everything is saved."
 msgstr "Everything is saved."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1291
+#: desktop/src/pages/ConfigPreferences.tsx:1474
 msgid "Keep your unsaved edits?"
 msgstr "Keep your unsaved edits?"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1294
+#: desktop/src/pages/ConfigPreferences.tsx:1477
 msgid ""
 "This configuration file has unsaved edits. Opening another file would "
 "discard them. Keep your edits and use Save & Apply first, or open the other "
@@ -6090,83 +6526,83 @@ msgstr ""
 "discard them. Keep your edits and use Save & Apply first, or open the other "
 "file and lose them."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1296
+#: desktop/src/pages/ConfigPreferences.tsx:1479
 msgid "Keep edits"
 msgstr "Keep edits"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1301
+#: desktop/src/pages/ConfigPreferences.tsx:1484
 msgid "Discard edits and open"
 msgstr "Discard edits and open"
 
-#: desktop/src/pages/Database.tsx:86
+#: desktop/src/pages/Database.tsx:103
 msgid "Active (PID {pid})"
 msgstr "Aktív (PID {pid})"
 
-#: desktop/src/pages/Database.tsx:86
+#: desktop/src/pages/Database.tsx:103
 msgid "Active"
 msgstr "Aktív"
 
-#: desktop/src/pages/Database.tsx:88
+#: desktop/src/pages/Database.tsx:105
 msgid "Installed but stopped"
 msgstr "Telepítve, de leállítva"
 
-#: desktop/src/pages/Database.tsx:90
+#: desktop/src/pages/Database.tsx:107
 msgid "No freshclam service detected; updates run manually"
 msgstr "Nem található freshclam szolgáltatás; a frissítések kézzel futnak"
 
-#: desktop/src/pages/Database.tsx:92
+#: desktop/src/pages/Database.tsx:109
 msgid "Service state could not be determined"
 msgstr "A szolgáltatás állapota nem határozható meg"
 
-#: desktop/src/pages/Database.tsx:98 desktop/src/pages/Urlscan.tsx:408
+#: desktop/src/pages/Database.tsx:115 desktop/src/pages/Urlscan.tsx:408
 msgid "Status: {status}"
 msgstr "Állapot: {status}"
 
-#: desktop/src/pages/Database.tsx:99
+#: desktop/src/pages/Database.tsx:116
 msgid "Method: {method}"
 msgstr "Módszer: {method}"
 
-#: desktop/src/pages/Database.tsx:99
+#: desktop/src/pages/Database.tsx:116
 msgid "freshclam service signal accepted"
 msgstr "A freshclam szolgáltatás elfogadta a jelzést"
 
-#: desktop/src/pages/Database.tsx:99
+#: desktop/src/pages/Database.tsx:116
 msgid "manual freshclam"
 msgstr "kézi freshclam"
 
-#: desktop/src/pages/Database.tsx:100
+#: desktop/src/pages/Database.tsx:117
 msgid "Exit code: {code}"
 msgstr "Kilépési kód: {code}"
 
-#: desktop/src/pages/Database.tsx:102
+#: desktop/src/pages/Database.tsx:119
 msgid "Database updated: {count}"
 msgid_plural "Databases updated: {count}"
 msgstr[0] "Adatbázis frissítve: {count}"
 msgstr[1] "Adatbázisok frissítve: {count}"
 
-#: desktop/src/pages/Database.tsx:103
+#: desktop/src/pages/Database.tsx:120
 msgid "Updated: {databases}"
 msgstr "Frissítve: {databases}"
 
-#: desktop/src/pages/Database.tsx:104
+#: desktop/src/pages/Database.tsx:121
 msgid "Already current: {databases}"
 msgstr "Már naprakész: {databases}"
 
-#: desktop/src/pages/Database.tsx:106
+#: desktop/src/pages/Database.tsx:123
 msgid "Rate limited: {database}{cooldown}"
 msgstr "Sebességkorlátozás: {database}{cooldown}"
 
-#: desktop/src/pages/Database.tsx:106
+#: desktop/src/pages/Database.tsx:123
 msgid "until"
 msgstr "amíg"
 
-#: desktop/src/pages/Database.tsx:110
+#: desktop/src/pages/Database.tsx:127
 msgid "The freshclam service replaced a database file, confirming the update."
 msgstr ""
 "A freshclam szolgáltatás lecserélt egy adatbázisfájlt, ezzel megerősítve a "
 "frissítést."
 
-#: desktop/src/pages/Database.tsx:112
+#: desktop/src/pages/Database.tsx:129
 msgid ""
 "The database was already current; the service accepted the update request "
 "and protection stayed up to date."
@@ -6174,7 +6610,7 @@ msgstr ""
 "The database was already current; the service accepted the update request "
 "and protection stayed up to date."
 
-#: desktop/src/pages/Database.tsx:113
+#: desktop/src/pages/Database.tsx:130
 msgid ""
 "The service accepted the signal; it performs the update asynchronously. "
 "Check its logs for completion."
@@ -6182,19 +6618,19 @@ msgstr ""
 "A szolgáltatás elfogadta a jelzést; a frissítést aszinkron módon végzi. A "
 "befejezést a naplókban ellenőrizheti."
 
-#: desktop/src/pages/Database.tsx:121
+#: desktop/src/pages/Database.tsx:142
 msgid "freshclam output:"
 msgstr "freshclam kimenete:"
 
-#: desktop/src/pages/Database.tsx:124
+#: desktop/src/pages/Database.tsx:145
 msgid "Error output:"
 msgstr "Hibakimenet:"
 
-#: desktop/src/pages/Database.tsx:228
+#: desktop/src/pages/Database.tsx:271
 msgid "Could not listen for update progress: {error}"
 msgstr "Nem figyelhető a frissítés előrehaladása: {error}"
 
-#: desktop/src/pages/Database.tsx:245
+#: desktop/src/pages/Database.tsx:288
 msgid ""
 "Force update requested: preserving existing databases until replacement "
 "succeeds."
@@ -6202,52 +6638,72 @@ msgstr ""
 "Kényszerített frissítés kérve: a meglévő adatbázisok megőrzése a csere "
 "sikeréig."
 
-#: desktop/src/pages/Database.tsx:245
+#: desktop/src/pages/Database.tsx:288
 msgid "Update requested."
 msgstr "Frissítés kérve."
 
-#: desktop/src/pages/Database.tsx:252
+#: desktop/src/pages/Database.tsx:295
 msgid "Database update failed"
 msgstr "Az adatbázis frissítése sikertelen"
 
-#: desktop/src/pages/Database.tsx:253
+#: desktop/src/pages/Database.tsx:296
 msgid "Database update cancelled"
 msgstr "Az adatbázis-frissítés megszakítva"
 
-#: desktop/src/pages/Database.tsx:254
+#: desktop/src/pages/Database.tsx:297
 msgid "Database update could not be confirmed"
 msgstr "Nem sikerült megerősíteni az adatbázis-frissítést"
 
-#: desktop/src/pages/Database.tsx:255
+#: desktop/src/pages/Database.tsx:298
 msgid "Update signal accepted by the freshclam service"
 msgstr "A freshclam szolgáltatás elfogadta a frissítési jelzést"
 
-#: desktop/src/pages/Database.tsx:256
+#: desktop/src/pages/Database.tsx:299
 msgid "Database update completed"
 msgstr "Az adatbázis frissítése befejeződött"
 
-#: desktop/src/pages/Database.tsx:256
+#: desktop/src/pages/Database.tsx:299
 msgid "Database is already up to date"
 msgstr "Az adatbázis már naprakész"
 
-#: desktop/src/pages/Database.tsx:283
+#: desktop/src/pages/Database.tsx:326
 msgid "No matching update operation could be cancelled."
 msgstr "Nem szakítható meg egyező frissítési művelet."
 
-#: desktop/src/pages/Database.tsx:284
+#: desktop/src/pages/Database.tsx:327
 msgid "Cancellation requested; waiting for freshclam to stop."
 msgstr "Megszakítás kérve; várakozás a freshclam leállására."
 
-#: desktop/src/pages/Database.tsx:297
+#: desktop/src/pages/Database.tsx:348
+msgid "Enter a signature search pattern."
+msgstr "Enter a signature search pattern."
+
+#: desktop/src/pages/Database.tsx:355
+msgid "No signatures matched this pattern."
+msgstr "No signatures matched this pattern."
+
+#: desktop/src/pages/Database.tsx:415
+msgid "Enter your email address and name."
+msgstr "Enter your email address and name."
+
+#: desktop/src/pages/Database.tsx:441
+msgid "Sample submission finished."
+msgstr "Sample submission finished."
+
+#: desktop/src/pages/Database.tsx:442
+msgid "The sample submission did not complete."
+msgstr "The sample submission did not complete."
+
+#: desktop/src/pages/Database.tsx:468
 msgid "Update ClamAV virus definitions and inspect their current state."
 msgstr ""
 "Frissítse a ClamAV vírusdefinícióit, és ellenőrizze azok aktuális állapotát."
 
-#: desktop/src/pages/Database.tsx:308
+#: desktop/src/pages/Database.tsx:479
 msgid "Could not read updater status: {error}"
 msgstr "Nem olvasható a frissítő állapota: {error}"
 
-#: desktop/src/pages/Database.tsx:312
+#: desktop/src/pages/Database.tsx:483
 msgid ""
 "Updates here refresh signatures through the host FreshClam service. Engine "
 "upgrades come from your distribution package manager; Linux Defender never "
@@ -6257,36 +6713,36 @@ msgstr ""
 "upgrades come from your distribution package manager; Linux Defender never "
 "installs or bundles the engine."
 
-#: desktop/src/pages/Database.tsx:315
+#: desktop/src/pages/Database.tsx:486
 msgid "FreshClam"
 msgstr "FreshClam"
 
-#: desktop/src/pages/Database.tsx:316 desktop/src/pages/Database.tsx:342
+#: desktop/src/pages/Database.tsx:487 desktop/src/pages/Database.tsx:513
 #: desktop/src/pages/Overview.tsx:59 desktop/src/pages/Scan.tsx:1047
 msgid "Available"
 msgstr "Elérhető"
 
-#: desktop/src/pages/Database.tsx:319 desktop/src/pages/Database.tsx:345
+#: desktop/src/pages/Database.tsx:490 desktop/src/pages/Database.tsx:516
 msgid "Update service"
 msgstr "Frissítési szolgáltatás"
 
-#: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:350
+#: desktop/src/pages/Database.tsx:494 desktop/src/pages/Database.tsx:521
 msgid "Database freshness"
 msgstr "Adatbázis frissessége"
 
-#: desktop/src/pages/Database.tsx:339
+#: desktop/src/pages/Database.tsx:510
 msgid "Checking freshclam…"
 msgstr "freshclam ellenőrzése…"
 
-#: desktop/src/pages/Database.tsx:339
+#: desktop/src/pages/Database.tsx:510
 msgid "No freshclam status returned"
 msgstr "A freshclam nem adott vissza állapotot"
 
-#: desktop/src/pages/Database.tsx:362
+#: desktop/src/pages/Database.tsx:533
 msgid "Base databases"
 msgstr "Alapadatbázisok"
 
-#: desktop/src/pages/Database.tsx:363
+#: desktop/src/pages/Database.tsx:534
 msgid ""
 "Official ClamAV databases found in the configured database directory. A "
 "missing entry is downloaded by the next successful freshclam update."
@@ -6294,25 +6750,25 @@ msgstr ""
 "A beállított adatbázis-könyvtárban található hivatalos ClamAV-adatbázisok. A "
 "hiányzó bejegyzést a következő sikeres freshclam-frissítés tölti le."
 
-#: desktop/src/pages/Database.tsx:365
+#: desktop/src/pages/Database.tsx:536
 msgid "{name}: present"
 msgstr "{name}: present"
 
-#: desktop/src/pages/Database.tsx:365
+#: desktop/src/pages/Database.tsx:536
 msgid "{name}: missing"
 msgstr "{name}: missing"
 
-#: desktop/src/pages/Database.tsx:366
+#: desktop/src/pages/Database.tsx:537
 msgid "{count} custom signature file"
 msgid_plural "{count} custom signature files"
 msgstr[0] "{count} egyéni aláírásfájl"
 msgstr[1] "{count} egyéni aláírásfájl"
 
-#: desktop/src/pages/Database.tsx:372
+#: desktop/src/pages/Database.tsx:543
 msgid "Recognized database and signature files"
 msgstr "Recognized database and signature files"
 
-#: desktop/src/pages/Database.tsx:373
+#: desktop/src/pages/Database.tsx:544
 msgid ""
 "Files detected in the configured ClamAV database directory. This list does "
 "not confirm which files the active scanner loaded."
@@ -6320,19 +6776,19 @@ msgstr ""
 "Files detected in the configured ClamAV database directory. This list does "
 "not confirm which files the active scanner loaded."
 
-#: desktop/src/pages/Database.tsx:375
+#: desktop/src/pages/Database.tsx:546
 msgid "Show {count} recognized file"
 msgid_plural "Show {count} recognized files"
 msgstr[0] "Show {count} recognized file"
 msgstr[1] "Show {count} recognized files"
 
-#: desktop/src/pages/Database.tsx:379
+#: desktop/src/pages/Database.tsx:550
 msgid "{count} detected"
 msgid_plural "{count} detected"
 msgstr[0] "{count} detected"
 msgstr[1] "{count} detected"
 
-#: desktop/src/pages/Database.tsx:388
+#: desktop/src/pages/Database.tsx:559
 msgid ""
 "A normal update asks an active freshclam service to update when possible. A "
 "force update bypasses the service and stages replacements before promoting "
@@ -6343,19 +6799,19 @@ msgstr ""
 "a cserék élesítése előtt előkészíti azokat; sikertelen csere esetén "
 "visszaállítja a korábbi adatbázisokat."
 
-#: desktop/src/pages/Database.tsx:395 desktop/src/pages/Database.tsx:429
+#: desktop/src/pages/Database.tsx:566 desktop/src/pages/Database.tsx:703
 msgid "Force update"
 msgstr "Kényszerített frissítés"
 
-#: desktop/src/pages/Database.tsx:399
+#: desktop/src/pages/Database.tsx:570
 msgid "Install freshclam before requesting database updates."
 msgstr "Az adatbázis-frissítés kérése előtt telepítse a freshclam programot."
 
-#: desktop/src/pages/Database.tsx:400
+#: desktop/src/pages/Database.tsx:571
 msgid "Preparing the update progress listener…"
 msgstr "Frissítési folyamatfigyelő előkészítése…"
 
-#: desktop/src/pages/Database.tsx:415
+#: desktop/src/pages/Database.tsx:586
 msgid ""
 "Check the source in database settings. If it is permanently unavailable, you "
 "can remove it and save your changes."
@@ -6363,25 +6819,226 @@ msgstr ""
 "Ellenőrizze a forrást az adatbázis beállításaiban. Ha végleg elérhetetlenné "
 "vált, eltávolíthatja, majd mentheti a módosításokat."
 
-#: desktop/src/pages/Database.tsx:416
+#: desktop/src/pages/Database.tsx:587
 msgid "Check the source in database settings and try the update again."
 msgstr ""
 "Ellenőrizze a forrást az adatbázis beállításaiban, majd próbálja meg újra a "
 "frissítést."
 
-#: desktop/src/pages/Database.tsx:417
+#: desktop/src/pages/Database.tsx:588
 msgid "Open database settings"
 msgstr "Adatbázis-beállítások megnyitása"
 
-#: desktop/src/pages/Database.tsx:420
+#: desktop/src/pages/Database.tsx:591
 msgid "No update has been requested in this session."
 msgstr "Ebben a munkamenetben még nem kértek frissítést."
 
-#: desktop/src/pages/Database.tsx:425
+#: desktop/src/pages/Database.tsx:599
+msgid "Signature database tools (sigtool)"
+msgstr "Signature database tools (sigtool)"
+
+#: desktop/src/pages/Database.tsx:600
+msgid ""
+"Read-only database inspection, signature search, and file hashing. Unpack, "
+"build, sign, and mutating sigtool commands are never exposed."
+msgstr ""
+"Read-only database inspection, signature search, and file hashing. Unpack, "
+"build, sign, and mutating sigtool commands are never exposed."
+
+#: desktop/src/pages/Database.tsx:606
+msgid "Signature database files"
+msgstr "Signature database files"
+
+#: desktop/src/pages/Database.tsx:607
+msgid ""
+"Inspect each CVD, CLD, and CUD file reported by sigtool and verify its "
+"database metadata."
+msgstr ""
+"Inspect each CVD, CLD, and CUD file reported by sigtool and verify its "
+"database metadata."
+
+#: desktop/src/pages/Database.tsx:610
+msgid "Inspect database files"
+msgstr "Inspect database files"
+
+#: desktop/src/pages/Database.tsx:617
+msgid "No signature database files were found."
+msgstr "No signature database files were found."
+
+#: desktop/src/pages/Database.tsx:618
+msgid "Verification OK"
+msgstr "Verification OK"
+
+#: desktop/src/pages/Database.tsx:618
+msgid "Needs review"
+msgstr "Needs review"
+
+#: desktop/src/pages/Database.tsx:626
+msgid "Find signatures"
+msgstr "Find signatures"
+
+#: desktop/src/pages/Database.tsx:627
+msgid ""
+"Search loaded signature databases with a sigtool regular expression. Results "
+"are bounded."
+msgstr ""
+"Search loaded signature databases with a sigtool regular expression. Results "
+"are bounded."
+
+#: desktop/src/pages/Database.tsx:631
+msgid "Signature pattern"
+msgstr "Signature pattern"
+
+#: desktop/src/pages/Database.tsx:634
+msgid "Searching…"
+msgstr "Searching…"
+
+#: desktop/src/pages/Database.tsx:634
+msgid "Search signatures"
+msgstr "Search signatures"
+
+#: desktop/src/pages/Database.tsx:642
+msgid "Hash a file with sigtool"
+msgstr "Hash a file with sigtool"
+
+#: desktop/src/pages/Database.tsx:643
+msgid ""
+"Choose a local regular file and compute its digest without uploading "
+"anything."
+msgstr ""
+"Choose a local regular file and compute its digest without uploading "
+"anything."
+
+#: desktop/src/pages/Database.tsx:647 desktop/src/pages/Database.tsx:669
+msgid "Selected file"
+msgstr "Selected file"
+
+#: desktop/src/pages/Database.tsx:647 desktop/src/pages/Database.tsx:669
+msgid "No file selected"
+msgstr "No file selected"
+
+#: desktop/src/pages/Database.tsx:649 desktop/src/pages/Database.tsx:670
+msgid "Choose file"
+msgstr "Choose file"
+
+#: desktop/src/pages/Database.tsx:650
+msgid "Algorithm"
+msgstr "Algorithm"
+
+#: desktop/src/pages/Database.tsx:651
+msgid "Hashing…"
+msgstr "Hashing…"
+
+#: desktop/src/pages/Database.tsx:651
+msgid "Compute hash"
+msgstr "Compute hash"
+
+#: desktop/src/pages/Database.tsx:662
+msgid "Submit a sample (clamsubmit)"
+msgstr "Submit a sample (clamsubmit)"
+
+#: desktop/src/pages/Database.tsx:663
+msgid ""
+"Report a false positive or missed detection to the ClamAV team. Nothing is "
+"uploaded until you review and confirm the submission."
+msgstr ""
+"Report a false positive or missed detection to the ClamAV team. Nothing is "
+"uploaded until you review and confirm the submission."
+
+#: desktop/src/pages/Database.tsx:668
+msgid "Submission type"
+msgstr "Submission type"
+
+#: desktop/src/pages/Database.tsx:668 desktop/src/pages/Database.tsx:689
+msgid "Missed detection (false negative)"
+msgstr "Missed detection (false negative)"
+
+#: desktop/src/pages/Database.tsx:668 desktop/src/pages/Database.tsx:689
+msgid "Wrong detection (false positive)"
+msgstr "Wrong detection (false positive)"
+
+#: desktop/src/pages/Database.tsx:671
+msgid "Contact email"
+msgstr "Contact email"
+
+#: desktop/src/pages/Database.tsx:672
+msgid "Contact name"
+msgstr "Contact name"
+
+#: desktop/src/pages/Database.tsx:673
+msgid "Detected virus name"
+msgstr "Detected virus name"
+
+#: desktop/src/pages/Database.tsx:674 desktop/src/pages/Urlscan.tsx:465
+msgid "Review submission"
+msgstr "Review submission"
+
+#: desktop/src/pages/Database.tsx:676
+msgid ""
+"The selected file contents and your contact details are sent to the ClamAV "
+"project through the clamsubmit tool. Only submit files you are allowed to "
+"share."
+msgstr ""
+"The selected file contents and your contact details are sent to the ClamAV "
+"project through the clamsubmit tool. Only submit files you are allowed to "
+"share."
+
+#: desktop/src/pages/Database.tsx:679
+msgid "Submission finished."
+msgstr "Submission finished."
+
+#: desktop/src/pages/Database.tsx:679
+msgid "The submission did not complete."
+msgstr "The submission did not complete."
+
+#: desktop/src/pages/Database.tsx:685
+msgid "Submit sample to ClamAV?"
+msgstr "Submit sample to ClamAV?"
+
+#: desktop/src/pages/Database.tsx:686
+msgid ""
+"This sends the selected file and your contact details to the ClamAV project. "
+"External submission is irreversible; confirm that you are allowed to share "
+"the file."
+msgstr ""
+"This sends the selected file and your contact details to the ClamAV project. "
+"External submission is irreversible; confirm that you are allowed to share "
+"the file."
+
+#: desktop/src/pages/Database.tsx:688
+msgid "File: {path}"
+msgstr "File: {path}"
+
+#: desktop/src/pages/Database.tsx:689
+msgid "Type: {type}"
+msgstr "Type: {type}"
+
+#: desktop/src/pages/Database.tsx:690
+msgid "Email: {email}"
+msgstr "Email: {email}"
+
+#: desktop/src/pages/Database.tsx:691
+msgid "Name: {name}"
+msgstr "Name: {name}"
+
+#: desktop/src/pages/Database.tsx:692
+msgid "Virus name: {name}"
+msgstr "Virus name: {name}"
+
+#: desktop/src/pages/Database.tsx:696 desktop/src/pages/Urlscan.tsx:465
+#: desktop/src/pages/Urlscan.tsx:539
+msgid "Submitting…"
+msgstr "Submitting…"
+
+#: desktop/src/pages/Database.tsx:696
+msgid "Submit sample"
+msgstr "Submit sample"
+
+#: desktop/src/pages/Database.tsx:699
 msgid "Force database update?"
 msgstr "Adatbázis kényszerített frissítése?"
 
-#: desktop/src/pages/Database.tsx:426
+#: desktop/src/pages/Database.tsx:700
 msgid ""
 "This bypasses the freshclam service and stages replacement databases. "
 "Existing definitions remain available until a replacement succeeds; they are "
@@ -6545,114 +7202,132 @@ msgstr "Open {title}"
 msgid "Open guide"
 msgstr "Open guide"
 
-#: desktop/src/pages/Logs.tsx:88
+#: desktop/src/pages/Logs.tsx:89
 msgid "{seconds} second"
 msgid_plural "{seconds} seconds"
 msgstr[0] "{seconds} másodperc"
 msgstr[1] "{seconds} másodperc"
 
-#: desktop/src/pages/Logs.tsx:95 desktop/src/pages/Logs.tsx:503
+#: desktop/src/pages/Logs.tsx:96 desktop/src/pages/Logs.tsx:610
 msgid "Update"
 msgstr "Frissítés"
 
-#: desktop/src/pages/Logs.tsx:96 desktop/src/pages/Logs.tsx:503
+#: desktop/src/pages/Logs.tsx:97 desktop/src/pages/Logs.tsx:610
 #: desktop/src/pages/Preferences.tsx:55 desktop/src/pages/Urlscan.tsx:110
 #: desktop/src/pages/Urlscan.tsx:407 desktop/src/pages/Urlscan.tsx:440
 #: desktop/src/pages/Urlscan.tsx:474 desktop/src/pages/Urlscan.tsx:486
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Logs.tsx:97 desktop/src/pages/Logs.tsx:503
+#: desktop/src/pages/Logs.tsx:98 desktop/src/pages/Logs.tsx:610
 #: desktop/src/pages/Preferences.tsx:56 desktop/src/pages/Urlscan.tsx:110
 #: desktop/src/pages/Urlscan.tsx:385 desktop/src/pages/Urlscan.tsx:440
 #: desktop/src/pages/Urlscan.tsx:473 desktop/src/pages/Urlscan.tsx:486
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
-#: desktop/src/pages/Logs.tsx:140 desktop/src/pages/Results.tsx:99
+#: desktop/src/pages/Logs.tsx:141 desktop/src/pages/Results.tsx:99
 msgid "Detected"
 msgstr "Észlelve"
 
-#: desktop/src/pages/Logs.tsx:141 desktop/src/pages/Results.tsx:101
+#: desktop/src/pages/Logs.tsx:142 desktop/src/pages/Results.tsx:101
 #: desktop/src/pages/Results.tsx:405 desktop/src/virusTotalAuto.ts:215
 msgid "Pending"
 msgstr "Függőben"
 
-#: desktop/src/pages/Logs.tsx:142 desktop/src/pages/Results.tsx:102
+#: desktop/src/pages/Logs.tsx:143 desktop/src/pages/Results.tsx:102
 msgid "Rate limited"
 msgstr "Lekérdezési korlát elérve"
 
-#: desktop/src/pages/Logs.tsx:143 desktop/src/pages/Results.tsx:103
+#: desktop/src/pages/Logs.tsx:144 desktop/src/pages/Results.tsx:103
 #: desktop/src/pages/Results.tsx:404 desktop/src/virusTotalAuto.ts:246
 msgid "Not found"
 msgstr "Nem található"
 
-#: desktop/src/pages/Logs.tsx:144 desktop/src/pages/Results.tsx:104
+#: desktop/src/pages/Logs.tsx:145 desktop/src/pages/Results.tsx:104
 msgid "File too large"
 msgstr "Túl nagy fájl"
 
-#: desktop/src/pages/Logs.tsx:145
+#: desktop/src/pages/Logs.tsx:146
 msgid "Success"
 msgstr "Sikeres"
 
-#: desktop/src/pages/Logs.tsx:146
+#: desktop/src/pages/Logs.tsx:147
 msgid "Up to date"
 msgstr "Naprakész"
 
-#: desktop/src/pages/Logs.tsx:229
+#: desktop/src/pages/Logs.tsx:242
 msgid "Failed to load historical logs: {error}"
 msgstr "Nem sikerült betölteni az előzmény-naplókat: {error}"
 
-#: desktop/src/pages/Logs.tsx:257
+#: desktop/src/pages/Logs.tsx:270
 msgid "Log updates are unavailable: {error}"
 msgstr "A naplófrissítések nem érhetők el: {error}"
 
-#: desktop/src/pages/Logs.tsx:270 desktop/src/pages/Logs.tsx:286
+#: desktop/src/pages/Logs.tsx:283 desktop/src/pages/Logs.tsx:299
 msgid "Unable to determine ClamAV daemon status."
 msgstr "Nem állapítható meg a ClamAV démon állapota."
 
-#: desktop/src/pages/Logs.tsx:279
+#: desktop/src/pages/Logs.tsx:292
 msgid "ClamAV daemon is not running."
 msgstr "A ClamAV démon nem fut."
 
-#: desktop/src/pages/Logs.tsx:282
+#: desktop/src/pages/Logs.tsx:295
 msgid "ClamAV daemon is not installed."
 msgstr "A ClamAV démon nincs telepítve."
 
-#: desktop/src/pages/Logs.tsx:313
+#: desktop/src/pages/Logs.tsx:315 desktop/src/pages/Logs.tsx:331
+msgid "Unable to determine clamonacc status."
+msgstr "Unable to determine clamonacc status."
+
+#: desktop/src/pages/Logs.tsx:324
+msgid "clamonacc is installed but not running."
+msgstr "clamonacc is installed but not running."
+
+#: desktop/src/pages/Logs.tsx:327
+msgid "clamonacc is not installed."
+msgstr "clamonacc is not installed."
+
+#: desktop/src/pages/Logs.tsx:350
+msgid ""
+"On-access logs are not available yet. Start clamonacc or check its log file."
+msgstr ""
+"On-access logs are not available yet. Start clamonacc or check its log file."
+
+#: desktop/src/pages/Logs.tsx:390
 msgid "Unable to load daemon logs."
 msgstr "Nem tölthetők be a démonnaplók."
 
-#: desktop/src/pages/Logs.tsx:367
+#: desktop/src/pages/Logs.tsx:468
 msgid "Linux Defender received an incomplete log entry."
 msgstr "Linux Defender received an incomplete log entry."
 
-#: desktop/src/pages/Logs.tsx:374
+#: desktop/src/pages/Logs.tsx:475
 msgid "Failed to load log details: {error}"
 msgstr "Nem sikerült betölteni a napló részleteit: {error}"
 
-#: desktop/src/pages/Logs.tsx:382 desktop/src/pages/Logs.tsx:392
-#: desktop/src/pages/Logs.tsx:535
+#: desktop/src/pages/Logs.tsx:483 desktop/src/pages/Logs.tsx:493
+#: desktop/src/pages/Logs.tsx:642 desktop/src/pages/Logs.tsx:656
 msgid "Text"
 msgstr "Szöveg"
 
-#: desktop/src/pages/Logs.tsx:383 desktop/src/pages/Logs.tsx:393
+#: desktop/src/pages/Logs.tsx:484 desktop/src/pages/Logs.tsx:494
 msgid "Exported selected log."
 msgstr "A kiválasztott naplóbejegyzés exportálva."
 
-#: desktop/src/pages/Logs.tsx:383
+#: desktop/src/pages/Logs.tsx:484
 msgid "Exported all logs."
 msgstr "Az összes napló exportálva."
 
-#: desktop/src/pages/Logs.tsx:385
+#: desktop/src/pages/Logs.tsx:486
 msgid "Failed to export logs"
 msgstr "Nem sikerült exportálni a naplókat"
 
-#: desktop/src/pages/Logs.tsx:395
+#: desktop/src/pages/Logs.tsx:496
 msgid "Failed to export log"
 msgstr "Nem sikerült exportálni a naplót"
 
-#: desktop/src/pages/Logs.tsx:403
+#: desktop/src/pages/Logs.tsx:504
 msgid ""
 "Log details are too large for the clipboard. Choose an export destination "
 "instead."
@@ -6660,105 +7335,107 @@ msgstr ""
 "A napló részletei túl nagyok a vágólaphoz. Válasszon inkább exportálási "
 "célhelyet."
 
-#: desktop/src/pages/Logs.tsx:409
+#: desktop/src/pages/Logs.tsx:510
 msgid "Log details copied to clipboard"
 msgstr "A napló részletei a vágólapra másolva"
 
-#: desktop/src/pages/Logs.tsx:411
+#: desktop/src/pages/Logs.tsx:512
 msgid "Failed to copy log details"
 msgstr "Nem sikerült másolni a napló részleteit"
 
-#: desktop/src/pages/Logs.tsx:423
+#: desktop/src/pages/Logs.tsx:524
 msgid "Daemon logs copied to clipboard"
 msgstr "A démonnaplók a vágólapra másolva"
 
-#: desktop/src/pages/Logs.tsx:425
+#: desktop/src/pages/Logs.tsx:526
 msgid "Failed to copy daemon logs"
 msgstr "Nem sikerült másolni a démonnaplókat"
 
-#: desktop/src/pages/Logs.tsx:436
+#: desktop/src/pages/Logs.tsx:537
 msgid "Historical logs were cleared with {count} cleanup failure."
 msgid_plural "Historical logs were cleared with {count} cleanup failures."
 msgstr[0] "Az előzmény-naplók törölve, {count} tisztítási hibával."
 msgstr[1] "Az előzmény-naplók törölve, {count} tisztítási hibával."
 
-#: desktop/src/pages/Logs.tsx:442
+#: desktop/src/pages/Logs.tsx:543
 msgid "Historical logs cleared."
 msgstr "Az előzmény-naplók törölve."
 
-#: desktop/src/pages/Logs.tsx:445
+#: desktop/src/pages/Logs.tsx:546
 msgid "Failed to clear logs: {error}"
 msgstr "Nem sikerült törölni a naplókat: {error}"
 
-#: desktop/src/pages/Logs.tsx:451
+#: desktop/src/pages/Logs.tsx:552
 msgid "Select a log entry to view details."
 msgstr "Válasszon naplóbejegyzést a részletek megtekintéséhez."
 
-#: desktop/src/pages/Logs.tsx:452
+#: desktop/src/pages/Logs.tsx:553
 msgid "Error loading daemon logs"
 msgstr "Hiba a démonnaplók betöltésekor"
 
-#: desktop/src/pages/Logs.tsx:458
+#: desktop/src/pages/Logs.tsx:556
+msgid "Error loading on-access logs"
+msgstr "Error loading on-access logs"
+
+#: desktop/src/pages/Logs.tsx:559
+msgid "systemd journal"
+msgstr "systemd journal"
+
+#: desktop/src/pages/Logs.tsx:559
+msgid "Log file"
+msgstr "Log file"
+
+#: desktop/src/pages/Logs.tsx:559
+msgid "Unknown source"
+msgstr "Unknown source"
+
+#: desktop/src/pages/Logs.tsx:563
 msgid "Review scan, update, and VirusTotal operations."
 msgstr "Vizsgálati, frissítési és VirusTotal-műveletek áttekintése."
 
-#: desktop/src/pages/Logs.tsx:461
+#: desktop/src/pages/Logs.tsx:566
 msgid "History entries and the host ClamAV daemon at a glance."
 msgstr "History entries and the host ClamAV daemon at a glance."
 
-#: desktop/src/pages/Logs.tsx:463
+#: desktop/src/pages/Logs.tsx:568
 msgid "Saved logs"
 msgstr "Saved logs"
 
-#: desktop/src/pages/Logs.tsx:463 desktop/src/pages/Network.tsx:495
-#: desktop/src/pages/Overview.tsx:173 desktop/src/pages/Overview.tsx:257
-#: desktop/src/pages/Profiles.tsx:239 desktop/src/pages/Profiles.tsx:240
-#: desktop/src/pages/Profiles.tsx:241
-#: desktop/src/pages/SettingsPreferences.tsx:895
-#: desktop/src/pages/SettingsPreferences.tsx:898
-msgid "Loading…"
-msgstr "Betöltés…"
-
-#: desktop/src/pages/Logs.tsx:465
+#: desktop/src/pages/Logs.tsx:571
 msgid "Export formats"
 msgstr "Export formats"
 
-#: desktop/src/pages/Logs.tsx:465
+#: desktop/src/pages/Logs.tsx:571
 msgid "CSV · JSON · Text"
 msgstr "CSV · JSON · Text"
 
-#: desktop/src/pages/Logs.tsx:473
+#: desktop/src/pages/Logs.tsx:579
 msgid "Log source"
 msgstr "Naplóforrás"
 
-#: desktop/src/pages/Logs.tsx:495
+#: desktop/src/pages/Logs.tsx:597 desktop/src/pages/Preferences.tsx:47
+msgid "On-Access"
+msgstr "Valós idejű védelem"
+
+#: desktop/src/pages/Logs.tsx:602
 msgid "Scan, update, VirusTotal, and urlscan history"
 msgstr "Scan, update, VirusTotal, and urlscan history"
 
-#: desktop/src/pages/Logs.tsx:496 desktop/src/pages/Logs.tsx:534
-#: desktop/src/pages/Network.tsx:495 desktop/src/pages/Overview.tsx:187
-#: desktop/src/pages/Quarantine.tsx:419
-#: desktop/src/pages/SettingsPreferences.tsx:734
-#: desktop/src/pages/SettingsPreferences.tsx:898
-#: desktop/src/pages/Statistics.tsx:145
-msgid "Refresh"
-msgstr "Frissítés"
-
-#: desktop/src/pages/Logs.tsx:497 desktop/src/pages/Logs.tsx:523
+#: desktop/src/pages/Logs.tsx:604 desktop/src/pages/Logs.tsx:630
 msgid "Export CSV"
 msgstr "CSV exportálása"
 
-#: desktop/src/pages/Logs.tsx:498 desktop/src/pages/Logs.tsx:524
+#: desktop/src/pages/Logs.tsx:605 desktop/src/pages/Logs.tsx:631
 #: desktop/src/pages/Results.tsx:333 desktop/src/pages/Results.tsx:410
 msgid "Export JSON"
 msgstr "JSON exportálása"
 
-#: desktop/src/pages/Logs.tsx:499 desktop/src/pages/Logs.tsx:545
+#: desktop/src/pages/Logs.tsx:606 desktop/src/pages/Logs.tsx:668
 #: desktop/src/pages/Scan.tsx:1093
 msgid "Clear All"
 msgstr "Összes törlése"
 
-#: desktop/src/pages/Logs.tsx:501
+#: desktop/src/pages/Logs.tsx:608
 msgid ""
 "Native packages, the AppImage, and the Snap share this per-user history; "
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
@@ -6768,90 +7445,135 @@ msgstr ""
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
 "this build."
 
-#: desktop/src/pages/Logs.tsx:502
+#: desktop/src/pages/Logs.tsx:609
 msgid "Log type"
 msgstr "Napló típusa"
 
-#: desktop/src/pages/Logs.tsx:503 desktop/src/pages/Network.tsx:524
+#: desktop/src/pages/Logs.tsx:610 desktop/src/pages/Network.tsx:524
 msgid "All"
 msgstr "Összes"
 
-#: desktop/src/pages/Logs.tsx:506
+#: desktop/src/pages/Logs.tsx:613
 msgid "Loading logs…"
 msgstr "Naplók betöltése…"
 
-#: desktop/src/pages/Logs.tsx:506
+#: desktop/src/pages/Logs.tsx:613
 msgid "No historical logs yet."
 msgstr "Még nincsenek előzmény-naplók."
 
-#: desktop/src/pages/Logs.tsx:506
+#: desktop/src/pages/Logs.tsx:613
 msgid "No logs match this type."
 msgstr "Nincs ilyen típusú napló."
 
-#: desktop/src/pages/Logs.tsx:513
+#: desktop/src/pages/Logs.tsx:620
 msgid "{shown} of {total} loaded log shown"
 msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] "{shown} / {total} betöltött napló megjelenítve"
 msgstr[1] "{shown} / {total} betöltött napló megjelenítve"
 
-#: desktop/src/pages/Logs.tsx:514 desktop/src/pages/Network.tsx:567
+#: desktop/src/pages/Logs.tsx:621 desktop/src/pages/Network.tsx:567
 msgid "Load More"
 msgstr "Továbbiak betöltése"
 
-#: desktop/src/pages/Logs.tsx:514
+#: desktop/src/pages/Logs.tsx:621
 msgid "Show All ({count})"
 msgstr "Összes megjelenítése ({count})"
 
-#: desktop/src/pages/Logs.tsx:522 desktop/src/pages/Logs.tsx:535
+#: desktop/src/pages/Logs.tsx:629 desktop/src/pages/Logs.tsx:642
+#: desktop/src/pages/Logs.tsx:656
 msgid "Export Text"
 msgstr "Szöveg exportálása"
 
-#: desktop/src/pages/Logs.tsx:525 desktop/src/pages/Logs.tsx:536
-#: desktop/src/pages/Results.tsx:272 desktop/src/pages/Scan.tsx:1107
+#: desktop/src/pages/Logs.tsx:632 desktop/src/pages/Logs.tsx:643
+#: desktop/src/pages/Logs.tsx:658 desktop/src/pages/Results.tsx:272
+#: desktop/src/pages/Scan.tsx:1107
 msgid "Fullscreen"
 msgstr "Teljes képernyő"
 
-#: desktop/src/pages/Logs.tsx:532
+#: desktop/src/pages/Logs.tsx:639
 msgid "Live host daemon log output."
 msgstr "Élő gazdagép-démonnapló kimenete."
 
-#: desktop/src/pages/Logs.tsx:533
+#: desktop/src/pages/Logs.tsx:640 desktop/src/pages/Logs.tsx:654
 msgid "Stop Live Updates"
 msgstr "Élő frissítések leállítása"
 
-#: desktop/src/pages/Logs.tsx:533
+#: desktop/src/pages/Logs.tsx:640 desktop/src/pages/Logs.tsx:654
 msgid "Start Live Updates"
 msgstr "Élő frissítések indítása"
 
-#: desktop/src/pages/Logs.tsx:535
+#: desktop/src/pages/Logs.tsx:642
 msgid "Exported daemon logs."
 msgstr "Exportált démonnaplók."
 
-#: desktop/src/pages/Logs.tsx:535
+#: desktop/src/pages/Logs.tsx:642
 msgid "Failed to export daemon logs"
 msgstr "Nem sikerült exportálni a démonnaplókat"
 
-#: desktop/src/pages/Logs.tsx:536
+#: desktop/src/pages/Logs.tsx:643
 msgid "Daemon Logs"
 msgstr "Démonnaplók"
 
-#: desktop/src/pages/Logs.tsx:539
+#: desktop/src/pages/Logs.tsx:646
 msgid "Checking daemon status…"
 msgstr "Démon állapotának ellenőrzése…"
 
-#: desktop/src/pages/Logs.tsx:539
+#: desktop/src/pages/Logs.tsx:646 desktop/src/pages/Logs.tsx:661
 msgid "Refresh in {seconds} s"
 msgstr "Frissítés {seconds} mp múlva"
 
-#: desktop/src/pages/Logs.tsx:540
+#: desktop/src/pages/Logs.tsx:647
 msgid "Daemon logs will appear here after a successful read."
 msgstr "A démonnaplók sikeres beolvasás után jelennek meg itt."
 
-#: desktop/src/pages/Logs.tsx:545
+#: desktop/src/pages/Logs.tsx:653
+msgid "clamonacc detections and log output from the host on-access scanner."
+msgstr "clamonacc detections and log output from the host on-access scanner."
+
+#: desktop/src/pages/Logs.tsx:656
+msgid "Exported on-access logs."
+msgstr "Exported on-access logs."
+
+#: desktop/src/pages/Logs.tsx:656
+msgid "Failed to export on-access logs"
+msgstr "Failed to export on-access logs"
+
+#: desktop/src/pages/Logs.tsx:657
+msgid "Copied on-access logs."
+msgstr "Copied on-access logs."
+
+#: desktop/src/pages/Logs.tsx:657
+msgid "Failed to copy on-access logs"
+msgstr "Failed to copy on-access logs"
+
+#: desktop/src/pages/Logs.tsx:658
+msgid "On-Access Logs"
+msgstr "On-Access Logs"
+
+#: desktop/src/pages/Logs.tsx:661
+msgid "Checking clamonacc status…"
+msgstr "Checking clamonacc status…"
+
+#: desktop/src/pages/Logs.tsx:662
+msgid "Source: {source}"
+msgstr "Source: {source}"
+
+#: desktop/src/pages/Logs.tsx:662
+msgid "{count} detection in loaded lines"
+msgid_plural "{count} detections in loaded lines"
+msgstr[0] "{count} detection in loaded lines"
+msgstr[1] "{count} detections in loaded lines"
+
+#: desktop/src/pages/Logs.tsx:663
+msgid "On-access logs and detections will appear here after a successful read."
+msgstr ""
+"On-access logs and detections will appear here after a successful read."
+
+#: desktop/src/pages/Logs.tsx:668
 msgid "Clear All Logs?"
 msgstr "Minden napló törlése?"
 
-#: desktop/src/pages/Logs.tsx:545
+#: desktop/src/pages/Logs.tsx:668
 msgid ""
 "This will permanently delete all historical logs. This action cannot be "
 "undone."
@@ -7222,10 +7944,6 @@ msgstr "Eszközvizsgálat"
 #: desktop/src/pages/Preferences.tsx:45
 msgid "Scanner"
 msgstr "Vizsgáló"
-
-#: desktop/src/pages/Preferences.tsx:47
-msgid "On-Access"
-msgstr "Valós idejű védelem"
 
 #: desktop/src/pages/Preferences.tsx:52
 msgid "Online Checks"
@@ -10101,14 +10819,6 @@ msgstr "Kombinált értékelés — Részleges"
 msgid "Combined assessment"
 msgstr "Combined assessment"
 
-#: desktop/src/pages/Urlscan.tsx:465 desktop/src/pages/Urlscan.tsx:539
-msgid "Submitting…"
-msgstr "Submitting…"
-
-#: desktop/src/pages/Urlscan.tsx:465
-msgid "Review submission"
-msgstr "Review submission"
-
 #: desktop/src/pages/Urlscan.tsx:469
 msgid "Advanced: choose one service"
 msgstr "Speciális: egy szolgáltatás kiválasztása"
@@ -10690,6 +11400,33 @@ msgstr ""
 #: desktop/src/virusTotalAuto.ts:361
 msgid "When enabled, every scan waits for the hash check before finishing."
 msgstr "When enabled, every scan waits for the hash check before finishing."
+
+#~ msgid ""
+#~ "Install missing ClamAV tools, start or stop the daemon, and review setup "
+#~ "commands for your distribution. Actions ask for administrator "
+#~ "authorization and run only when you choose them."
+#~ msgstr ""
+#~ "Telepítse a hiányzó ClamAV eszközöket, indítsa vagy állítsa le a démont, "
+#~ "és tekintse át a disztribúciójához tartozó beállítási parancsokat. A "
+#~ "műveletek rendszergazdai engedélyezést kérnek, és csak az Ön választására "
+#~ "futnak."
+
+#~ msgid ""
+#~ "Check virus definitions, update them through FreshClam, and review the "
+#~ "update log."
+#~ msgstr ""
+#~ "Check virus definitions, update them through FreshClam, and review the "
+#~ "update log."
+
+#~ msgid "Review previous operations and live host ClamAV daemon output."
+#~ msgstr "Review previous operations and live host ClamAV daemon output."
+
+#~ msgid ""
+#~ "Inspect host tools, install missing ClamAV components, and start or stop "
+#~ "clamd."
+#~ msgstr ""
+#~ "Inspect host tools, install missing ClamAV components, and start or stop "
+#~ "clamd."
 
 #~ msgid "freshness could not be determined"
 #~ msgstr "A frissesség nem határozható meg"

@@ -10,14 +10,14 @@ Status and instructions for the **Linux Defender** gettext catalogs.
   `po/en.po`, and the shipped translated catalogs
   `de es et fr hu it nb pt_BR sv tr vi zh_CN` — twelve translations beside the
   English source. `po/LINGUAS` names every one of them, plus the Japanese
-  draft `ja` in `po/DRAFT_LINGUAS`: 1,408 of 2,152 messages (65%), tracked but
+  draft `ja` in `po/DRAFT_LINGUAS`: 1,407 of 2,296 messages (61%), tracked but
   never shipped until complete. The published `v0.8.5` release shipped the
-  2,140-message catalog; `main` adds scan/URL provenance and coverage/YARA
-  skip details (2,152 messages).
+  2,140-message catalog; `main` adds scan/URL provenance, coverage/YARA skip
+  details, and full ClamAV tool/config coverage (2,296 messages).
 - **Automated status: green.** `update-pot.sh --check`, `check-potfiles.sh`,
   `check-gettext-sources.py` (7 guard tests), `check-translations.sh` (including
   the per-locale `Plural-Forms` header guard), `msgfmt -c`, and `msgcmp` all pass. Every active
-  catalog contains all 2,152 source messages, including both plural forms where
+  catalog contains all 2,296 source messages, including both plural forms where
   the source has a plural.
 - **Human status: open by design.** The generated
   [`po/TRANSLATION-REVIEW.md`](../../po/TRANSLATION-REVIEW.md) lists long English
@@ -27,7 +27,7 @@ Status and instructions for the **Linux Defender** gettext catalogs.
   not a current gap list.
 - `po/tr.po` ports the complete ClamUI 0.6.2 Turkish translation by
   `umitsolmz` and completes every Linux Defender-specific message
-  (2,152/2,152, including plural forms); it ships in the picker and packages.
+  (2,296/2,296, including plural forms); it ships in the picker and packages.
 - `po/et.po` came from upstream ClamUI's own Estonian catalog. It used to be a
   draft with 87 of the then-1,696 entries translated; it is now complete, leaves
   `po/DRAFT_LINGUAS`, and ships in the picker and the packages.

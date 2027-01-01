@@ -72,10 +72,16 @@
                 { id: "clamscan", name: "clamscan", status: "installed", detail: null, version: "ClamAV 1.5.4", install_command: null },
                 { id: "freshclam", name: "freshclam", status: "installed", detail: null, version: "ClamAV 1.5.4", install_command: null },
                 { id: "clamdscan", name: "clamdscan", status: "installed", detail: null, version: "ClamAV 1.5.4", install_command: null },
-                { id: "clamd", name: "clamd", status: "running", detail: "clamav-daemon.service is active", version: null, install_command: null }
+                { id: "clamd", name: "clamd", status: "running", detail: "clamav-daemon.service is active", version: null, install_command: null },
+                { id: "clamonacc", name: "clamonacc", status: "stopped", detail: "clamonacc service is installed but not active", version: "ClamAV 1.5.4", install_command: null },
+                { id: "sigtool", name: "sigtool", status: "installed", detail: null, version: "ClamAV 1.5.4", install_command: null },
+                { id: "clamsubmit", name: "clamsubmit", status: "installed", detail: null, version: "ClamAV 1.5.4", install_command: null },
+                { id: "clamconf", name: "clamconf", status: "installed", detail: null, version: "ClamAV 1.5.4", install_command: null },
+                { id: "clamdtop", name: "clamdtop", status: "installed", detail: null, version: "ClamAV 1.5.4", install_command: null }
               ],
               database: { available: true, detail: "daily 28194", path: "/var/lib/clamav" },
-              clamd_service: "systemd"
+              clamd_service: "systemd",
+              clamonacc_service: "systemd"
             };
             if (a === "components.install_commands") return {
               distro: "arch",
@@ -117,6 +123,13 @@
             ];
             if (a === "logs.get") return { id: "capture-scan", timestamp: "2026-11-27T08:30:00Z", type: "scan", status: "clean", summary: "Quick Scan completed: no threats found", path: "/home/kira/Downloads", duration: 1.2, details: "Scan finished without findings." };
             if (a === "logs.daemon") return { content: "clamd[812]: Database loaded", success: true };
+            if (a === "logs.on_access") return { content: "clamonacc: /home/kira/Downloads/eicar.com FOUND", success: true, source: "file", detections: 1 };
+            if (a === "clamav.config_report") return { success: true, full: false, content: "Scanner settings\nScanPE = yes" };
+            if (a === "clamav.daemon_monitor") return { available: true, connected: true, socket: "/run/clamav/clamd.ctl", version: "ClamAV 1.5.4", stats: "POOLS: 1\nEND" };
+            if (a === "clamav.signature_info") return { success: true, database_dir: "/var/lib/clamav", signatures: [{ name: "daily.cld", path: "/var/lib/clamav/daily.cld", info: "File: daily.cld\nVerification OK.", verification_ok: true, success: true }] };
+            if (a === "clamav.signature_search") return { success: true, query: "Eicar", content: "Eicar-Test-Signature" };
+            if (a === "clamav.file_hash") return { success: true, algorithm: "sha256", path: "/home/kira/Downloads/sample.bin", content: "hash:size:sample.bin" };
+            if (a === "clamav.submit") return { success: true, exit_code: 0, content: "Submission finished." };
             if (a === "logs.debug_info") return {};
             if (a === "quarantine.list") return { entries: [], total_size: 0, entry_count: 0, matched_count: 0, cursor: null, next_cursor: null };
             if (a === "platform.system_info") return { installation_type: "Flatpak", distribution: "CachyOS", desktop_environment: "KDE Plasma", platform: "linux", architecture: "x86_64", is_flatpak: true, app_version: "0.8.5", rust_runtime: "stable", tauri_runtime: "2" };

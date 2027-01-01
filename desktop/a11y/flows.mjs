@@ -1102,6 +1102,126 @@ describe("database update", () => {
   });
 });
 
+describe("ClamAV auxiliary tools", () => {
+  test("Database exposes read-only sigtool tools and explicit confirmed sample submission", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        choose_paths: () => ({ paths: ["/home/user/Downloads/sample.txt"] }),
+        "clamav.signature_info": () => ({
+          success: true,
+          database_dir: "/var/lib/clamav",
+          signatures: [{
+            name: "daily.cld", path: "/var/lib/clamav/daily.cld",
+            info: "File: daily.cld\nVerification OK.", verification_ok: true, success: true,
+          }],
+        }),
+        "clamav.signature_search": (args) => ({ success: true, query: args.query, content: "Eicar-Test-Signature" }),
+        "clamav.file_hash": (args) => ({ success: true, algorithm: args.algorithm, path: args.path, content: "abc123:42:sample.txt" }),
+        "clamav.submit": (args) => ({ success: true, exit_code: 0, content: `submitted ${args.kind}` }),
+      };
+    });
+    await nav(app.page, "Database (Ctrl+2)");
+    const sigtool = app.page.locator('section[aria-labelledby="signature-tools-heading"]');
+    await sigtool.getByRole("button", { name: "Inspect database files", exact: true }).click();
+    await sigtool.getByText("Verification OK", { exact: true }).waitFor();
+    await sigtool.getByLabel("Signature pattern").fill("Eicar");
+    await sigtool.getByRole("button", { name: "Search signatures", exact: true }).click();
+    await sigtool.getByText("Eicar-Test-Signature", { exact: true }).waitFor();
+    await sigtool.getByRole("button", { name: "Choose file", exact: true }).click();
+    await sigtool.getByRole("button", { name: "Compute hash", exact: true }).click();
+    await sigtool.getByText("abc123:42:sample.txt", { exact: true }).waitFor();
+    assert.deepEqual(await app.calls("clamav.signature_search"), [{ query: "Eicar" }]);
+    assert.deepEqual(await app.calls("clamav.file_hash"), [{ path: "/home/user/Downloads/sample.txt", algorithm: "sha256" }]);
+
+    const submit = app.page.locator('section[aria-labelledby="submit-sample-heading"]');
+    await submit.getByRole("button", { name: "Choose file", exact: true }).click();
+    await submit.getByLabel("Submission type").selectOption("false_positive");
+    await submit.getByLabel("Contact email").fill("analyst@example.org");
+    await submit.getByLabel("Contact name").fill("Analyst");
+    await submit.getByLabel("Detected virus name").fill("Eicar-Test-Signature");
+    await submit.getByRole("button", { name: "Review submission", exact: true }).click();
+    await app.page.getByRole("dialog").getByRole("button", { name: "Submit sample", exact: true }).waitFor();
+    assert.deepEqual(await app.calls("clamav.submit"), [], "nothing is submitted before confirmation");
+    await app.page.getByRole("dialog").getByRole("button", { name: "Submit sample", exact: true }).click();
+    await submit.getByText("Submission finished.", { exact: true }).waitFor();
+    assert.deepEqual(await app.calls("clamav.submit"), [{
+      confirmed: true,
+      kind: "false_positive",
+      path: "/home/user/Downloads/sample.txt",
+      email: "analyst@example.org",
+      name: "Analyst",
+      virus_name: "Eicar-Test-Signature",
+    }]);
+    await app.close();
+  });
+
+  test("Logs reads on-access detections on demand without changing the service", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "logs.on_access": () => ({
+          success: true,
+          content: "clamonacc: /home/user/Downloads/eicar.com FOUND",
+          source: "file",
+          detections: 1,
+        }),
+      };
+    });
+    await nav(app.page, "Logs (Ctrl+3)");
+    await app.page.getByRole("tab", { name: "On-Access", exact: true }).click();
+    await app.page.getByRole("heading", { name: "On-Access Detection History", exact: true }).waitFor();
+    await app.page.getByText("clamonacc: /home/user/Downloads/eicar.com FOUND", { exact: false }).waitFor();
+    const before = (await app.calls("logs.on_access")).length;
+    assert.ok(before >= 1);
+    assert.deepEqual(await app.calls("audit.service_action"), [], "viewing logs never starts or stops clamonacc");
+    await app.page.getByRole("button", { name: "Refresh", exact: true }).click();
+    await app.page.waitForFunction((count) => (window.__ipcCalls ?? []).filter((call) => call.action === "logs.on_access").length > count, before);
+    assert.ok((await app.calls("logs.on_access")).length >= 2);
+    await app.close();
+  });
+
+  test("Preferences exposes on-access service controls and full safe config fields read-only hooks", async () => {
+    const app = await openApp(() => {
+      let running = false;
+      window.__mockOverrides = {
+        "components.status": () => ({
+          components: [
+            { id: "clamd", name: "ClamAV Daemon", status: "running", detail: "clamav-daemon.service is active", version: "ClamAV 1.5.5", install_command: null },
+            { id: "clamonacc", name: "ClamAV On-Access Scanner", status: running ? "running" : "stopped", detail: running ? "clamav-clamonacc.service is active" : "clamonacc service is installed but not active", version: "ClamAV 1.5.5", install_command: null },
+          ],
+          database: { available: true, detail: null, path: "/var/lib/clamav" },
+          clamd_service: "systemd",
+          clamonacc_service: "systemd",
+        }),
+        "audit.service_action": (args) => {
+          if (args.service === "clamonacc") running = args.action === "start";
+          return { ok: true, cancelled: false };
+        },
+        "config.load": (args) => ({ kind: args.kind, path: `/etc/clamav/${args.kind}.conf`, readable: true, values: {} }),
+      };
+    });
+    await nav(app.page, "Preferences");
+    await choosePreferencesCategory(app.page, "On-Access");
+    const prefs = app.page.locator('section.content-page[data-page="preferences"]:not([hidden])');
+    await prefs.getByRole("heading", { name: "On-Access Service", exact: true }).waitFor();
+    assert.equal(await prefs.getByText("Stopped", { exact: true }).count(), 1);
+    await prefs.getByRole("button", { name: "Start", exact: true }).click();
+    await prefs.getByRole("button", { name: "Stop", exact: true }).waitFor();
+    assert.deepEqual(await app.calls("audit.service_action"), [{ service: "clamonacc", action: "start" }]);
+    assert.equal(await prefs.getByText("Mount Paths", { exact: true }).count(), 1);
+
+    await choosePreferencesCategory(app.page, "Scanner");
+    await prefs.getByRole("heading", { name: "Advanced Scanner and Daemon Settings", exact: true }).waitFor();
+    assert.equal(await prefs.locator(".advanced-config-fields").getByText("BytecodeMode", { exact: true }).count(), 1);
+    assert.match(await prefs.locator(".advanced-config-fields").innerText(), /Command hooks are preserved but cannot be edited in Linux Defender\./);
+    assert.match(await prefs.locator(".advanced-config-fields").innerText(), /Privilege identity directives are preserved but cannot be edited in Linux Defender\./);
+
+    await choosePreferencesCategory(app.page, "Database");
+    await prefs.getByRole("heading", { name: "Advanced Database Settings", exact: true }).waitFor();
+    assert.equal(await prefs.locator(".advanced-config-fields").getByText("OnErrorExecute", { exact: true }).count(), 1);
+    await app.close();
+  });
+});
+
 describe("scanner preferences summary", () => {
   test("Auto fallback hides the clamd error while an explicit daemon choice keeps it", async () => {
     const app = await openApp(() => {
@@ -1538,6 +1658,8 @@ describe("automatic setup actions", () => {
             component("clamd", "ClamAV Daemon", "stopped", "clamd service is installed but not active", null),
           ],
           database: { available: true, detail: null, path: "/var/lib/clamav" },
+          clamd_service: "systemd",
+          clamonacc_service: "systemd",
         }),
         "audit.install_target": (args) => {
           installed = args.target === "clamscan";
@@ -1576,6 +1698,8 @@ describe("automatic setup actions", () => {
             component("clamd", "ClamAV Daemon", running ? "running" : "stopped", running ? "clamd.service is active" : "clamd service is installed but not active"),
           ],
           database: { available: true, detail: null, path: "/var/lib/clamav" },
+          clamd_service: "systemd",
+          clamonacc_service: "systemd",
         }),
         "audit.service_action": (args) => {
           running = args.service === "clamd" && args.action === "start";
@@ -1679,6 +1803,61 @@ describe("automatic setup actions", () => {
     await app.page.locator(".toast.success").getByText("Installed ClamAV", { exact: true }).waitFor();
     assert.deepEqual(await app.calls("audit.install_target"), [{ target: "clamscan" }]);
     await app.page.getByRole("button", { name: "Install ClamAV", exact: true }).waitFor({ state: "detached" });
+    await app.close();
+  });
+
+  test("Components exposes every ClamAV tool, diagnostics, and explicit clamonacc controls", async () => {
+    const app = await openApp(() => {
+      let running = false;
+      const row = (id, name, status, detail, version = "ClamAV 1.5.5") => ({
+        id, name, status, detail, version, install_command: null,
+      });
+      window.__mockOverrides = {
+        "components.status": () => ({
+          components: [
+            row("clamscan", "ClamAV Scanner", "installed", null),
+            row("freshclam", "Virus Database Updater", "installed", null),
+            row("clamdscan", "ClamAV Daemon Scanner", "installed", null),
+            row("clamd", "ClamAV Daemon", "running", "clamav-daemon.service is active"),
+            row("clamonacc", "ClamAV On-Access Scanner", running ? "running" : "stopped", running ? "clamav-clamonacc.service is active" : "clamonacc service is installed but not active"),
+            row("sigtool", "ClamAV Signature Tool", "installed", null),
+            row("clamsubmit", "ClamAV Sample Submission Tool", "installed", null),
+            row("clamconf", "ClamAV Configuration Tool", "installed", null),
+            row("clamdtop", "ClamAV Monitor", "installed", null),
+          ],
+          database: { available: true, detail: null, path: "/var/lib/clamav" },
+          clamd_service: "systemd",
+          clamonacc_service: "systemd",
+        }),
+        "audit.service_action": (args) => {
+          if (args.service === "clamonacc") running = args.action === "start";
+          return { ok: true, cancelled: false };
+        },
+        "clamav.config_report": () => ({ success: true, full: false, content: "Scanner settings\nScanPE = yes" }),
+        "clamav.daemon_monitor": () => ({
+          available: true, connected: true, socket: "/run/clamav/clamd.ctl",
+          version: "ClamAV 1.5.5", stats: "POOLS: 1\nEND",
+        }),
+      };
+    });
+    await nav(app.page, "Components (Ctrl+4)");
+    for (const title of ["On-Access Scanner", "Signature Tool", "Sample Submission Tool", "Configuration Tool", "Daemon Monitor"]) {
+      assert.equal(await app.page.getByRole("heading", { name: title, exact: true }).count(), 1, `${title} row is present`);
+    }
+    await app.page.getByText("Scanner settings", { exact: false }).waitFor();
+    await app.page.getByText("POOLS: 1", { exact: false }).waitFor();
+    assert.equal(await app.page.getByRole("button", { name: "Start clamonacc", exact: true }).count(), 1);
+    assert.deepEqual(await app.calls("audit.service_action"), [], "opening Components never starts clamonacc");
+    await app.page.getByRole("button", { name: "Start clamonacc", exact: true }).click();
+    await app.page.locator(".toast.success").getByText("Started clamonacc", { exact: true }).waitFor();
+    assert.deepEqual(await app.calls("audit.service_action"), [{ service: "clamonacc", action: "start" }]);
+    await app.page.getByRole("button", { name: "Stop clamonacc", exact: true }).click();
+    await app.page.locator(".toast.success").getByText("Stopped clamonacc", { exact: true }).waitFor();
+    assert.deepEqual(await app.calls("audit.service_action"), [
+      { service: "clamonacc", action: "start" },
+      { service: "clamonacc", action: "stop" },
+    ]);
+    await app.page.getByRole("button", { name: "Start clamonacc", exact: true }).waitFor();
     await app.close();
   });
 

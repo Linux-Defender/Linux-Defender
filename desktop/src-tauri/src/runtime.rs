@@ -60,6 +60,12 @@ const FRONTEND_OPERATIONS: &[&str] = &[
     "audit.run",
     "audit.service_action",
     "audit.ufw_status",
+    "clamav.config_report",
+    "clamav.daemon_monitor",
+    "clamav.file_hash",
+    "clamav.signature_info",
+    "clamav.signature_search",
+    "clamav.submit",
     "components.install_commands",
     "components.status",
     "config.apply",
@@ -78,6 +84,7 @@ const FRONTEND_OPERATIONS: &[&str] = &[
     "logs.export",
     "logs.get",
     "logs.list",
+    "logs.on_access",
     "logs.statistics",
     "network.snapshot",
     "platform.integrations_install",
@@ -322,6 +329,18 @@ fn validate_request_paths(action: &str, args: &Value, grants: &PathGrants) -> Re
         // disclosure. Require the same native-selection grant as config
         // writes so a compromised renderer cannot upload arbitrary readable
         // files; the folder chooser grants the selected directory exactly.
+        "clamav.file_hash" => {
+            let path = args
+                .get("path")
+                .ok_or_else(|| "ClamAV hashing requires a selected path".to_owned())?;
+            check_exact_grant(grants, path, "ClamAV hash path")?;
+        }
+        "clamav.submit" => {
+            let path = args
+                .get("path")
+                .ok_or_else(|| "ClamAV sample submission requires a selected path".to_owned())?;
+            check_exact_grant(grants, path, "ClamAV submission path")?;
+        }
         "virustotal.scan" | "virustotal.folder_preview" | "virustotal.folder_scan" => {
             let path = args
                 .get("path")
@@ -1915,6 +1934,17 @@ mod tests {
     fn renderer_operations_are_a_closed_allowlist() {
         assert!(request_allowed("scanner.scan"));
         assert!(request_allowed("quarantine.restore"));
+        for action in [
+            "clamav.config_report",
+            "clamav.daemon_monitor",
+            "clamav.file_hash",
+            "clamav.signature_info",
+            "clamav.signature_search",
+            "clamav.submit",
+            "logs.on_access",
+        ] {
+            assert!(request_allowed(action), "{action} must be allowlisted");
+        }
         assert!(!request_allowed("config.save"));
         assert!(!request_allowed("scanner.scan#7"));
         assert!(!request_allowed("profiles.export.path"));
@@ -2043,6 +2073,36 @@ mod tests {
             &grants
         )
         .is_err());
+    }
+
+    #[test]
+    fn clamav_auxiliary_tools_require_native_path_grants() {
+        let grants = PathGrants::default();
+        for action in ["clamav.file_hash", "clamav.submit"] {
+            assert!(
+                validate_request_paths(action, &json!({}), &grants).is_err(),
+                "{action} must require a path"
+            );
+            assert!(
+                validate_request_paths(action, &json!({"path": "/etc/passwd"}), &grants).is_err(),
+                "{action} must reject an ungranted path"
+            );
+        }
+        grants.grant_exact(Path::new("/tmp/linux-defender-clamav-sample"));
+        for action in ["clamav.file_hash", "clamav.submit"] {
+            assert!(validate_request_paths(
+                action,
+                &json!({"path": "/tmp/linux-defender-clamav-sample"}),
+                &grants
+            )
+            .is_ok());
+            assert!(validate_request_paths(
+                action,
+                &json!({"path": "/tmp/linux-defender-clamav-sample/child"}),
+                &grants
+            )
+            .is_err());
+        }
     }
 
     #[test]

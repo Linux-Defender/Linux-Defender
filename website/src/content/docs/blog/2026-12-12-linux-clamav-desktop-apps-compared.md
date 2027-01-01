@@ -59,7 +59,7 @@ Linux Defender's release assets are built and verified by CI. It is not publishe
 | Scheduled scans | Yes (systemd timer or cron) | Yes (systemd timer or cron) | Yes (cron) | Yes | Yes (cron) | No | Not on Linux yet | Yes |
 | Signature updates | Reported, not managed | Reported, not managed | Yes | Yes | Yes | Yes | Yes | Yes |
 | Quarantine | Yes, with hash check on restore | Yes, with hash check on restore | Yes | Yes | Yes | Planned | Yes | Yes |
-| On-access scanning (`clamonacc`) | Reported from the host | Yes, configured in Preferences | No | Yes | Yes | No | Own file watcher | Own file watcher |
+| On-access scanning (`clamonacc`) | Managed in Preferences (status, explicit Start/Stop, detections in Logs) | Yes, configured in Preferences | No | Yes | Yes | No | Own file watcher | Own file watcher |
 | Scan history and logs | Yes | Yes | Yes | Yes | Yes | No | Yes | Yes |
 | Local YARA rules | Yes | No | No | No | No | No | No | No |
 | System audit | Yes, core firewall and OpenSnitch checks | Same checks | No | No | No | No | No | No |
@@ -77,7 +77,7 @@ It would be odd to write this page and then pretend otherwise:
 
 - **It is young.** Linux Defender is a fork at 0.8.4. ClamUI has years of use behind it.
 - **It is not on a store.** No Flathub, Snap Store, or AUR publication, so there is no automatic update path for most people yet.
-- **It changes the engine less.** Scheduled scans, on-access scanning, and signature updates are reported from the host ClamAV rather than configured through the app, on purpose: the system, not the desktop app, owns those.
+- **It changes the engine less.** It configures and controls the host ClamAV installation instead of replacing it: signature updates, scanner settings, and optional on-access scanning use the host tools, while service starts, package installs, and external sample submissions remain explicit user actions.
 
 If you already use ClamUI and it does what you need, there is no urgent reason to switch.
 

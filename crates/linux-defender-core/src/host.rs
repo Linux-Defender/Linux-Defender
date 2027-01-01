@@ -478,18 +478,42 @@ pub fn check_tool(binary: &str) -> Probe {
             path: None,
         };
     };
-    let mut args = vec!["--version".to_owned()];
+    let mut args = vec![match binary {
+        // clamsubmit only accepts the short -v form; --version is an error.
+        "clamsubmit" => "-v".to_owned(),
+        // clamonacc initializes fanotify before handling --version, so an
+        // unprivileged version probe fails. --help prints the same banner
+        // without requiring elevated permissions.
+        "clamonacc" => "--help".to_owned(),
+        _ => "--version".to_owned(),
+    }];
     if binary == "freshclam" {
         args.push("--config-file=/dev/null".to_owned());
     }
     match run_host(binary, &args, Some(10)) {
-        Ok(output) if output.status.success() => Probe {
-            available: true,
-            detail: Some(crate::common::sanitize_line(
-                String::from_utf8_lossy(&output.stdout).trim(),
-            )),
-            path: Some(path),
-        },
+        Ok(output) if output.status.success() => {
+            let raw = String::from_utf8_lossy(&output.stdout);
+            let detail = if binary == "clamonacc" {
+                raw.lines()
+                    .find(|line| line.contains("On Access"))
+                    .unwrap_or_else(|| {
+                        raw.lines()
+                            .find(|line| !line.trim().is_empty())
+                            .unwrap_or("ClamAV On-Access Scanner")
+                    })
+                    .trim()
+                    .trim_start_matches("ClamAV:")
+                    .trim()
+                    .to_owned()
+            } else {
+                raw.trim().to_owned()
+            };
+            Probe {
+                available: true,
+                detail: Some(crate::common::sanitize_line(&detail)),
+                path: Some(path),
+            }
+        }
         Ok(output) => Probe {
             available: false,
             detail: Some(format!(
@@ -668,6 +692,132 @@ fn clamd_service_probe() -> (Option<ClamdService>, bool) {
 /// Supports systemd, OpenRC (Alpine/Gentoo) and runit (Void) using fixed names.
 pub(crate) fn clamd_service() -> Option<ClamdService> {
     clamd_service_probe().0
+}
+
+fn proc_clamonacc_running() -> bool {
+    !pids_named("clamonacc").is_empty()
+        || run_host("pgrep", &["-x".to_owned(), "clamonacc".to_owned()], Some(5))
+            .map(|output| output.status.success())
+            .unwrap_or(false)
+}
+
+fn systemd_clamonacc_service_and_active() -> (Option<&'static str>, bool) {
+    for service in ["clamav-clamonacc", "clamonacc"] {
+        let active = run_host(
+            "systemctl",
+            &["is-active".to_owned(), service.to_owned()],
+            Some(5),
+        )
+        .map(|output| {
+            String::from_utf8_lossy(&output.stdout)
+                .trim()
+                .eq_ignore_ascii_case("active")
+        })
+        .unwrap_or(false);
+        if active || host_systemd_unit_exists(service) {
+            return (Some(service), active);
+        }
+    }
+    (None, false)
+}
+
+fn openrc_clamonacc_running(name: &str) -> bool {
+    run_host(
+        "rc-service",
+        &[name.to_owned(), "status".to_owned()],
+        Some(5),
+    )
+    .map(|output| output.status.success())
+    .unwrap_or(false)
+}
+
+fn runit_clamonacc_running(name: &str) -> bool {
+    run_host(
+        "sv",
+        &["status".to_owned(), format!("/var/service/{name}")],
+        Some(5),
+    )
+    .map(|output| {
+        String::from_utf8_lossy(&output.stdout)
+            .trim_start()
+            .starts_with("run:")
+    })
+    .unwrap_or(false)
+}
+
+fn clamonacc_service_probe() -> (Option<ClamdService>, bool) {
+    let (systemd_unit, systemd_active) = systemd_clamonacc_service_and_active();
+    if let Some(unit) = systemd_unit {
+        return (
+            Some(ClamdService {
+                manager: ClamdManager::Systemd,
+                unit,
+            }),
+            systemd_active || proc_clamonacc_running(),
+        );
+    }
+    for unit in ["clamav-clamonacc", "clamonacc"] {
+        if host_path_is_dir(&format!("/var/service/{unit}")) {
+            return (
+                Some(ClamdService {
+                    manager: ClamdManager::Runit,
+                    unit,
+                }),
+                runit_clamonacc_running(unit) || proc_clamonacc_running(),
+            );
+        }
+    }
+    for unit in ["clamav-clamonacc", "clamonacc"] {
+        if config_file_exists(&format!("/etc/init.d/{unit}")) {
+            return (
+                Some(ClamdService {
+                    manager: ClamdManager::OpenRc,
+                    unit,
+                }),
+                openrc_clamonacc_running(unit) || proc_clamonacc_running(),
+            );
+        }
+    }
+    (None, proc_clamonacc_running())
+}
+
+/// Resolve the installed ClamAV on-access service for explicit Start/Stop
+/// actions. Supports systemd, OpenRC (Alpine/Gentoo) and runit (Void) using
+/// fixed names; nothing from a request or environment becomes an argument.
+pub(crate) fn clamonacc_service() -> Option<ClamdService> {
+    clamonacc_service_probe().0
+}
+
+pub(crate) fn clamonacc_status() -> (String, Option<String>) {
+    let (service, running) = clamonacc_service_probe();
+    if running {
+        if let Some(systemd) = service.filter(|service| service.manager == ClamdManager::Systemd) {
+            return (
+                "running".to_owned(),
+                Some(format!("{}.service is active", systemd.unit)),
+            );
+        }
+        return (
+            "running".to_owned(),
+            Some(tr!("clamonacc on-access scanner is running").to_owned()),
+        );
+    }
+    if service.is_some() {
+        return (
+            "stopped".to_owned(),
+            Some(tr!("clamonacc service is installed but not active").to_owned()),
+        );
+    }
+    if host_binary("clamonacc").is_none() {
+        return (
+            "not_installed".to_owned(),
+            Some(tr!("clamonacc is not installed").to_owned()),
+        );
+    }
+    (
+        "stopped".to_owned(),
+        Some(tr!("clamonacc on-access scanner is not running").to_owned()),
+    )
 }
 
 pub(crate) fn clamd_daemon_status() -> (String, Option<String>) {
@@ -1173,7 +1323,11 @@ pub fn install_command(target: &str) -> Option<String> {
 
 pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String> {
     let command = match (distro, target) {
-        (Distro::Debian, "clamav" | "clamscan") => "sudo apt install clamav clamav-daemon",
+        (
+            Distro::Debian,
+            "clamav" | "clamscan" | "clamonacc" | "sigtool" | "clamsubmit" | "clamconf"
+            | "clamdtop",
+        ) => "sudo apt install clamav clamav-daemon",
         (Distro::Debian, "freshclam") => "sudo apt install clamav-freshclam",
         (Distro::Debian, "clamdscan" | "clamd") => "sudo apt install clamav-daemon",
         (Distro::Debian, "firewall") => "sudo apt install ufw && sudo ufw enable",
@@ -1184,7 +1338,11 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         (Distro::Debian, "chkrootkit") => "sudo apt install chkrootkit",
         (Distro::Debian, "rkhunter") => "sudo apt install rkhunter",
         (Distro::Debian, "net-tools") => "sudo apt install net-tools",
-        (Distro::Fedora, "clamav" | "clamscan") => "sudo dnf install clamav clamd",
+        (
+            Distro::Fedora,
+            "clamav" | "clamscan" | "clamonacc" | "sigtool" | "clamsubmit" | "clamconf"
+            | "clamdtop",
+        ) => "sudo dnf install clamav clamd",
         (Distro::Fedora, "freshclam") => "sudo dnf install clamav-freshclam",
         (Distro::Fedora, "clamdscan" | "clamd") => "sudo dnf install clamd",
         (Distro::Fedora, "firewall") => {
@@ -1197,9 +1355,11 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         (Distro::Fedora, "chkrootkit") => "sudo dnf install chkrootkit",
         (Distro::Fedora, "rkhunter") => "sudo dnf install rkhunter",
         (Distro::Fedora, "net-tools") => "sudo dnf install net-tools",
-        (Distro::Arch, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => {
-            "sudo pacman -S clamav"
-        }
+        (
+            Distro::Arch,
+            "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd" | "clamonacc" | "sigtool"
+            | "clamsubmit" | "clamconf" | "clamdtop",
+        ) => "sudo pacman -S clamav",
         (Distro::Arch, "firewall") => {
             "sudo pacman -S firewalld && sudo systemctl enable --now firewalld"
         }
@@ -1209,9 +1369,11 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         (Distro::Arch, "chkrootkit") => "sudo pacman -S chkrootkit",
         (Distro::Arch, "rkhunter") => "sudo pacman -S rkhunter",
         (Distro::Arch, "net-tools") => "sudo pacman -S net-tools",
-        (Distro::FedoraAtomic, "clamav" | "clamscan") => {
-            "sudo rpm-ostree install clamav clamd\nsudo systemctl reboot"
-        }
+        (
+            Distro::FedoraAtomic,
+            "clamav" | "clamscan" | "clamonacc" | "sigtool" | "clamsubmit" | "clamconf"
+            | "clamdtop",
+        ) => "sudo rpm-ostree install clamav clamd\nsudo systemctl reboot",
         (Distro::FedoraAtomic, "freshclam") => {
             "sudo rpm-ostree install clamav-freshclam\nsudo systemctl reboot"
         }
@@ -1231,9 +1393,11 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         (Distro::FedoraAtomic, "net-tools") => {
             "sudo rpm-ostree install net-tools\nsudo systemctl reboot"
         }
-        (Distro::Suse, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => {
-            "sudo zypper install clamav"
-        }
+        (
+            Distro::Suse,
+            "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd" | "clamonacc" | "sigtool"
+            | "clamsubmit" | "clamconf" | "clamdtop",
+        ) => "sudo zypper install clamav",
         (Distro::Suse, "firewall") => {
             "sudo zypper install firewalld && sudo systemctl enable --now firewalld"
         }
@@ -1252,9 +1416,11 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         // by the system generation.
         // Alpine, Gentoo and Void are detected so the audit can name a command
         // instead of showing nothing; each one uses its own manager.
-        (Distro::Alpine, "clamav" | "clamscan" | "freshclam" | "clamdscan") => {
-            "sudo apk add clamav"
-        }
+        (
+            Distro::Alpine,
+            "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamonacc" | "sigtool"
+            | "clamsubmit" | "clamconf" | "clamdtop",
+        ) => "sudo apk add clamav",
         (Distro::Alpine, "clamd") => "sudo apk add clamav\nsudo rc-update add clamd default",
         (Distro::Alpine, "firewall") => "sudo apk add ufw && sudo ufw enable",
         (Distro::Alpine, "intrusion_prevention") => "sudo apk add fail2ban",
@@ -1262,9 +1428,11 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         (Distro::Alpine, "chkrootkit") => "sudo apk add chkrootkit",
         (Distro::Alpine, "rkhunter") => "sudo apk add rkhunter",
         (Distro::Alpine, "net-tools") => "sudo apk add net-tools",
-        (Distro::Gentoo, "clamav" | "clamscan" | "freshclam" | "clamdscan") => {
-            "sudo emerge app-antivirus/clamav"
-        }
+        (
+            Distro::Gentoo,
+            "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamonacc" | "sigtool"
+            | "clamsubmit" | "clamconf" | "clamdtop",
+        ) => "sudo emerge app-antivirus/clamav",
         (Distro::Gentoo, "clamd") => {
             "sudo emerge app-antivirus/clamav\nsudo rc-update add clamd default"
         }
@@ -1274,9 +1442,11 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         (Distro::Gentoo, "chkrootkit") => "sudo emerge app-forensics/chkrootkit",
         (Distro::Gentoo, "rkhunter") => "sudo emerge app-forensics/rkhunter",
         (Distro::Gentoo, "net-tools") => "sudo emerge sys-apps/net-tools",
-        (Distro::Void, "clamav" | "clamscan" | "freshclam" | "clamdscan") => {
-            "sudo xbps-install clamav"
-        }
+        (
+            Distro::Void,
+            "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamonacc" | "sigtool"
+            | "clamsubmit" | "clamconf" | "clamdtop",
+        ) => "sudo xbps-install clamav",
         (Distro::Void, "clamd") => {
             "sudo xbps-install clamav\nsudo ln -s /etc/sv/clamd /var/service/"
         }
@@ -1322,7 +1492,11 @@ fn install_plan_with(
 
 pub(crate) fn install_plan(distro: Distro, target: &str) -> Option<InstallPlan> {
     let (program, flags, packages, needs_reboot) = match (distro, target) {
-        (Distro::Debian, "clamav" | "clamscan") => (
+        (
+            Distro::Debian,
+            "clamav" | "clamscan" | "clamonacc" | "sigtool" | "clamsubmit" | "clamconf"
+            | "clamdtop",
+        ) => (
             "apt-get",
             &["install", "-y", "--no-install-recommends"][..],
             &["clamav", "clamav-daemon"][..],
@@ -1356,7 +1530,11 @@ pub(crate) fn install_plan(distro: Distro, target: &str) -> Option<InstallPlan> 
         (Distro::Debian, "net-tools") => {
             ("apt-get", &["install", "-y"][..], &["net-tools"][..], false)
         }
-        (Distro::Fedora, "clamav" | "clamscan") => (
+        (
+            Distro::Fedora,
+            "clamav" | "clamscan" | "clamonacc" | "sigtool" | "clamsubmit" | "clamconf"
+            | "clamdtop",
+        ) => (
             "dnf",
             &["install", "-y"][..],
             &["clamav", "clamd"][..],
@@ -1380,7 +1558,11 @@ pub(crate) fn install_plan(distro: Distro, target: &str) -> Option<InstallPlan> 
         }
         (Distro::Fedora, "rkhunter") => ("dnf", &["install", "-y"][..], &["rkhunter"][..], false),
         (Distro::Fedora, "net-tools") => ("dnf", &["install", "-y"][..], &["net-tools"][..], false),
-        (Distro::FedoraAtomic, "clamav" | "clamscan") => (
+        (
+            Distro::FedoraAtomic,
+            "clamav" | "clamscan" | "clamonacc" | "sigtool" | "clamsubmit" | "clamconf"
+            | "clamdtop",
+        ) => (
             "rpm-ostree",
             &["install"][..],
             &["clamav", "clamd"][..],
@@ -1408,7 +1590,11 @@ pub(crate) fn install_plan(distro: Distro, target: &str) -> Option<InstallPlan> 
         (Distro::FedoraAtomic, "net-tools") => {
             ("rpm-ostree", &["install"][..], &["net-tools"][..], true)
         }
-        (Distro::Arch, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => (
+        (
+            Distro::Arch,
+            "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd" | "clamonacc" | "sigtool"
+            | "clamsubmit" | "clamconf" | "clamdtop",
+        ) => (
             "pacman",
             &["-S", "--noconfirm", "--needed"][..],
             &["clamav"][..],
@@ -1444,7 +1630,11 @@ pub(crate) fn install_plan(distro: Distro, target: &str) -> Option<InstallPlan> 
             &["net-tools"][..],
             false,
         ),
-        (Distro::Suse, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => (
+        (
+            Distro::Suse,
+            "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd" | "clamonacc" | "sigtool"
+            | "clamsubmit" | "clamconf" | "clamdtop",
+        ) => (
             "zypper",
             &["--non-interactive", "install"][..],
             &["clamav"][..],
@@ -1480,9 +1670,11 @@ pub(crate) fn install_plan(distro: Distro, target: &str) -> Option<InstallPlan> 
             &["net-tools"][..],
             false,
         ),
-        (Distro::Alpine, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => {
-            ("apk", &["add", "--no-cache"][..], &["clamav"][..], false)
-        }
+        (
+            Distro::Alpine,
+            "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd" | "clamonacc" | "sigtool"
+            | "clamsubmit" | "clamconf" | "clamdtop",
+        ) => ("apk", &["add", "--no-cache"][..], &["clamav"][..], false),
         (Distro::Alpine, "intrusion_prevention") => {
             ("apk", &["add", "--no-cache"][..], &["fail2ban"][..], false)
         }
@@ -1499,7 +1691,11 @@ pub(crate) fn install_plan(distro: Distro, target: &str) -> Option<InstallPlan> 
         (Distro::Alpine, "net-tools") => {
             ("apk", &["add", "--no-cache"][..], &["net-tools"][..], false)
         }
-        (Distro::Gentoo, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => (
+        (
+            Distro::Gentoo,
+            "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd" | "clamonacc" | "sigtool"
+            | "clamsubmit" | "clamconf" | "clamdtop",
+        ) => (
             "emerge",
             &["--noreplace"][..],
             &["app-antivirus/clamav"][..],
@@ -1535,9 +1731,11 @@ pub(crate) fn install_plan(distro: Distro, target: &str) -> Option<InstallPlan> 
             &["sys-apps/net-tools"][..],
             false,
         ),
-        (Distro::Void, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => {
-            ("xbps-install", &["-y"][..], &["clamav"][..], false)
-        }
+        (
+            Distro::Void,
+            "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd" | "clamonacc" | "sigtool"
+            | "clamsubmit" | "clamconf" | "clamdtop",
+        ) => ("xbps-install", &["-y"][..], &["clamav"][..], false),
         (Distro::Void, "intrusion_prevention") => {
             ("xbps-install", &["-y"][..], &["fail2ban"][..], false)
         }
@@ -1564,8 +1762,11 @@ pub fn components_status(config_path: Option<&str>) -> Value {
     let freshclam = check_tool("freshclam");
     let clamdscan = check_tool("clamdscan");
     let clamd = check_tool("clamd");
+    let clamonacc = check_tool("clamonacc");
     let (daemon_status, daemon_detail) = clamd_daemon_status();
+    let (onaccess_status, onaccess_detail) = clamonacc_status();
     let clamd_service = clamd_service();
+    let clamonacc_service = clamonacc_service();
     let mut rows = [
         ("clamscan", "ClamAV Scanner", clamscan),
         ("freshclam", "Virus Database Updater", freshclam),
@@ -1595,7 +1796,45 @@ pub fn components_status(config_path: Option<&str>) -> Value {
             .then(|| install_command("clamd"))
             .flatten(),
     });
+    rows.push(ComponentRow {
+        id: "clamonacc",
+        name: "ClamAV On-Access Scanner",
+        status: onaccess_status.clone(),
+        detail: onaccess_detail,
+        version: clamonacc
+            .available
+            .then(|| clamonacc.detail.clone())
+            .flatten(),
+        install_command: matches!(onaccess_status.as_str(), "not_installed" | "unknown")
+            .then(|| install_command("clamonacc"))
+            .flatten(),
+    });
+    for (id, name) in [
+        ("sigtool", "ClamAV Signature Tool"),
+        ("clamsubmit", "ClamAV Sample Submission Tool"),
+        ("clamconf", "ClamAV Configuration Tool"),
+        ("clamdtop", "ClamAV Monitor"),
+    ] {
+        let probe = check_tool(id);
+        rows.push(ComponentRow {
+            id,
+            name,
+            status: if probe.available {
+                "installed".to_owned()
+            } else {
+                "missing".to_owned()
+            },
+            version: probe.available.then(|| probe.detail.clone()).flatten(),
+            detail: probe.detail,
+            install_command: (!probe.available).then(|| install_command(id)).flatten(),
+        });
+    }
     let service_manager = clamd_service.map(|service| match service.manager {
+        ClamdManager::Systemd => "systemd",
+        ClamdManager::OpenRc => "openrc",
+        ClamdManager::Runit => "runit",
+    });
+    let clamonacc_service_manager = clamonacc_service.map(|service| match service.manager {
         ClamdManager::Systemd => "systemd",
         ClamdManager::OpenRc => "openrc",
         ClamdManager::Runit => "runit",
@@ -1604,6 +1843,7 @@ pub fn components_status(config_path: Option<&str>) -> Value {
         "components": rows,
         "database": database_status(config_path),
         "clamd_service": service_manager,
+        "clamonacc_service": clamonacc_service_manager,
     })
 }
 
@@ -1778,6 +2018,11 @@ pub fn dispatch(ctx: &crate::common::Context, action: &str, args: Value) -> AppR
                 "freshclam",
                 "clamdscan",
                 "clamd",
+                "clamonacc",
+                "sigtool",
+                "clamsubmit",
+                "clamconf",
+                "clamdtop",
                 "firewall",
                 "firewall_gui",
                 "automatic_updates",

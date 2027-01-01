@@ -120,7 +120,7 @@ application runtime dependencies.
 - `scripts/cross-layer-contracts.json`, `scripts/screenshot-manifest.json`, `scripts/support-parity-contracts.json` — declarative guard data.
 - `scripts/check-format-coverage.py` — all eight formats stay documented in every master doc (including the FAQ, signing, history, integrations and troubleshooting guides), a sentence that counts them cannot disagree with the list, and app-package claims cannot count the helper-only RPM or Arch helper as an app.
 - `scripts/check-clamav-upgrade-guidance.py` — host-owned engine, patch-only 1.5.5 claims, independent signatures.
-- `scripts/check-clamav-host.sh` — read-only installed/repository engine version, daemon state and signature health.
+- `scripts/check-clamav-host.sh` — read-only installed/repository engine version, all ClamAV host tools (`clamscan`, `clamdscan`, `clamd`, `freshclam`, `clamonacc`, `sigtool`, `clamsubmit`, `clamconf`, `clamdtop`), daemon and on-access service state, and signature health.
 - `scripts/check-gate-wiring.py` — every checker is wired to a blocking gate and every gate path exists; a `|| echo ADVISORY` or `|| true` line and a `--comments-only` action-pin pass do not count as blocking.
 - `scripts/check-install-guidance.py` — every distro and package format stays documented in README/site/format READMEs, including both AppImage architectures, Flatpak/AppImage/Snap privileged-helper behavior, no automatic install/start, and the live-verification boundary.
 - `scripts/check-host-tool-guidance.py` — app/site ClamAV commands.
