@@ -25,6 +25,10 @@ Native logs are JSON files under `~/.local/share/linux-defender/logs/`; Flatpak 
 
 The **ClamAV Daemon** tab displays live `clamd` log output when it is accessible. Missing or permission-denied logs can mean that the daemon is not running, logs only to journald, or your user cannot read its log group. Linux Defender checks common `/var/log/clamav/` locations. On journald-only hosts, run `journalctl -u clamav-daemon -n 50` (Fedora/RHEL often uses `clamd@scan`). **Start Live Updates** polls the log every three seconds and shows a one-second **Refresh in N s** countdown next to the daemon status while a refresh is scheduled; stop it before leaving the page.
 
+## On-access output
+
+The **On-Access** tab shows `clamonacc` detection and log output from host log files or journal units. It reports whether `clamonacc` is running, stopped, or not installed, names the detected source, and counts detections in the loaded lines. **Start Live Updates** polls every three seconds while the service is running or stopped; **Refresh**, **Copy**, **Export Text**, and **Fullscreen** work on the loaded output. On-access output is read-only and is not written into the per-user historical log store, so **Clear All** affects only historical entries.
+
 ## Query history from the CLI
 
 The headless CLI supports filtered history, for example:

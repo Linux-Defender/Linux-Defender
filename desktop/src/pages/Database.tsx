@@ -4,7 +4,7 @@ import { SectionIndex } from "../SectionIndex";
 import { _, ngettext } from "../i18n";
 import { describeDatabaseStatus, databaseFreshnessLabel } from "../databaseStatus";
 import type { DatabaseStatus } from "../databaseStatus";
-import { notify, onEvent, request } from "../api";
+import { copyText, notify, onEvent, openPaths, request } from "../api";
 import { HelpLink } from "../HelpLink";
 import { SummaryCard } from "../SummaryCard";
 import { Icon } from "../Icon";
@@ -55,6 +55,23 @@ type UpdateResult = {
   service_confirmed?: boolean;
   service_database_current?: boolean;
 };
+
+type SignatureInfo = {
+  name: string;
+  path: string;
+  info: string;
+  verification_ok: boolean;
+  success: boolean;
+};
+
+type SignatureInfoResult = {
+  success: boolean;
+  database_dir: string;
+  signatures: SignatureInfo[];
+};
+
+type HashResult = { success: boolean; algorithm: string; path: string; content: string };
+type SubmitResult = { success: boolean; exit_code?: number | null; content: string };
 
 type DatabaseProps = {
   startRequest?: number;
@@ -116,6 +133,10 @@ function formatResultSummary(result: UpdateResult): string {
   return lines.join("\n");
 }
 
+function signatureInfoText(entry: SignatureInfo): string {
+  return `${entry.name}\n${entry.path}\n${entry.info}`;
+}
+
 function formatFreshclamOutput(result: UpdateResult): string {
   const lines: string[] = [];
   if (result.stdout) lines.push(_("freshclam output:"), result.stdout);
@@ -143,6 +164,28 @@ export default function Database({ startRequest, onOpenCustomSources }: Database
   const sequence = useRef(0);
   const currentOperationId = useRef<string | null>(null);
   const consumedStartRequest = useRef<number | null>(null);
+  const [signatureInfo, setSignatureInfo] = useState<SignatureInfoResult | null>(null);
+  const [signatureInfoLoading, setSignatureInfoLoading] = useState(false);
+  const [signatureInfoError, setSignatureInfoError] = useState<string | null>(null);
+  const [signatureQuery, setSignatureQuery] = useState("");
+  const [signatureSearch, setSignatureSearch] = useState<string | null>(null);
+  const [signatureSearchLoading, setSignatureSearchLoading] = useState(false);
+  const [signatureSearchError, setSignatureSearchError] = useState<string | null>(null);
+  const [hashPath, setHashPath] = useState("");
+  const [hashAlgorithm, setHashAlgorithm] = useState<"sha256" | "sha1" | "md5">("sha256");
+  const [hashResult, setHashResult] = useState<string | null>(null);
+  const [hashLoading, setHashLoading] = useState(false);
+  const [hashError, setHashError] = useState<string | null>(null);
+  const [submitPath, setSubmitPath] = useState("");
+  const [submitKind, setSubmitKind] = useState<"false_negative" | "false_positive">("false_negative");
+  const [submitEmail, setSubmitEmail] = useState("");
+  const [submitName, setSubmitName] = useState("");
+  const [submitVirusName, setSubmitVirusName] = useState("");
+  const [submitResult, setSubmitResult] = useState<SubmitResult | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [busy, setSubmitBusy] = useState(false);
+  const [submitConfirming, setSubmitConfirming] = useState(false);
+  const [copiedTool, setCopiedTool] = useState<string | null>(null);
 
   const refreshStatus = useCallback(async (): Promise<void> => {
     setLoadingStatus(true);
@@ -287,6 +330,134 @@ export default function Database({ startRequest, onOpenCustomSources }: Database
     }
   };
 
+  const loadSignatureInfo = async (): Promise<void> => {
+    setSignatureInfoLoading(true);
+    setSignatureInfoError(null);
+    try {
+      setSignatureInfo(await request<SignatureInfoResult>("clamav.signature_info"));
+    } catch (error) {
+      setSignatureInfoError(errorText(error));
+    } finally {
+      setSignatureInfoLoading(false);
+    }
+  };
+
+  const searchSignatures = async (): Promise<void> => {
+    const query = signatureQuery.trim();
+    if (!query) {
+      setSignatureSearchError(_("Enter a signature search pattern."));
+      return;
+    }
+    setSignatureSearchLoading(true);
+    setSignatureSearchError(null);
+    try {
+      const result = await request<{ success: boolean; content: string }>("clamav.signature_search", { query });
+      setSignatureSearch(result.content || _("No signatures matched this pattern."));
+    } catch (error) {
+      setSignatureSearch(null);
+      setSignatureSearchError(errorText(error));
+    } finally {
+      setSignatureSearchLoading(false);
+    }
+  };
+
+  const chooseHashFile = async (): Promise<void> => {
+    try {
+      const chosen = await openPaths({ directory: false, multiple: false });
+      if (chosen[0]) {
+        setHashPath(chosen[0]);
+        setHashResult(null);
+        setHashError(null);
+      }
+    } catch (error) {
+      setHashError(errorText(error));
+    }
+  };
+
+  const computeHash = async (): Promise<void> => {
+    if (!hashPath) {
+      setHashError(_("Choose a file to hash."));
+      return;
+    }
+    setHashLoading(true);
+    setHashError(null);
+    try {
+      const result = await request<HashResult>("clamav.file_hash", { path: hashPath, algorithm: hashAlgorithm });
+      setHashResult(result.content);
+    } catch (error) {
+      setHashResult(null);
+      setHashError(errorText(error));
+    } finally {
+      setHashLoading(false);
+    }
+  };
+
+  const chooseSubmitFile = async (): Promise<void> => {
+    try {
+      const chosen = await openPaths({ directory: false, multiple: false });
+      if (chosen[0]) {
+        setSubmitPath(chosen[0]);
+        setSubmitResult(null);
+        setSubmitError(null);
+      }
+    } catch (error) {
+      setSubmitError(errorText(error));
+    }
+  };
+
+  const reviewSubmission = (): void => {
+    setSubmitError(null);
+    if (!submitPath) {
+      setSubmitError(_("Choose a file to submit."));
+      return;
+    }
+    if (!submitEmail.trim() || !submitName.trim()) {
+      setSubmitError(_("Enter your email address and name."));
+      return;
+    }
+    if (submitKind === "false_positive" && !submitVirusName.trim()) {
+      setSubmitError(_("Enter the detected virus name."));
+      return;
+    }
+    setSubmitConfirming(true);
+  };
+
+  const submitSample = async (): Promise<void> => {
+    if (busy) return;
+    setSubmitBusy(true);
+    setSubmitError(null);
+    setSubmitResult(null);
+    try {
+      const result = await request<SubmitResult>("clamav.submit", {
+        confirmed: true,
+        kind: submitKind,
+        path: submitPath,
+        email: submitEmail.trim(),
+        name: submitName.trim(),
+        virus_name: submitKind === "false_positive" ? submitVirusName.trim() : undefined,
+      });
+      setSubmitResult(result);
+      setSubmitConfirming(false);
+      if (result.success) notify(_("Sample submission finished."), "success");
+      else notify(_("The sample submission did not complete."), "warning");
+    } catch (error) {
+      setSubmitConfirming(false);
+      setSubmitError(errorText(error));
+    } finally {
+      setSubmitBusy(false);
+    }
+  };
+
+  const copyToolOutput = async (key: string, text: string): Promise<void> => {
+    try {
+      await copyText(text);
+      setCopiedTool(key);
+      window.setTimeout(() => setCopiedTool((current) => current === key ? null : current), 1500);
+    } catch (error) {
+      notify(_("Could not copy command: {error}", { error: errorText(error) }), "error");
+    }
+  };
+
   const freshclamReady = status?.freshclam.installed === true;
 
   return (
@@ -422,6 +593,109 @@ export default function Database({ startRequest, onOpenCustomSources }: Database
         </div>
       </section>
 
+      <section aria-labelledby="signature-tools-heading">
+        <header className="section-header">
+          <div>
+            <h2 className="section-heading" id="signature-tools-heading">{_("Signature database tools (sigtool)")}</h2>
+            <p>{_("Read-only database inspection, signature search, and file hashing. Unpack, build, sign, and mutating sigtool commands are never exposed.")}</p>
+          </div>
+        </header>
+        <div className="grouped-list">
+          <div className="group-row">
+            <div className="row-copy">
+              <strong className="row-title">{_("Signature database files")}</strong>
+              <p className="row-description">{_("Inspect each CVD, CLD, and CUD file reported by sigtool and verify its database metadata.")}</p>
+            </div>
+            <div className="actions">
+              <button className="button" type="button" disabled={signatureInfoLoading} onClick={() => void loadSignatureInfo()}>{signatureInfoLoading ? _("Loading…") : _("Inspect database files")}</button>
+              {signatureInfo && <button className="button" type="button" onClick={() => void copyToolOutput("info", signatureInfo.signatures.map((entry) => signatureInfoText(entry)).join("\n\n"))}>{copiedTool === "info" ? _("Copied") : _("Copy")}</button>}
+            </div>
+          </div>
+          {signatureInfoError && <p className="notice error" role="alert">{signatureInfoError}</p>}
+          {signatureInfo && <div className="group-row"><div className="row-copy">
+            <p className="row-description monospace">{signatureInfo.database_dir}</p>
+            {signatureInfo.signatures.length === 0 ? <p className="muted">{_("No signature database files were found.")}</p> : <ul className="table">{signatureInfo.signatures.map((entry) => <li key={entry.name}><details>
+              <summary><span className="monospace">{entry.name}</span> <span className={`status-badge ${entry.verification_ok ? "success" : "warning"}`}>{entry.verification_ok ? _("Verification OK") : _("Needs review")}</span></summary>
+              <pre className="monospace">{entry.info}</pre>
+            </details></li>)}</ul>}
+          </div></div>}
+        </div>
+        <div className="grouped-list">
+          <div className="group-row">
+            <div className="row-copy">
+              <strong className="row-title">{_("Find signatures")}</strong>
+              <p className="row-description">{_("Search loaded signature databases with a sigtool regular expression. Results are bounded.")}</p>
+            </div>
+          </div>
+          <div className="form-grid">
+            <label className="field field-control" htmlFor="sigtool-search-query"><span>{_("Signature pattern")}</span>
+              <input id="sigtool-search-query" value={signatureQuery} placeholder="Eicar" onChange={(event) => setSignatureQuery(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); void searchSignatures(); } }} />
+            </label>
+            <div className="toolbar actions"><button className="button primary" type="button" disabled={signatureSearchLoading} onClick={() => void searchSignatures()}>{signatureSearchLoading ? _("Searching…") : _("Search signatures")}</button>{signatureSearch && <button className="button" type="button" onClick={() => void copyToolOutput("search", signatureSearch)}>{copiedTool === "search" ? _("Copied") : _("Copy")}</button>}</div>
+          </div>
+          {signatureSearchError && <p className="notice error" role="alert">{signatureSearchError}</p>}
+          {signatureSearch !== null && <pre className="monospace">{signatureSearch}</pre>}
+        </div>
+        <div className="grouped-list">
+          <div className="group-row">
+            <div className="row-copy">
+              <strong className="row-title">{_("Hash a file with sigtool")}</strong>
+              <p className="row-description">{_("Choose a local regular file and compute its digest without uploading anything.")}</p>
+            </div>
+          </div>
+          <div className="form-grid">
+            <div className="field field-control"><span>{_("Selected file")}</span><code className="monospace">{hashPath || _("No file selected")}</code></div>
+            <div className="toolbar actions">
+              <button className="button" type="button" onClick={() => void chooseHashFile()}>{_("Choose file")}</button>
+              <label className="field field-control" htmlFor="sigtool-hash-algorithm"><span>{_("Algorithm")}</span><select id="sigtool-hash-algorithm" value={hashAlgorithm} onChange={(event) => setHashAlgorithm(event.target.value as "sha256" | "sha1" | "md5")}><option value="sha256">SHA-256</option><option value="sha1">SHA-1</option><option value="md5">MD5</option></select></label>
+              <button className="button primary" type="button" disabled={hashLoading || !hashPath} onClick={() => void computeHash()}>{hashLoading ? _("Hashing…") : _("Compute hash")}</button>
+            </div>
+          </div>
+          {hashError && <p className="notice error" role="alert">{hashError}</p>}
+          {hashResult && <pre className="monospace">{hashResult}</pre>}
+        </div>
+      </section>
+
+      <section aria-labelledby="submit-sample-heading">
+        <header className="section-header">
+          <div>
+            <h2 className="section-heading" id="submit-sample-heading">{_("Submit a sample (clamsubmit)")}</h2>
+            <p>{_("Report a false positive or missed detection to the ClamAV team. Nothing is uploaded until you review and confirm the submission.")}</p>
+          </div>
+        </header>
+        <div className="grouped-list">
+          <div className="form-grid">
+            <label className="field field-control submit-kind-field" htmlFor="clamsubmit-kind"><span>{_("Submission type")}</span><select id="clamsubmit-kind" value={submitKind} onChange={(event) => setSubmitKind(event.target.value as "false_negative" | "false_positive")}><option value="false_negative">{_("Missed detection (false negative)")}</option><option value="false_positive">{_("Wrong detection (false positive)")}</option></select></label>
+            <div className="field field-control"><span>{_("Selected file")}</span><code className="monospace">{submitPath || _("No file selected")}</code></div>
+            <div className="toolbar actions"><button className="button" type="button" onClick={() => void chooseSubmitFile()}>{_("Choose file")}</button></div>
+            <label className="field field-control" htmlFor="clamsubmit-email"><span>{_("Contact email")}</span><input id="clamsubmit-email" type="email" value={submitEmail} placeholder="analyst@example.org" onChange={(event) => setSubmitEmail(event.target.value)} /></label>
+            <label className="field field-control" htmlFor="clamsubmit-name"><span>{_("Contact name")}</span><input id="clamsubmit-name" value={submitName} onChange={(event) => setSubmitName(event.target.value)} /></label>
+            {submitKind === "false_positive" && <label className="field field-control" htmlFor="clamsubmit-virus"><span>{_("Detected virus name")}</span><input id="clamsubmit-virus" value={submitVirusName} onChange={(event) => setSubmitVirusName(event.target.value)} /></label>}
+            <div className="toolbar actions"><button className="button primary" type="button" onClick={reviewSubmission}>{_("Review submission")}</button></div>
+          </div>
+          <p className="notice warning">{_("The selected file contents and your contact details are sent to the ClamAV project through the clamsubmit tool. Only submit files you are allowed to share.")}</p>
+          {submitError && <p className="notice error" role="alert">{submitError}</p>}
+          {submitResult && <div className={`notice ${submitResult.success ? "success" : "warning"}`} role="status">
+            <p>{submitResult.success ? _("Submission finished.") : _("The submission did not complete.")}</p>
+            {submitResult.content && <pre className="monospace">{submitResult.content}</pre>}
+          </div>}
+        </div>
+      </section>
+
+      {submitConfirming && <Modal onClose={() => setSubmitConfirming(false)} title={_("Submit sample to ClamAV?")}>
+        <p>{_("This sends the selected file and your contact details to the ClamAV project. External submission is irreversible; confirm that you are allowed to share the file.")}</p>
+        <ul>
+          <li>{_("File: {path}", { path: submitPath })}</li>
+          <li>{_("Type: {type}", { type: submitKind === "false_positive" ? _("Wrong detection (false positive)") : _("Missed detection (false negative)") })}</li>
+          <li>{_("Email: {email}", { email: submitEmail.trim() })}</li>
+          <li>{_("Name: {name}", { name: submitName.trim() })}</li>
+          {submitKind === "false_positive" && <li>{_("Virus name: {name}", { name: submitVirusName.trim() })}</li>}
+        </ul>
+        <div className="button-row">
+          <button className="button" type="button" disabled={busy} onClick={() => setSubmitConfirming(false)}>{_("Cancel")}</button>
+          <button className="button danger" type="button" disabled={busy} onClick={() => void submitSample()}>{busy ? _("Submitting…") : _("Submit sample")}</button>
+        </div>
+      </Modal>}
       {forceConfirmation && <Modal onClose={() => setForceConfirmation(false)} title={_("Force database update?")}>
         <p>{_("This bypasses the freshclam service and stages replacement databases. Existing definitions remain available until a replacement succeeds; they are restored if promotion fails.")}</p>
         <div className="button-row">

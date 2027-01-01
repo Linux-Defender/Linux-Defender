@@ -2,11 +2,43 @@
 
 Index: [release](README.md).
 
-Date: 2026-12-30. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2027-01-01. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
-## Current handoff state (2026-12-30, for the next model)
+## Current handoff state (2027-01-01, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records release trust hardening (signed Flatpak bundles and checksum manifest, release verifier, dry-run, Debian reproducibility check, AUR readiness and branch-protection enforcement); the preceding updates record the ClamUI issue #705 tracker review, the deterministic POT header-merge fix and the client-neutral MCP assistant; the preceding update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the update before that records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records the full ClamAV UI coverage expansion (all nine host tools, opt-in `clamonacc` lifecycle and On-Access detection logs, and every safe `clamd.conf`/`freshclam.conf` directive with read-only hooks/identities); the preceding update records release trust hardening (signed Flatpak bundles and checksum manifest, release verifier, dry-run, Debian reproducibility check, AUR readiness and branch-protection enforcement); earlier updates record the ClamUI issue #705 tracker review, the deterministic POT header-merge fix and the client-neutral MCP assistant; the preceding update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the update before that records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+
+### Update 2027-01-01 (Full ClamAV UI coverage: all host tools, opt-in clamonacc lifecycle/logs and complete safe config editor)
+
+- Components now covers all nine host ClamAV tools (`clamscan`, `clamdscan`,
+  `clamd`, `freshclam`, `clamonacc`, `sigtool`, `clamsubmit`, `clamconf`,
+  `clamdtop`) with per-distro install guidance/plans, explicit authorized
+  installs and `clamd`/`clamonacc` Start/Stop; Diagnostics adds read-only
+  `clamconf` reports and bounded `clamdtop`-equivalent daemon socket stats.
+- Database adds read-only `sigtool` inventory/search/MD5-SHA1-SHA256 hashing
+  with exact native file grants and an explicit review-and-confirm `clamsubmit`
+  false-positive/false-negative flow; nothing uploads before confirmation and
+  mutating `sigtool` commands stay unexposed.
+- `clamonacc` is no longer partial: explicit Status/Refresh/Start/Stop in
+  Components and Preferences → On-Access (opt-in, no automatic start or boot
+  enable), active-service restart on config save, and `Logs → On-Access`
+  bounded detection/log history with live refresh, copy/export/fullscreen.
+- Preferences exposes every safe `clamd.conf` (140 + `ExcludeFile`) and
+  `freshclam.conf` (36 + `LogFile`) directive in advanced sections, while
+  command hooks and privilege identities stay visible read-only and
+  unknown/dangerous keys or paths remain fail-closed. Corrected stale claims
+  (“clamonacc partial”, “not every directive”) are in the stale-phrase guard.
+- Proof: Rust fmt/clippy/full workspace tests (core 437 passed/2 ignored,
+  runtime 85+2, clamav integration 6 + unit), desktop typecheck/build + 239
+  Bun tests (46 files/864 expects), 83 Playwright flows, 56 desktop axe runs,
+  40 website axe runs, website check/build (58 pages), CLI status/history/EICAR
+  scan, translation/POT checks (2,296 messages; Japanese draft 1,407/2,296),
+  14-capture recapture (3 reviewed changed captures: components, database,
+  history) with refreshed manifest/verified digest and AppStream follow-up pin.
+- Boundary unchanged: no tag, draft, release dispatch, store submission, live
+  privileged/Polkit action, package install, service change, desktop/tray
+  click, external submission or real malware sample; `v0.8.5` remains the
+  published release at 20 assets.
 
 ### Update 2027-01-01 (Release trust hardening: signed Flatpak bundles, signed manifest, verifier, dry-run, reproducibility and branch protection)
 

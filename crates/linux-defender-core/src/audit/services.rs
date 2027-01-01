@@ -12,7 +12,7 @@ use std::time::Duration;
 
 const AUTH_TIMEOUT: Duration = Duration::from_secs(120);
 const OUTPUT_LIMIT: usize = 64 * 1024;
-const ALLOWED_SERVICES: [&str; 3] = ["fail2ban", "crowdsec", "clamd"];
+const ALLOWED_SERVICES: [&str; 4] = ["fail2ban", "crowdsec", "clamd", "clamonacc"];
 const ALLOWED_ACTIONS: [&str; 2] = ["start", "stop"];
 
 pub(super) fn dispatch(ctx: &Context, args: &Value) -> AppResult<Value> {
@@ -32,6 +32,13 @@ pub(super) fn dispatch(ctx: &Context, args: &Value) -> AppResult<Value> {
             let clamd = crate::host::clamd_service()
                 .ok_or_else(|| tr(ctx, tr!("The ClamAV daemon service is not installed.")))?;
             clamd
+                .control(action)
+                .ok_or_else(|| "audit.service_action requires an allowlisted action".to_owned())?
+        }
+        "clamonacc" => {
+            let onaccess = crate::host::clamonacc_service()
+                .ok_or_else(|| tr(ctx, tr!("The ClamAV on-access service is not installed.")))?;
+            onaccess
                 .control(action)
                 .ok_or_else(|| "audit.service_action requires an allowlisted action".to_owned())?
         }
@@ -120,6 +127,9 @@ mod tests {
             dispatch(&ctx, &json!({"service": "fail2ban", "action": "restart"})).unwrap_err();
         assert!(error.contains("allowlisted action"), "{error}");
         let error = dispatch(&ctx, &json!({"service": "clamd", "action": "restart"})).unwrap_err();
+        assert!(error.contains("allowlisted action"), "{error}");
+        let error =
+            dispatch(&ctx, &json!({"service": "clamonacc", "action": "restart"})).unwrap_err();
         assert!(error.contains("allowlisted action"), "{error}");
         let error = dispatch(&ctx, &json!({})).unwrap_err();
         assert!(error.contains("allowlisted service"), "{error}");

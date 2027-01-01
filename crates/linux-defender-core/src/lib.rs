@@ -8,6 +8,7 @@ pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub mod appearance;
 pub mod audit;
 mod autostart;
+pub mod clamav;
 pub mod cli;
 pub mod common;
 pub mod config;
@@ -60,6 +61,9 @@ pub fn dispatch(ctx: &Context, operation: &str, args: Value) -> AppResult<Value>
         "settings" => settings::dispatch(ctx, action, args),
         "app" => instrument(ctx, "app", action, || credits::dispatch(ctx, action, args)),
         "logs" => logs::dispatch(ctx, action, args),
+        "clamav" => instrument(ctx, "clamav", action, || {
+            clamav::dispatch(ctx, action, args)
+        }),
         "profiles" => instrument(ctx, "profiles", action, || {
             profiles::dispatch(ctx, action, args)
         }),

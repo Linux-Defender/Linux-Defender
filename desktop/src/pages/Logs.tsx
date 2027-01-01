@@ -24,6 +24,7 @@ type LogEntry = {
 };
 
 type DaemonResult = { content?: string; error?: string; success?: boolean } | string;
+type OnAccessResult = { content?: string; error?: string; success?: boolean; source?: string | null; detections?: number } | string;
 const LIVE_REFRESH_SECONDS = 3;
 type DaemonState = "running" | "stopped" | "not_installed" | "unknown";
 type ComponentsStatus = {
@@ -164,7 +165,7 @@ function HistoryLogStatusIndicator({ status }: { status: string }) {
 type LogTypeFilter = "all" | "scan" | "update" | "virustotal" | "urlscan";
 
 export default function Logs({ active }: { active: boolean }) {
-  const [tab, setTab] = useState<"history" | "daemon">("history");
+  const [tab, setTab] = useState<"history" | "daemon" | "onaccess">("history");
   const [typeFilter, setTypeFilter] = useState<LogTypeFilter>("all");
   const typeFilterRef = useRef<LogTypeFilter>("all");
   useEffect(() => {
@@ -174,6 +175,7 @@ export default function Logs({ active }: { active: boolean }) {
       if (detail?.page !== "logs") return;
       const section = detail.args?.section;
       if (section === "daemon-heading") setTab("daemon");
+      else if (section === "onaccess-heading") setTab("onaccess");
       else if (section === "history-heading" || section === "details-heading") setTab("history");
     };
     window.addEventListener("linux-defender-navigate", onNavigate);
@@ -203,8 +205,19 @@ export default function Logs({ active }: { active: boolean }) {
   const [daemonDetail, setDaemonDetail] = useState<string | null>(null);
   const [live, setLive] = useState(false);
   const [liveCountdown, setLiveCountdown] = useState(LIVE_REFRESH_SECONDS);
-  const [fullscreen, setFullscreen] = useState<{ title: string; content: string; kind: "detail" | "daemon" } | null>(null);
+  const [fullscreen, setFullscreen] = useState<{ title: string; content: string; kind: "detail" | "daemon" | "onaccess" } | null>(null);
   const daemonInFlight = useRef(false);
+  const [onAccessContent, setOnAccessContent] = useState("");
+  const [onAccessError, setOnAccessError] = useState<string | null>(null);
+  const [onAccessLoading, setOnAccessLoading] = useState(false);
+  const [onAccessReadSucceeded, setOnAccessReadSucceeded] = useState(false);
+  const [onAccessState, setOnAccessState] = useState<DaemonState>("unknown");
+  const [onAccessDetail, setOnAccessDetail] = useState<string | null>(null);
+  const [onAccessSource, setOnAccessSource] = useState<string | null>(null);
+  const [onAccessDetections, setOnAccessDetections] = useState(0);
+  const [onAccessLive, setOnAccessLive] = useState(false);
+  const [onAccessCountdown, setOnAccessCountdown] = useState(LIVE_REFRESH_SECONDS);
+  const onAccessInFlight = useRef(false);
 
   const loadEntries = useCallback(async () => {
     setLoading(true);
@@ -293,6 +306,70 @@ export default function Logs({ active }: { active: boolean }) {
     }
   }, []);
 
+  const loadOnAccessStatus = useCallback(async () => {
+    try {
+      const result = await request<ComponentsStatus>("components.status");
+      const scanner = result.components.find((component) => component.id === "clamonacc");
+      if (!scanner) {
+        setOnAccessState("unknown");
+        setOnAccessDetail(_("Unable to determine clamonacc status."));
+        setOnAccessLive(false);
+        return;
+      }
+      if (scanner.status === "running") {
+        setOnAccessState("running");
+        setOnAccessDetail(scanner.detail);
+      } else if (scanner.status === "stopped") {
+        setOnAccessState("stopped");
+        setOnAccessDetail(scanner.detail ?? _("clamonacc is installed but not running."));
+      } else if (scanner.status === "missing" || scanner.status === "not_installed") {
+        setOnAccessState("not_installed");
+        setOnAccessDetail(scanner.detail ?? _("clamonacc is not installed."));
+        setOnAccessLive(false);
+      } else {
+        setOnAccessState("unknown");
+        setOnAccessDetail(scanner.detail ?? _("Unable to determine clamonacc status."));
+        setOnAccessLive(false);
+      }
+    } catch (error) {
+      setOnAccessState("unknown");
+      setOnAccessDetail(readableError(error));
+      setOnAccessLive(false);
+    }
+  }, []);
+
+  const refreshOnAccess = useCallback(async () => {
+    if (onAccessInFlight.current) return;
+    onAccessInFlight.current = true;
+    setOnAccessLoading(true);
+    try {
+      const result = await request<OnAccessResult>("logs.on_access", { lines: 200 });
+      const normalized = typeof result === "string" ? { content: result, success: true } : result;
+      if (normalized.success === false || normalized.error) {
+        setOnAccessContent("");
+        setOnAccessError(normalized.error || _("On-access logs are not available yet. Start clamonacc or check its log file."));
+        setOnAccessReadSucceeded(false);
+        setOnAccessDetections(0);
+        setOnAccessSource(normalized.source ?? null);
+      } else {
+        setOnAccessContent(normalized.content ?? "");
+        setOnAccessError(null);
+        setOnAccessReadSucceeded(true);
+        setOnAccessDetections(typeof normalized.detections === "number" ? normalized.detections : 0);
+        setOnAccessSource(normalized.source ?? null);
+      }
+    } catch (error) {
+      setOnAccessContent("");
+      setOnAccessError(readableError(error));
+      setOnAccessReadSucceeded(false);
+      setOnAccessDetections(0);
+      setOnAccessSource(null);
+    } finally {
+      onAccessInFlight.current = false;
+      setOnAccessLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     const stopLiveUpdatesElsewhere = (event: Event): void => {
       if (!(event instanceof CustomEvent) || !event.detail || typeof event.detail !== "object" || !("page" in event.detail)) return;
@@ -330,11 +407,19 @@ export default function Logs({ active }: { active: boolean }) {
 
   useEffect(() => {
     if (tab !== "daemon") setLive(false);
+    if (tab !== "onaccess") setOnAccessLive(false);
   }, [tab]);
 
   useEffect(() => {
-    if (active) void loadDaemonStatus();
-  }, [active, loadDaemonStatus]);
+    if (active && tab === "onaccess") void refreshOnAccess();
+  }, [active, refreshOnAccess, tab]);
+
+  useEffect(() => {
+    if (active) {
+      void loadDaemonStatus();
+      void loadOnAccessStatus();
+    }
+  }, [active, loadDaemonStatus, loadOnAccessStatus]);
 
   useEffect(() => {
     if (!active || tab !== "daemon" || !live || (daemonState !== "running" && daemonState !== "stopped")) return;
@@ -351,6 +436,22 @@ export default function Logs({ active }: { active: boolean }) {
     }, 1000);
     return () => window.clearInterval(timer);
   }, [active, daemonState, live, refreshDaemon, tab]);
+
+  useEffect(() => {
+    if (!active || tab !== "onaccess" || !onAccessLive || (onAccessState !== "running" && onAccessState !== "stopped")) return;
+    void refreshOnAccess();
+    let remaining = LIVE_REFRESH_SECONDS;
+    setOnAccessCountdown(remaining);
+    const timer = window.setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        remaining = LIVE_REFRESH_SECONDS;
+        void refreshOnAccess();
+      }
+      setOnAccessCountdown(remaining);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [active, onAccessLive, onAccessState, refreshOnAccess, tab]);
 
   // Clicking the selected row again clears the selection and hides the detail
   // panel; the click toggles rather than re-requesting the same entry.
@@ -452,6 +553,10 @@ export default function Logs({ active }: { active: boolean }) {
   const daemonDisplay = daemonError ? `${_("Error loading daemon logs")}: \n\n${daemonError}` : daemonContent;
   const daemonLiveAvailable = daemonState === "running" || daemonState === "stopped";
   const daemonExportAvailable = daemonReadSucceeded && daemonContent.length > 0;
+  const onAccessDisplay = onAccessError ? `${_("Error loading on-access logs")}: \n\n${onAccessError}` : onAccessContent;
+  const onAccessLiveAvailable = onAccessState === "running" || onAccessState === "stopped";
+  const onAccessExportAvailable = onAccessReadSucceeded && onAccessContent.length > 0;
+  const onAccessSourceLabel = onAccessSource === "journal" ? _("systemd journal") : onAccessSource === "file" ? _("Log file") : _("Unknown source");
 
   return (
     <main className="page logs-page">
@@ -462,17 +567,18 @@ export default function Logs({ active }: { active: boolean }) {
         facts={[
           { label: _("Saved logs"), value: loading && totalLogs === null ? _("Loading…") : savedTotal.toLocaleString() },
           { label: _("ClamAV Daemon"), value: daemonState === "unknown" ? _("Unknown") : daemonStatusLabel(daemonState) },
+          { label: _("On-Access Scanner"), value: onAccessState === "unknown" ? _("Unknown") : daemonStatusLabel(onAccessState) },
           { label: _("Export formats"), value: _("CSV · JSON · Text") },
         ]}
         heading={_("Log overview")}
         id="logs-summary-heading"
       />
       <div
-        className="tab-list"
+        className="tab-list logs-tab-list"
         role="tablist"
         aria-label={_("Log source")}
         onKeyDown={(event) => {
-          const ids = ["history-tab", "daemon-tab"];
+          const ids = ["history-tab", "daemon-tab", "onaccess-tab"];
           const index = ids.indexOf((event.target as HTMLElement).id);
           if (index < 0) return;
           let next: number;
@@ -482,12 +588,13 @@ export default function Logs({ active }: { active: boolean }) {
           else if (event.key === "End") next = ids.length - 1;
           else return;
           event.preventDefault();
-          setTab(next === 0 ? "history" : "daemon");
+          setTab(next === 0 ? "history" : next === 1 ? "daemon" : "onaccess");
           document.getElementById(ids[next])?.focus();
         }}
       >
         <button className="button" id="history-tab" type="button" role="tab" aria-controls="history-panel" tabIndex={tab === "history" ? 0 : -1} aria-selected={tab === "history"} onClick={() => setTab("history")}>{_("Historical Logs")}</button>
         <button className="button" id="daemon-tab" type="button" role="tab" aria-controls="daemon-panel" tabIndex={tab === "daemon" ? 0 : -1} aria-selected={tab === "daemon"} onClick={() => setTab("daemon")}>{_("ClamAV Daemon")}</button>
+        <button className="button" id="onaccess-tab" type="button" role="tab" aria-controls="onaccess-panel" tabIndex={tab === "onaccess" ? 0 : -1} aria-selected={tab === "onaccess"} onClick={() => setTab("onaccess")}>{_("On-Access")}</button>
       </div>
 
       <div id="history-panel" role="tabpanel" aria-labelledby="history-tab" hidden={tab !== "history"}>
@@ -538,6 +645,22 @@ export default function Logs({ active }: { active: boolean }) {
           <div className="grouped-list">
             <div className="group-row"><p className={`daemon-status ${daemonState}`}><span className={`status-badge ${daemonState === "running" ? "success" : daemonState === "unknown" ? "info" : "warning"}`}>{daemonStatusLabel(daemonState)}</span> {daemonDetail ?? _("Checking daemon status…")}</p>{live && daemonLiveAvailable && <span className="daemon-countdown" role="timer" aria-live="off">{_("Refresh in {seconds} s", { seconds: liveCountdown })}</span>}</div>
             {daemonContent || daemonError ? <pre className={`log-output ${daemonError ? "error-output" : ""}`}>{daemonDisplay}</pre> : <p className="empty-state">{_("Daemon logs will appear here after a successful read.")}</p>}
+          </div>
+        </section>
+      </div>
+      <div id="onaccess-panel" role="tabpanel" aria-labelledby="onaccess-tab" hidden={tab !== "onaccess"}>
+        <section aria-labelledby="onaccess-heading">
+          <header className="section-header"><div><h2 className="section-heading" id="onaccess-heading">{_("On-Access Detection History")}</h2><p>{_("clamonacc detections and log output from the host on-access scanner.")}</p></div><div className="actions">
+            <button className="button" type="button" onClick={() => setOnAccessLive((enabled) => !enabled)} aria-pressed={onAccessLive} disabled={!onAccessLiveAvailable}>{onAccessLive ? _("Stop Live Updates") : _("Start Live Updates")}</button>
+            <button className="button" type="button" onClick={() => void Promise.all([loadOnAccessStatus(), refreshOnAccess()])} disabled={onAccessLoading}><Icon name="refresh" />{_("Refresh")}</button>
+            <button className="button" type="button" onClick={() => void saveText(onAccessContent, "clamonacc-logs.txt", [{ name: _("Text"), extensions: ["txt"] }]).then((saved) => saved && notify(_("Exported on-access logs."), "success")).catch((error: unknown) => notify(`${_("Failed to export on-access logs")}: ${readableError(error)}`, "error"))} disabled={!onAccessExportAvailable}>{_("Export Text")}</button>
+            <button className="button" type="button" onClick={() => void copyText(onAccessContent).then(() => notify(_("Copied on-access logs."), "success")).catch((error: unknown) => notify(`${_("Failed to copy on-access logs")}: ${readableError(error)}`, "error"))} disabled={!onAccessExportAvailable}><Icon name="copy" />{_("Copy")}</button>
+            <button className="button" type="button" onClick={() => setFullscreen({ title: _("On-Access Logs"), content: onAccessDisplay, kind: "onaccess" })} disabled={!onAccessContent && !onAccessError}><Icon name="expand" />{_("Fullscreen")}</button>
+          </div></header>
+          <div className="grouped-list">
+            <div className="group-row"><p className={`daemon-status ${onAccessState}`}><span className={`status-badge ${onAccessState === "running" ? "success" : onAccessState === "unknown" ? "info" : "warning"}`}>{daemonStatusLabel(onAccessState)}</span> {onAccessDetail ?? _("Checking clamonacc status…")}</p>{onAccessLive && onAccessLiveAvailable && <span className="daemon-countdown" role="timer" aria-live="off">{_("Refresh in {seconds} s", { seconds: onAccessCountdown })}</span>}</div>
+            <div className="group-row"><p className="muted">{_("Source: {source}", { source: onAccessSourceLabel })}</p><span className="status-badge">{ngettext("{count} detection in loaded lines", "{count} detections in loaded lines", onAccessDetections, { count: onAccessDetections })}</span></div>
+            {onAccessContent || onAccessError ? <pre className={`log-output ${onAccessError ? "error-output" : ""}`}>{onAccessDisplay}</pre> : <p className="empty-state">{_("On-access logs and detections will appear here after a successful read.")}</p>}
           </div>
         </section>
       </div>

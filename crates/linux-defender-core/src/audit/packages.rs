@@ -13,12 +13,17 @@ use std::time::Duration;
 // Package downloads can legitimately take minutes on a slow connection.
 const INSTALL_TIMEOUT: Duration = Duration::from_secs(900);
 const OUTPUT_LIMIT: usize = 64 * 1024;
-const ALLOWED_TARGETS: [&str; 10] = [
+const ALLOWED_TARGETS: [&str; 15] = [
     "clamav",
     "clamscan",
     "freshclam",
     "clamd",
     "clamdscan",
+    "clamonacc",
+    "sigtool",
+    "clamsubmit",
+    "clamconf",
+    "clamdtop",
     "intrusion_prevention",
     "lynis",
     "chkrootkit",
@@ -144,5 +149,11 @@ mod tests {
             );
         }
         assert!(ALLOWED_TARGETS.contains(&"net-tools"));
+        for target in ["clamonacc", "sigtool", "clamsubmit", "clamconf", "clamdtop"] {
+            assert!(
+                ALLOWED_TARGETS.contains(&target),
+                "missing install allowlist entry for {target}"
+            );
+        }
     }
 }

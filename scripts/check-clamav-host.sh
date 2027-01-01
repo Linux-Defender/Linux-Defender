@@ -11,9 +11,23 @@ ROOT="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
 cd "$ROOT"
 
 echo "== Installed host tools =="
-for tool in clamscan clamd freshclam; do
+for tool in clamscan clamdscan clamd freshclam clamonacc sigtool clamsubmit clamconf clamdtop; do
     if command -v "$tool" >/dev/null 2>&1; then
-        printf '%-10s %s\n' "$tool" "$("$tool" --version 2>&1 | head -n 1)"
+        case "$tool" in
+            clamonacc)
+                # clamonacc initializes fanotify before handling --version, so
+                # read its help banner instead of failing unprivileged.
+                version="$("$tool" --help 2>&1 | awk 'NF {print; exit}')"
+                ;;
+            clamsubmit)
+                # clamsubmit accepts -v; --version is an error.
+                version="$("$tool" -v 2>&1 | head -n 1)"
+                ;;
+            *)
+                version="$("$tool" --version 2>&1 | head -n 1)"
+                ;;
+        esac
+        printf '%-10s %s\n' "$tool" "$version"
     else
         printf '%-10s not visible here (sandbox or not installed)\n' "$tool"
     fi
@@ -83,6 +97,23 @@ if [ -n "$daemon_active" ]; then
 else
     echo "no active daemon unit found (daemon scans may be unavailable)"
 fi
+
+echo "== On-access scanner =="
+onaccess_state="not active"
+if command -v systemctl >/dev/null 2>&1; then
+    for unit in clamav-clamonacc clamonacc; do
+        if [ "$(systemctl is-active "$unit" 2>/dev/null)" = "active" ]; then
+            onaccess_state="active ($unit)"
+            break
+        elif [ "$(systemctl is-enabled "$unit" 2>/dev/null)" = "enabled" ] && [ "$onaccess_state" = "not active" ]; then
+            onaccess_state="enabled but inactive ($unit)"
+        fi
+    done
+fi
+if command -v pgrep >/dev/null 2>&1 && pgrep -x clamonacc >/dev/null 2>&1; then
+    onaccess_state="running process (clamonacc)"
+fi
+printf 'clamonacc: %s\n' "$onaccess_state"
 
 echo "== Signatures =="
 if [ -x scripts/check-signatures.py ]; then
