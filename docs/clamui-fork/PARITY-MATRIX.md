@@ -1635,9 +1635,10 @@ The reviewed ClamUI pin advanced from `6a759970d5b45afb825532fc5700ed9519281b6c`
 `d6e60fbf665d3c4612cdda2b1d89aa0e3c28abb1` (2027-01-01), release `v0.6.2` →
 `v0.7.0` (digest `0464371f8ab7322d07d864a3f7ecc4795a3577ce45021bb6406f06fe126ec535`),
 and the five site hashes were refreshed after upstream deployed the v0.7.0 site.
-The tracker moved to 34 open issues (`5fa2e53d...`) and 6 open pulls
-(`4ebd5648...`): #705 closed with the merged Arch helper work, #711 (standby
-restores a hidden app) is open, and five Dependabot PRs (#713–#717) are open.
+The tracker moved to 34 open issues (`5fa2e53d...`, then `d42a8fa0...` after a
+maintainer comment on #711) and 6 open pulls (`4ebd5648...`): #705 closed with
+the merged Arch helper work, #711 (standby restores a hidden app) is open, and
+five Dependabot PRs (#713–#717) are open.
 
 | Upstream item | Local review and disposition |
 | --- | --- |
@@ -1651,7 +1652,7 @@ restores a hidden app) is open, and five Dependabot PRs (#713–#717) are open.
 | Open PRs #713–#717 Dependabot updates | **Reviewed, not hand-ported.** #713 uuid/tokio, #714 ksni 0.4.0 (breaking), #715 Vite/plugin-react dev, #716 taiki-e/install-action, #717 Astro/Starlight/satteri website updates are routine dependency PRs; they remain open upstream and unreviewed merges, so the fork keeps its pinned, tested dependency versions and resolves them through normal dependency updates. |
 
 Refreshed `parity-lock.json` to `d6e60fbf`, release `v0.7.0`, all five site hashes,
-issues 34 / `5fa2e53d...`, pulls 6 / `4ebd5648...`, all reviewed 2027-01-01.
+issues 34 / `d42a8fa0...`, pulls 6 / `4ebd5648...`, all reviewed 2027-01-01.
 `check-upstream-freshness.py` reports zero drift/errors. No app version bump, tag,
 release or store upload; published `v0.8.5` remains immutable and the boundary is
 unchanged: no live privileged/Polkit action, real package install, service change,
