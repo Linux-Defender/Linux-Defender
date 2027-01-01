@@ -15,6 +15,8 @@ In **Preferences → Behavior**:
 
 Verify that your desktop actually shows the icon before relying on background startup. A tray failure does not prevent normal GUI use.
 
+If the tray disappears while Linux Defender is hidden, for example because AppIndicator Support was turned off, start Linux Defender again to show the window. A tray watcher that only leaves the bus no longer brings a hidden window back when GNOME locks the screen or enters standby; a failed tray registration still reveals it so the window is not lost ([#711](https://github.com/linx-systems/clamui/issues/711)).
+
 ## Tray actions
 
 Right-click the icon to show/hide the window, run Quick Scan or Full Scan, select a saved profile, update definitions, or quit. The normal protected state uses Linux Defender's bundled official logo, so source, AppImage, Flatpak, and Debian installs do not depend on a host icon-theme asset. Temporary warning, scanning, and threat states retain their desktop status indicators. While a scan or definition update is running, the tray icon animates and its tooltip and menu identify the busy state; the scan and update actions stay unavailable until that operation finishes. Scans continue when the window is hidden. **Quit** while a scan runs asks first:

@@ -673,8 +673,8 @@ def main() -> int:
                 if "/blog/2026-12-29-linux-defender-0-8-5/index.html" not in read("website/lighthouserc.cjs"):
                     failures.append("Lighthouse coverage lost the current 0.8.5 release blog post")
             lock = read("parity-lock.json")
-            if '"commit": "d6e60fbf665d3c4612cdda2b1d89aa0e3c28abb1"' not in lock:
-                failures.append("parity-lock.json lost the reviewed ClamUI commit d6e60fbf")
+            if '"commit": "46589b27c5fa03742c7c75f5bdfdea0ce3163b67"' not in lock:
+                failures.append("parity-lock.json lost the reviewed ClamUI commit 46589b27")
         troubleshooting = read("website/src/content/docs/docs/troubleshooting.md")
         if "Open database settings" not in troubleshooting or "without exposing API keys" not in troubleshooting:
             failures.append("troubleshooting.md lost the failed custom-source jump guidance")

@@ -33,6 +33,7 @@
     "pagefind": "1.4.0",
     "dompurify": "3.5.1",
     "domutils": "4.1.2",
+    "ws": "^8.23.4",
     "es-toolkit": "^1.53.1"
   },
   "private": true,
