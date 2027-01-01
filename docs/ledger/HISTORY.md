@@ -1,3 +1,21 @@
+## 2027-01-01 ClamUI v0.7.0 deep recheck: mutation/PR-check workflows ported and Arch/AUR helper recipes unified
+
+Re-read the full upstream v0.7.0 release/changelog, all releases, Actions, open and
+closed PRs/issues and repository state: no upstream commits exist after the pinned
+`d6e60fbf665d3c4612cdda2b1d89aa0e3c28abb1` and the v0.7.0 feature set was already
+ported or dispositioned. Added locally adapted `.github/workflows/mutants.yml`
+(changed `linux-defender-core` cargo-mutants run, informational summary, manual
+dispatch, concurrency cancellation and pinned actions) and
+`.github/workflows/pr-checks.yml` (Conventional Commits PR title and DCO sign-off
+with maintainer/Dependabot exemptions), wired both into workflow inventory,
+badges, counts, docs and the continue-on-error allowlist. Unified the two Arch
+helper build modes without merging away either recipe: `arch/PKGBUILD` and
+`aur/linux-defender-privileged-helper/PKGBUILD` now share package name,
+description, license, dependency set (including `libgcc`) and install paths;
+regenerated `.SRCINFO` and added a fail-closed helper parity checker plus tests.
+Synced status, parity matrix, readiness, requests, changelog and documentation.
+No version bump, tag, release, store upload or live privileged action was run.
+
 ## 2027-01-01 Post-push OSV advisory fix: zbus 5.19.3/6.12.0 and ws 8.23.4
 
 Commit `19c03d98` pushed the Arch helper and ClamUI parity work; the

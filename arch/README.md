@@ -22,6 +22,12 @@ requested. Arch Linux itself is x86_64 only here, and the in-app installer
 accepts only the signed published package for the exact version. A locally built
 package is unsigned and is not an eligible in-app installer asset.
 
+Each build mode shares one install contract with the AUR helper recipe: same
+`pkgname`, description, license, dependency set, helper binary path,
+PolicyKit action and license path. `scripts/check-packaging-consistency.py`
+fails closed if the two recipes drift apart; keep both versions matched when
+bumping.
+
 The AUR source recipes in [`aur/`](../aur/README.md) are separate: `aur/PKGBUILD`
 builds the desktop application (without the helper) and
 `aur/linux-defender-privileged-helper/PKGBUILD` builds the same helper package

@@ -13,7 +13,11 @@ cd linux-defender-privileged-helper
 makepkg -si                       # optional matching helper package
 ```
 
-The two recipes share one pinned source commit and a checked SHA-256. Keep
+The two recipes share one pinned source commit and a checked SHA-256. The
+helper recipe is also one build mode of the shared Arch helper contract with
+`arch/PKGBUILD`: package name, description, license, depends, helper path,
+PolicyKit action and license path must stay identical, enforced by
+`scripts/check-packaging-consistency.py`. Keep
 `pkgver` in both equal to the workspace `Cargo.toml` version, and update the
 commit, tarball hash, and `.SRCINFO` together when bumping the snapshot.
 

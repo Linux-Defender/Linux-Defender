@@ -18,7 +18,7 @@ New files need licensing and copyright metadata: add the file to `REUSE.toml` (o
 
 Accessibility expectations, automated axe checks and the barrier-reporting flow live in [ACCESSIBILITY.md](ACCESSIBILITY.md); every UI or website change gets an accessibility pass.
 
-Before opening a pull request, run the checks relevant to your change. For Rust changes, use `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, and `cargo test --workspace --locked`. For desktop and website changes, install dependencies with `bun install --frozen-lockfile` in the relevant directory, then run its check/build scripts. Include the exact checks and results in your pull request.
+Before opening a pull request, run the checks relevant to your change. Pull requests must use a Conventional Commits title (`type(scope): summary`, for example `fix(scanner): report signal termination`), and commits from outside contributors need a `Signed-off-by` trailer matching the commit author (`git commit -s`); maintainers and Dependabot are exempt. For Rust changes, use `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, and `cargo test --workspace --locked`. For desktop and website changes, install dependencies with `bun install --frozen-lockfile` in the relevant directory, then run its check/build scripts. Include the exact checks and results in your pull request.
 
 Install the repository hooks before contributing so formatting and frontend type checks run automatically:
 

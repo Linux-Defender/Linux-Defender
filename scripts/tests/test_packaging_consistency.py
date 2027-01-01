@@ -77,6 +77,43 @@ class AurDraftLocaleTests(TestCase):
         self.assertIn("does not skip a po/LINGUAS entry", failures[0])
 
 
+class ArchAurHelperParityTests(TestCase):
+    def test_repository_helper_recipes_match(self) -> None:
+        failures: list[str] = []
+        checker.verify_arch_aur_helper_parity(failures)
+        self.assertEqual(failures, [])
+
+    def test_description_drift_is_rejected(self) -> None:
+        failures: list[str] = []
+        original_read = checker.read
+
+        def fake_read(path: Path) -> str:
+            text = original_read(path)
+            if path == checker.ROOT / "aur/linux-defender-privileged-helper/PKGBUILD":
+                return text.replace(
+                    "host ClamAV configuration", "host ClamAV configuration (drifted)"
+                )
+            return text
+
+        with mock.patch.object(checker, "read", side_effect=fake_read):
+            checker.verify_arch_aur_helper_parity(failures)
+        self.assertTrue(any("disagree on pkgdesc" in f for f in failures), failures)
+
+    def test_dependency_drift_is_rejected(self) -> None:
+        failures: list[str] = []
+        original_read = checker.read
+
+        def fake_read(path: Path) -> str:
+            text = original_read(path)
+            if path == checker.ROOT / "arch/PKGBUILD":
+                return text.replace("depends=(glibc libgcc polkit)", "depends=(glibc polkit)")
+            return text
+
+        with mock.patch.object(checker, "read", side_effect=fake_read):
+            checker.verify_arch_aur_helper_parity(failures)
+        self.assertTrue(any("disagree on depends" in f for f in failures), failures)
+
+
 class HelperBootstrapInputTests(TestCase):
     def test_repository_bootstrap_inputs_pass(self) -> None:
         failures: list[str] = []

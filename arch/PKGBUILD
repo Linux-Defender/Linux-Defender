@@ -10,7 +10,7 @@
 pkgname=linux-defender-privileged-helper
 pkgver=${LINUX_DEFENDER_VERSION:?run arch/build-privileged-helper-pkg.sh instead of makepkg}
 pkgrel=1
-pkgdesc='Root-owned Linux Defender privileged helper and polkit policy'
+pkgdesc='Root-owned Linux Defender helper and PolicyKit policy for host ClamAV configuration'
 arch=(x86_64)
 url='https://github.com/Linux-Defender/Linux-Defender'
 license=(MIT)

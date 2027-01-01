@@ -27,8 +27,12 @@ validation, and a Debian 12/Fedora 41 container matrix (`distro`) so a distro to
 difference fails before a tag instead of after it.
 
 Event/PR workflows (`test.yml`, `lint.yml`, `release.yml`, `sign-release-tag.yml`,
-`i18n.yml`, `website.yml`, `dependency-review.yml`,
-`dependabot-refresh.yml`, `auto-assign.yml`) run on their declared events.
+`i18n.yml`, `website.yml`, `dependency-review.yml`, `mutants.yml`,
+`pr-checks.yml`, `dependabot-refresh.yml`, `auto-assign.yml`) run on their
+declared events. `mutants.yml` mutates changed `linux-defender-core` code and
+reports caught/missed/timeout/unviable counts without blocking a pull request;
+`pr-checks.yml` enforces a Conventional Commits PR title and DCO sign-off for
+outside contributions only.
 `packages.yml` gates `build-deb.yml`, `build-rpm.yml`, `build-appimage.yml`,
 `build-flatpak.yml` and `build-snap.yml` on pull requests and pushes to `main`:
 a `changes` job compares the triggering commits (or the PR base/head) and only

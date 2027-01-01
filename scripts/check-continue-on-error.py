@@ -36,6 +36,13 @@ ALLOWED = {
         "Produces an advisory output only. The build itself already succeeded, "
         "and the consuming step is skipped when this yields nothing.",
     ),
+    "Run cargo-mutants on the diff": (
+        "mutants.yml",
+        "Mutation testing is informational by design and never blocks a pull "
+        "request. It writes a bounded summary and warning, and an incomplete "
+        "timed-out run is called out explicitly in the job summary; it can "
+        "never mask a real build or test failure in another workflow.",
+    ),
     "Notify search engines (IndexNow)": (
         "deploy-website.yml",
         "An external search-engine ping is advisory by design: it must never "

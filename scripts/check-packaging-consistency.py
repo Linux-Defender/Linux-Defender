@@ -154,6 +154,74 @@ def verify_flatpak_fontconfig(failures: list[str]) -> None:
             failures.append(f"{rel} does not install the WOFF fontconfig workaround")
 
 
+def verify_arch_aur_helper_parity(failures: list[str], override: dict[str, str] | None = None) -> None:
+    """Keep the Arch release helper and AUR source helper as one package contract.
+
+    arch/ builds the release artifact from a prebuilt helper; aur/linux-defender-
+    privileged-helper/ is the self-contained AUR source recipe. They are two
+    build modes for the same installed package, so package identity, description,
+    license, dependency set and installed paths must stay identical.
+    """
+    texts = {
+        "arch": read(ROOT / "arch/PKGBUILD"),
+        "aur": read(ROOT / "aur/linux-defender-privileged-helper/PKGBUILD"),
+    }
+    if override:
+        texts.update(override)
+    parsed: dict[str, dict[str, object]] = {}
+    for label, text in texts.items():
+        fields: dict[str, object] = {}
+        for key in ("pkgname", "pkgdesc", "license"):
+            match = re.search(rf"^{key}=(.*)$", text, re.M)
+            if not match:
+                failures.append(f"{label} helper PKGBUILD is missing {key}")
+            else:
+                value = match.group(1).strip()
+                if value.startswith("(") and value.endswith(")"):
+                    value = value[1:-1]
+                if key == "license":
+                    value = ",".join(
+                        sorted(v.strip().strip("'\"") for v in value.split() if v.strip())
+                    )
+                else:
+                    value = value.strip("'\"")
+                fields[key] = value
+        dep_match = re.search(r"^depends=\(([^)]*)\)", text, re.M | re.S)
+        if not dep_match:
+            failures.append(f"{label} helper PKGBUILD is missing depends")
+            fields["depends"] = set()
+        else:
+            fields["depends"] = {
+                item.strip().strip("'\"")
+                for item in dep_match.group(1).split()
+                if item.strip().strip("'\"")
+            }
+        expanded = text
+        id_match = re.search(r"_id=(['\"]?)([^'\"\n]+)\1", text)
+        if id_match:
+            expanded = text.replace("$_id", id_match.group(2))
+        for path in (
+            "/usr/bin/linux-defender-apply-preferences",
+            "/usr/share/polkit-1/actions/io.github.linux_defender.linux-defender.policy",
+            "/usr/share/licenses/$pkgname/LICENSE",
+        ):
+            if path not in expanded:
+                failures.append(f"{label} helper PKGBUILD does not install {path}")
+        parsed[label] = fields
+    for key in ("pkgname", "pkgdesc", "license"):
+        if parsed["arch"].get(key) != parsed["aur"].get(key):
+            failures.append(
+                f"Arch and AUR helper PKGBUILDs disagree on {key}: "
+                f"{parsed['arch'].get(key)!r} != {parsed['aur'].get(key)!r}"
+            )
+    if parsed["arch"].get("depends") != parsed["aur"].get("depends"):
+        failures.append(
+            "Arch and AUR helper PKGBUILDs disagree on depends: "
+            f"{sorted(parsed['arch'].get('depends', set()))!r} != "
+            f"{sorted(parsed['aur'].get('depends', set()))!r}"
+        )
+
+
 def verify_aur_draft_locale_exclusion(failures: list[str], pkgbuild: str | None = None) -> None:
     """AUR must install only release locales, never po/DRAFT_LINGUAS entries.
 
@@ -465,6 +533,7 @@ def main() -> int:
             if version_match:
                 verify_aur_tag(pin, version_match.group(1), failures)
 
+    verify_arch_aur_helper_parity(failures)
     verify_aur_draft_locale_exclusion(failures)
     verify_flatpak_sources(failures)
     verify_flatpak_fontconfig(failures)

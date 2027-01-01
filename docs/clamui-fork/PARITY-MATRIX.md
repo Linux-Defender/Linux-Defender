@@ -1539,7 +1539,7 @@ The post-0.8.5 freshness check reported ClamUI `master` moving `c725ffed` → `6
 | Merged [PR #704](https://github.com/linx-systems/clamui/pull/704) `ci(nix): check the Yarn dependency hash against desktop/yarn.lock` (`6a759970`, 3 files) | **Ported and guarded.** Added `scripts/check-nix-yarn-hash.sh` (prefetch-yarn-deps from the pinned nixpkgs, SRI hash conversion, fail-closed single-hash extraction), added the `Check fetchYarnDeps hash` step to local `nix.yml`, gave `nix.yml` the `expected_sha` workflow-dispatch input with a verify step, and made `dependabot-refresh.yml` dispatch `nix.yml` when `desktop/yarn.lock` changes. Local `nix.yml` keeps its fuller flake build, package-content assertions, NixOS module evaluation and weekly schedule while adding the hash check and `scripts/check-nix-yarn-hash.sh` to both path filters. Guarded by `check-repo-consistency.py` (hash step, dispatch guard, expected_sha guard), `check-workflows.py` path-filter requirements, `check-gate-wiring.py` informational mapping and mutation tests in `test_repo_consistency.py`/`test_workflow_triggers.py`. Local `nix/package.nix` hash `sha256-CXT/Ma+S4MCVniMZ2O5yXtZ7AH9wr8mkzLZ49aPibHs=` stays unchanged and matches local `desktop/yarn.lock` sha256 `ade3a047...`. |
 | [Issue #564](https://github.com/linx-systems/clamui/issues/564) updated (34 open issues unchanged) | **Reviewed; local Nix coverage already present and now guarded at the hash boundary.** Contributor comment reported the Yarn lockfile invalidating the Nix `fetchYarnDeps` hash after a Dependabot bump; maintainer replied "Done, fixed that." after #703/#704. Local Nix workflow already verifies the hash during package build and now runs the explicit hash check plus Dependabot-triggered dispatch, so the same drift fails the PR before merge. Remaining #564 items stay dispositioned in the earlier tracker sweep. |
 | Open [PR #701](https://github.com/linx-systems/clamui/pull/701) `fix(config): only accept ClamAV config paths ClamUI knows or the user picked` (head `e5bdd44a`, closes #694) | **No new code change; merge-head verified.** All 9 changed-file blobs at `e5bdd44a` are byte-identical to reviewed `f39a4dd2`; the two new commits only merge `master` (`f1e4fbe8`, `e5bdd44a`). Local config allowlist/symlink/saved-target/NUL/Flatpak/settings/picker/target-only-when-UTF-8 parity remains as reviewed. |
-| Upstream Actions and trackers | All 34 open issues remain dispositioned in this matrix and the tracker refresh found no new security advisory; historical advisories GHSA-xhhj-qvvr-vhwq and GHSA-c589-mg3q-9cp4 still cover old 0.1.x versions only. The temporary `tmp-appimage-verify.yml` Actions record has no current workflow file and no new runs; contributor-only CI policies (cargo-mutants, PR title/DCO, harden-runner telemetry) remain documented non-goals. |
+| Upstream Actions and trackers | All 34 open issues remain dispositioned in this matrix and the tracker refresh found no new security advisory; historical advisories GHSA-xhhj-qvvr-vhwq and GHSA-c589-mg3q-9cp4 still cover old 0.1.x versions only. The temporary `tmp-appimage-verify.yml` Actions record has no current workflow file and no new runs; contributor-only CI policies (cargo-mutants, PR title/DCO, harden-runner telemetry) remained documented non-goals at that point; cargo-mutants and PR title/DCO were adopted in the 2027-01-01 follow-up while harden-runner telemetry remains a non-goal. |
 
 `parity-lock.json` and `scripts/check-repo-consistency.py` now record commit `6a759970`, issues count 34 / digest `fe2f3392...`, pulls count 1 / digest `4b1b85a1...` (reviewed 2026-12-29), and retain all site/release/skill pins. `check-upstream-freshness.py` reports zero drift/errors after refresh. No app version bump, tag/release or store upload was created; published `v0.8.5` remains immutable and boundary unchanged: no live privileged/Polkit action, real package install, service change, desktop pointer/tray click, external submission, store upload or real malware sample.
 
@@ -1657,3 +1657,17 @@ issues 34 / `d42a8fa0...`, pulls 6 / `4ebd5648...`, all reviewed 2027-01-01.
 release or store upload; published `v0.8.5` remains immutable and the boundary is
 unchanged: no live privileged/Polkit action, real package install, service change,
 desktop pointer/tray click, external submission, store upload or real malware sample.
+
+**Follow-up full upstream sweep and adoption (2027-01-01):** re-read the whole
+`v0.7.0` release body/changelog, all releases, Actions, open/closed pulls and
+issues, and the repository; no upstream commit exists after `d6e60fbf` and
+the v0.7.0 features were already ported or reviewed above. Ported the two
+missing workflows adapted locally: `mutants.yml` (changed
+`linux-defender-core` code, informational summary, manual dispatch, pinned
+actions) and `pr-checks.yml` (Conventional Commits title and DCO sign-off
+for outside contributors; maintainers/Dependabot exempt). Contributor CI
+policies previously listed as non-goals are now adopted; harden-runner egress
+telemetry remains a deliberate non-goal. Unified the Arch release helper and
+AUR source helper metadata/install contract (same package name, description,
+license, depends incl. `libgcc`, helper and PolicyKit paths) with a
+fail-closed parity guard and tests while preserving both build modes.
