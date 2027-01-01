@@ -26,8 +26,8 @@ LICENSE_FILES = (
     FLATHUB_MANIFEST,
     FLATHUB_LOCAL_MANIFEST,
     "snap/snapcraft.yaml",
-    "aur/PKGBUILD",
-    "aur/linux-defender-privileged-helper/PKGBUILD",
+    "arch/aur/PKGBUILD",
+    "arch/aur/linux-defender-privileged-helper/PKGBUILD",
 )
 
 
@@ -67,8 +67,8 @@ def main() -> int:
         failures.append(
             f"{FLATHUB_MANIFEST}: build directives differ from the built {FLATHUB_LOCAL_MANIFEST}"
         )
-    if "linux-defender-privileged-helper=$pkgver:" not in read("aur/PKGBUILD"):
-        failures.append("aur/PKGBUILD: optional helper must be version-pinned")
+    if "linux-defender-privileged-helper=$pkgver:" not in read("arch/aur/PKGBUILD"):
+        failures.append("arch/aur/PKGBUILD: optional helper must be version-pinned")
     if failures:
         print("Packaging license failures:", file=sys.stderr)
         for failure in failures:

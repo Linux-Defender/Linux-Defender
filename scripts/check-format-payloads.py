@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 APP_ID = "io.github.linux_defender.linux-defender"
 
 GUI_FORMATS = {
-    "AUR": "aur/PKGBUILD",
+    "AUR": "arch/aur/PKGBUILD",
     "DEB": "debian/build-deb.sh",
     "AppImage": "appimage/build-appimage.sh",
     "Flatpak": "flathub/io.github.linux_defender.linux-defender.yml",

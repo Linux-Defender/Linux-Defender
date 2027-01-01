@@ -9,7 +9,7 @@ badge:
 ## Release status
 
 Linux Defender **0.8.5 is the latest published release**, following
-`v0.8.4`. Its GitHub release attaches signed DEB app/helper, RPM helper, and x86_64/aarch64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` (20 assets). The repository defines eight build formats: the eighth, an x86_64 Arch Linux helper package (`arch/`, `linux-defender-privileged-helper-<version>-1-x86_64.pkg.tar.zst` with a detached `.asc`), is built by CI and joins the next release cut (22 assets), but it is not part of the published `v0.8.5` set. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR, and there is no Snap Store publication yet. The source checkout and those recipes remain the way to test local changes. An upstream app package is a different product build.
+`v0.8.4`. Its GitHub release attaches signed DEB app/helper, RPM helper, and x86_64/aarch64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, classic amd64/arm64 Snap packages, a CycloneDX SBOM, and `SHA256SUMS` (20 assets). The repository defines eight build formats: the eighth, an x86_64 Arch Linux helper package (`arch/`, `linux-defender-privileged-helper-<version>-1-x86_64.pkg.tar.zst` with a detached `.asc`), is built by CI and joins the next release cut (22 assets), but it is not part of the published `v0.8.5` set. AUR source recipes live in the repository's `arch/aur/` directory but have not been submitted to the AUR, and there is no Snap Store publication yet. The source checkout and those recipes remain the way to test local changes. An upstream app package is a different product build.
 
 Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pre-rename `clamui*` names and old XDG directories are tested compatibility aliases. Native builds use XDG paths and Flatpak uses `~/.var/app/io.github.linux_defender.linux-defender/`; legacy ClamUI directories are merged on first launch. ClamTk preferences, history, schedules, and quarantine are not imported automatically, so keep a ClamTk backup and reconfigure them manually before testing.
 
@@ -120,12 +120,12 @@ Linux Defender does not ship a universal in-app self-updater. The `v0.8.5` relea
 
 | Target | Current project status |
 | --- | --- |
-| CachyOS / Arch | AUR `PKGBUILD` recipes for the app and the matching helper exist in `aur/`, but are not published to the AUR. The x86_64 Arch Linux helper package in `arch/` builds the same helper-only payload with `makepkg` and is built and signed by CI for the next release cut (not in published `v0.8.5`). An initial Sway/window validation pass is recorded in the tray guide; interactive menu and dialog checks remain open. A tray watcher such as `waybar` is expected. |
+| CachyOS / Arch | AUR `PKGBUILD` recipes for the app and the matching helper exist in `arch/aur/`, but are not published to the AUR. The x86_64 Arch Linux helper package in `arch/` builds the same helper-only payload with `makepkg` and is built and signed by CI for the next release cut (not in published `v0.8.5`). An initial Sway/window validation pass is recorded in the tray guide; interactive menu and dialog checks remain open. A tray watcher such as `waybar` is expected. |
 | Debian / Ubuntu | Signed amd64 and arm64 DEB app and helper packages are attached to the `v0.8.5` release. |
 | Fedora | The signed RPM package is the matching privileged helper only, not the full desktop app; use the AppImage for the desktop. |
 | Fedora Atomic | Helper-only RPM delivered by verified `rpm-ostree` layering plus reboot; no immutable-host source installer. |
 | openSUSE Tumbleweed/Leap | Host ClamAV install guidance only (`sudo zypper install clamav`); use the AppImage or Flatpak for the desktop app. |
-| AUR (Arch derivatives) | Local source recipes for app and helper in `aur/`; not submitted to the AUR and no update channel. |
+| AUR (Arch derivatives) | Local source recipes for app and helper in `arch/aur/`; not submitted to the AUR and no update channel. |
 | Snap | Classic-confinement amd64 and arm64 builds produced by CI; the `v0.8.5` release attaches both snaps, and there is no Snap Store publication yet. Build one locally with `snapcraft pack`. |
 | Flatpak | CI builds x86_64 and aarch64; the `v0.8.5` release publishes both bundles. No Flathub listing is published. |
 | AppImage | The `v0.8.5` release attaches signed x86_64 and aarch64 AppImages, each with detached signature and zsync metadata. |
@@ -182,14 +182,14 @@ From a checkout, build and install the application recipe, then the optional
 version-matched helper recipe:
 
 ```bash
-cd aur && makepkg -si
+cd arch/aur && makepkg -si
 cd linux-defender-privileged-helper && makepkg -si
 ```
 
 Both recipes pin the same source commit and verify its SHA-256. Install
 `clamav` separately; no engine or signature database is bundled. On Sway,
 install `waybar` with a tray module and `xdg-desktop-portal-wlr` for native
-dialogs. See the [tray guide](/Linux-Defender/docs/guides/tray/) and the `aur/README.md`
+dialogs. See the [tray guide](/Linux-Defender/docs/guides/tray/) and the `arch/aur/README.md`
 in your repository checkout.
 
 ## Arch Linux helper package

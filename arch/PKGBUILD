@@ -3,7 +3,7 @@
 # The helper is already built on the supported native baseline.
 #
 # This is the release helper-only package (like rpm/). The AUR application
-# recipe in aur/PKGBUILD does not install the helper; aur/ also carries a
+# recipe in arch/aur/PKGBUILD does not install the helper; arch/aur/ also carries a
 # separate source recipe, so this package intentionally does not conflict with
 # linux-defender.
 

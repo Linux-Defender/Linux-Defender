@@ -1,4 +1,6 @@
-# Arch / AUR packaging
+# Arch / AUR source packaging
+
+All AUR source recipes now live under `arch/aur/`, alongside the Arch release helper recipe at `arch/PKGBUILD`.
 
 These are **source recipes** for Arch Linux and derivatives (including
 CachyOS). They are not yet submitted to the AUR; review and build them locally
@@ -7,7 +9,7 @@ not submitted to the AUR, so a successful build is a local result rather than a
 distribution-support claim.
 
 ```bash
-cd aur
+cd arch/aur
 makepkg -si                       # desktop application
 cd linux-defender-privileged-helper
 makepkg -si                       # optional matching helper package

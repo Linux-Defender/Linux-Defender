@@ -325,7 +325,7 @@ def main() -> int:
             failures.append(f"host.rs lost bounded host read: {required}")
     if "u64::MAX as u128" not in read(ROOT / "crates/linux-defender-core/src/scanner.rs"):
         failures.append("scanner size limits are unbounded again")
-    if "$pkgver" not in read(ROOT / "aur/PKGBUILD"):
+    if "$pkgver" not in read(ROOT / "arch/aur/PKGBUILD"):
         failures.append("AUR helper dependency is not derived from pkgver")
     faq = read(ROOT / "website/src/content/docs/docs/guides/faq.md")
     for stale in ("## Is quarantine safe? See", "## Can I scan USB, external, or network drives? See"):

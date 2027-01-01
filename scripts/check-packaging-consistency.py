@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 APP_ID = "io.github.linux_defender.linux-defender"
-AUR = ROOT / "aur"
+AUR = ROOT / "arch/aur"
 APP_PKG = AUR / "PKGBUILD"
 HELPER_PKG = AUR / "linux-defender-privileged-helper/PKGBUILD"
 
@@ -57,9 +57,9 @@ FORMATS = {
         "marker": APP_ID,
     },
     "AUR": {
-        "files": ["aur/PKGBUILD", "aur/.SRCINFO", "aur/README.md",
-                  "aur/linux-defender-privileged-helper/PKGBUILD",
-                  "aur/linux-defender-privileged-helper/.SRCINFO"],
+        "files": ["arch/aur/PKGBUILD", "arch/aur/.SRCINFO", "arch/aur/README.md",
+                  "arch/aur/linux-defender-privileged-helper/PKGBUILD",
+                  "arch/aur/linux-defender-privileged-helper/.SRCINFO"],
         "workflow": "build-aur.yml",
         "marker": "linux-defender",
     },
@@ -85,7 +85,7 @@ def verify_aur_tarball_hash(failures: list[str]) -> None:
     import hashlib
     import urllib.request
 
-    pkgbuild = read(ROOT / "aur/PKGBUILD")
+    pkgbuild = read(ROOT / "arch/aur/PKGBUILD")
     commit = re.search(r"^_commit=([0-9a-f]+)$", pkgbuild, re.M)
     checksum = re.search(r"^sha256sums=\('([0-9a-f]+)'\)", pkgbuild, re.M)
     if not commit or not checksum:
@@ -155,16 +155,18 @@ def verify_flatpak_fontconfig(failures: list[str]) -> None:
 
 
 def verify_arch_aur_helper_parity(failures: list[str], override: dict[str, str] | None = None) -> None:
+    if (ROOT / "aur").exists():
+        failures.append("AUR recipes must live under arch/aur/, not a separate top-level aur/")
     """Keep the Arch release helper and AUR source helper as one package contract.
 
-    arch/ builds the release artifact from a prebuilt helper; aur/linux-defender-
+    arch/ builds the release artifact from a prebuilt helper; arch/aur/linux-defender-
     privileged-helper/ is the self-contained AUR source recipe. They are two
     build modes for the same installed package, so package identity, description,
     license, dependency set and installed paths must stay identical.
     """
     texts = {
         "arch": read(ROOT / "arch/PKGBUILD"),
-        "aur": read(ROOT / "aur/linux-defender-privileged-helper/PKGBUILD"),
+        "aur": read(ROOT / "arch/aur/linux-defender-privileged-helper/PKGBUILD"),
     }
     if override:
         texts.update(override)
@@ -275,8 +277,8 @@ def verify_flatpak_sources(failures: list[str]) -> None:
     for crate in set(actual_crates) - set(expected_crates):
         failures.append(f"flathub/cargo-sources.json has stale crate source {crate}")
 
-    aur_pkgbuild = read(ROOT / "aur/PKGBUILD")
-    aur_srcinfo = read(ROOT / "aur/.SRCINFO")
+    aur_pkgbuild = read(ROOT / "arch/aur/PKGBUILD")
+    aur_srcinfo = read(ROOT / "arch/aur/.SRCINFO")
     # The Flatpak recipe builds desktop/ with Yarn 1 inside the sandbox from
     # desktop/yarn.lock, which is a Bun export (`bun install --yarn`) fed to
     # flatpak-node-generator. When that export falls behind package.json the
@@ -310,9 +312,9 @@ def verify_flatpak_sources(failures: list[str]) -> None:
             )
 
     if "linux-defender-privileged-helper=$pkgver:" not in aur_pkgbuild:
-        failures.append("aur/PKGBUILD helper optdepends must use $pkgver")
+        failures.append("arch/aur/PKGBUILD helper optdepends must use $pkgver")
     if "linux-defender-privileged-helper=$pkgver:" not in aur_srcinfo:
-        failures.append("aur/.SRCINFO helper optdepends must use $pkgver")
+        failures.append("arch/aur/.SRCINFO helper optdepends must use $pkgver")
 
     expected_bun: dict[str, str] = {}
     pending_url: str | None = None
@@ -441,7 +443,7 @@ def main() -> int:
     helper_paths = [
         "debian/build-privileged-helper-deb.sh", "rpm/linux-defender-privileged-helper.spec",
         "arch/PKGBUILD", "arch/build-privileged-helper-pkg.sh",
-        "appimage/build-appimage.sh", "aur/linux-defender-privileged-helper/PKGBUILD",
+        "appimage/build-appimage.sh", "arch/aur/linux-defender-privileged-helper/PKGBUILD",
     ]
     for rel in helper_paths:
         if "linux-defender-apply-preferences" not in read(ROOT / rel):
@@ -465,7 +467,7 @@ def main() -> int:
         if token not in status:
             failures.append(f"fork STATUS does not record {token} packaging")
     # Nix ships through the flake at the repository root, whose guide is nix/.
-    for folder in ("debian", "rpm", "arch", "appimage", "flathub", "snap", "aur", "nix"):
+    for folder in ("debian", "rpm", "arch", "arch/aur", "appimage", "flathub", "snap", "nix"):
         if f"../{folder}/README.md" not in docs_index:
             failures.append(f"docs/README.md does not link {folder}/README.md")
 

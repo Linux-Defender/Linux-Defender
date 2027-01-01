@@ -64,7 +64,7 @@ merged changes rather than assuming the previous notes are current.
    - `data/io.github.linux_defender.linux-defender.metainfo.xml` (add the new
      `<release version="X.Y.Z" date="YYYY-MM-DD">` entry and keep old entries)
    - `flathub/RELEASE_NOTES.md` (`# Linux Defender X.Y.Z release description`)
-   - `aur/PKGBUILD` and `aur/linux-defender-privileged-helper/PKGBUILD`
+   - `arch/aur/PKGBUILD` and `arch/aur/linux-defender-privileged-helper/PKGBUILD`
      (`pkgver`, and `_commit` only if the AUR pin is being prepared; the
      checksum is re-pinned after the release exists in section 4), then regenerate
      both `.SRCINFO` files with `makepkg --printsrcinfo` rather than editing

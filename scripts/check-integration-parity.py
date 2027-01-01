@@ -81,7 +81,7 @@ def main() -> int:
         "AppImage": ("appimage/build-appimage.sh", "assets/integrations-native"),
         "DEB": ("debian/build-deb.sh", "assets/integrations-native"),
         "Snap": ("snap/snapcraft.yaml", "assets/integrations-native"),
-        "AUR": ("aur/PKGBUILD", "assets/integrations-native"),
+        "AUR": ("arch/aur/PKGBUILD", "assets/integrations-native"),
     }
     for label, (rel, expected) in sources.items():
         if expected not in read(ROOT / rel):

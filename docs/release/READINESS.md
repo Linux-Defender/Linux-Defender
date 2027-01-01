@@ -15,9 +15,10 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
 - Added locally adapted `mutants.yml` (changed-core mutation testing,
   informational) and `pr-checks.yml` (Conventional Commits title and DCO)
   workflows, bringing the repository to 39 workflows, all badged and indexed.
-- Unified `arch/` release-helper and `aur/` source-helper metadata/install
-  contract (description, license, depends including `libgcc`, paths) and added
-  a fail-closed parity guard with mutation tests.
+- Consolidated all AUR recipes under `arch/aur/` without losing any recipe or
+  capability, then unified the `arch/` release-helper and AUR source-helper
+  metadata/install contract (description, license, depends including `libgcc`,
+  paths) with a fail-closed parity guard and mutation tests.
 - Proof: workflow, badge, continue-on-error, repo-consistency and packaging
   checks plus packaging unit tests pass; no tag, release, store upload or live
   privileged action was run.
@@ -65,8 +66,8 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
   2026-12-30, no PR/comments) after `check-upstream-freshness.py` reported only
   `clamui-issues` drift 34 → 35 (digest `fe2f3392...` → `923e52f4...`). The
   local Arch path already ships the version-matched
-  `aur/linux-defender-privileged-helper/` recipe and main `PKGBUILD`
-  `optdepends`, documented in `aur/README.md`, `README.md` and the installation
+  `arch/aur/linux-defender-privileged-helper/` recipe and main `PKGBUILD`
+  `optdepends`, documented in `arch/aur/README.md`, `README.md` and the installation
   guide and guarded by `scripts/check-packaging-consistency.py`; AUR submission
   remains a documented external human step, so no upstream code port was
   needed. Refreshed `parity-lock.json` (`count` 35, reviewed 2026-12-30) and
@@ -2719,7 +2720,7 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
   `ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json`,
   `data/io.github.linuxdefender.linuxdefender.metainfo.xml` (new top 0.8.0
   release entry, older releases preserved), `flathub/RELEASE_NOTES.md`,
-  `aur/PKGBUILD`, `aur/linux-defender-privileged-helper/PKGBUILD`,
+  `arch/aur/PKGBUILD`, `arch/aur/linux-defender-privileged-helper/PKGBUILD`,
   both regenerated AUR `.SRCINFO` files, `website/src/content/latest-release.ts`,
   `website/src/layouts/Base.astro` (`softwareVersion`), `fuzz/Cargo.lock`, and
   the desktop visual harness/a11y mocks. The AUR `_commit`/checksum stay at the

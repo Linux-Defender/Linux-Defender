@@ -1,6 +1,6 @@
 # Arch Linux helper package
 
-This folder builds **only the privileged helper**, not the desktop application.
+This folder is the single home for Arch Linux packaging. It builds the privileged helper from a release/local artifact, while [`aur/`](aur/README.md) holds the AUR source recipes for the application and helper.
 `build-privileged-helper-pkg.sh` and `PKGBUILD` produce a version-matched,
 root-owned x86_64 helper plus its PolicyKit policy as
 `linux-defender-privileged-helper-<version>-1-x86_64.pkg.tar.zst`.
@@ -28,9 +28,9 @@ PolicyKit action and license path. `scripts/check-packaging-consistency.py`
 fails closed if the two recipes drift apart; keep both versions matched when
 bumping.
 
-The AUR source recipes in [`aur/`](../aur/README.md) are separate: `aur/PKGBUILD`
+The AUR source recipes in [`arch/aur/`](aur/README.md) are separate: `arch/aur/PKGBUILD`
 builds the desktop application (without the helper) and
-`aur/linux-defender-privileged-helper/PKGBUILD` builds the same helper package
+`arch/aur/linux-defender-privileged-helper/PKGBUILD` builds the same helper package
 from a pinned source archive. Because they share the package name, `pacman`
 upgrades between the two helper builds instead of keeping both installed. The
 release helper package intentionally does not conflict with `linux-defender`;

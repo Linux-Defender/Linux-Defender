@@ -51,7 +51,7 @@ PACKAGING = {
     "appimage": "appimage/",
     "flatpak": "flathub/",
     "snap": "snap/",
-    "aur": "aur/",
+    "aur": "arch/aur/",
     "nix": "nix/",
 }
 

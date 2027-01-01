@@ -138,7 +138,7 @@ def main() -> int:
     # Every format README must state the host-ClamAV boundary.
     for rel in (
         "debian/README.md", "rpm/README.md", "arch/README.md", "appimage/README.md",
-        "flathub/README.md", "snap/README.md", "aur/README.md",
+        "flathub/README.md", "snap/README.md", "arch/aur/README.md",
     ):
         text = read(rel)
         if "ClamAV" not in text or not any(

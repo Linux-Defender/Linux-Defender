@@ -386,7 +386,7 @@ GPL/Artistic source was copied:
 
 [`Estemobs/aur-clamui`](https://github.com/Estemobs/aur-clamui) was reviewed at `27193c8711ec16de34dee81b742977087a56a57b` (2026-08-29, MIT). Its `aur/PKGBUILD` targets the **old Python/GTK4 ClamUI 0.3.0** line: Python build hooks, `python-*` dependencies, GTK4/libadwaita, upstream `linx_systems` desktop/policy/icon names, and an upstream tarball SHA-256. None of that matches Linux Defender's Rust/Tauri/GTK3/WebKitGTK 4.1 application, so nothing was copied.
 
-Disposition: **implemented independently** as `aur/PKGBUILD` plus `aur/linux-defender-privileged-helper/PKGBUILD` in this repository. They build the Rust/Tauri binaries with the frozen Bun frontend, install rebranded `io.github.linuxdefender.linuxdefender` assets, install the version-matched root-owned helper and Polkit policy separately, compile every catalog listed in `po/LINGUAS`, and leave ClamAV and its database host-owned. Sway/wlroots support is exposed through `waybar` and `xdg-desktop-portal-wlr` `optdepends` plus tray/installation documentation; the app's SNI tray needs no Python or `libdbusmenu` binding. An initial Sway/CachyOS tray/window pass is recorded; live pointer interaction is the documented human boundary, and the recipes are **not published to the AUR** yet (external account step).
+Disposition: **implemented independently** as `arch/aur/PKGBUILD` plus `arch/aur/linux-defender-privileged-helper/PKGBUILD` in this repository. They build the Rust/Tauri binaries with the frozen Bun frontend, install rebranded `io.github.linuxdefender.linuxdefender` assets, install the version-matched root-owned helper and Polkit policy separately, compile every catalog listed in `po/LINGUAS`, and leave ClamAV and its database host-owned. Sway/wlroots support is exposed through `waybar` and `xdg-desktop-portal-wlr` `optdepends` plus tray/installation documentation; the app's SNI tray needs no Python or `libdbusmenu` binding. An initial Sway/CachyOS tray/window pass is recorded; live pointer interaction is the documented human boundary, and the recipes are **not published to the AUR** yet (external account step).
 
 ## Security and quality decisions
 
@@ -720,7 +720,7 @@ Reviewed the published [v0.6.2 release](https://github.com/linx-systems/clamui/r
 
 | Upstream | Disposition |
 | --- | --- |
-| #459 README screenshot, Flathub badges, Arch Linux install | Partly present: Arch/AUR installation is documented in `aur/README.md` and the site; GitHub workflow badges cover all 36 workflows, including the `Packages` gating badge. A store badge for Flathub is not added because this build is not published there. |
+| #459 README screenshot, Flathub badges, Arch Linux install | Partly present: Arch/AUR installation is documented in `arch/aur/README.md` and the site; GitHub workflow badges cover all 36 workflows, including the `Packages` gating badge. A store badge for Flathub is not added because this build is not published there. |
 | #460/#461/#466/#467/#468/#469/#470/#471/#473/#474 blog, giscus comments, SEO/IndexNow, share button, covers and post-card changes | Blog, RSS and IndexNow adopted: the deploy workflow collects sitemap URLs, posts a keyed IndexNow request from the deploy job, and never fails a deploy when the API is unavailable. The key file lives under `website/public`. Giscus is on against the project-owned discussions repository; no upstream comment repository is reused. |
 | #462 Starlight 0.43.2 | Adopted: `website/package.json` pins `@astrojs/starlight` 0.43.2. |
 | #463/#465 Weblate link and cover image | Not adopted: Linux Defender has no hosted Weblate project; linking ClamUI's Weblate would send translations to the wrong project. Translators use the documented local gettext workflow. |
@@ -1617,7 +1617,7 @@ unchanged.
 
 | Upstream item | Local review and disposition |
 | --- | --- |
-| Open issue #705 `Privileged Helper for Arch Linux` | **Already covered by the local Arch source recipes; no upstream code to port.** Linux Defender ships `aur/linux-defender-privileged-helper/PKGBUILD` (version-matched root-owned `/usr/bin/linux-defender-apply-preferences` plus `data/io.github.linux_defender.linux-defender.policy`, built from the same pinned source commit as the main `aur/PKGBUILD`) and the main `aur/PKGBUILD` lists `linux-defender-privileged-helper=$pkgver` in `optdepends`. `aur/README.md`, `README.md` and the installation guide document the separate helper recipe, and `scripts/check-packaging-consistency.py` guards the pair. The recipes remain unsubmitted to the AUR (external account step in `docs/ledger/REQUESTS.md`); the source checkout's native helper installer remains the local fallback. No new app code, catalog, packaging, screenshot or tool pin changed. |
+| Open issue #705 `Privileged Helper for Arch Linux` | **Already covered by the local Arch source recipes; no upstream code to port.** Linux Defender ships `arch/aur/linux-defender-privileged-helper/PKGBUILD` (version-matched root-owned `/usr/bin/linux-defender-apply-preferences` plus `data/io.github.linux_defender.linux-defender.policy`, built from the same pinned source commit as the main `arch/aur/PKGBUILD`) and the main `arch/aur/PKGBUILD` lists `linux-defender-privileged-helper=$pkgver` in `optdepends`. `arch/aur/README.md`, `README.md` and the installation guide document the separate helper recipe, and `scripts/check-packaging-consistency.py` guards the pair. The recipes remain unsubmitted to the AUR (external account step in `docs/ledger/REQUESTS.md`); the source checkout's native helper installer remains the local fallback. No new app code, catalog, packaging, screenshot or tool pin changed. |
 
 Refreshed `parity-lock.json` `clamui-issues` to count 35, digest
 `923e52f45a2e659e907ee87d28b4f6d06a4a23bbed9e9a9cec72fa393db2f8b0`, reviewed
@@ -1667,7 +1667,7 @@ missing workflows adapted locally: `mutants.yml` (changed
 actions) and `pr-checks.yml` (Conventional Commits title and DCO sign-off
 for outside contributors; maintainers/Dependabot exempt). Contributor CI
 policies previously listed as non-goals are now adopted; harden-runner egress
-telemetry remains a deliberate non-goal. Unified the Arch release helper and
-AUR source helper metadata/install contract (same package name, description,
+telemetry remains a deliberate non-goal. Consolidated all AUR recipes under `arch/aur/` (preserving both recipes and capabilities) and
+unified the Arch release helper and AUR source helper metadata/install contract (same package name, description,
 license, depends incl. `libgcc`, helper and PolicyKit paths) with a
 fail-closed parity guard and tests while preserving both build modes.

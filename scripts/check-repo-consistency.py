@@ -139,8 +139,8 @@ def main() -> int:
         "Enforcement plugin": match(r'"version"\s*:\s*"([^"]+)"', read("ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json"), "enforcement plugin version", failures),
         "AppStream release": match(r'<release\s+version="([^"]+)"', read(f"data/{APP_ID}.metainfo.xml"), "AppStream release", failures),
         "Flatpak release notes": match(r"^# Linux Defender ([0-9.]+) release description", read("flathub/RELEASE_NOTES.md"), "Flatpak release notes", failures),
-        "AUR app": match(r"^pkgver=([0-9.]+)$", read("aur/PKGBUILD"), "AUR app version", failures),
-        "AUR helper": match(r"^pkgver=([0-9.]+)$", read("aur/linux-defender-privileged-helper/PKGBUILD"), "AUR helper version", failures),
+        "AUR app": match(r"^pkgver=([0-9.]+)$", read("arch/aur/PKGBUILD"), "AUR app version", failures),
+        "AUR helper": match(r"^pkgver=([0-9.]+)$", read("arch/aur/linux-defender-privileged-helper/PKGBUILD"), "AUR helper version", failures),
         "website DOCUMENTED_VERSION": match(r'export const DOCUMENTED_VERSION = "([^"]+)"', read("website/src/content/latest-release.ts"), "website documented version", failures),
     }
     distinct = {v for v in versions.values() if v}

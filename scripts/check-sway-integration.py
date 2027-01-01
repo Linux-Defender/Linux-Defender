@@ -22,7 +22,7 @@ def main() -> int:
     if re.search(r"python|libdbusmenu", tray, re.I):
         failures.append("tray implementation reintroduced a Python/libdbusmenu dependency")
 
-    pkg = read("aur/PKGBUILD")
+    pkg = read("arch/aur/PKGBUILD")
     for token in ("waybar", "sway", "xdg-desktop-portal-wlr"):
         if token not in pkg:
             failures.append(f"AUR recipe has no Sway/wlroots optdepend for {token}")

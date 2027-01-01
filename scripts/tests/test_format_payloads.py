@@ -51,7 +51,7 @@ class PayloadTests(TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.formats = {
-            "AUR": "aur/PKGBUILD",
+            "AUR": "arch/aur/PKGBUILD",
             "DEB": "debian/build-deb.sh",
             "AppImage": "appimage/build-appimage.sh",
             "Flatpak": "flathub/io.github.linux_defender.linux-defender.yml",

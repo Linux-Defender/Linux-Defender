@@ -97,7 +97,7 @@ def render() -> str:
         "----------------",
         "Cargo.toml; crates/linux-defender-core/Cargo.toml; desktop/src-tauri/Cargo.toml;",
         "Cargo.lock; desktop/package.json; desktop/bun.lock; debian/; rpm/; arch/;",
-        "flathub/; appimage/; snap/; aur/; and scripts/check-dependencies-inventory.py.",
+        "flathub/; appimage/; snap/; arch/aur/; and scripts/check-dependencies-inventory.py.",
         "",
     ]
     return "\n".join(lines)

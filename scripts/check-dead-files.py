@@ -43,7 +43,7 @@ GENERIC_STEMS = {
 CONVENTION_DIRS = {
     ".github", "tests", "screenshots", "hooks", "rules", "references",
     "assets", "public", "icons", "data", "debian", "flathub", "appimage",
-    "snap", "capabilities", "plugins", "aur",
+    "snap", "capabilities", "plugins",
 }
 
 

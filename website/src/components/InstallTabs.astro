@@ -49,9 +49,9 @@ sudo apt install "./linux-defender_${version}_${'${DEB_ARCH}'}.deb" \
     id: "install-arch",
     name: "Arch Linux",
     badge: "AUR source build",
-    summary: "Builds from the recipes in the repository's aur/ directory. They are not submitted to the AUR, so there is no AUR update channel yet; rebuild after pulling to update.",
+    summary: "Builds from the recipes in the repository's arch/aur/ directory. They are not submitted to the AUR, so there is no AUR update channel yet; rebuild after pulling to update.",
     command: `git clone ` + repo + `.git "$HOME/Linux-Defender"
-cd "$HOME/Linux-Defender/aur"
+cd "$HOME/Linux-Defender/arch/aur"
 makepkg -si                # desktop app
 cd linux-defender-privileged-helper
 makepkg -si                # matching helper`,

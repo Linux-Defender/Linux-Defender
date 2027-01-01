@@ -42,7 +42,7 @@
         "flathub/",
         "appimage/",
         "snap/",
-        "aur/",
+        "arch/aur/",
         "rpm/",
         "data/",
         "nix/",

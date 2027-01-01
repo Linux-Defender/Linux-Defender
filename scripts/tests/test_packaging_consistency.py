@@ -89,7 +89,7 @@ class ArchAurHelperParityTests(TestCase):
 
         def fake_read(path: Path) -> str:
             text = original_read(path)
-            if path == checker.ROOT / "aur/linux-defender-privileged-helper/PKGBUILD":
+            if path == checker.ROOT / "arch/aur/linux-defender-privileged-helper/PKGBUILD":
                 return text.replace(
                     "host ClamAV configuration", "host ClamAV configuration (drifted)"
                 )

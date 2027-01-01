@@ -103,7 +103,7 @@ class SurfaceFormatParityTest(unittest.TestCase):
             shutil.copytree(ROOT / "po", copy / "po")
             (copy / "desktop/src").mkdir(parents=True)
             shutil.copy(ROOT / "desktop/src/App.tsx", copy / "desktop/src/App.tsx")
-            for rel in ("README.md", "uninstall.sh", "debian", "rpm", "arch", "appimage", "flathub", "snap", "aur", "nix"):
+            for rel in ("README.md", "uninstall.sh", "debian", "rpm", "arch", "appimage", "flathub", "snap", "nix"):
                 src = ROOT / rel
                 if src.is_dir():
                     shutil.copytree(src, copy / rel, dirs_exist_ok=True)
@@ -132,7 +132,7 @@ class SurfaceFormatParityTest(unittest.TestCase):
             shutil.copytree(ROOT / "po", copy / "po")
             (copy / "desktop/src").mkdir(parents=True)
             shutil.copy(ROOT / "desktop/src/App.tsx", copy / "desktop/src/App.tsx")
-            for rel in ("README.md", "uninstall.sh", "debian", "rpm", "arch", "appimage", "flathub", "snap", "aur", "nix"):
+            for rel in ("README.md", "uninstall.sh", "debian", "rpm", "arch", "appimage", "flathub", "snap", "nix"):
                 src = ROOT / rel
                 if src.is_dir():
                     shutil.copytree(src, copy / rel, dirs_exist_ok=True)

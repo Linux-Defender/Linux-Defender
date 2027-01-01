@@ -45,7 +45,7 @@ class AdaptiveChecksTest(unittest.TestCase):
         # anything. A new format must be added here and to its recipe.
         recipes = (
             "debian/build-deb.sh",
-            "aur/PKGBUILD",
+            "arch/aur/PKGBUILD",
             "flathub/io.github.linux_defender.linux-defender.yml",
             "flathub/io.github.linux_defender.linux-defender.local.yml",
             "snap/snapcraft.yaml",

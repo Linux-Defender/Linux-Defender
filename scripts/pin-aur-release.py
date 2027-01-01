@@ -22,7 +22,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RECIPES = [ROOT / "aur/PKGBUILD", ROOT / "aur/linux-defender-privileged-helper/PKGBUILD"]
+RECIPES = [ROOT / "arch/aur/PKGBUILD", ROOT / "arch/aur/linux-defender-privileged-helper/PKGBUILD"]
 ARCHIVE = "https://github.com/Linux-Defender/Linux-Defender/archive/{commit}.tar.gz"
 
 
@@ -114,7 +114,7 @@ def main() -> int:
         path.write_text(text, encoding="utf-8")
         print(f"pinned {path.relative_to(ROOT)}")
 
-    for directory in (ROOT / "aur", ROOT / "aur/linux-defender-privileged-helper"):
+    for directory in (ROOT / "arch/aur", ROOT / "arch/aur/linux-defender-privileged-helper"):
         result = subprocess.run(
             ["makepkg", "--printsrcinfo"], cwd=directory, capture_output=True, text=True
         )

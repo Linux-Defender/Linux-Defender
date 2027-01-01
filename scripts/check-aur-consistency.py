@@ -2,7 +2,7 @@
 """AUR-only convenience wrapper around the unified packaging checker.
 
 Kept deliberately: the all-format checker is authoritative, but contributors
-who touch only `aur/` can run this named entry point, and both are invoked by
+who touch only `arch/aur/` can run this named entry point, and both are invoked by
 check-all.sh. No rules are duplicated here — this delegates to the same code.
 """
 from __future__ import annotations
