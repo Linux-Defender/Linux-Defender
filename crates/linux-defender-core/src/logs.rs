@@ -608,7 +608,7 @@ fn daemon(ctx: &Context, args: &Value) -> AppResult<Value> {
         }
     }
     for unit in ["clamav-daemon", "clamd", "clamd@scan"] {
-        let output = crate::common::host_command(
+        let Ok(output) = crate::common::host_command(
             "journalctl",
             &[
                 "-u".into(),
@@ -619,8 +619,9 @@ fn daemon(ctx: &Context, args: &Value) -> AppResult<Value> {
                 "-q".into(),
             ],
         )
-        .output()
-        .map_err(|error| format!("reading daemon journal: {error}"))?;
+        .output() else {
+            continue;
+        };
         if output.status.success() && !output.stdout.is_empty() {
             return Ok(
                 json!({"success": true, "content": private_text(&String::from_utf8_lossy(&output.stdout)), "source": "journal"}),
@@ -755,7 +756,7 @@ fn on_access(ctx: &Context, args: &Value) -> AppResult<Value> {
         }
     }
     for unit in ["clamav-clamonacc", "clamonacc"] {
-        let output = crate::common::host_command(
+        let Ok(output) = crate::common::host_command(
             "journalctl",
             &[
                 "-u".into(),
@@ -766,8 +767,9 @@ fn on_access(ctx: &Context, args: &Value) -> AppResult<Value> {
                 "-q".into(),
             ],
         )
-        .output()
-        .map_err(|error| format!("reading on-access journal: {error}"))?;
+        .output() else {
+            continue;
+        };
         if output.status.success() && !output.stdout.is_empty() {
             let content = private_text(&String::from_utf8_lossy(&output.stdout));
             let detections = content
