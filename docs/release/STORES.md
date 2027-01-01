@@ -7,11 +7,22 @@ a person rather than a forgotten chore.
 
 | Channel | What exists in the repo | What is missing | Proof it is ready |
 | --- | --- | --- | --- |
-| AUR | `arch/aur/PKGBUILD` + `.SRCINFO`, helper package, pinned source commit and SHA-256 | An AUR account and the `ssh://aur@aur.archlinux.org/linux-defender.git` push | `Build AUR` green; after the release exists, `pin-aur-release.py vX.Y.Z` pins both recipes to the released tag commit and `check-packaging-consistency.py` verifies the source tarball SHA-256 |
-| Flathub | `flathub/io.github.linux_defender.linux-defender.yml` (plus `.local.yml`), `bun-sources.json`, `cargo-sources.json`, metainfo, screenshots, and a staged PR bundle under `/home/kiras/Downloads/linux-defender-store-submissions/flathub/` | A human-maintainer Flathub submission PR and the app-id grant | `Build Flatpak` green; `appstreamcli validate --no-net` passes; sources regenerated from the locks; the staged release manifest is pinned to a released commit and the app ID maps to `https://github.com/linux-defender/linux-defender` under Flathub's GitHub rule |
+| AUR | `arch/aur/PKGBUILD` + `.SRCINFO`, helper package, pinned source commit and SHA-256 | An AUR account and the `ssh://aur@aur.archlinux.org/linux-defender.git` push | `Build AUR` green; `python3 scripts/check-aur-submission-readiness.py` and `python3 scripts/check-packaging-consistency.py` pass; after the release exists, `pin-aur-release.py vX.Y.Z` pins both recipes to the released tag commit and verifies the source tarball SHA-256 |
+| Flathub | `flathub/io.github.linux_defender.linux-defender.yml` (plus `.local.yml`), `bun-sources.json`, `cargo-sources.json`, metainfo, screenshots, and a staged PR bundle under `/home/kiras/Downloads/linux-defender-store-submissions/flathub/` | A human-maintainer Flathub submission PR and the app-id grant | `Build Flatpak` green and each bundle carries a detached `.flatpak.asc` signature from the next release cut; `appstreamcli validate --no-net` passes; sources regenerated from the locks; the staged release manifest is pinned to a released commit and the app ID maps to `https://github.com/linux-defender/linux-defender` under Flathub's GitHub rule |
 | Snap | `snap/snapcraft.yaml` | A Snap Store account, name registration and upload | `Build Snap` green on amd64 and arm64; the release workflow attaches both snap assets (`v0.8.5` includes both classic Snaps) |
 
 ## AUR
+
+Run the read-only submission-readiness check first; it never contacts the AUR
+or requires an account:
+
+```bash
+python3 scripts/check-aur-submission-readiness.py
+python3 scripts/check-packaging-consistency.py
+```
+
+Only after both pass, a maintainer with an AUR account performs the external
+submission from their own machine:
 
 ```bash
 # once, after the release tag exists and the recipe is re-pinned to it
@@ -61,7 +72,9 @@ open the PR from assistant tooling. The current app ID is
    PR; reviewers run the test build before merge.
 
 Nothing is uploaded to Flathub before that human PR merges, so the GitHub
-release bundles remain the supported Flatpak channel until then. The staged
+release bundles remain the supported Flatpak channel until then. From the next
+release cut onward the two GitHub Flatpak bundles carry detached `.flatpak.asc`
+signatures (the published `v0.8.5` bundles predate that addition). The staged
 local copies under `/home/kiras/Downloads/linux-defender-store-submissions/flathub/`
 are a convenience mirror, not an upload; no account action, external
 submission, or store upload is performed by repository tooling.

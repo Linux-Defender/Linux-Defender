@@ -259,14 +259,18 @@ def main() -> int:
         failures.append("release.yml: gh-release step lost fail_on_unmatched_files: true")
     if (
         "for arch in x86_64 aarch64; do" not in release
-        or 'test "$(find release-assets -maxdepth 1 -type f | wc -l)" -eq 22' not in release
+        or 'test "$(find release-assets -maxdepth 1 -type f | wc -l)" -eq 25' not in release
         or "missing release asset:" not in release
         or 'test -s "release-assets/linux-defender_${version}_amd64.snap"' not in release
         or 'test -s "release-assets/linux-defender_${version}_arm64.snap"' not in release
+        or 'linux-defender-x86_64.flatpak.asc' not in release
+        or 'release-assets/SHA256SUMS.asc' not in release
+        or "inputs.dry_run != true" not in release
     ):
         failures.append(
-            "release.yml: release asset validation must assert all 22 assets "
-            "(including exact Snap architecture filenames), "
+            "release.yml: release asset validation must assert all 25 assets "
+            "(including exact Snap architecture filenames, Flatpak detached signatures, "
+            "SHA256SUMS.asc and the dry-run draft guard), "
             "both AppImage architectures and every expected filename"
         )
     if (
@@ -279,6 +283,12 @@ def main() -> int:
         failures.append(
             "release.yml: build provenance attestation of release-assets/* was removed"
         )
+    deb = (ROOT / ".github/workflows/build-deb.yml").read_text(encoding="utf-8")
+    if "scripts/verify-reproducible-build.sh debian" not in deb:
+        failures.append("build-deb.yml: Debian reproducibility comparison step was removed")
+    flatpak = (ROOT / ".github/workflows/build-flatpak.yml").read_text(encoding="utf-8")
+    if "Sign and verify Flatpak bundle" not in flatpak or "${bundle}.asc" not in flatpak:
+        failures.append("build-flatpak.yml: Flatpak detached signing/verification was removed")
     # Tag/ref validation must gate the signed builds, not run after them.
     try:
         release_jobs = (yaml.safe_load(release) or {}).get("jobs", {})

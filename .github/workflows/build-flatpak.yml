@@ -20,7 +20,22 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      sign:
+        description: "Sign the Flatpak bundle with GPG"
+        type: boolean
+        default: false
   workflow_call:
+    inputs:
+      sign:
+        description: "Sign the Flatpak bundle with GPG"
+        type: boolean
+        default: false
+    secrets:
+      GPG_PRIVATE_KEY:
+        required: false
+      GPG_PASSPHRASE:
+        required: false
 
 # Pull-request runs are cancelled by a newer push through packages.yml's
 # concurrency group. Direct release, Build All Packages, tag and manual runs
@@ -88,10 +103,56 @@ jobs:
           arch: ${{ matrix.arch }}
           cache-key: flatpak-builder-${{ matrix.runner }}-${{ matrix.arch }}
 
+      - name: Ensure GnuPG is available
+        if: startsWith(github.ref, 'refs/tags/') || inputs.sign == true
+        run: |
+          if ! command -v gpg >/dev/null 2>&1; then
+            apt-get update
+            apt-get install -y --no-install-recommends gnupg
+          fi
+
+      - name: Import GPG key
+        if: startsWith(github.ref, 'refs/tags/') || inputs.sign == true
+        uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+        id: gpg
+
+      - name: Sign and verify Flatpak bundle
+        if: startsWith(github.ref, 'refs/tags/') || inputs.sign == true
+        env:
+          EXPECTED_FINGERPRINT: F0325E26C3FD0BD872B623D7507AED3D98148CD6
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          public_fingerprint="$(gpg --batch --show-keys --with-colons signing-key.asc | grep '^fpr:' | head -n 1 | cut -d: -f10)"
+          test "$public_fingerprint" = "$EXPECTED_FINGERPRINT"
+          imported_fingerprint="$(gpg --batch --with-colons --fingerprint "$EXPECTED_FINGERPRINT" | grep '^fpr:' | head -n 1 | cut -d: -f10)"
+          test "$imported_fingerprint" = "$EXPECTED_FINGERPRINT"
+
+          bundle="linux-defender-${ARCH}.flatpak"
+          test -s "$bundle"
+          signature="${bundle}.asc"
+          gpg --batch --yes --armor --pinentry-mode loopback --passphrase-fd 3 \
+            --local-user "$EXPECTED_FINGERPRINT" \
+            --output "$signature" --detach-sign "$bundle" 3<<<"$GPG_PASSPHRASE"
+          detached_status="$(gpg --batch --status-fd 1 --verify "$signature" "$bundle" 2>/dev/null)"
+          case "$detached_status" in
+            *"[GNUPG:] VALIDSIG $EXPECTED_FINGERPRINT "*) ;;
+            *)
+              echo "Flatpak bundle signature verification did not match the pinned fingerprint." >&2
+              exit 1
+              ;;
+          esac
+
       - name: Upload Flatpak bundle artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: linux-defender-flatpak-${{ matrix.arch }}
-          path: linux-defender-${{ matrix.arch }}.flatpak
+          path: |
+            linux-defender-${{ matrix.arch }}.flatpak
+            linux-defender-${{ matrix.arch }}.flatpak.asc
           if-no-files-found: error
           retention-days: 7

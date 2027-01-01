@@ -9,7 +9,8 @@ the historical [0.8.4 release notes](NOTES-0.8.4.md),
 [0.8.2 release notes](NOTES-0.8.2.md),
 [0.8.1 release notes](NOTES-0.8.1.md) and
 [0.8.0 release notes](NOTES-0.8.0.md), the
-[release blog post template](BLOG-POST-TEMPLATE.md) and the
+[release blog post template](BLOG-POST-TEMPLATE.md), the
+[signing-key lifecycle](KEY-LIFECYCLE.md) and the
 [store submission record](STORES.md).
 It is not the revival decision - that lives with the dead line it came from -
 and it does not own the changelog or the tag.
@@ -37,6 +38,7 @@ and it does not own the changelog or the tag.
 | [NOTES-0.8.1.md](NOTES-0.8.1.md) | What does the historical 0.8.1 patch release say, and which store channels remain unpublished? |
 | [NOTES-0.8.0.md](NOTES-0.8.0.md) | What does the historical 0.8.0 release say, and which store channels remain unpublished? |
 | [BLOG-POST-TEMPLATE.md](BLOG-POST-TEMPLATE.md) | What shape must every release blog post follow, and how is it guarded? |
+| [KEY-LIFECYCLE.md](KEY-LIFECYCLE.md) | Who owns the release key, where its fingerprint is pinned, and how it is rotated or revoked? |
 | [STORES.md](STORES.md) | How do the AUR, Flathub and Snap channels get published, and what is waiting on a human? |
 
 ## Adding a record

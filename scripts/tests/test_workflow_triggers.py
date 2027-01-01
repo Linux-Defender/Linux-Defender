@@ -688,7 +688,7 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         path.write_text(text.replace("for arch in x86_64 aarch64; do", "for arch in x86_64; do", 1), encoding="utf-8")
         result = run(root)
         self.assertEqual(result.returncode, 1)
-        self.assertIn("release asset validation must assert all 22 assets", result.stderr)
+        self.assertIn("release asset validation must assert all 25 assets", result.stderr)
 
     def test_release_provenance_attestation_cannot_be_removed(self) -> None:
         root = self.fixture()

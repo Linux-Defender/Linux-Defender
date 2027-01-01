@@ -178,6 +178,28 @@ def main() -> int:
                 notes.append(f"{len(runs)} CI run(s) on HEAD are green")
         except Exception as exc:
             problems.append(f"could not query CI status: {type(exc).__name__}: {exc}")
+        try:
+            protection = api("/repos/Linux-Defender/Linux-Defender/branches/main/protection")
+            required = {
+                check.get("context")
+                for check in protection.get("required_status_checks", {}).get("checks", [])
+            }
+            expected = {"audit", "Core tests (headless)", "frontend", "Website build and link validation"}
+            missing_checks = sorted(expected - required)
+            if missing_checks:
+                problems.append(f"main branch protection is missing required checks: {missing_checks}")
+            if not protection.get("enforce_admins", {}).get("enabled"):
+                problems.append("main branch protection does not enforce rules for administrators")
+            if protection.get("allow_force_pushes", {}).get("enabled"):
+                problems.append("main branch protection allows force pushes")
+            if protection.get("allow_deletions", {}).get("enabled"):
+                problems.append("main branch protection allows deletions")
+            if not protection.get("required_conversation_resolution", {}).get("enabled"):
+                problems.append("main branch protection does not require conversation resolution")
+            if not missing_checks and protection.get("enforce_admins", {}).get("enabled"):
+                notes.append("main branch protection enforces required checks with no admin bypass")
+        except Exception as exc:
+            problems.append(f"could not query branch protection: {type(exc).__name__}: {exc}")
 
     if args.create_tag:
         if not SEMVER.match(args.create_tag):

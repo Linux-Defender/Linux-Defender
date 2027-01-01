@@ -22,6 +22,27 @@ PolicyKit action and license path must stay identical, enforced by
 `scripts/check-packaging-consistency.py`. Keep
 `pkgver` in both equal to the workspace `Cargo.toml` version, and update the
 commit, tarball hash, and `.SRCINFO` together when bumping the snapshot.
+`scripts/pin-aur-release.py vX.Y.Z` does that re-pin after a verified release;
+`python3 scripts/check-aur-submission-readiness.py` checks the submit-ready
+metadata and `.SRCINFO`, and `makepkg --printsrcinfo > .SRCINFO` regenerates the
+file from the PKGBUILD.
+
+## Submission readiness
+
+The AUR submission itself is a maintainer-only external step from an AUR
+account. It is not automated, not performed by CI, and not claimed here. Before
+submitting, run:
+
+```bash
+python3 scripts/check-aur-submission-readiness.py
+python3 scripts/check-packaging-consistency.py
+```
+
+Then copy each recipe directory's `PKGBUILD` and `.SRCINFO` to the matching
+`ssh://aur@aur.archlinux.org/...` repository and push from your account. Keep
+the app and helper packages version- and commit-matched; see
+[docs/release/STORES.md](../../docs/release/STORES.md) for the human
+submission procedure.
 
 ## What is installed
 

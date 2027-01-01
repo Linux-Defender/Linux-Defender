@@ -1,3 +1,24 @@
+## 2027-01-01 Release trust hardening: Flatpak signatures, signed checksums, verifier, dry-run and reproducibility
+
+Implemented the approved Flatpak-only signing/release hardening package. The
+next release cut expects **25 assets** (previous 22 + two `.flatpak.asc` +
+`SHA256SUMS.asc`); Snap and the SBOM stay checksum-only and Flathub remains the
+Flatpak store path. `build-flatpak.yml` and `release.yml` sign and verify the
+two Flatpak bundles, sign/verify `SHA256SUMS.asc`, enforce the 25-file set and
+support a main-only `dry_run` dispatch that skips draft creation. Added
+`scripts/verify-release.sh` with positive/negative tests, `docs/release/KEY-LIFECYCLE.md`,
+keyless Sigstore/GitHub attestation docs, a Debian reproducibility comparison in
+`build-deb.yml` via `scripts/verify-reproducible-build.sh`, and
+`scripts/check-aur-submission-readiness.py` with tests while keeping the AUR
+submission itself a documented human step. Enabled admin enforcement on `main`
+branch protection and extended `release-readiness.py --check-ci` to assert the
+required checks, admin enforcement, no force pushes/deletions and conversation
+resolution. Synced release, signing, website/MDX, script-index, readiness and
+ledger docs and stale 22→25 references. Proof: verifier 6 tests, AUR readiness
+4 tests, release-blog 29 tests and full static gates. No tag, draft, release
+dispatch, store upload, live privileged action or external submission; `v0.8.5`
+remains immutable at 20 assets.
+
 ## 2027-01-01 ClamUI v0.7.0 deep recheck: mutation/PR-check workflows ported and Arch/AUR helper recipes unified
 
 Re-read the full upstream v0.7.0 release/changelog, all releases, Actions, open and

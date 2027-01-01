@@ -98,7 +98,7 @@ React/TypeScript UI), following `v0.8.4`. Its
 - classic amd64 and arm64 Snap packages
 - a CycloneDX SBOM and `SHA256SUMS`
 
-The repository also defines an eighth build format: a signed x86_64 Arch Linux helper package (`arch/`, `linux-defender-privileged-helper-<version>-1-x86_64.pkg.tar.zst` with a detached `.asc`). It is built by CI and will join the next release cut (22 assets); the published `v0.8.5` set predates it.
+The repository also defines an eighth build format: a signed x86_64 Arch Linux helper package (`arch/`, `linux-defender-privileged-helper-<version>-1-x86_64.pkg.tar.zst` with a detached `.asc`). It is built by CI and joins the next release cut (25 assets, alongside signed Flatpak bundles and a signed `SHA256SUMS` manifest); the published `v0.8.5` set predates it.
 
 Release and distribution boundaries:
 

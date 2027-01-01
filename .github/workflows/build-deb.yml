@@ -97,6 +97,9 @@ jobs:
       - name: Build Debian packages
         run: ./debian/build-deb.sh dist
 
+      - name: Verify Debian package reproducibility
+        run: LINUX_DEFENDER_ARTIFACT_DIR="$PWD/target/release" bash scripts/verify-reproducible-build.sh debian
+
       - name: Import GPG key
         if: startsWith(github.ref, 'refs/tags/') || inputs.sign == true
         uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7

@@ -7,7 +7,7 @@ guard keeps both reachable from README, keeps every human-only boundary row
 present, keeps the signer's explicit Release dispatch (a GITHUB_TOKEN tag push
 does not trigger workflows), and rejects the old `docs/DESIGN.md` path or the
 stale 17-asset count from returning, requires the release procedure to match
-its 22-asset release set, and keeps the Release README badge on the
+its 25-asset release set, and keeps the Release README badge on the
 workflow_dispatch event instead of the retired main-push failure.
 """
 from __future__ import annotations
@@ -59,7 +59,10 @@ def check(root: Path) -> list[str]:
     releasing = " ".join(read("RELEASING.md").split())
     required_releasing = (
         "## Live verification boundaries",
-        "22 assets",
+        "25 assets",
+        "SHA256SUMS.asc",
+        "scripts/verify-release.sh vX.Y.Z",
+        "docs/release/KEY-LIFECYCLE.md",
         "ai/mcp/linux-defender-assist/package.json",
         "ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json",
         "desktop/src-tauri/tauri.conf.json",
@@ -123,10 +126,10 @@ def check(root: Path) -> list[str]:
         current_notes = read(current_notes_rel)
         if not current_notes:
             failures.append(f"current release notes draft is missing: {current_notes_rel}")
-        elif not any(token in current_notes for token in ("20-asset", "22-asset")):
+        elif not any(token in current_notes for token in ("20-asset", "25-asset")):
             failures.append(
                 f"{current_notes_rel} does not record the current release-asset set "
-                "(20-asset for published v0.8.5 or 22-asset for the next cut)"
+                "(20-asset for published v0.8.5 or 25-asset for the next cut)"
             )
         if "privileged helper" not in current_notes or "Release automation does not run live privileged/Polkit actions" not in current_notes:
             failures.append(

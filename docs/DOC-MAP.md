@@ -254,6 +254,7 @@ forgotten or orphaned.
 ## Release records: readiness, release notes and store submission
 
 - [docs/release/BLOG-POST-TEMPLATE](release/BLOG-POST-TEMPLATE.md)
+- [docs/release/KEY-LIFECYCLE](release/KEY-LIFECYCLE.md)
 - [docs/release/NOTES-0.8.0](release/NOTES-0.8.0.md)
 - [docs/release/NOTES-0.8.1](release/NOTES-0.8.1.md)
 - [docs/release/NOTES-0.8.2](release/NOTES-0.8.2.md)

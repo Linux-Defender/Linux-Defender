@@ -206,7 +206,15 @@ def main() -> int:
             )
 
     release = read(ROOT / ".github/workflows/release.yml")
-    for required in ("debs/* rpms/* archs/* appimages/* flatpaks/*", "sha256sum -- * > SHA256SUMS", "files: release-assets/*", "pattern: appimage-package-*"):
+    for required in (
+        "debs/* rpms/* archs/* appimages/* flatpaks/*",
+        "sha256sum -- * > SHA256SUMS",
+        "files: release-assets/*",
+        "pattern: appimage-package-*",
+        "linux-defender-x86_64.flatpak.asc",
+        "release-assets/SHA256SUMS.asc",
+        "inputs.dry_run != true",
+    ):
         if required not in release:
             failures.append(f"release.yml lost packaged release asset/checksum coverage: {required}")
 

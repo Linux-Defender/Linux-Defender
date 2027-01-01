@@ -64,6 +64,15 @@ STORE_STATUS = (
     "the AUR source recipes remain unsubmitted."
 )
 SIGNATURE_GUIDANCE = (
+    "Check every download with `sha256sum --ignore-missing -c SHA256SUMS`, "
+    "verify `SHA256SUMS.asc` against fingerprint "
+    "`F0325E26C3FD0BD872B623D7507AED3D98148CD6`, and verify the detached "
+    "signatures for the AppImage assets, the RPM helper packages, the Arch Linux "
+    "helper package and the Flatpak bundles; DEB packages carry their package "
+    "signatures, while classic Snap packages and the SBOM are checksummed but "
+    "not GPG-signed."
+)
+SIGNATURE_GUIDANCE_LEGACY = (
     "The Flatpak bundles and any attached classic Snap packages are checksummed "
     "but not GPG-signed by the release key; the detached signatures cover the "
     "AppImage assets and the RPM helper packages, and DEB packages carry their "
@@ -374,7 +383,12 @@ def post_problems(root: Path, post: dict) -> list[str]:
             problems.append(f"{slug} Verify before you install must state the release fingerprint")
         if SECURITY_LINK not in verify:
             problems.append(f"{slug} Verify before you install must link SECURITY.md")
-        if SIGNATURE_GUIDANCE not in verify:
+        guidance = (
+            SIGNATURE_GUIDANCE
+            if SIGNATURE_GUIDANCE in verify
+            else SIGNATURE_GUIDANCE_LEGACY if SIGNATURE_GUIDANCE_LEGACY in verify else None
+        )
+        if guidance is None:
             problems.append(
                 f"{slug} Verify before you install must include the shared signing guidance"
             )
@@ -386,7 +400,7 @@ def post_problems(root: Path, post: dict) -> list[str]:
             problems.append(
                 f"{slug} Verify before you install must include the shared issue/security guidance"
             )
-        ordered = (SIGNATURE_GUIDANCE, BOUNDARY_SENTENCE, ISSUE_GUIDANCE)
+        ordered = (guidance or SIGNATURE_GUIDANCE, BOUNDARY_SENTENCE, ISSUE_GUIDANCE)
         positions = [verify.find(part) for part in ordered]
         if all(position >= 0 for position in positions) and positions != sorted(positions):
             problems.append(

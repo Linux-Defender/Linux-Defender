@@ -85,7 +85,7 @@ For current releases, Flatpak and AppImage release assets do not include a separ
 
 ## Verify before you install
 
-Check every download with `sha256sum --ignore-missing -c SHA256SUMS` and verify the detached signatures against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. The Flatpak bundles and any attached classic Snap packages are checksummed but not GPG-signed by the release key; the detached signatures cover the AppImage assets and the RPM helper packages, and DEB packages carry their package signatures.
+Check every download with `sha256sum --ignore-missing -c SHA256SUMS` and verify the detached signatures against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. Check every download with `sha256sum --ignore-missing -c SHA256SUMS`, verify `SHA256SUMS.asc` against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`, and verify the detached signatures for the AppImage assets, the RPM helper packages, the Arch Linux helper package and the Flatpak bundles; DEB packages carry their package signatures, while classic Snap packages and the SBOM are checksummed but not GPG-signed.
 
 Release automation does not run live privileged/Polkit actions, install packages, change host services, click desktop pointer/tray UI, submit externally, upload to stores, or run real malware samples; those remain documented manual verification steps.
 

@@ -183,7 +183,7 @@ class RootReleaseDocsTests(unittest.TestCase):
         root = self.fixture()
         path = root / CURRENT_NOTES
         text = path.read_text(encoding="utf-8").replace("20-asset", "release")
-        text = text.replace("22-asset", "release")
+        text = text.replace("25-asset", "release")
         path.write_text(text, encoding="utf-8")
         failures = checker.check(root)
         self.assertTrue(

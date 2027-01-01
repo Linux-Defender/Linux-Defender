@@ -7,9 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing v* tag to release (must match the dispatch ref)"
-        required: true
+        description: "Existing v* tag to release (must match the dispatch ref; omit for dry_run)"
+        required: false
         type: string
+      dry_run:
+        description: "Build and verify every release asset on main without creating a tag or draft"
+        required: false
+        default: false
+        type: boolean
 
 permissions: {}
 
@@ -32,8 +37,17 @@ jobs:
       - name: Verify release tag
         env:
           REQUESTED_TAG: ${{ inputs.tag || github.ref_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
+          if [ "$DRY_RUN" = "true" ]; then
+            test "$GITHUB_REF" = "refs/heads/main" || {
+              echo "dry_run must be dispatched on refs/heads/main" >&2
+              exit 1
+            }
+            echo "Dry run on main: build and verify every asset without creating a tag or draft."
+            exit 0
+          fi
           case "$REQUESTED_TAG" in
             v*) ;;
             *) echo "workflow_dispatch requires an existing v* tag" >&2; exit 1 ;;
@@ -94,6 +108,11 @@ jobs:
     uses: $/.github/workflows/build-flatpak.yml
     permissions:
       contents: read
+    with:
+      sign: true
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
 
   # Snap is built and smoke-tested on main and attached to releases cut from
   # this workflow onward (the published v0.7.6 predates that). Attaching it keeps
@@ -204,7 +223,9 @@ jobs:
             "linux-defender-privileged-helper-${version}-1-x86_64.pkg.tar.zst" \
             "linux-defender-privileged-helper-${version}-1-x86_64.pkg.tar.zst.asc" \
             "linux-defender-x86_64.flatpak" \
+            "linux-defender-x86_64.flatpak.asc" \
             "linux-defender-aarch64.flatpak" \
+            "linux-defender-aarch64.flatpak.asc" \
             "linux-defender.cdx.json"; do
             test -s "release-assets/$file" || { echo "missing release asset: $file" >&2; exit 1; }
           done
@@ -217,12 +238,43 @@ jobs:
           test -s "release-assets/linux-defender_${version}_amd64.snap" || { echo "missing release asset: linux-defender_${version}_amd64.snap" >&2; exit 1; }
           test -s "release-assets/linux-defender_${version}_arm64.snap" || { echo "missing release asset: linux-defender_${version}_arm64.snap" >&2; exit 1; }
           test "$(find release-assets -maxdepth 1 -type f -name '*.snap' | wc -l)" -eq 2
-          test "$(find release-assets -maxdepth 1 -type f ! -name SHA256SUMS | wc -l)" -eq 21
+          test "$(find release-assets -maxdepth 1 -type f ! -name SHA256SUMS ! -name SHA256SUMS.asc | wc -l)" -eq 23
           (
             cd release-assets
             sha256sum -- * > SHA256SUMS
           )
-          test "$(find release-assets -maxdepth 1 -type f | wc -l)" -eq 22
+          test "$(find release-assets -maxdepth 1 -type f | wc -l)" -eq 24
+
+      - name: Import release signing key for checksum manifest
+        uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+        id: gpg
+
+      - name: Sign and verify SHA256SUMS
+        env:
+          EXPECTED_FINGERPRINT: F0325E26C3FD0BD872B623D7507AED3D98148CD6
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          public_fingerprint="$(gpg --batch --show-keys --with-colons signing-key.asc | grep '^fpr:' | head -n 1 | cut -d: -f10)"
+          test "$public_fingerprint" = "$EXPECTED_FINGERPRINT"
+          imported_fingerprint="$(gpg --batch --with-colons --fingerprint "$EXPECTED_FINGERPRINT" | grep '^fpr:' | head -n 1 | cut -d: -f10)"
+          test "$imported_fingerprint" = "$EXPECTED_FINGERPRINT"
+          gpg --batch --yes --armor --pinentry-mode loopback --passphrase-fd 3 \
+            --local-user "$EXPECTED_FINGERPRINT" \
+            --output release-assets/SHA256SUMS.asc \
+            --detach-sign release-assets/SHA256SUMS 3<<<"$GPG_PASSPHRASE"
+          detached_status="$(gpg --batch --status-fd 1 --verify release-assets/SHA256SUMS.asc release-assets/SHA256SUMS 2>/dev/null)"
+          case "$detached_status" in
+            *"[GNUPG:] VALIDSIG $EXPECTED_FINGERPRINT "*) ;;
+            *)
+              echo "SHA256SUMS signature verification did not match the pinned fingerprint." >&2
+              exit 1
+              ;;
+          esac
+          test "$(find release-assets -maxdepth 1 -type f | wc -l)" -eq 25
 
       - name: Read release notes
         id: notes
@@ -261,6 +313,7 @@ jobs:
           subject-path: release-assets/*
 
       - name: Create draft release
+        if: ${{ inputs.dry_run != true }}
         # The release upload needs the third-party action's asset globbing and
         # draft semantics; gh CLI would need several extra steps.
         # zizmor: ignore[superfluous-actions] -- release asset upload contract

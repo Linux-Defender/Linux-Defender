@@ -21,9 +21,10 @@ its own.
 ## What ships
 
 The current release workflow builds one release draft on a signed `vX.Y.Z` tag.
-Releases cut from this workflow after the Arch helper addition attach **22
-assets** (the published `v0.8.5` set has 20 and predates the Arch helper; the
-earlier `v0.7.6` release predates both the aarch64 AppImage and Snap, and has 15):
+Releases cut from this workflow after the Arch helper, signed Flatpak and signed
+checksum-manifest additions attach **25 assets** (the published `v0.8.5` set has
+20 and predates the Arch helper and signed Flatpak bundles; the earlier `v0.7.6`
+release predates both the aarch64 AppImage and Snap, and has 15):
 
 | Group | Count | Assets |
 | --- | --- | --- |
@@ -31,9 +32,9 @@ earlier `v0.7.6` release predates both the aarch64 AppImage and Snap, and has 15
 | RPM privileged helper | 4 | `linux-defender-privileged-helper-X.Y.Z-1.{x86_64,aarch64}.rpm` and their `.rpm.asc` signatures |
 | Arch Linux helper | 2 | x86_64 `linux-defender-privileged-helper-X.Y.Z-1-x86_64.pkg.tar.zst` and its `.pkg.tar.zst.asc` signature |
 | AppImage | 6 | `Linux-Defender-X.Y.Z-{x86_64,aarch64}.AppImage`, each with `.AppImage.sig` and `.AppImage.zsync` |
-| Flatpak | 2 | `linux-defender-x86_64.flatpak`, `linux-defender-aarch64.flatpak` (checksummed, not GPG-signed) |
+| Flatpak | 4 | `linux-defender-{x86_64,aarch64}.flatpak` and their `.flatpak.asc` signatures |
 | Snap | 2 | classic-confinement `amd64` and `arm64` `.snap` bundles (checksummed, not GPG-signed) |
-| Supply chain | 2 | `linux-defender.cdx.json` (CycloneDX SBOM) and `SHA256SUMS` |
+| Supply chain | 3 | `linux-defender.cdx.json` (CycloneDX SBOM), `SHA256SUMS` and `SHA256SUMS.asc` |
 
 The release job asserts this exact set (including both AppImage architectures
 and the versioned `linux-defender_X.Y.Z_amd64.snap` / `_arm64.snap` filenames)
@@ -41,8 +42,10 @@ before it creates the draft, so a missing or renamed artifact fails the draft
 instead of producing a half-release. The checked-in
 signing key is `signing-key.asc`; the published fingerprint is
 `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. Verify every download with
-`SHA256SUMS`, the detached signatures, and the per-format commands in the
-[website signing guide](website/src/content/docs/docs/contributing/signing.md).
+`SHA256SUMS.asc`/`SHA256SUMS`, the detached signatures, and the per-format
+commands in the [website signing guide](website/src/content/docs/docs/contributing/signing.md).
+The fast path is `scripts/verify-release.sh vX.Y.Z`; the key lifecycle is in
+[docs/release/KEY-LIFECYCLE.md](docs/release/KEY-LIFECYCLE.md).
 
 ## 0. Prepare the release commit
 
@@ -192,11 +195,27 @@ gh run watch <run-id> --exit-status
   completed drafts are still avoidable by checking first.
 
 The workflow runs preflight tag/ref verification, signed DEB/RPM/Arch/AppImage
-builds, Flatpak, Snap, SBOM, and a release job that stages exactly 22 assets,
-writes `SHA256SUMS`, reads `RELEASE_NOTES.md`, and uploads a **draft** GitHub
-release (`draft: true`, `fail_on_unmatched_files: true`). A failure stops before a draft exists; never publish a failed draft yourself. Fix forward by rerunning
-the failed job, or by deleting the unpublished draft and tag only if necessary
-after cancelling the runs.
+builds, signed Flatpak builds, Snap, SBOM, and a release job that stages exactly
+25 assets, writes `SHA256SUMS`, signs it to `SHA256SUMS.asc`, reads
+`RELEASE_NOTES.md`, and uploads a **draft** GitHub release (`draft: true`,
+`fail_on_unmatched_files: true`). A failure stops before a draft exists; never
+publish a failed draft yourself. Fix forward by rerunning the failed job, or by
+deleting the unpublished draft and tag only if necessary after cancelling the
+runs.
+
+### Release dry-run
+
+Before cutting a tag, a maintainer can build and verify the complete signed
+release set on `main` without creating a tag or draft:
+
+```bash
+gh workflow run release.yml --ref main -f dry_run=true
+```
+
+This runs the same preflight (on `refs/heads/main` only), signed builds,
+asset-set validation, checksums, `SHA256SUMS.asc` signing and provenance
+attestations, and skips the **Create draft release** step. It does not prove a
+tag's signature; the real release still goes through sections 1 and 2.
 
 ## 3. Review the draft before publishing
 
@@ -207,12 +226,18 @@ gh release view vX.Y.Z --json isDraft,assets \
   | python3 -c 'import json,sys; d=json.load(sys.stdin); print("draft:", d["isDraft"], "assets:", len(d["assets"])); [print(a["name"], a["size"]) for a in d["assets"]]'
 ```
 
-Confirm **exactly 22 assets**, every one non-zero, and each expected name from
+Confirm **exactly 25 assets**, every one non-zero, and each expected name from
 the table above is present:
 
 - 4 `.deb`, 4 `.rpm`/`.rpm.asc`, 2 Arch helper (`.pkg.tar.zst` and
   `.pkg.tar.zst.asc`), 6 AppImage (`.AppImage`, `.sig`, `.zsync` for x86_64 and
-  aarch64), 2 `.flatpak`, 2 `.snap`, `linux-defender.cdx.json`, and `SHA256SUMS`.
+  aarch64), 4 Flatpak (`.flatpak` and `.flatpak.asc` for x86_64 and aarch64),
+  2 `.snap`, `linux-defender.cdx.json`, `SHA256SUMS`, and `SHA256SUMS.asc`.
+- The one-command verifier checks the complete set, key fingerprint, signed
+  manifest, all checksums, detached signatures, and provenance:
+  ```bash
+  scripts/verify-release.sh vX.Y.Z
+  ```
 - Download the manifest and representative assets into a temporary directory,
   then verify checksums and signatures:
   ```bash
@@ -238,7 +263,8 @@ the table above is present:
   ```
   (For a quick check without `dpkg-sig`, `dpkg-deb --info` shows the embedded
   signature metadata; `gpg --verify` is mandatory for both AppImages, both RPM
-  helper signatures, and the Arch helper `.pkg.tar.zst.asc` signature.)
+  helper signatures, the Arch helper `.pkg.tar.zst.asc`, both Flatpak `.asc`
+  files, and `SHA256SUMS.asc`.)
 - Confirm the release notes headline is `# Linux Defender X.Y.Z`, the latest
   published release sentence names `vX.Y.Z`, the SBOM parses as JSON, and the
   text does not claim a store listing that does not exist.
@@ -376,8 +402,9 @@ Stop and report exact facts instead of guessing when:
   is not exactly `main`, or an expected CI run on the release commit is red;
 - `release-readiness.py` refuses or the signer/release workflow fails, the tag
   already exists locally or remotely, or the signature does not verify;
-- the draft does not contain all 22 expected non-zero assets, `SHA256SUMS`
-  fails, any signature fails, or the release notes do not match the version;
+- the draft does not contain all 25 expected non-zero assets, `SHA256SUMS` or
+  `SHA256SUMS.asc` fails, any signature fails, or the release notes do not match
+  the version;
 - a store account, credential, or external service is unavailable;
 - a human-only boundary above has not been exercised and you are about to claim
   it is verified.

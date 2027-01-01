@@ -41,7 +41,7 @@ https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md
 Signed DEB and RPM helper packages, the AppImage, the Flatpak bundles, and any attached classic Snap packages are available from the release. Existing settings, scan history, quarantine, and schedules upgrade in place. Linux Defender still does not bundle ClamAV or its virus database; install and update the host engine separately.
 Flatpak has no Flathub listing yet, Snap has no Snap Store publication, and the AUR source recipes remain unsubmitted.
 For current releases, Flatpak and AppImage release assets do not include a separately packaged privileged helper. Protected host ClamAV settings need the version- and architecture-matched helper with explicit graphical Polkit authorization; Flatpak stays sandboxed and can install that signed helper package only through an explicit authorized host action on supported Debian, Fedora, and Arch Linux hosts once matching release assets exist, while AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Every other feature works without the helper, and nothing installs or starts when the app opens or exits.
-The Flatpak bundles and any attached classic Snap packages are checksummed but not GPG-signed by the release key; the detached signatures cover the AppImage assets and the RPM helper packages, and DEB packages carry their package signatures.
+Check every download with `sha256sum --ignore-missing -c SHA256SUMS`, verify `SHA256SUMS.asc` against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`, and verify the detached signatures for the AppImage assets, the RPM helper packages, the Arch Linux helper package and the Flatpak bundles; DEB packages carry their package signatures, while classic Snap packages and the SBOM are checksummed but not GPG-signed.
 Release automation does not run live privileged/Polkit actions, install packages, change host services, click desktop pointer/tray UI, submit externally, upload to stores, or run real malware samples; those remain documented manual verification steps.
 If you find a problem, open an issue with the version, distribution, and the relevant log lines. Security reports belong in the private advisory flow described in [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).
 '''
@@ -85,7 +85,7 @@ For current releases, Flatpak and AppImage release assets do not include a separ
 
 ## Verify before you install
 
-Check every download with `sha256sum --ignore-missing -c SHA256SUMS` and verify the detached signatures against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. The Flatpak bundles and any attached classic Snap packages are checksummed but not GPG-signed by the release key; the detached signatures cover the AppImage assets and the RPM helper packages, and DEB packages carry their package signatures.
+Check every download with `sha256sum --ignore-missing -c SHA256SUMS` and verify the detached signatures against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. Check every download with `sha256sum --ignore-missing -c SHA256SUMS`, verify `SHA256SUMS.asc` against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`, and verify the detached signatures for the AppImage assets, the RPM helper packages, the Arch Linux helper package and the Flatpak bundles; DEB packages carry their package signatures, while classic Snap packages and the SBOM are checksummed but not GPG-signed.
 
 Release automation does not run live privileged/Polkit actions, install packages, change host services, click desktop pointer/tray UI, submit externally, upload to stores, or run real malware samples; those remain documented manual verification steps.
 
@@ -285,7 +285,7 @@ class ReleaseBlogTests(TestCase):
 
     def test_verify_block_keeps_signing_guidance(self) -> None:
         text = self.post_text()
-        marker = "The Flatpak bundles and any attached classic Snap packages are checksummed but not GPG-signed by the release key; the detached signatures cover the AppImage assets and the RPM helper packages, and DEB packages carry their package signatures."
+        marker = "Check every download with `sha256sum --ignore-missing -c SHA256SUMS`, verify `SHA256SUMS.asc` against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`, and verify the detached signatures for the AppImage assets, the RPM helper packages, the Arch Linux helper package and the Flatpak bundles; DEB packages carry their package signatures, while classic Snap packages and the SBOM are checksummed but not GPG-signed."
         self.assertIn(marker, text)
         self.write_post_text(text.replace(marker, ""))
         failures = checker.check(self.root)

@@ -6,7 +6,37 @@ Date: 2026-12-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-30, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest updates record the ClamUI issue #705 tracker review, the deterministic POT header-merge fix and the client-neutral MCP assistant; the preceding update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the update before that records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records release trust hardening (signed Flatpak bundles and checksum manifest, release verifier, dry-run, Debian reproducibility check, AUR readiness and branch-protection enforcement); the preceding updates record the ClamUI issue #705 tracker review, the deterministic POT header-merge fix and the client-neutral MCP assistant; the preceding update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the update before that records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+
+### Update 2027-01-01 (Release trust hardening: signed Flatpak bundles, signed manifest, verifier, dry-run, reproducibility and branch protection)
+
+- Next release set is now **25 assets**: the previous 22 plus detached
+  `linux-defender-x86_64.flatpak.asc`,
+  `linux-defender-aarch64.flatpak.asc`, and `SHA256SUMS.asc`. Snap and the SBOM
+  remain checksum-only; Flathub remains the Flatpak store path.
+- `build-flatpak.yml` and the release call now import the release key, create
+  and verify detached Flatpak signatures, and upload both bundles and `.asc`
+  files. `release.yml` verifies all Flatpak signatures, signs and verifies
+  `SHA256SUMS.asc`, enforces 25 assets, and supports `dry_run=true` on `main`
+  without creating a draft or tag.
+- Added `scripts/verify-release.sh vX.Y.Z` (25-asset gate, pinned key
+  fingerprint, manifest and detached signature checks, optional `dpkg-sig`/`rpm`
+  checks, SBOM JSON check, provenance attestations) with positive/negative tests
+  in `scripts/tests/test_verify_release.py`.
+- Documented release-key lifecycle/rotation/revocation and fingerprint
+  locations in `docs/release/KEY-LIFECYCLE.md`; documented keyless Sigstore/GitHub
+  provenance verification and updated release/signing docs and website mirrors.
+- Added `scripts/verify-reproducible-build.sh debian`, wired into
+  `build-deb.yml` to rebuild both Debian packages with the same
+  `SOURCE_DATE_EPOCH` and compare bytes.
+- Added `scripts/check-aur-submission-readiness.py` plus tests for the local
+  AUR submit-ready metadata; the actual AUR push remains a documented human-only
+  step. Enabled `enforce_admins` on `main` branch protection and added
+  `release-readiness.py --check-ci` assertions for required checks, admin
+  enforcement, force-push/deletion disablement and conversation resolution.
+- Boundary unchanged: no tag, draft, release dispatch, store submission, live
+  privileged action or external upload was performed; `v0.8.5` remains at 20
+  immutable assets and the new 25-asset set applies to the next release cut.
 
 ### Update 2027-01-01 (ClamUI v0.7.0 deep sweep: CI workflows ported, Arch/AUR helper unified)
 
