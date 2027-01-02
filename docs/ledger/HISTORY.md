@@ -28,7 +28,8 @@ foreign-label all-off guard, or a `pr-checks.yml` job-level `if`. Mutation and
 shell-runtime tests were added to `scripts/tests/test_workflow_triggers.py`
 (48 tests pass; 39 workflows parsed and checked). Superseded historical
 non-success runs are pruned with `gh run delete` without deleting current green
-runs. Synced `WATCHERS.md`, `PARITY-MATRIX.md` #363, `READINESS.md`, `STATUS.md`,
+runs, and historical references to pruned runs stay as plain run IDs rather
+than dead links. Synced `WATCHERS.md`, `PARITY-MATRIX.md` #363, `READINESS.md`, `STATUS.md`,
 `REQUESTS.md` and `CHANGELOG.md`; no app version bump, tag, release, draft,
 store upload or live privileged/desktop action. Published `v0.8.5` remains
 immutable at 20 assets.
@@ -2183,7 +2184,7 @@ unsubmitted human actions.
 ## 2026-12-23 ClamUI issue #674 review, Fedora daemon guidance and tracker refresh
 
 The manual Upstream Freshness workflow on `bf1d354a`
-([run 51427112711](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51427112711))
+(run `51427112711`)
 was queued while the local `check-upstream-freshness.py` reported one drift:
 `clamui-issues` moved from 32 to 33 open issues because
 [linx-systems/clamui#674](https://github.com/linx-systems/clamui/issues/674)
@@ -2215,7 +2216,7 @@ and 0.8.1 remains untagged and unpublished.
 ## 2026-12-23 Desktop Accessibility 740px Preferences select and 360px Preferences header follow-up
 
 The manual Desktop Accessibility run on `1d8ce814`
-([run 51338556730](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51338556730),
+(run `51338556730`,
 2026-12-23) failed 1/48: `740x700 Preferences: select clips its text
 "Automatic (system theme)" (226 > 216)` while the local Cantarell run passed
 48/48. Injecting DejaVu Sans locally reproduced it. `desktop/src/styles.css`
@@ -2255,7 +2256,7 @@ remains untagged and unpublished.
 ## 2026-12-23 Desktop Accessibility fallback-font CI failure, layout fix and guards
 
 The scheduled Desktop Accessibility run on `02fdb0db`
-([run 51326558733](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51326558733),
+(run `51326558733`,
 2026-12-23T11:58:27Z) failed three Playwright tests in
 `desktop/a11y/flows.mjs` even though the local Cantarell run passed 47/47:
 `Scan a folder with VirusTotal` clipped 227/212 at 1440x900, the 360px compact
@@ -2294,7 +2295,7 @@ untagged and unpublished.
 ## 2026-12-23 ClamUI PR #672 merged, final countdown guard and pin refresh
 
 The manual Upstream Freshness run on `b5695e18`
-([run 51290039782](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51290039782))
+(run `51290039782`)
 failed on repository and pull-request tracker drift: PR #672 gained final
 commit `e495050fc6cd1a080d15e43e8308a233f5ef97a3`
 (`fix(logs): hide the refresh countdown when no refresh is scheduled`) and then
