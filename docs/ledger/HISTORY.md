@@ -1,3 +1,41 @@
+## 2027-01-02 Database/advanced-configuration readability, real-app verification and workflow protection hardening
+
+The reported Database/Preferences screenshots showed a raw camelCase Advanced
+Database Settings wall and inconsistent Database tool forms. Fixed additively:
+`desktop/src/configFieldLabels.ts` humanizes ClamAV directive identifiers
+(including `JsonStoreHTMLURIs` → JSON Store HTML URIs and `OnAccess*` →
+On-Access …) with no new gettext literals, and `AdvancedConfigFields` renders
+every directive as a responsive bordered card with a readable label, a small
+raw-key token when it differs, full-width boolean switch rows and wide cards
+for lists/read-only hooks. `Database.tsx` adds a shared `FileSelectField`
+(read-only selected path with **No file selected** placeholder and **Choose
+file**), `.form-span` rows and `.form-actions` alignment so signature search,
+hash and sample submission forms stay inset and aligned.
+
+Verified in the rebuilt real Tauri/WebKitGTK debug window under X11 on
+Database overview, signature tools, hash, sample submission, Preferences →
+Database → Advanced Database Settings and Preferences → On-Access, plus the
+Chromium harness. `desktop/tests/configFieldLabels.test.ts` covers label
+generation and every supported directive; `desktop/a11y/flows.mjs` checks
+database form insets/alignment, file-picker sizing, readable labels, no
+camelCase leaks, card borders and full-width boolean rows; layout-fit guards
+gained three mutation cases. Evidence: 241 desktop Bun tests across 47 files,
+56 axe page runs, 83 Playwright flows, 47 layout-fit tests, 39 parsed workflows,
+and 14 reviewed screenshots pixel-identical with refreshed
+`screenshots/verified.json` digest.
+
+Workflow audit follow-up: `dependabot-refresh.yml` now also dispatches
+`osv-scan.yml` and confirms every dispatch actually created a run at the
+refreshed head (polling the workflow-runs API and failing closed when none
+appears); `main-health.yml` sweeps twice an hour and tracks `failure`,
+`timed_out`, `startup_failure` and `cancelled` runs. Branch protection now
+requires `Full consistency audit` in addition to the existing four checks, and
+`scripts/release-readiness.py` plus repo-consistency tests guard these
+invariants. `docs/UI-INVENTORY.md`, `DESIGN.md`, website settings/configuration
+docs and `CHANGELOG.md` are synced. No app version bump, tag, release, draft,
+store upload or live privileged/desktop mutation; published `v0.8.5` remains
+immutable at 20 assets.
+
 ## 2027-01-02 Quarantine sidecar-lock regression test stabilization after merged main Test failure
 
 The exact-tip main push `Test` run `53229312145` on `03d09290` failed only

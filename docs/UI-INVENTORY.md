@@ -142,8 +142,12 @@ accessibility work while adopting safe upstream ideas additively.
   database sections, read-only **ClamAV Signature Tools** expose bounded `sigtool`
   inventory/verification info, signature search and MD5/SHA-1/SHA-256 hashes for a
   natively selected regular file, plus **Submit a Sample** (`clamsubmit`) with an
-  explicit confirmation dialog, validated metadata and a native file grant. No
-  mutating `sigtool` commands or automatic uploads are exposed.
+  explicit confirmation dialog, validated metadata and a native file grant. Their
+  three grouped forms stay inset from the card border, align actions with inputs,
+  and use one shared `.file-picker` row (read-only selected path with **No file
+  selected** placeholder plus **Choose file**) for hashing and submission; submission
+  type, selected file, email/name and review actions use full-span rows where needed.
+  No mutating `sigtool` commands or automatic uploads are exposed.
 - **Logs** (`pages/Logs.tsx`): a **Log overview** summary card (saved logs, ClamAV daemon,
   on-access scanner, export formats), Historical/ClamAV Daemon/On-Access tabs, CSV/JSON/text
   export, clear-all, live daemon and on-access refresh with a localized one-second
@@ -387,10 +391,15 @@ accessibility work while adopting safe upstream ideas additively.
   backend was chosen explicitly; the clamd connection error appears only for an
   explicit daemon choice or when clamscan cannot take over. **Advanced Scanner and Daemon Settings**
   renders every safe `clamd.conf` directive and **Advanced Database Settings** renders
-  every safe `freshclam.conf` directive: curated fields remain in
-  their dedicated sections, command hooks (`VirusEvent`, `OnErrorExecute`,
-  `OnOutdatedExecute`, `OnUpdateExecute`) and privilege identities (`User`,
-  `DatabaseOwner`) stay visible read-only, and dangerous directives remain
+  every safe `freshclam.conf` directive: each directive is a responsive bordered
+  `.advanced-config-field` card with a human-readable label, the raw directive key
+  beside it as a small monospace token when it differs, consistent full-width
+  boolean switch rows, wide cards for lists/read-only hooks, and readable labels
+  generated from directive identifiers rather than new gettext literals (e.g.
+  `JsonStoreHTMLURIs` → **JSON Store HTML URIs**, `OnAccess*` → **On-Access …**).
+  Curated fields remain in their dedicated sections, command hooks (`VirusEvent`,
+  `OnErrorExecute`, `OnOutdatedExecute`, `OnUpdateExecute`) and privilege identities
+  (`User`, `DatabaseOwner`) stay visible read-only, and dangerous directives remain
   fail-closed in the core allowlist. **On-Access** adds an explicit `clamonacc`
   status/Refresh/Start/Stop card (no automatic start or boot enable), monitored
   include/exclude/mount path lists, every safe on-access behavior/performance/loop-
@@ -406,7 +415,9 @@ accessibility work while adopting safe upstream ideas additively.
 - Patterns: grouped-list/row/card system, `.summary-card` / `.summary-facts` data-page
   overviews, `.page-status` protection/audit status cards, status badges, notices,
   segmented controls, tablists, switches, progress bars, terminal-style log, skeleton/empty
-  states, `.quick-actions`, `.trend-chart`, `.overview-hero`, wrapped Preferences pill tabs.
+  states, `.quick-actions`, `.trend-chart`, `.overview-hero`, wrapped Preferences pill tabs,
+  `.advanced-config-fields` directive cards, `.file-picker` rows, `.form-span` fields and
+  `.form-actions` alignment.
 - All user-facing strings are gettext IDs in `po/` with translator notes for protected
   literals; twelve shipped translated locales (`po/LINGUAS` minus `po/DRAFT_LINGUAS`) plus the source-language `po/en.po` and the tracked draft `po/ja.po`. Reuse IDs, do not rename them casually.
 

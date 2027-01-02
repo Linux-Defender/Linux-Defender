@@ -476,5 +476,44 @@ class LayoutFit(unittest.TestCase):
         self.assert_rejected("Start here grid")
 
 
+    def test_advanced_boolean_rows_shrinking_inline_are_rejected(self) -> None:
+        self.rewrite(
+            """.advanced-config-field > .preference-row.switch-control {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+""",
+            ".advanced-config-field > .preference-row.switch-control { display: inline-flex; gap: 10px; }\n",
+        )
+        self.assert_rejected("advanced boolean rows")
+
+    def test_a_file_picker_without_wrapping_is_rejected(self) -> None:
+        self.rewrite(
+            """.file-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+""",
+            ".file-picker { display: grid; gap: 8px; }\n",
+        )
+        self.assert_rejected("Database file pickers")
+
+    def test_grouped_database_forms_losing_their_inset_are_rejected(self) -> None:
+        self.rewrite(
+            """.grouped-list > .form-grid {
+  padding: 0 12px 12px;
+}
+""",
+            ".grouped-list > .form-grid { padding: 0; }\n",
+        )
+        self.assert_rejected("Database forms inside grouped cards")
+
 if __name__ == "__main__":
     unittest.main()

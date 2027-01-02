@@ -14,14 +14,14 @@ name: Main Health
 # completed workflow, so one push produced ~15 runs of this workflow, a busy
 # afternoon produced 31 cancelled duplicates, and the Actions tab was noisier
 # than the reds it was meant to surface. The sweep reads the same state either
-# way, so it now runs every two hours (and on demand): a red run is recorded
-# within two hours, a fixed one closes within two hours, and the tab stays
+# way, so it now runs twice an hour (and on demand): a red run is recorded
+# within thirty minutes, a fixed one closes within thirty minutes, and the tab stays
 # quiet. It only reads run metadata through the API with issues: write; it
 # never checks out or executes anything.
 on:
   schedule:
-    # Every two hours, off the hour so it does not race the scheduled watchers.
-    - cron: "23 */2 * * *"
+    # Twice an hour, off the hour so it does not race the scheduled watchers.
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -80,7 +80,7 @@ jobs:
             > "$RUNNER_TEMP/workflows.txt"
           while IFS= read -r wf; do
             gh_retry gh api "repos/$REPO/actions/workflows/$wf/runs?branch=main&per_page=1" \
-              --jq '.workflow_runs[] | select(.conclusion == "failure") | "|\(.name)|\(.event)|[\(.id)](\(.html_url))|`\(.head_sha[0:12])`|\(.run_attempt)|"' \
+              --jq '.workflow_runs[] | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "startup_failure" or .conclusion == "cancelled") | "|\(.name)|\(.event)|[\(.id)](\(.html_url))|`\(.head_sha[0:12])`|\(.run_attempt)|"' \
               >> "$RUNNER_TEMP/rows.md"
           done < "$RUNNER_TEMP/workflows.txt"
           {

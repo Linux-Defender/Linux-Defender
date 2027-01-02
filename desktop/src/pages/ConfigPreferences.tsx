@@ -15,6 +15,7 @@ import { partitionByElevation, pendingProposals } from "../savePlan";
 import { errorMessage } from "../errorMessage";
 import { scannerSummaryText } from "../scannerSummary";
 import { CLAMD_FIELDS, FRESHCLAM_FIELDS, type ConfigFieldSpec } from "../clamavConfigFields";
+import { humanizeConfigDirective } from "../configFieldLabels";
 import { serviceControlAvailable } from "../componentsView";
 
 type ConfigKind = "freshclam" | "clamd";
@@ -276,8 +277,16 @@ function ConfigLocation({
   </section>;
 }
 
-function TextField({ label, field, value: currentValue, onChange, type = "text", placeholder }: {
+function FieldLabel({ label, directive }: { label: string; directive?: string }) {
+  return <span className="field-label">
+    <span>{label}</span>
+    {directive && directive !== label && <code className="directive-key">{directive}</code>}
+  </span>;
+}
+
+function TextField({ label, directive, field, value: currentValue, onChange, type = "text", placeholder }: {
   label: string;
+  directive?: string;
   field: string;
   value: string;
   onChange: (next: string) => void;
@@ -286,13 +295,14 @@ function TextField({ label, field, value: currentValue, onChange, type = "text",
 }) {
   const id = fieldId(field);
   return <label className="field field-control" htmlFor={id}>
-    <span>{label}</span>
+    <FieldLabel label={label} directive={directive} />
     <input id={id} type={type} value={currentValue} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} />
   </label>;
 }
 
-function NumberField({ label, field, value: currentValue, min, max, onChange, note }: {
+function NumberField({ label, directive, field, value: currentValue, min, max, onChange, note }: {
   label: string;
+  directive?: string;
   field: string;
   value: number;
   min: number;
@@ -309,7 +319,7 @@ function NumberField({ label, field, value: currentValue, min, max, onChange, no
     if (value >= min && value <= max) onChange(value);
   };
   return <label className="field field-control" htmlFor={id}>
-    <span>{label}</span>
+    <FieldLabel label={label} directive={directive} />
     <NumberStepper id={id} min={min} max={max} step="1" value={draft ?? String(currentValue)} onChange={(event) => setDraft(event.target.value)} onBlur={(event) => commit(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") event.currentTarget.blur(); }} />
     {note && <small className="muted">{note}</small>}
   </label>;
@@ -324,8 +334,9 @@ function formatCodeTerms(text: string, terms: readonly string[]): ReactNode {
   );
 }
 
-function BooleanField({ label, field, checked, onChange, note }: {
+function BooleanField({ label, directive, field, checked, onChange, note }: {
   label: string;
+  directive?: string;
   field: string;
   checked: boolean;
   onChange: (next: boolean) => void;
@@ -333,14 +344,18 @@ function BooleanField({ label, field, checked, onChange, note }: {
 }) {
   const id = fieldId(field);
   return <div className="preference-row setting-row switch-control">
-    <label className="row-copy" htmlFor={id}><strong>{label}</strong>{note && <small className="muted">{note}</small>}</label>
+    <label className="row-copy" htmlFor={id}>
+      <span className="field-label"><strong>{label}</strong>{directive && directive !== label && <code className="directive-key">{directive}</code>}</span>
+      {note && <small className="muted">{note}</small>}
+    </label>
     <input id={id} type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} />
   </div>;
 }
 
 
-function StringListField({ label, field, values, onChange, placeholder }: {
+function StringListField({ label, directive, field, values, onChange, placeholder }: {
   label: string;
+  directive?: string;
   field: string;
   values: string[];
   onChange: (next: string[]) => void;
@@ -354,16 +369,18 @@ function StringListField({ label, field, values, onChange, placeholder }: {
     onChange(addNewestFirst(values, candidates));
     setDraft("");
   };
-  return <div className="form-grid">
-    <label className="field field-control" htmlFor={id}>{label}</label>
-    <div className="inline-form">
-      <input id={id} value={draft} placeholder={placeholder} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          add();
-        }
-      }} />
-      <button className="button" type="button" onClick={add}>{_("Add")}</button>
+  return <div className="string-list-field">
+    <div className="field field-control">
+      <label htmlFor={id}><FieldLabel label={label} directive={directive} /></label>
+      <div className="inline-form">
+        <input id={id} value={draft} placeholder={placeholder} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            add();
+          }
+        }} />
+        <button className="button" type="button" onClick={add}>{_("Add")}</button>
+      </div>
     </div>
     {values.length > 0 && <ul className="table url-list">
       {values.map((item, index) => <li className="row setting-row" key={item} draggable
@@ -389,8 +406,9 @@ function StringListField({ label, field, values, onChange, placeholder }: {
   </div>;
 }
 
-function AdvancedNumberField({ label, field, value: currentValue, min, max, placeholder, onChange }: {
+function AdvancedNumberField({ label, directive, field, value: currentValue, min, max, placeholder, onChange }: {
   label: string;
+  directive?: string;
   field: string;
   value: string;
   min?: number;
@@ -400,7 +418,7 @@ function AdvancedNumberField({ label, field, value: currentValue, min, max, plac
 }) {
   const id = fieldId(field);
   return <label className="field field-control" htmlFor={id}>
-    <span>{label}</span>
+    <FieldLabel label={label} directive={directive} />
     <input id={id} type="number" min={min} max={max} step="1" value={currentValue} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} />
   </label>;
 }
@@ -421,48 +439,61 @@ function AdvancedConfigFields({ fields, values, setSingle, setMany, exclude, exc
   return <div className="advanced-config-fields">
     {visible.map((field) => {
       const fieldName = `${prefix}-${field.key}`;
+      const label = humanizeConfigDirective(field.key);
       if (field.kind === "readonly") {
         const hook = field.key === "VirusEvent" || field.key.startsWith("On") && field.key.endsWith("Execute");
-        return <div className="preference-row setting-row" key={field.key}>
-          <span className="row-copy">
-            <strong className="monospace">{field.key}</strong>
-            <small className="muted">{hook
-              ? _("Command hooks are preserved but cannot be edited in Linux Defender.")
-              : _("Privilege identity directives are preserved but cannot be edited in Linux Defender.")}</small>
-          </span>
-          <code className="monospace">{value(values, field.key) || _("Not set")}</code>
+        return <div className="advanced-config-field advanced-config-field--wide" key={field.key}>
+          <div className="preference-row setting-row">
+            <span className="row-copy">
+              <span className="field-label"><strong>{label}</strong>{field.key !== label && <code className="directive-key">{field.key}</code>}</span>
+              <small className="muted">{hook
+                ? _("Command hooks are preserved but cannot be edited in Linux Defender.")
+                : _("Privilege identity directives are preserved but cannot be edited in Linux Defender.")}</small>
+            </span>
+            <code className="monospace">{value(values, field.key) || _("Not set")}</code>
+          </div>
         </div>;
       }
       if (field.kind === "boolean") {
-        return <BooleanField key={field.key} label={field.key} field={fieldName}
-          checked={enabled(values, field.key, field.defaultYes === true)}
-          onChange={(next) => setSingle(field.key, next ? "yes" : "no")} />;
+        return <div className="advanced-config-field advanced-config-field--boolean" key={field.key}>
+          <BooleanField label={label} directive={field.key} field={fieldName}
+            checked={enabled(values, field.key, field.defaultYes === true)}
+            onChange={(next) => setSingle(field.key, next ? "yes" : "no")} />
+        </div>;
       }
       if (field.kind === "number") {
-        return <AdvancedNumberField key={field.key} label={field.key} field={fieldName}
-          value={value(values, field.key)} min={field.min} max={field.max}
-          placeholder={field.placeholder} onChange={(next) => setSingle(field.key, next)} />;
+        return <div className="advanced-config-field" key={field.key}>
+          <AdvancedNumberField label={label} directive={field.key} field={fieldName}
+            value={value(values, field.key)} min={field.min} max={field.max}
+            placeholder={field.placeholder} onChange={(next) => setSingle(field.key, next)} />
+        </div>;
       }
       if (field.kind === "list") {
-        return <StringListField key={field.key} label={field.key} field={fieldName}
-          values={values[field.key] ?? []} placeholder={field.placeholder ?? ""}
-          onChange={(next) => setMany(field.key, next)} />;
+        return <div className="advanced-config-field advanced-config-field--wide" key={field.key}>
+          <StringListField label={label} directive={field.key} field={fieldName}
+            values={values[field.key] ?? []} placeholder={field.placeholder ?? ""}
+            onChange={(next) => setMany(field.key, next)} />
+        </div>;
       }
       if (field.kind === "select") {
         const id = fieldId(fieldName);
         const current = value(values, field.key);
-        return <label className="field field-control" htmlFor={id} key={field.key}>
-          <span>{field.key}</span>
-          <select id={id} value={current} onChange={(event) => setSingle(field.key, event.target.value)}>
-            <option value="">{_("Not set")}</option>
-            {field.options?.map((option) => <option key={option} value={option}>{option}</option>)}
-            {current && !field.options?.includes(current) && <option value={current}>{current}</option>}
-          </select>
-        </label>;
+        return <div className="advanced-config-field" key={field.key}>
+          <label className="field field-control" htmlFor={id}>
+            <FieldLabel label={label} directive={field.key} />
+            <select id={id} value={current} onChange={(event) => setSingle(field.key, event.target.value)}>
+              <option value="">{_("Not set")}</option>
+              {field.options?.map((option) => <option key={option} value={option}>{option}</option>)}
+              {current && !field.options?.includes(current) && <option value={current}>{current}</option>}
+            </select>
+          </label>
+        </div>;
       }
-      return <TextField key={field.key} label={field.key} field={fieldName}
-        value={value(values, field.key)} placeholder={field.placeholder}
-        onChange={(next) => setSingle(field.key, next)} />;
+      return <div className="advanced-config-field" key={field.key}>
+        <TextField label={label} directive={field.key} field={fieldName}
+          value={value(values, field.key)} placeholder={field.placeholder}
+          onChange={(next) => setSingle(field.key, next)} />
+      </div>;
     })}
   </div>;
 }

@@ -137,6 +137,16 @@ function signatureInfoText(entry: SignatureInfo): string {
   return `${entry.name}\n${entry.path}\n${entry.info}`;
 }
 
+function FileSelectField({ id, path, onChoose }: { id: string; path: string; onChoose: () => void }) {
+  return <div className="field field-control form-span">
+    <label htmlFor={id}>{_("Selected file")}</label>
+    <div className="file-picker">
+      <input id={id} className="monospace" type="text" readOnly value={path} placeholder={_("No file selected")} title={path || undefined} />
+      <button className="button" type="button" onClick={onChoose}>{_("Choose file")}</button>
+    </div>
+  </div>;
+}
+
 function formatFreshclamOutput(result: UpdateResult): string {
   const lines: string[] = [];
   if (result.stdout) lines.push(_("freshclam output:"), result.stdout);
@@ -631,7 +641,7 @@ export default function Database({ startRequest, onOpenCustomSources }: Database
             <label className="field field-control" htmlFor="sigtool-search-query"><span>{_("Signature pattern")}</span>
               <input id="sigtool-search-query" value={signatureQuery} placeholder="Eicar" onChange={(event) => setSignatureQuery(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); void searchSignatures(); } }} />
             </label>
-            <div className="toolbar actions"><button className="button primary" type="button" disabled={signatureSearchLoading} onClick={() => void searchSignatures()}>{signatureSearchLoading ? _("Searching…") : _("Search signatures")}</button>{signatureSearch && <button className="button" type="button" onClick={() => void copyToolOutput("search", signatureSearch)}>{copiedTool === "search" ? _("Copied") : _("Copy")}</button>}</div>
+            <div className="toolbar actions form-actions"><button className="button primary" type="button" disabled={signatureSearchLoading} onClick={() => void searchSignatures()}>{signatureSearchLoading ? _("Searching…") : _("Search signatures")}</button>{signatureSearch && <button className="button" type="button" onClick={() => void copyToolOutput("search", signatureSearch)}>{copiedTool === "search" ? _("Copied") : _("Copy")}</button>}</div>
           </div>
           {signatureSearchError && <p className="notice error" role="alert">{signatureSearchError}</p>}
           {signatureSearch !== null && <pre className="monospace">{signatureSearch}</pre>}
@@ -644,10 +654,9 @@ export default function Database({ startRequest, onOpenCustomSources }: Database
             </div>
           </div>
           <div className="form-grid">
-            <div className="field field-control"><span>{_("Selected file")}</span><code className="monospace">{hashPath || _("No file selected")}</code></div>
-            <div className="toolbar actions">
-              <button className="button" type="button" onClick={() => void chooseHashFile()}>{_("Choose file")}</button>
-              <label className="field field-control" htmlFor="sigtool-hash-algorithm"><span>{_("Algorithm")}</span><select id="sigtool-hash-algorithm" value={hashAlgorithm} onChange={(event) => setHashAlgorithm(event.target.value as "sha256" | "sha1" | "md5")}><option value="sha256">SHA-256</option><option value="sha1">SHA-1</option><option value="md5">MD5</option></select></label>
+            <FileSelectField id="sigtool-hash-file" path={hashPath} onChoose={() => void chooseHashFile()} />
+            <label className="field field-control" htmlFor="sigtool-hash-algorithm"><span>{_("Algorithm")}</span><select id="sigtool-hash-algorithm" value={hashAlgorithm} onChange={(event) => setHashAlgorithm(event.target.value as "sha256" | "sha1" | "md5")}><option value="sha256">SHA-256</option><option value="sha1">SHA-1</option><option value="md5">MD5</option></select></label>
+            <div className="toolbar actions form-actions">
               <button className="button primary" type="button" disabled={hashLoading || !hashPath} onClick={() => void computeHash()}>{hashLoading ? _("Hashing…") : _("Compute hash")}</button>
             </div>
           </div>
@@ -665,13 +674,12 @@ export default function Database({ startRequest, onOpenCustomSources }: Database
         </header>
         <div className="grouped-list">
           <div className="form-grid">
-            <label className="field field-control submit-kind-field" htmlFor="clamsubmit-kind"><span>{_("Submission type")}</span><select id="clamsubmit-kind" value={submitKind} onChange={(event) => setSubmitKind(event.target.value as "false_negative" | "false_positive")}><option value="false_negative">{_("Missed detection (false negative)")}</option><option value="false_positive">{_("Wrong detection (false positive)")}</option></select></label>
-            <div className="field field-control"><span>{_("Selected file")}</span><code className="monospace">{submitPath || _("No file selected")}</code></div>
-            <div className="toolbar actions"><button className="button" type="button" onClick={() => void chooseSubmitFile()}>{_("Choose file")}</button></div>
+            <label className="field field-control form-span" htmlFor="clamsubmit-kind"><span>{_("Submission type")}</span><select id="clamsubmit-kind" value={submitKind} onChange={(event) => setSubmitKind(event.target.value as "false_negative" | "false_positive")}><option value="false_negative">{_("Missed detection (false negative)")}</option><option value="false_positive">{_("Wrong detection (false positive)")}</option></select></label>
+            <FileSelectField id="clamsubmit-file" path={submitPath} onChoose={() => void chooseSubmitFile()} />
             <label className="field field-control" htmlFor="clamsubmit-email"><span>{_("Contact email")}</span><input id="clamsubmit-email" type="email" value={submitEmail} placeholder="analyst@example.org" onChange={(event) => setSubmitEmail(event.target.value)} /></label>
             <label className="field field-control" htmlFor="clamsubmit-name"><span>{_("Contact name")}</span><input id="clamsubmit-name" value={submitName} onChange={(event) => setSubmitName(event.target.value)} /></label>
-            {submitKind === "false_positive" && <label className="field field-control" htmlFor="clamsubmit-virus"><span>{_("Detected virus name")}</span><input id="clamsubmit-virus" value={submitVirusName} onChange={(event) => setSubmitVirusName(event.target.value)} /></label>}
-            <div className="toolbar actions"><button className="button primary" type="button" onClick={reviewSubmission}>{_("Review submission")}</button></div>
+            {submitKind === "false_positive" && <label className="field field-control form-span" htmlFor="clamsubmit-virus"><span>{_("Detected virus name")}</span><input id="clamsubmit-virus" value={submitVirusName} onChange={(event) => setSubmitVirusName(event.target.value)} /></label>}
+            <div className="toolbar actions form-actions form-span"><button className="button primary" type="button" onClick={reviewSubmission}>{_("Review submission")}</button></div>
           </div>
           <p className="notice warning">{_("The selected file contents and your contact details are sent to the ClamAV project through the clamsubmit tool. Only submit files you are allowed to share.")}</p>
           {submitError && <p className="notice error" role="alert">{submitError}</p>}

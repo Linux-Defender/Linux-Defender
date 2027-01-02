@@ -13,7 +13,7 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 | `doc-links.yml` | Weekly | Every external documentation link; opens or refreshes one issue on dead links and closes it once the checks are clean again. |
 | `fuzz.yml` | Weekly | `cargo-fuzz` targets over the ClamAV transcript parsers and configuration validation; pull requests that touch the core fuzz for 90 seconds per target, the weekly and manual runs use ten minutes, and a crash uploads its input as an artifact. |
 | `scorecard.yml` | Weekly | OpenSSF Scorecard supply-chain analysis, published to the Scorecard API and uploaded to code scanning; runs without `SCORECARD_TOKEN` by falling back to the default token. |
-| `main-health.yml` | Every two hours | The most recent run on `main` of every other workflow; opens one "Failed runs on main" issue, refreshes it, and closes it once nothing is red. |
+| `main-health.yml` | Twice an hour | The most recent run on `main` of every other workflow; opens one "Failed runs on main" issue for failed, timed-out, startup-failed, or cancelled runs, refreshes it, and closes it once nothing is red. |
 | `proof-html.yml` | Weekly | Built-site HTML structure (DOCTYPE, duplicate IDs, alt text); installs Playwright for Mermaid and validates a throwaway copy with the `/Linux-Defender/` base path rewritten to root. |
 | `packaging-sync.yml` | Weekly | All eight package formats, version/app-id agreement, and the AUR reference in `packaging-lock.json`. |
 | `signature-database.yml` | Weekly | Host ClamAV database age, EICAR detection, and the product-default URLhaus export. |
@@ -49,7 +49,7 @@ their standalone `v*` tag triggers. Every workflow also declares
 workflow is listed in the README badges index.
 
 One workflow is a watchdog rather than a check of its own: `main-health.yml`
-sweeps every other workflow every two hours (and on demand), opens a single
+sweeps every other workflow twice an hour (and on demand), opens a single
 "Failed runs on main" issue, refreshes it, and closes it once the table is empty.
 A row means the workflow's most recent run on `main` failed;
 re-running it green drops the row, so the issue always mirrors the current state

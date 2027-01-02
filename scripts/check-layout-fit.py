@@ -432,6 +432,43 @@ def main() -> int:
     if not any("repeat(4, minmax(0, 1fr))" in block for block in wide_quick):
         failures.append("the Guide index Start here grid no longer steps to four columns at 1100px")
 
+    # 7b. Complete ClamAV directive forms: every advanced field is a readable
+    #     card, booleans fill that card instead of shrinking inline, and the
+    #     Database tool forms are inset with aligned file pickers and actions.
+    advanced_grid = rules(styles, ".advanced-config-fields")
+    if not any(
+        "display: grid" in block and "repeat(auto-fit" in block
+        for block in advanced_grid
+    ):
+        failures.append("advanced config fields must flow as a responsive card grid")
+    advanced_card = rules(styles, ".advanced-config-field")
+    if not any(
+        "border: 1px solid var(--border)" in block and "padding: 9px 10px" in block
+        for block in advanced_card
+    ):
+        failures.append("advanced config fields must be bordered, padded cards")
+    advanced_switch = rules(styles, ".advanced-config-field > .preference-row.switch-control")
+    if not any(
+        "display: flex" in block and "width: 100%" in block and "flex-wrap: nowrap" in block
+        for block in advanced_switch
+    ):
+        failures.append("advanced boolean rows must fill their card instead of shrinking inline")
+    field_label = declarations(styles, ".field-label")
+    if "flex-wrap: wrap" not in field_label or "min-width: 0" not in field_label:
+        failures.append("advanced field labels must wrap their readable label and directive key")
+    file_picker = rules(styles, ".file-picker")
+    if not any("display: flex" in block and "flex-wrap: wrap" in block for block in file_picker):
+        failures.append("Database file pickers must keep path and button on a wrapping row")
+    picker_input = rules(styles, ".file-picker > input")
+    if not any("flex: 1 1 12rem" in block and "min-width: 0" in block for block in picker_input):
+        failures.append("Database selected-file inputs must reserve readable path width")
+    form_actions = rules(styles, ".form-actions")
+    if not any("align-self: end" in block and "min-height: 32px" in block for block in form_actions):
+        failures.append("Database form actions must align to the control baseline")
+    grouped_form = rules(styles, ".grouped-list > .form-grid")
+    if not any("padding: 0 12px 12px" in block for block in grouped_form):
+        failures.append("Database forms inside grouped cards must stay inset from the border")
+
     # 8. The restored default window and its one-time legacy migration must not
     #    silently drift back to the oversized 1084x700 default or lose the
     #    previous-default migration and maximized-state preservation.
