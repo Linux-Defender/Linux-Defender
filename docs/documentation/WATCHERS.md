@@ -33,16 +33,21 @@ declared events. `mutants.yml` mutates changed `linux-defender-core` code and
 reports caught/missed/timeout/unviable counts without blocking a pull request;
 `pr-checks.yml` enforces a Conventional Commits PR title and DCO sign-off for
 outside contributions only.
-`packages.yml` gates `build-deb.yml`, `build-rpm.yml`, `build-appimage.yml`,
-`build-flatpak.yml` and `build-snap.yml` on pull requests and pushes to `main`:
-a `changes` job compares the triggering commits (or the PR base/head) and only
-calls the formats whose package inputs changed, or all five when the
-`build-packages` label is present or the comparison is uncertain. `common()` and
-`matches()` in `packages.yml` are the single source of truth for the path
-routes; each format workflow repeats its own route list in its header comment
-and links back there, without duplicating the triggers, so a push cannot
-double-build a package. Pull-request cancellation lives in `packages.yml`'s
-concurrency group. The five format workflows remain
+`packages.yml` gates `build-deb.yml`, `build-rpm.yml`, `build-arch.yml`,
+`build-appimage.yml`, `build-flatpak.yml` and `build-snap.yml` on pull requests
+and pushes to `main`: a `changes` job compares the triggering commits (or the PR
+base/head) and only calls the formats whose package inputs changed, or all six
+when the `build-packages` label is present or the comparison is uncertain. A
+foreign label runs the `changes` job with all outputs false and finishes green
+instead of skipping the whole workflow. `common()` and `matches()` in
+`packages.yml` are the single source of truth for the path routes; each format
+workflow repeats its own route list in its header comment and links back there,
+without duplicating the triggers, so a push cannot double-build a package. Every
+workflow gets its own per-run concurrency group and disables cancellation
+(`cancel-in-progress: false`), so a newer push cannot replace an older run with
+a cancelled/grey entry. `pr-checks.yml` keeps all three jobs running on every
+event and handles manual dispatch inside their steps, so no PR check appears
+skipped. The six format workflows remain
 `workflow_dispatch`/`workflow_call` reusable workflows, and Flatpak/Snap keep
 their standalone `v*` tag triggers. Every workflow also declares
 `workflow_dispatch` so it can be triggered manually for verification, and every

@@ -13,11 +13,11 @@ on:
       - "scripts/check-built-links.py"
   workflow_dispatch:
 
-# A newer push to the same PR cancels stale checks. Pushes to main, manual
-# runs, schedules, and reusable calls keep unique runs and are never cancelled.
+# Every run gets its own concurrency group and cancellation is disabled,
+# so a newer push cannot replace an older run with a cancelled/grey entry.
 concurrency:
-  group: website-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: website-${{ github.run_id }}
+  cancel-in-progress: false
 
 permissions:
   contents: read

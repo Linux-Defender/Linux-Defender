@@ -161,15 +161,30 @@ def main() -> int:
                     f"{path.name}: PR trigger must be restricted to branches: [main]; "
                     "other branches must not run full package builds"
                 )
-        if ("pull_request" in triggers and path.name not in CONCURRENCY_EXEMPT):
-            concurrency = data.get("concurrency")
-            if not isinstance(concurrency, dict) or "pull_request" not in str(
-                concurrency.get("cancel-in-progress", "")
-            ):
+        # Cancellation is banned: a cancelled run stays in Actions history as a
+        # grey/red entry and hides whether the commit was actually tested. PR
+        # workflows also get a unique per-run group so a newer push never
+        # replaces an older run.
+        concurrency = data.get("concurrency")
+        if isinstance(concurrency, dict):
+            cancel = concurrency.get("cancel-in-progress")
+            if cancel is not False and str(cancel).strip() != "false":
                 failures.append(
-                    f"{path.name}: PR trigger without PR-scoped concurrency; "
-                    "a newer push must cancel stale runs"
+                    f"{path.name}: concurrency cancel-in-progress must be false; "
+                    "cancelled runs leave grey/red Actions entries"
                 )
+            if "pull_request" in triggers and path.name not in CONCURRENCY_EXEMPT:
+                group = str(concurrency.get("group", ""))
+                if "github.run_id" not in group:
+                    failures.append(
+                        f"{path.name}: PR concurrency group must include github.run_id "
+                        "so each run has a unique group and stays green"
+                    )
+        elif "pull_request" in triggers and path.name not in CONCURRENCY_EXEMPT:
+            failures.append(
+                f"{path.name}: PR trigger without concurrency; "
+                "use a unique github.run_id group with cancel-in-progress: false"
+            )
         # A reusable workflow shares the caller's github.workflow value, so a
         # `github.workflow`-prefixed concurrency group makes every called job
         # in an aggregate run collide; only one caller can run, and the rest
@@ -222,6 +237,13 @@ def main() -> int:
                 if build not in called:
                     failures.append(
                         f"{path.name}: does not call {build}; a full package build must cover every format"
+                    )
+        if path.name == "pr-checks.yml":
+            for job_name, job in (data.get("jobs") or {}).items():
+                if isinstance(job, dict) and str(job.get("if", "")).strip():
+                    failures.append(
+                        f"pr-checks.yml: job '{job_name}' must not carry an if condition; "
+                        "every PR check must run on every event so no skipped/grey check appears"
                     )
         for job_name, job in (data.get("jobs") or {}).items():
             if not isinstance(job, dict):
@@ -666,6 +688,11 @@ def main() -> int:
             if not isinstance(changes, dict):
                 failures.append("packages.yml: missing changes job")
             else:
+                if str(changes.get("if", "")).strip():
+                    failures.append(
+                        "packages.yml: changes job must not carry an event if; "
+                        "foreign labels must report all-false outputs instead of skipping the workflow"
+                    )
                 if not isinstance(changes.get("steps"), list):
                     failures.append("packages.yml: changes job has no steps")
                 script = "\n".join(
@@ -675,6 +702,8 @@ def main() -> int:
                 for marker in (
                     "build-packages", "compare/$from...$to", ".previous_filename",
                     "files list possibly truncated", "no previous commit", "force push",
+                    "all_off", "EVENT_ACTION", "PR_LABEL",
+                    '"$EVENT_ACTION" = labeled', '-n "$PR_LABEL"', '"$PR_LABEL" != "build-packages"',
                 ):
                     if marker not in script:
                         failures.append(f"packages.yml: changes job lost its fail-closed check ({marker})")
