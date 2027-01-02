@@ -1,3 +1,28 @@
+## 2027-01-02 Consistency Audit timeout fix after merged main run cancellation
+
+PR #83 merged into protected `main` as `f704c8feed8c1bde21a04e618f718c58b4e9e493`
+after all 39 PR checks passed with 1 skipped check; local `main` was
+fast-forwarded, the feature branch was removed locally and the remote has only
+`main`. All 15 push workflows triggered on the merge commit. Fourteen completed
+green, including Test, Nix, Packages (all eight formats), CodeQL, Fuzzing,
+Translations, Dependency Audit, OSV Scan, Secret Scan, REUSE, Lint, Build AUR,
+OpenSSF Scorecard and Deploy website (the live tray guide paragraph was verified
+after deployment). The Consistency Audit run `53221840077` was cancelled at
+30m0s by the job's `timeout-minutes: 30` after slow cold-runner setup (a
+redundant explicit gettext `apt-get update`/install took over six minutes, and
+Chromium setup and external-link checks took several more), not because any
+check failed. The local full `scripts/audit-consistency.sh` on the same
+`f704c8fe` tree passed `AUDIT OK`.
+
+Fixed the cancellation cause in `.github/workflows/consistency.yml`: raised the
+full-audit job timeout to 60 minutes and made the explicit gettext step verify
+all six tools first, running `apt-get update`/install only when one is missing.
+Added a fail-closed guard in `scripts/check-workflows.py` rejecting a
+Consistency Audit job timeout below 60 minutes and a mutation test in
+`scripts/tests/test_workflow_triggers.py`. No app, catalog, packaging,
+dependency or version change; no tag, release, draft, store upload or live
+privileged/desktop action; published `v0.8.5` remains immutable at 20 assets.
+
 ## 2027-01-01 ClamUI refresh through 46589b27: merged tray/dependency updates, tray guide and tracker sync
 
 Upstream ClamUI moved again after `d6e60fbf`: the repository head is now

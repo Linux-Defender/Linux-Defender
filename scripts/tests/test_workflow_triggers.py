@@ -73,6 +73,19 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Workflows OK", result.stdout)
 
+    def test_consistency_audit_timeout_cannot_regress_below_60_minutes(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/consistency.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("    timeout-minutes: 60\n", text)
+        path.write_text(
+            text.replace("    timeout-minutes: 60\n", "    timeout-minutes: 30\n", 1),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("timeout-minutes >= 60", result.stderr)
+
     def test_signer_self_check_after_creating_its_tag_fails_closed(self) -> None:
         root = self.fixture()
         path = root / ".github/workflows/sign-release-tag.yml"
