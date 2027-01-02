@@ -13,7 +13,7 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
 - Reviewed all Actions history and found three root causes for red/grey entries: 20 PR-triggered workflows used `cancel-in-progress` for PRs (cancelling superseded pushes), `packages.yml` skipped its whole run on foreign `labeled` events through a job-level `if`, and `pr-checks.yml` had event-gated jobs that showed skipped checks on every PR/manual run. Historical counts at audit time were 14,001 total runs with 513 failures, 397 cancellations, 76 skips and 20 startup failures; the current exact-tip `main` runs were all green.
 - Changed every workflow concurrency block to a unique `github.run_id` group with `cancel-in-progress: false`; `packages.yml` always runs `changes` and reports all-false outputs for foreign labels instead of skipping; `pr-checks.yml`'s title, DCO and dispatch jobs always execute with event-aware messages. Updated package-format comments, `WATCHERS`, parity #363 and guards.
 - `scripts/check-workflows.py` now fails closed on any non-false cancellation, missing `github.run_id` PR group, `packages.yml` event-gated `changes` job, removed foreign-label all-off guard, or `pr-checks.yml` job-level `if`. Added mutation/runtime tests in `scripts/tests/test_workflow_triggers.py` (48 tests pass; 39 workflows parsed and checked).
-- Superseded historical non-success runs are pruned with `gh run delete` without touching current green runs; no app, catalog, packaging, dependency or version change, and no tag, release, draft, store upload or live privileged/desktop action. Published `v0.8.5` remains immutable at 20 assets.
+- Superseded historical non-success runs are pruned with `gh run delete` without touching current green runs, and historical references to pruned runs stay as plain run IDs instead of dead links; no app, catalog, packaging, dependency or version change, and no tag, release, draft, store upload or live privileged/desktop action. Published `v0.8.5` remains immutable at 20 assets.
 
 ### Update 2027-01-02 (Database/advanced-configuration UI readability and workflow protection hardening)
 
@@ -2452,7 +2452,7 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
 ### Update 2026-12-23 (ClamUI issue #674 review, Fedora daemon troubleshooting and tracker refresh)
 
 - The manual Upstream Freshness run on `bf1d354a`
-  ([run 51427112711](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51427112711))
+  (run `51427112711`)
   was queued while local `check-upstream-freshness.py` reported one drift:
   `clamui-issues` moved 32 → 33 because
   [linx-systems/clamui#674](https://github.com/linx-systems/clamui/issues/674)
@@ -2493,7 +2493,7 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
 ### Update 2026-12-23 (Desktop Accessibility 740px Preferences select and 360px Preferences header fixes)
 
 - The manual Desktop Accessibility run on `1d8ce814`
-  ([run 51338556730](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51338556730))
+  (run `51338556730`)
   failed 1/48: at 740×700 the Preferences theme select clipped
   `Automatic (system theme)` (`226 > 216` under DejaVu Sans). Reproduced locally
   with the injected fallback face and fixed by raising the preference
@@ -2528,7 +2528,7 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
 ### Update 2026-12-23 (Desktop Accessibility fallback-font CI fix and layout guards)
 
 - The scheduled Desktop Accessibility run on `02fdb0db`
-  ([run 51326558733](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51326558733))
+  (run `51326558733`)
   failed three Playwright layout tests while the local Cantarell run passed
   47/47: at 1440px `Scan a folder with VirusTotal` was clipped (227/212), the
   360px compact header grew to 77px when its actions wrapped, and the 821px
@@ -2570,7 +2570,7 @@ All dated `### Update` sections below are historical snapshots, newest first. Wh
 ### Update 2026-12-23 (ClamUI PR #672 merged, final countdown guard and pin refresh)
 
 - The manual Upstream Freshness run on `b5695e18`
-  ([run 51290039782](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51290039782))
+  (run `51290039782`)
   failed because the default-branch head moved and the open `clamui-pulls`
   tracker digest changed: PR #672 gained commit
   `e495050fc6cd1a080d15e43e8308a233f5ef97a3` (`fix(logs): hide the refresh
