@@ -2,11 +2,58 @@
 
 Index: [release](README.md).
 
-Date: 2027-01-01. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2027-01-02. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
-## Current handoff state (2027-01-01, for the next model)
+## Current handoff state (2027-01-02, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records the ClamUI upstream refresh through `46589b27` (merged tray lock/standby guide, uuid/tokio and Vite/plugin-react dependency bumps with refreshed Flatpak sources and Nix lock digest, site/tracker pins and dispositioned open PRs #714/#716/#717); the preceding update records the follow-up resync (ClamAV boundary/host-plan tests, corrected Flatpak signing copy and guard, all-tool docs and AI sync, regenerated catalogs/doc map and Actions triage); the preceding update records the full ClamAV UI coverage expansion (all nine host tools, opt-in `clamonacc` lifecycle and On-Access detection logs, and every safe `clamd.conf`/`freshclam.conf` directive with read-only hooks/identities); the preceding update records release trust hardening (signed Flatpak bundles and checksum manifest, release verifier, dry-run, Debian reproducibility check, AUR readiness and branch-protection enforcement); earlier updates record the ClamUI issue #705 tracker review, the deterministic POT header-merge fix and the client-neutral MCP assistant; the preceding update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the update before that records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records the ClamUI upstream refresh through `17b492b0` (merged action pin and website dependency group, tracker/pin refresh); the previous update records the Consistency Audit timeout hardening after PR #83 merged as `f704c8fe`; the preceding update records the ClamUI upstream refresh through `46589b27` (merged tray lock/standby guide, uuid/tokio and Vite/plugin-react dependency bumps with refreshed Flatpak sources and Nix lock digest, site/tracker pins and dispositioned open PRs #714/#716/#717); the preceding update records the follow-up resync (ClamAV boundary/host-plan tests, corrected Flatpak signing copy and guard, all-tool docs and AI sync, regenerated catalogs/doc map and Actions triage); the preceding update records the full ClamAV UI coverage expansion (all nine host tools, opt-in `clamonacc` lifecycle and On-Access detection logs, and every safe `clamd.conf`/`freshclam.conf` directive with read-only hooks/identities); the preceding update records release trust hardening (signed Flatpak bundles and checksum manifest, release verifier, dry-run, Debian reproducibility check, AUR readiness and branch-protection enforcement); earlier updates record the ClamUI issue #705 tracker review, the deterministic POT header-merge fix and the client-neutral MCP assistant; the preceding update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the update before that records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+
+### Update 2027-01-02 (ClamUI refresh through 17b492b0: merged action pin and website dependency group)
+
+- Reviewed upstream ClamUI head `17b492b04cc23bab13c622b1a87b7b826cd0ba41`
+  (two commits after `46589b27`): merged #716 (`02064a574c`,
+  `taiki-e/install-action` 2.91.5 → 2.91.8) and #717 (`17b492b04c`, website
+  minor group: `@astrojs/starlight` 0.43.4, `astro` 7.5.3,
+  `@astrojs/markdown-satteri` 0.5.1, `satteri` 0.12.0). Release `v0.7.0` is
+  unchanged; upstream `master` Actions on `17b492b0` are green.
+- Ported #716 to both local `taiki-e/install-action` uses
+  (`.github/workflows/{mutants,consistency}.yml`) at
+  `f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8`. Ported #717 to
+  `website/package.json` while preserving local exact pins,
+  `@astrojs/sitemap` 3.7.8, local scripts and overrides (including `ws`
+  ^8.23.4); regenerated `website/bun.lock` and verified website check, build,
+  links and axe.
+- Refreshed `parity-lock.json` to commit `17b492b0`, issues 33 / `08c559cc...`,
+  pulls 1 / `1f7f045e...` (reviewed 2027-01-02) and updated the pin guard and
+  parity/status/ledger/changelog records. Open PR #714 (ksni 0.4.0 breaking)
+  remains reviewed and unported while open; all 33 open issues stay
+  dispositioned in `PARITY-MATRIX.md`; `check-upstream-freshness.py` reports
+  zero drift/errors.
+- No app version bump, tag, release, store upload, live privileged/Polkit
+  action, package install, service change, desktop/tray click, external
+  submission or malware sample; published `v0.8.5` remains immutable at 20
+  assets.
+
+### Update 2027-01-02 (Consistency Audit timeout hardening after merged main run)
+
+- PR #83 merged into `main` as `f704c8fe` after all 39 PR checks passed
+  (1 skipped); local `main` fast-forwarded, the feature branch was deleted and
+  remote heads contain only `main`.
+- Exact-tip push workflows on `f704c8fe`: 14/15 succeeded, including Test, Nix,
+  Packages (all eight formats), CodeQL, Fuzzing, Translations, Dependency Audit,
+  OSV Scan, Secret Scan, REUSE, Lint, AUR, Scorecard and Deploy website.
+  Consistency Audit run `53221840077` was cancelled at 30m0s by the job timeout
+  after slow cold-runner setup and external-link checks; the local full
+  `audit-consistency.sh` on the same tree passed `AUDIT OK`.
+- Hardened `.github/workflows/consistency.yml` in follow-up PR #84: raised the job timeout from 30
+  to 60 minutes and made the gettext verification skip its redundant
+  `apt-get update`/install when the native-dependency step already provided
+  all six tools (that redundant run took over six minutes on the cold runner).
+  Added a fail-closed lower-bound guard in `scripts/check-workflows.py` with a
+  mutation test in `scripts/tests/test_workflow_triggers.py`.
+- No app, catalog, packaging, dependency or version change; no tag, release,
+  draft, store upload or live privileged/desktop action. Published `v0.8.5`
+  remains immutable at 20 assets.
 
 ### Update 2027-01-01 (ClamUI refresh through 46589b27: tray guide, dependency updates, tracker/site pins)
 

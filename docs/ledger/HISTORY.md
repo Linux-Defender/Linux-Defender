@@ -1,3 +1,56 @@
+## 2027-01-02 ClamUI refresh through 17b492b0: merged action pin and website dependency group
+
+Upstream ClamUI moved again after the 46589b27 refresh: `master` is now
+`17b492b04cc23bab13c622b1a87b7b826cd0ba41` (2027-01-02), with two merged
+Dependabot commits reviewed. PR #716 `02064a574caac1762b640f7e946234b8250b1de7`
+bumped `taiki-e/install-action` from 2.91.5 to 2.91.8 (SHA
+`f3a5dec8ce3745cc672898b7480dc5425573cb87`) in upstream `mutants.yml`; both
+local uses of the action, `.github/workflows/mutants.yml` and
+`.github/workflows/consistency.yml`, were updated to that pin. PR #717
+`17b492b04cc23bab13c622b1a87b7b826cd0ba41` bumped the website minor group:
+`@astrojs/starlight` 0.43.4, `astro` 7.5.3, `@astrojs/markdown-satteri` 0.5.1
+and `satteri` 0.12.0. Local `website/package.json` received those four version
+bumps while preserving its exact pins, `@astrojs/sitemap` 3.7.8, scripts and
+local overrides (including `ws` ^8.23.4), and `website/bun.lock` was
+regenerated. Website check, build, link validation and axe were verified.
+Upstream `master` Actions on `17b492b0` are green (Test, Lint, Packages, Deploy
+website, CodeQL, Dependency Audit, Secret Scan, REUSE, Scorecard and the rest).
+Open issues remain 33 / `08c559cc...` with all 33 dispositioned in
+`docs/clamui-fork/PARITY-MATRIX.md`; open pulls moved 3 → 1
+(`1f7f045e...`), leaving only #714 (ksni 0.3.9 → 0.4.0 breaking/conflicting,
+head `5b5e7815...`) reviewed and not hand-ported while open. The release
+`v0.7.0`, site fingerprints and skill pins are unchanged. `parity-lock.json` now
+pins `17b492b04cc23bab13c622b1a87b7b826cd0ba41` with reviewedAt 2027-01-02;
+`scripts/check-repo-consistency.py` guards the new pin and
+`check-upstream-freshness.py` reports zero drift/errors. No app version bump,
+tag, release, draft, store upload or live privileged/desktop action; published
+`v0.8.5` remains immutable at 20 assets.
+
+## 2027-01-02 Consistency Audit timeout fix after merged main run cancellation
+
+PR #83 merged into protected `main` as `f704c8feed8c1bde21a04e618f718c58b4e9e493`
+after all 39 PR checks passed with 1 skipped check; local `main` was
+fast-forwarded, the feature branch was removed locally and the remote has only
+`main`. All 15 push workflows triggered on the merge commit. Fourteen completed
+green, including Test, Nix, Packages (all eight formats), CodeQL, Fuzzing,
+Translations, Dependency Audit, OSV Scan, Secret Scan, REUSE, Lint, Build AUR,
+OpenSSF Scorecard and Deploy website (the live tray guide paragraph was verified
+after deployment). The Consistency Audit run `53221840077` was cancelled at
+30m0s by the job's `timeout-minutes: 30` after slow cold-runner setup (a
+redundant explicit gettext `apt-get update`/install took over six minutes, and
+Chromium setup and external-link checks took several more), not because any
+check failed. The local full `scripts/audit-consistency.sh` on the same
+`f704c8fe` tree passed `AUDIT OK`.
+
+Fixed the cancellation cause in `.github/workflows/consistency.yml` (follow-up
+PR #84): raised the full-audit job timeout to 60 minutes and made the explicit gettext step verify
+all six tools first, running `apt-get update`/install only when one is missing.
+Added a fail-closed guard in `scripts/check-workflows.py` rejecting a
+Consistency Audit job timeout below 60 minutes and a mutation test in
+`scripts/tests/test_workflow_triggers.py`. No app, catalog, packaging,
+dependency or version change; no tag, release, draft, store upload or live
+privileged/desktop action; published `v0.8.5` remains immutable at 20 assets.
+
 ## 2027-01-01 ClamUI refresh through 46589b27: merged tray/dependency updates, tray guide and tracker sync
 
 Upstream ClamUI moved again after `d6e60fbf`: the repository head is now

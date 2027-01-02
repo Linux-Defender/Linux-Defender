@@ -253,6 +253,25 @@ def main() -> int:
                     f"{path.name}: external action pinned to mutable ref '{ref}'; "
                     "use a 40-hex commit SHA (CodeQL actions/unpinned-tag)"
                 )
+    # The full audit runs native dependency setup, Chromium/Playwright, static
+    # checks, Rust builds, desktop tests, website axe and external link checks
+    # on a cold hosted runner. A 30-minute cap cancelled a green main run on
+    # 2027-01-02, so keep at least 60 minutes of headroom.
+    consistency_path = ROOT / ".github/workflows/consistency.yml"
+    try:
+        consistency_job = (
+            ((yaml.safe_load(consistency_path.read_text(encoding="utf-8")) or {}).get("jobs") or {})
+            .get("audit")
+            or {}
+        )
+    except yaml.YAMLError:
+        consistency_job = {}
+    consistency_timeout = consistency_job.get("timeout-minutes")
+    if not isinstance(consistency_timeout, int) or consistency_timeout < 60:
+        failures.append(
+            "consistency.yml: full consistency audit job must set timeout-minutes >= 60 "
+            "(a 30-minute cap cancelled a green main run on 2027-01-02)"
+        )
     # Draft releases must fail when an expected signed artifact is missing.
     release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
     if "fail_on_unmatched_files: true" not in release:

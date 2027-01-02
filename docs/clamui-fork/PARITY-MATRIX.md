@@ -2,7 +2,7 @@
 
 Index: [clamui-fork](README.md). External research lives in [`../upstream/`](../upstream/README.md); this page records what we adopted, deferred, or declined.
 
-Review snapshots: 2026-11-11 → 2027-01-01 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit. The reviewed pin in `parity-lock.json` (`46589b27`, 2027-01-01) is authoritative for current state; the dated sections below explain how it was reached. Refresh it with `scripts/check-upstream-freshness.py` at the end of a pass rather than by reading a stale row here.
+Review snapshots: 2026-11-11 → 2027-01-02 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit. The reviewed pin in `parity-lock.json` (`17b492b0`, 2027-01-02) is authoritative for current state; the dated sections below explain how it was reached. Refresh it with `scripts/check-upstream-freshness.py` at the end of a pass rather than by reading a stale row here.
 
 The ClamUI default branch advanced after the earlier v0.5.1 snapshot documented below. This pass checked the official v0.6.0 release and website, then reviewed the newer default-branch commit `30a72f036870e80c487bf95b13aa80bfc906bd4a` (2026-11-11), which fixes update inactivity handling for #307. That runtime fix is ported locally with a configurable inactivity timeout and regression tests. Vietnamese (`vi`) from v0.6.0 is active in the desktop and CLI catalogs. At that earlier review the two open upstream PRs were website dependency changes; #298 is adopted and validated, while #299’s TypeScript 7.0.2 bump is deferred because Astro 7.4.5 `astro check` explicitly rejects TypeScript 7 and requires TypeScript 6. At the 2026-11-25 recheck #298 is closed and ClamUI has six open dependency-bump PRs (see the dated upstream snapshot table below). At that 2026-11-11 snapshot, Linux Defender's 0.6.0 version was a development snapshot with local additions; it is not the upstream ClamUI release. The public v0.6.0 GitHub release publishes 14 signed local assets (Debian/RPM helper packages, a signed AppImage, Flatpak bundles, and SHA256SUMS); at that v0.6.0 snapshot Snap was a CI preview artifact. An installed upstream ClamUI remains identified as `io.github.linx_systems.ClamUI` and is not replaced; Linux Defender migrates its legacy settings/data into the Linux Defender XDG directories on first launch and keeps the pre-rename identifiers as compatibility contracts.
 
@@ -1697,7 +1697,7 @@ change, desktop/tray click, external submission, store upload or malware
 sample; `v0.8.5` remains published at 20 assets.
 
 
-## 2027-01-01 ClamUI review through 46589b27: merged tray/dependency updates and tracker refresh (current)
+## 2027-01-01 ClamUI review through 46589b27: merged tray/dependency updates and tracker refresh (superseded by the 17b492b0 review below)
 
 The reviewed ClamUI pin advanced from `d6e60fbf665d3c4612cdda2b1d89aa0e3c28abb1` to
 `46589b27c5fa03742c7c75f5bdfdea0ce3163b67` (2027-01-01), release `v0.7.0`
@@ -1728,3 +1728,34 @@ drift/errors. No app version bump, tag, release or store upload; published
 `v0.8.5` remains immutable at 20 assets and the boundary is unchanged: no live
 privileged/Polkit action, real package install, service change, desktop
 pointer/tray click, external submission, store upload or real malware sample.
+
+## 2027-01-02 ClamUI review through 17b492b0: merged action pin and website dependency group (current)
+
+The reviewed ClamUI pin advanced from
+`46589b27c5fa03742c7c75f5bdfdea0ce3163b67` to
+`17b492b04cc23bab13c622b1a87b7b826cd0ba41` (2027-01-02), release `v0.7.0`
+unchanged (digest `0464371f8ab7322d07d864a3f7ecc4795a3577ce45021bb6406f06fe126ec535`).
+Two merged Dependabot commits were reviewed: PR #716
+`02064a574caac1762b640f7e946234b8250b1de7` (`taiki-e/install-action` 2.91.5 →
+2.91.8) and PR #717 `17b492b04c` (website minor group: `@astrojs/starlight`
+0.43.4, `astro` 7.5.3, `@astrojs/markdown-satteri` 0.5.1, `satteri` 0.12.0).
+Upstream `master` Actions on `17b492b0` are green (including Test, Lint,
+Packages, Deploy website, CodeQL, Dependency Audit, Secret Scan, REUSE and
+Scorecard). Open issues remain 33 (`08c559cc...`); open pulls moved 3 → 1
+(`1f7f045e...`) with only #714 still open. The release, site and skill pins are
+unchanged.
+
+| Upstream item | Local review and disposition |
+| --- | --- |
+| Merged #716 `02064a574c` `taiki-e/install-action` 2.91.5 → 2.91.8 | **Ported.** Updated both local uses of the action — `.github/workflows/mutants.yml` and `.github/workflows/consistency.yml` — to `taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8`; upstream changed `mutants.yml` only, while this fork shares the same action in its Consistency Audit. |
+| Merged #717 `17b492b04c` website minor dependency group | **Ported.** Updated `website/package.json` to `@astrojs/starlight` 0.43.4, `astro` 7.5.3, `@astrojs/markdown-satteri` 0.5.1 and `satteri` 0.12.0 while preserving the fork's exact pins, `@astrojs/sitemap` 3.7.8, local scripts and overrides (including `ws` ^8.23.4); regenerated `website/bun.lock`. Website `check`, build, link validation and axe verified. |
+| Open #714 `5b5e7815` ksni 0.3.9 → 0.4.0 | **Reviewed; not hand-ported while open.** Breaking major bump with upstream conflicts; local keeps the tested ksni 0.3.x line. |
+| Open issues #674, #655, #652, #649, #606, #605, #600, #564, #561, #552, #546, #545, #543, #542, #541, #535, #526, #416, #401, #277, #252, #245, #233, #207, #170, #169, #143, #142, #136, #122, #92, #57 and #11 | **All 33 dispositioned.** The tracker count and digest are unchanged since the previous review; no new issue or body/label change appeared. Existing local dispositions in earlier rows remain in force. |
+
+Refreshed `parity-lock.json` to commit `17b492b04cc23bab13c622b1a87b7b826cd0ba41`,
+issues 33 / `08c559cc...` and pulls 1 / `1f7f045e...`, reviewed 2027-01-02, and
+updated the pin guard. `check-upstream-freshness.py` reports zero drift/errors.
+No app version bump, tag, release or store upload; published `v0.8.5` remains
+immutable at 20 assets and the boundary is unchanged: no live privileged/Polkit
+action, real package install, service change, desktop pointer/tray click,
+external submission, store upload or real malware sample.
