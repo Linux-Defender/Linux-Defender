@@ -17,8 +17,13 @@ commits, and reads the probe row to confirm the connection still works.
 Mutation proof temporarily removing the already-private sidecar skip still
 failed the test with `opening another connection dropped the live shared-memory
 lock`, and the restored fix passed repeated targeted and quarantine-module
-runs. No app version bump, tag, release, draft, store upload or live
-privileged/desktop action; published `v0.8.5` remains immutable at 20 assets.
+runs. The first PR #85 check run also hit the CodeQL analyze job's 30-minute
+cap after cold-runner native dependency setup took 17.5 minutes; raised
+`.github/workflows/codeql.yml` analyze timeout to 60 minutes and added a
+fail-closed lower-bound guard in `scripts/check-workflows.py` with a mutation
+test in `scripts/tests/test_workflow_triggers.py`. No app version bump, tag,
+release, draft, store upload or live privileged/desktop action; published
+`v0.8.5` remains immutable at 20 assets.
 
 ## 2027-01-02 ClamUI refresh through 17b492b0: merged action pin and website dependency group
 
