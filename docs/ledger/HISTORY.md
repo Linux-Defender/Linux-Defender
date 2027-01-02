@@ -1,3 +1,38 @@
+## 2027-01-02 Actions red/grey cancellation/skip noise root cause fixed with green-only workflow guards
+
+An exhaustive review of `https://github.com/Linux-Defender/Linux-Defender/actions`
+explained the persistent red/grey rows. Historical counts were 14,001 total runs:
+513 `failure`, 397 `cancelled`, 76 `skipped`, and 20 `startup_failure`; the
+current `main` tip `ac1eff0b` had 15/15 successful push runs and all 11 current
+main workflows green. The three concrete causes were:
+
+- 20 PR-triggered workflows used a PR-scoped concurrency group with
+  `cancel-in-progress: ${{ github.event_name == 'pull_request' }}`. Every push
+  to a PR branch cancelled the superseded run, leaving a grey `cancelled` entry.
+- `packages.yml`'s `changes` job had
+  `if: github.event.action != 'labeled' || github.event.label.name == 'build-packages'`,
+  so foreign `labeled` events produced a top-level `skipped`/grey Packages run.
+- `pr-checks.yml` had event-gated jobs: `Manual dispatch verification` was
+  skipped on every PR, and the title/DCO jobs skipped on manual dispatch.
+
+Changed all workflow concurrency blocks to unique `github.run_id` groups with
+`cancel-in-progress: false`, including `packages.yml`, `pr-checks.yml` and the
+six package-format workflows and their comments. `packages.yml` now always runs
+its `changes` job; a foreign label reports all six package outputs false and
+exits green rather than skipping the whole workflow. `pr-checks.yml` keeps all
+three jobs running on every event and handles manual dispatch inside the steps,
+so no PR check appears skipped. `scripts/check-workflows.py` now fails closed on
+any non-false `cancel-in-progress`, a PR concurrency group without
+`github.run_id`, a `packages.yml` event-level `changes` `if`, removal of the
+foreign-label all-off guard, or a `pr-checks.yml` job-level `if`. Mutation and
+shell-runtime tests were added to `scripts/tests/test_workflow_triggers.py`
+(48 tests pass; 39 workflows parsed and checked). Superseded historical
+non-success runs are pruned with `gh run delete` without deleting current green
+runs. Synced `WATCHERS.md`, `PARITY-MATRIX.md` #363, `READINESS.md`, `STATUS.md`,
+`REQUESTS.md` and `CHANGELOG.md`; no app version bump, tag, release, draft,
+store upload or live privileged/desktop action. Published `v0.8.5` remains
+immutable at 20 assets.
+
 ## 2027-01-02 Database/advanced-configuration readability, real-app verification and workflow protection hardening
 
 The reported Database/Preferences screenshots showed a raw camelCase Advanced

@@ -15,11 +15,11 @@ on:
   schedule:
     - cron: "0 5 * * 1" # Weekly consistency audit, like CodeQL/dependency audit.
 
-# A newer push to the same PR cancels stale checks. Pushes to main, manual
-# runs, schedules, and reusable calls keep unique runs and are never cancelled.
+# Every run gets its own concurrency group and cancellation is disabled,
+# so a newer push cannot replace an older run with a cancelled/grey entry.
 concurrency:
-  group: consistency-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: consistency-${{ github.run_id }}
+  cancel-in-progress: false
 
 permissions:
   contents: read

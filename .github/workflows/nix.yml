@@ -67,9 +67,11 @@ on:
 permissions:
   contents: read
 
+# Every run gets its own concurrency group and cancellation is disabled,
+# so a newer push cannot replace an older run with a cancelled/grey entry.
 concurrency:
-  group: nix-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: nix-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   flake:

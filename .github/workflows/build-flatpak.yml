@@ -37,9 +37,10 @@ on:
       GPG_PASSPHRASE:
         required: false
 
-# Pull-request runs are cancelled by a newer push through packages.yml's
-# concurrency group. Direct release, Build All Packages, tag and manual runs
-# are not pull-request-triggered and are never cancelled here.
+# packages.yml disables concurrency cancellation and gives every run its own
+# group, so a newer pull request push never replaces an older package run with
+# a cancelled/grey entry. Direct release, Build All Packages, tag and manual
+# runs are likewise never cancelled here.
 permissions: {}
 
 jobs:

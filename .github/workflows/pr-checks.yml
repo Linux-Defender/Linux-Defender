@@ -1,9 +1,10 @@
 name: Pull Request Checks
 
 on:
-  # Also on "edited", so a corrected title is checked again. Both jobs run on
-  # every event: a skipped run would replace an earlier failure on the same
-  # commit with a passing result.
+  # Also on "edited", so a corrected title is checked again. All three jobs run
+  # on every event and handle manual dispatch inside their steps, so a PR check
+  # never appears as skipped/grey and a skipped run cannot replace an earlier
+  # failure on the same commit with a passing result.
   pull_request:
     branches: [main]
     types: [opened, edited, synchronize, reopened]
@@ -12,9 +13,11 @@ on:
 permissions:
   contents: read
 
+# Every run gets its own concurrency group and cancellation is disabled, so a
+# newer push cannot replace an older run with a cancelled/grey entry.
 concurrency:
-  group: pull-request-checks-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: pull-request-checks-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   # The title of a squash-merged pull request becomes the commit subject on
@@ -22,16 +25,20 @@ jobs:
   # already uses.
   title:
     name: PR title
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Check Conventional Commits title
         env:
+          EVENT_NAME: ${{ github.event_name }}
           TITLE: ${{ github.event.pull_request.title }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           set -euo pipefail
+          if [[ "$EVENT_NAME" != 'pull_request' ]]; then
+            echo 'Manual dispatch has no pull request title to check.'
+            exit 0
+          fi
           if [[ "$AUTHOR" == 'dependabot[bot]' ]]; then
             echo 'Dependabot pull request; its titles come from .github/dependabot.yml.'
             exit 0
@@ -51,7 +58,6 @@ jobs:
   # and Dependabot are exempt.
   dco:
     name: DCO sign-off
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -60,6 +66,7 @@ jobs:
     steps:
       - name: Check Signed-off-by lines
         env:
+          EVENT_NAME: ${{ github.event_name }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
@@ -67,6 +74,10 @@ jobs:
           ASSOCIATION: ${{ github.event.pull_request.author_association }}
         run: |
           set -euo pipefail
+          if [[ "$EVENT_NAME" != 'pull_request' ]]; then
+            echo 'Manual dispatch has no pull request commits to check.'
+            exit 0
+          fi
           case "$ASSOCIATION" in
             OWNER | MEMBER | COLLABORATOR)
               echo "Maintainer pull request ($ASSOCIATION); no sign-off required."
@@ -115,9 +126,15 @@ jobs:
   # still completes cleanly instead of leaving the workflow empty.
   dispatch:
     name: Manual dispatch verification
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Verify dispatch trigger
-        run: echo "Manual dispatch verified; no pull request payload to check."
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT_NAME" == 'workflow_dispatch' ]]; then
+            echo "Manual dispatch verified; no pull request payload to check."
+          else
+            echo "Pull request event observed; manual dispatch trigger remains available."
+          fi

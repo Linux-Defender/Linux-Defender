@@ -24,25 +24,19 @@ on:
 permissions:
   contents: read
 
-# Pull requests: a running build is cancelled by a newer push. Every other
-# event (main, manual) gets its own group per run and is never cancelled. A
-# foreign label (not "build-packages") also gets its own group so it cannot
-# cancel a running build.
+# Every event gets its own concurrency group and cancellation is disabled, so a
+# newer push cannot replace an older build with a cancelled/grey entry. A
+# foreign label (not "build-packages") is handled inside the changes job with
+# all-false outputs, keeping the run green instead of skipping the workflow.
 concurrency:
-  group: >-
-    packages-${{
-      github.event_name == 'pull_request'
-      && (github.event.action != 'labeled' || github.event.label.name == 'build-packages')
-      && format('pr-{0}', github.event.pull_request.number)
-      || github.run_id
-    }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: packages-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   changes:
     name: Detect package-relevant changes
-    # Any label other than build-packages starts nothing.
-    if: github.event.action != 'labeled' || github.event.label.name == 'build-packages'
+    # Every PR event runs this job; foreign labels report all-false outputs
+    # instead of skipping every job (which would show the run as grey/skipped).
     runs-on: ubuntu-22.04
     timeout-minutes: 5
     permissions:
@@ -61,6 +55,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          PR_LABEL: ${{ github.event.label.name }}
           PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
           FORCED: ${{ github.event.forced }}
           BEFORE_SHA: ${{ github.event.before }}
@@ -70,6 +66,14 @@ jobs:
         run: |
           set -euo pipefail
 
+          all_off() {
+            for package in deb rpm arch appimage flatpak snap; do
+              echo "$package=false" >> "$GITHUB_OUTPUT"
+            done
+            echo "No package builds: $1"
+            exit 0
+          }
+
           all_on() {
             for package in deb rpm arch appimage flatpak snap; do
               echo "$package=true" >> "$GITHUB_OUTPUT"
@@ -77,6 +81,12 @@ jobs:
             echo "Building all packages: $1"
             exit 0
           }
+
+          # A foreign label must not skip all jobs (which would show the whole
+          # run as skipped/grey); report all-false outputs and finish green.
+          if [ "$EVENT_NAME" = pull_request ] && [ "$EVENT_ACTION" = labeled ] && [ -n "$PR_LABEL" ] && [ "$PR_LABEL" != "build-packages" ]; then
+            all_off "label '$PR_LABEL' is not build-packages"
+          fi
 
           # When in doubt (label, API error, new branch, force push, unexpected
           # compare status, empty file list) everything is built.

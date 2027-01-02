@@ -223,6 +223,88 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("duplicate key", result.stderr)
 
+    def test_workflow_concurrency_cannot_cancel_runs(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/lint.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("  cancel-in-progress: false\n", text)
+        path.write_text(
+            text.replace(
+                "  cancel-in-progress: false\n",
+                "  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("cancel-in-progress must be false", result.stderr)
+
+    def test_pr_workflow_concurrency_group_must_be_unique(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/lint.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("group: lint-${{ github.run_id }}", text)
+        path.write_text(
+            text.replace(
+                "group: lint-${{ github.run_id }}",
+                "group: lint-${{ github.event.pull_request.number }}",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("PR concurrency group must include github.run_id", result.stderr)
+
+    def test_packages_changes_job_cannot_skip_foreign_labels(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/packages.yml"
+        text = path.read_text(encoding="utf-8")
+        marker = "    name: Detect package-relevant changes\n"
+        self.assertIn(marker, text)
+        path.write_text(
+            text.replace(
+                marker,
+                marker
+                + "    if: github.event.action != 'labeled' || github.event.label.name == 'build-packages'\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("changes job must not carry an event if", result.stderr)
+
+    def test_packages_foreign_label_all_off_guard_cannot_removed(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/packages.yml"
+        text = path.read_text(encoding="utf-8")
+        marker = '"$EVENT_ACTION" = labeled'
+        self.assertIn(marker, text)
+        path.write_text(text.replace(marker, '"$EVENT_ACTION" = opened', 1), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("changes job lost its fail-closed check", result.stderr)
+
+    def test_pr_checks_jobs_cannot_skip_on_events(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/pr-checks.yml"
+        text = path.read_text(encoding="utf-8")
+        marker = "    name: Manual dispatch verification\n"
+        self.assertIn(marker, text)
+        path.write_text(
+            text.replace(
+                marker,
+                marker + "    if: github.event_name == 'workflow_dispatch'\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("must not carry an if condition", result.stderr)
+
     def test_reusable_workflow_concurrency_cannot_use_caller_name(self) -> None:
         root = self.fixture()
         path = root / ".github/workflows/build-deb.yml"
@@ -399,6 +481,8 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
                 paths: list[str],
                 *,
                 event: str = "push",
+                action: str = "",
+                label_name: str = "",
                 labels: str = "",
                 forced: str = "false",
                 status: str = "ahead",
@@ -414,6 +498,8 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
                     **os.environ,
                     "PATH": f"{bin_dir}:{os.environ['PATH']}",
                     "EVENT_NAME": event,
+                    "EVENT_ACTION": action,
+                    "PR_LABEL": label_name,
                     "PR_LABELS": labels,
                     "FORCED": forced,
                     "BEFORE_SHA": before,
@@ -449,7 +535,15 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
                         self.assertEqual(run([path], event=event), expected)
 
             for label, kwargs in (
-                ("label build-packages", {"event": "pull_request", "labels": "build-packages"}),
+                (
+                    "label build-packages",
+                    {
+                        "event": "pull_request",
+                        "action": "labeled",
+                        "label_name": "build-packages",
+                        "labels": "build-packages",
+                    },
+                ),
                 ("force push", {"forced": "true"}),
                 ("compare API error", {"api_fail": "1"}),
                 ("empty file list", {"paths": []}),
@@ -460,6 +554,17 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
                 with self.subTest(fallback=label):
                     paths = kwargs.pop("paths", ["README.md"])
                     self.assertEqual(run(paths, **kwargs), set(package_names))
+            with self.subTest(fallback="foreign label"):
+                self.assertEqual(
+                    run(
+                        ["README.md"],
+                        event="pull_request",
+                        action="labeled",
+                        label_name="dependencies",
+                        api_fail="1",
+                    ),
+                    set(),
+                )
             with self.subTest(fallback="pull request diverged"):
                 self.assertEqual(
                     run(["appimage/AppImageBuilder.yml"], event="pull_request", status="diverged"),
@@ -472,14 +577,13 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
                 )
 
         changes = packages["jobs"]["changes"]
-        self.assertIn("github.event.action != 'labeled'", changes.get("if", ""))
-        self.assertIn("build-packages", changes.get("if", ""))
+        self.assertFalse(str(changes.get("if", "")).strip())
+        self.assertIn("EVENT_ACTION", script)
+        self.assertIn("PR_LABEL", script)
+        self.assertIn('all_off "label \'$PR_LABEL\' is not build-packages"', script)
         concurrency = packages.get("concurrency") or {}
-        self.assertIn("github.event.pull_request.number", str(concurrency.get("group", "")))
-        self.assertEqual(
-            concurrency.get("cancel-in-progress"),
-            "${{ github.event_name == 'pull_request' }}",
-        )
+        self.assertIn("github.run_id", str(concurrency.get("group", "")))
+        self.assertIs(concurrency.get("cancel-in-progress"), False)
 
     def test_package_workflow_must_not_run_prs_directly(self) -> None:
         root = self.fixture()

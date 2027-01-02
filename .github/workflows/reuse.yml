@@ -10,11 +10,11 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same pull request cancels the older run. Runs on main
-# and manual runs are never cancelled.
+# Every run gets its own concurrency group and cancellation is disabled,
+# so a newer push cannot replace an older run with a cancelled/grey entry.
 concurrency:
-  group: reuse-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: reuse-${{ github.run_id }}
+  cancel-in-progress: false
 
 # No path filter: any new file can bring its own SPDX tags, and the lint takes
 # a few seconds.
