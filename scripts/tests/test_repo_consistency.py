@@ -635,6 +635,50 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         finally:
             target.write_text(original, encoding="utf-8")
 
+    def test_dependabot_dispatch_polling_and_osv_scan_cannot_disappear(self) -> None:
+        target = ROOT / ".github/workflows/dependabot-refresh.yml"
+        original = target.read_text(encoding="utf-8")
+        marker = "          dispatch_workflow() {\n"
+        self.assertIn(marker, original)
+        try:
+            target.write_text(original.replace(marker, "          run_workflow() {\n", 1), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("must poll each dispatched workflow", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+        osv = "codeql.yml dependency-audit.yml osv-scan.yml build-all.yml"
+        self.assertIn(osv, original)
+        try:
+            target.write_text(original.replace(osv, "codeql.yml dependency-audit.yml build-all.yml", 1), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("no longer dispatches osv-scan.yml", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_main_health_schedule_and_conclusions_cannot_disappear(self) -> None:
+        target = ROOT / ".github/workflows/main-health.yml"
+        original = target.read_text(encoding="utf-8")
+        marker = '    - cron: "17,47 * * * *"\n'
+        self.assertIn(marker, original)
+        try:
+            target.write_text(original.replace(marker, '    - cron: "23 */2 * * *"\n', 1), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("main-health.yml must sweep twice an hour", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+        marker = ' or .conclusion == "timed_out"'
+        self.assertIn(marker, original)
+        try:
+            target.write_text(original.replace(marker, "", 1), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("must track main runs ending in", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
     def test_dependabot_refresh_nix_dispatch_cannot_disappear(self) -> None:
         target = ROOT / ".github/workflows/dependabot-refresh.yml"
         original = target.read_text(encoding="utf-8")

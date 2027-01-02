@@ -1122,12 +1122,63 @@ describe("ClamAV auxiliary tools", () => {
     });
     await nav(app.page, "Database (Ctrl+2)");
     const sigtool = app.page.locator('section[aria-labelledby="signature-tools-heading"]');
+    const databaseForms = await app.page.locator('section[aria-labelledby="database-title"] .form-grid').evaluateAll((forms) => forms.map((form) => {
+      const rect = form.getBoundingClientRect();
+      const style = getComputedStyle(form);
+      return {
+        left: rect.left,
+        right: rect.right,
+        paddingLeft: parseFloat(style.paddingLeft),
+        paddingRight: parseFloat(style.paddingRight),
+        children: [...form.children].map((child) => {
+          const childRect = child.getBoundingClientRect();
+          return { left: childRect.left, right: childRect.right, width: childRect.width };
+        }),
+      };
+    }));
+    assert.equal(databaseForms.length, 3);
+    for (const form of databaseForms) {
+      assert.ok(form.paddingLeft >= 10 && form.paddingRight >= 10, "database forms stay inset from their card border");
+      for (const child of form.children) {
+        assert.ok(child.left >= form.left + form.paddingLeft - 0.5, "a database form control escapes its left padding");
+        assert.ok(child.right <= form.right - form.paddingRight + 0.5, "a database form control escapes its right padding");
+        assert.ok(child.width > 0);
+      }
+    }
+    const searchAlignment = await sigtool.evaluate((root) => {
+      const form = root.querySelector(".form-grid");
+      const input = form.querySelector('input[id="sigtool-search-query"]');
+      const button = [...form.querySelectorAll("button")].find((candidate) => candidate.textContent?.trim() === "Search signatures");
+      return {
+        inputBottom: input.getBoundingClientRect().bottom,
+        buttonBottom: button.getBoundingClientRect().bottom,
+      };
+    });
+    assert.ok(Math.abs(searchAlignment.inputBottom - searchAlignment.buttonBottom) <= 1, "Find signatures action aligns with its input");
+    const hashPicker = await sigtool.locator(".file-picker").evaluate((picker) => {
+      const input = picker.querySelector("input");
+      const button = picker.querySelector("button");
+      return {
+        placeholder: input.getAttribute("placeholder"),
+        readOnly: input.hasAttribute("readonly"),
+        width: input.getBoundingClientRect().width,
+        gap: button.getBoundingClientRect().left - input.getBoundingClientRect().right,
+        topDifference: Math.abs(input.getBoundingClientRect().top - button.getBoundingClientRect().top),
+        heightDifference: Math.abs(input.getBoundingClientRect().height - button.getBoundingClientRect().height),
+      };
+    });
+    assert.equal(hashPicker.placeholder, "No file selected");
+    assert.equal(hashPicker.readOnly, true);
+    assert.ok(hashPicker.width >= 180, "the selected-file field keeps enough room for a path");
+    assert.ok(hashPicker.gap >= 4, "the file picker keeps space between path and button");
+    assert.ok(hashPicker.topDifference <= 2 && hashPicker.heightDifference <= 2, "file picker path and button share one row");
     await sigtool.getByRole("button", { name: "Inspect database files", exact: true }).click();
     await sigtool.getByText("Verification OK", { exact: true }).waitFor();
     await sigtool.getByLabel("Signature pattern").fill("Eicar");
     await sigtool.getByRole("button", { name: "Search signatures", exact: true }).click();
     await sigtool.getByText("Eicar-Test-Signature", { exact: true }).waitFor();
     await sigtool.getByRole("button", { name: "Choose file", exact: true }).click();
+    assert.equal(await sigtool.getByLabel("Selected file").inputValue(), "/home/user/Downloads/sample.txt");
     await sigtool.getByRole("button", { name: "Compute hash", exact: true }).click();
     await sigtool.getByText("abc123:42:sample.txt", { exact: true }).waitFor();
     assert.deepEqual(await app.calls("clamav.signature_search"), [{ query: "Eicar" }]);
@@ -1135,6 +1186,7 @@ describe("ClamAV auxiliary tools", () => {
 
     const submit = app.page.locator('section[aria-labelledby="submit-sample-heading"]');
     await submit.getByRole("button", { name: "Choose file", exact: true }).click();
+    assert.equal(await submit.getByLabel("Selected file").inputValue(), "/home/user/Downloads/sample.txt");
     await submit.getByLabel("Submission type").selectOption("false_positive");
     await submit.getByLabel("Contact email").fill("analyst@example.org");
     await submit.getByLabel("Contact name").fill("Analyst");
@@ -1211,7 +1263,39 @@ describe("ClamAV auxiliary tools", () => {
 
     await choosePreferencesCategory(app.page, "Scanner");
     await prefs.getByRole("heading", { name: "Advanced Scanner and Daemon Settings", exact: true }).waitFor();
-    assert.equal(await prefs.locator(".advanced-config-fields").getByText("BytecodeMode", { exact: true }).count(), 1);
+    const scannerAdvanced = prefs.locator(".advanced-config-fields");
+    await scannerAdvanced.getByText("Bytecode Mode", { exact: true }).waitFor();
+    assert.equal(await scannerAdvanced.getByText("BytecodeMode", { exact: true }).count(), 1);
+    const labels = await scannerAdvanced.locator(".field-label > span:first-child").allInnerTexts();
+    assert.ok(labels.length > 20);
+    for (const label of labels) {
+      assert.ok(label.trim().length > 0, "every advanced directive has a readable label");
+      assert.ok(!/[a-z][A-Z]/.test(label.replaceAll("OneNote", "")), `raw camelCase leak: ${label}`);
+      assert.ok(!label.startsWith("OnAccess"), `raw OnAccess prefix leak: ${label}`);
+    }
+    const advancedCards = await scannerAdvanced.locator(".advanced-config-field").evaluateAll((cards) => cards.map((card) => {
+      const rect = card.getBoundingClientRect();
+      const style = getComputedStyle(card);
+      const toggleRow = card.querySelector(".switch-control");
+      const contentWidth = rect.width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+        - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
+      return {
+        width: rect.width,
+        border: parseFloat(style.borderTopWidth),
+        toggleWidth: toggleRow?.getBoundingClientRect().width,
+        contentWidth,
+        overflow: card.scrollWidth > card.clientWidth + 1,
+      };
+    }));
+    assert.ok(advancedCards.length > 20);
+    for (const card of advancedCards) {
+      assert.ok(card.width >= 180, "advanced directive card collapses below a readable width");
+      assert.ok(card.border >= 1, "advanced directive card lost its border");
+      assert.equal(card.overflow, false, "advanced directive content overflows its card");
+      if (card.toggleWidth !== undefined) {
+        assert.ok(card.toggleWidth >= card.contentWidth - 1, "boolean rows shrink instead of filling their card");
+      }
+    }
     assert.match(await prefs.locator(".advanced-config-fields").innerText(), /Command hooks are preserved but cannot be edited in Linux Defender\./);
     assert.match(await prefs.locator(".advanced-config-fields").innerText(), /Privilege identity directives are preserved but cannot be edited in Linux Defender\./);
 

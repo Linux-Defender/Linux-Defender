@@ -102,8 +102,7 @@ select {
 }
 
 select:dir(rtl) { background-position: left 8px center; }
-#sigtool-hash-algorithm { min-inline-size: 110px; }
-.submit-kind-field { grid-column: 1 / -1; }
+.form-span { grid-column: 1 / -1; }
 input[type="number"] { appearance: textfield; }
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
@@ -1233,6 +1232,108 @@ details.audit-row > .audit-details {
   font-weight: 600;
 }
 
+.field-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.directive-key {
+  color: var(--muted);
+  font-family: ui-monospace, "Cascadia Mono", "Noto Sans Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.string-list-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.string-list-field .inline-form { align-items: center; }
+
+.string-list-field .inline-form > input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.string-list-field .inline-form > .button { flex: 0 0 auto; }
+
+.advanced-config-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.advanced-config-field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 9px 10px;
+  background: var(--group-bg);
+}
+
+.advanced-config-field--wide { grid-column: 1 / -1; }
+
+.advanced-config-field--boolean { align-content: center; }
+
+.advanced-config-field > .preference-row,
+.advanced-config-field > .setting-row {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.advanced-config-field > .preference-row.switch-control {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.advanced-config-field > .preference-row.switch-control > .row-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.advanced-config-field > .preference-row.switch-control > input[type="checkbox"] {
+  flex: 0 0 auto;
+}
+
+.advanced-config-field > .preference-row:not(.switch-control) {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+
+.advanced-config-field > .preference-row:not(.switch-control) > code {
+  margin-inline-start: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.advanced-config-field .field-control { width: 100%; }
+
+.advanced-config-field small {
+  line-height: 1.4;
+}
+
 .field > small,
 .field-control > small {
   display: grid;
@@ -1362,6 +1463,74 @@ details.audit-row > .audit-details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+
+.form-actions {
+  align-self: end;
+  align-items: center;
+  min-height: 32px;
+}
+
+.file-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.file-picker > input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  color: var(--fg);
+}
+
+.file-picker > input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.file-picker > .button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Direct forms inside a grouped list are cards too: keep the form inset from
+   the card border and separated from the explanatory row above. */
+.grouped-list > .form-grid {
+  padding: 0 12px 12px;
+}
+
+.grouped-list > .form-grid:first-child {
+  padding-top: 12px;
+}
+
+.grouped-list > .group-row + .form-grid {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.grouped-list > .notice,
+.grouped-list > p.notice {
+  align-items: flex-start;
+  margin: 0 12px 12px;
+}
+
+.grouped-list > .form-grid + .notice,
+.grouped-list > .form-grid + pre {
+  margin-top: 0;
+}
+
+.grouped-list > pre {
+  max-height: 320px;
+  margin: 0 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 10px;
+  background: var(--group-bg);
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .button {

@@ -340,12 +340,24 @@ def main() -> int:
         failures.append("nix.yml lost the dispatched expected_sha guard used by Dependabot refresh")
     if not re.search(
         r'if ! git diff --quiet "\$BASE_SHA" "\$HEAD_SHA" -- desktop/yarn\.lock; then\n'
-        r'(?:.*\n)*?\s+gh workflow run nix\.yml',
+        r'(?:.*\n)*?\s+dispatch_workflow nix\.yml',
         refresh,
     ):
         failures.append(
             "dependabot-refresh.yml no longer dispatches nix.yml when desktop/yarn.lock changes"
         )
+    if "dispatch_workflow()" not in refresh or "produced no run on $HEAD_SHA" not in refresh:
+        failures.append(
+            "dependabot-refresh.yml must poll each dispatched workflow and fail when no run is created"
+        )
+    if not re.search(r"for workflow in [^\n]*osv-scan\.yml[^\n]*; do", refresh):
+        failures.append("dependabot-refresh.yml no longer dispatches osv-scan.yml")
+    main_health = read(".github/workflows/main-health.yml")
+    if '17,47 * * * *' not in main_health:
+        failures.append("main-health.yml must sweep twice an hour")
+    for conclusion in ('"failure"', '"timed_out"', '"startup_failure"', '"cancelled"'):
+        if f'.conclusion == {conclusion}' not in main_health:
+            failures.append(f"main-health.yml must track main runs ending in {conclusion}")
 
     # A workflow must not reason about a trigger it no longer declares. This is
     # how `dependabot-refresh.yml` kept a dead `EVENT_NAME == pull_request_target`

@@ -184,7 +184,7 @@ def main() -> int:
                 check.get("context")
                 for check in protection.get("required_status_checks", {}).get("checks", [])
             }
-            expected = {"audit", "Core tests (headless)", "frontend", "Website build and link validation"}
+            expected = {"audit", "Core tests (headless)", "frontend", "Website build and link validation", "Full consistency audit"}
             missing_checks = sorted(expected - required)
             if missing_checks:
                 problems.append(f"main branch protection is missing required checks: {missing_checks}")

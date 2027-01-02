@@ -138,6 +138,22 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   still runs, shows a failed service on its own card with a **Partial**
   assessment, and withholds a stale combined assessment (with controls
   disabled) until the busy submission settles.
+- **Readable advanced configuration cards:** **Advanced Scanner and Daemon
+  Settings** and **Advanced Database Settings** render each safe directive as a
+  responsive bordered card in `.advanced-config-fields` (auto-fitting columns at
+  desktop widths, single column when narrow), never a raw camelCase field wall.
+  Each card shows a human-readable label from `humanizeConfigDirective()` and keeps
+  the exact directive key as a muted monospace `.directive-key` when it differs;
+  boolean rows use `.preference-row.switch-control` filling the card width, wide
+  list/read-only hook cards span the row, and read-only hook/identity cards keep
+  their existing translated explanation and value. The transformation is
+  presentational only, so no new gettext message appears for each directive.
+- **Database tool forms:** the three right-hand Database forms share
+  `.grouped-list > .form-grid` insets, `.form-span` full-width rows and
+  `.form-actions` bottom alignment; hashing and sample submission use one
+  `.file-picker` row with a read-only selected path, **No file selected**
+  placeholder and **Choose file** button, keeping path and action on one row at
+  narrow widths.
 - **Scan overview and result focus:** **Scan overview** sits directly under
   **On this page** and above the **Files & Folders** / **Website URL** tabs, so
   the tab values sit beneath the overview like they do in other views, before any
