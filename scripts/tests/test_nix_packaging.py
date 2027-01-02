@@ -110,11 +110,13 @@ class NixPackagingTests(TestCase):
         self.assertTrue(any("desktop/yarn.lock sha256" in line for line in self.check()))
 
     def test_a_missing_yarn_lock_digest_is_rejected(self) -> None:
-        self.edit(
-            "nix/package.nix",
-            "    # desktop/yarn.lock sha256: d80a209b0721e7b1aafb7d5fa7e80e579eddbab8bf64d130cd9ef39c3f6240fa\n",
-            "",
+        package_text = (self.base / "nix/package.nix").read_text(encoding="utf-8")
+        digest_line = next(
+            line
+            for line in package_text.splitlines(keepends=True)
+            if line.lstrip().startswith("# desktop/yarn.lock sha256:")
         )
+        self.edit("nix/package.nix", digest_line, "")
         self.assertTrue(any("does not record desktop/yarn.lock" in line for line in self.check()))
 
 

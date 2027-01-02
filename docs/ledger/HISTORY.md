@@ -1,3 +1,33 @@
+## 2027-01-01 ClamUI refresh through 46589b27: merged tray/dependency updates, tray guide and tracker sync
+
+Upstream ClamUI moved again after `d6e60fbf`: the repository head is now
+`46589b27c5fa03742c7c75f5bdfdea0ce3163b67` (2027-01-01), with four merged
+commits reviewed. PR #712 `bbc727419e` keeps a hidden window hidden when GNOME
+locks the screen or enters standby and closes #711; its local code was already
+mirrored in `desktop/src-tauri/src/tray.rs` and `runtime.rs`, and this pass added
+the matching start-again/lock-standby guidance to
+`website/src/content/docs/docs/guides/tray.md`. PR #718 `bf263ce1d3` updated
+zbus/ws for new advisories and was already satisfied by the local post-d6e60fbf
+security update (zbus 5.19.3/6.12.0, ws 8.23.4). PR #713 `6aa17102fc` bumped
+cargo uuid 1.30.1 and tokio 1.55.0; both root and fuzz locks, the Flatpak cargo
+sources and `dependencies.txt` were refreshed. PR #715 `46589b27c5` bumped
+desktop dev `@vitejs/plugin-react` 6.4.0 and Vite 8.4.6; `desktop/package.json`,
+`desktop/bun.lock`, `desktop/yarn.lock`, the 20 changed records in
+`flathub/bun-sources.json`, the recorded `desktop/yarn.lock` sha256 and fetch
+hash in `nix/package.nix`, and `dependencies.txt` were refreshed. Open PRs #714
+(ksni 0.4.0 breaking), #716 (taiki-e/install-action 2.91.8) and #717 (website
+minor group) remain reviewed and unported while open. The home, changelog and
+tray site fingerprints were re-pinned after upstream deployed the v0.7.0 site
+and #711 guidance; docs landing, release notes, quarantine, blog, sitemap and
+ClamAV site pins stayed unchanged. Open issues moved 34 → 33 as #711 closed;
+open pulls moved 6 → 3. `parity-lock.json` now pins `46589b27`, issues 33 /
+`08c559cc...`, pulls 3 / `1403ccd4...`; all 33 open issues remain dispositioned
+in `docs/clamui-fork/PARITY-MATRIX.md`, and `scripts/check-repo-consistency.py`
+guards the new pin. `check-upstream-freshness.py` reports zero drift/errors.
+No app version bump, tag, release, store upload, live privileged/Polkit action,
+package install, service change, desktop/tray click, external submission or
+malware sample; `v0.8.5` remains published at 20 assets.
+
 ## 2027-01-01 Follow-up resync: ClamAV boundary tests, site signing copy, AI docs and workflow triage
 
 Follow-up audit after the ClamAV UI merge; all prior features, formats and

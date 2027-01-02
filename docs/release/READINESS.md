@@ -6,7 +6,35 @@ Date: 2027-01-01. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2027-01-01, for the next model)
 
-All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records the follow-up resync (ClamAV boundary/host-plan tests, corrected Flatpak signing copy and guard, all-tool docs and AI sync, regenerated catalogs/doc map and Actions triage); the preceding update records the full ClamAV UI coverage expansion (all nine host tools, opt-in `clamonacc` lifecycle and On-Access detection logs, and every safe `clamd.conf`/`freshclam.conf` directive with read-only hooks/identities); the preceding update records release trust hardening (signed Flatpak bundles and checksum manifest, release verifier, dry-run, Debian reproducibility check, AUR readiness and branch-protection enforcement); earlier updates record the ClamUI issue #705 tracker review, the deterministic POT header-merge fix and the client-neutral MCP assistant; the preceding update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the update before that records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+All dated `### Update` sections below are historical snapshots, newest first. Where an older section records a pre-release checkpoint, its "no tag" or "latest published" wording describes that date, not the current state; the newest update is authoritative. The current published release is `v0.8.5` (20 assets, published `2026-12-29T05:54:22Z`), and `main` carries the published `v0.8.5` tree, the AUR re-pin `e4fc3a93`, the publication record `a5f855eb`, the post-0.8.5 ClamUI pin refresh and the Lazaret `b3827bed` review with its ported SQLite sidecar-lock hardening. The newest update records the ClamUI upstream refresh through `46589b27` (merged tray lock/standby guide, uuid/tokio and Vite/plugin-react dependency bumps with refreshed Flatpak sources and Nix lock digest, site/tracker pins and dispositioned open PRs #714/#716/#717); the preceding update records the follow-up resync (ClamAV boundary/host-plan tests, corrected Flatpak signing copy and guard, all-tool docs and AI sync, regenerated catalogs/doc map and Actions triage); the preceding update records the full ClamAV UI coverage expansion (all nine host tools, opt-in `clamonacc` lifecycle and On-Access detection logs, and every safe `clamd.conf`/`freshclam.conf` directive with read-only hooks/identities); the preceding update records release trust hardening (signed Flatpak bundles and checksum manifest, release verifier, dry-run, Debian reproducibility check, AUR readiness and branch-protection enforcement); earlier updates record the ClamUI issue #705 tracker review, the deterministic POT header-merge fix and the client-neutral MCP assistant; the preceding update records the dependency security fix for `RUSTSEC-2026-0724`/`0740`/`0741` (fixed zbus 5.19.2, zbus 6.11.0 and zvariant 5.15.2; vendored zbus tree and local path patches removed; all vulnerability ignores removed; OSV package-wide overrides replaced by exact-ID informational filters; Flatpak cargo sources regenerated); the update before that records the additive 0.8.6 prep (coverage diagnostics parity across copy/export, CLI text/JSON and privacy-safe history details; concise database missing/unreadable status with collapsed technical details; YARA-X skip visibility; `update-pot.sh` cross-language reference fix; 2,152-message catalogs and staged human-owned Flathub bundle pinned to `v0.8.5`); earlier updates record the post-0.8.5 full verification audit fixes (truthful YARA-X engine provenance and daemon/docs alignment, CLI legacy engine fallback, translation and screenshot metadata repairs). No version bump, tag or release has been made for 0.8.6.
+
+### Update 2027-01-01 (ClamUI refresh through 46589b27: tray guide, dependency updates, tracker/site pins)
+
+- Reviewed upstream ClamUI head `46589b27c5fa03742c7c75f5bdfdea0ce3163b67`
+  (four commits after `d6e60fbf`): merged #712 (tray lock/standby window
+  hiding, closing #711), #718 (zbus/ws advisory updates), #713 (cargo uuid
+  1.30.1/tokio 1.55.0) and #715 (desktop Vite 8.4.6/@vitejs/plugin-react
+  6.4.0). Release `v0.7.0` is unchanged.
+- #712's code was already mirrored in `tray.rs`/`runtime.rs`; added the
+  matching GNOME lock/standby and start-again guidance to the tray guide.
+  #718 was already satisfied by local zbus 5.19.3/6.12.0 and ws 8.23.4.
+  #713/#715 were ported to `Cargo.lock`, `fuzz/Cargo.lock`,
+  `desktop/{package.json,bun.lock,yarn.lock}`, `flathub/{cargo-sources,bun-sources}.json`,
+  `nix/package.nix` and `dependencies.txt`.
+- Open PRs #714 (ksni 0.4.0 breaking), #716 (taiki-e/install-action 2.91.8)
+  and #717 (website minor group) remain reviewed and unported while open.
+- Refreshed `parity-lock.json`: home/changelog/tray site hashes, issues 33 /
+  `08c559cc...`, pulls 3 / `1403ccd4...`, reviewed 2027-01-01; updated the
+  pin guard and all parity/status/ledger/changelog records. All 33 open issues
+  remain dispositioned in `PARITY-MATRIX.md`; `check-upstream-freshness.py`
+  reports zero drift/errors.
+- Proof: packaging/dependency/Nix guards, `check-repo-consistency.py`,
+  `check-parity-matrix.py`, Rust fmt/clippy/workspace tests, desktop
+  typecheck/build/tests, website check/build/links/axe and full local audit;
+  exact-tip PR and main workflows verified. No app version bump, tag, release,
+  store upload, live privileged/Polkit action, package install, service change,
+  desktop/tray click, external submission or malware sample; published
+  `v0.8.5` remains immutable at 20 assets.
 
 ### Update 2027-01-01 (Follow-up resync: ClamAV boundary/host-plan tests, site signing copy, AI docs and workflow triage)
 
