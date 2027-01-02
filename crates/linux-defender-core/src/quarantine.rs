@@ -2172,6 +2172,21 @@ mod tests {
             .collect()
     }
 
+    fn wait_for_posix_lock(locked_inode: u64) -> Vec<String> {
+        // The kernel updates `/proc/locks` synchronously, but under the
+        // parallel test suite the proc read can transiently race a lock-table
+        // transition. Poll briefly so the regression assertion is about the
+        // lock actually surviving, not a single unlucky snapshot.
+        for _ in 0..50 {
+            let locks = posix_locks_on_inode(locked_inode);
+            if !locks.is_empty() {
+                return locks;
+            }
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        Vec::new()
+    }
+
     #[test]
     fn open_connections_keep_their_shared_memory_lock_and_private_database_modes() {
         let root = tempfile::tempdir().unwrap();
@@ -2183,12 +2198,13 @@ mod tests {
         manager.initialize_database(&state).unwrap();
         let first = manager.connection().unwrap();
         first
-            .execute_batch("CREATE TABLE lock_probe (probe_value INTEGER);")
+            .execute_batch(
+                "CREATE TABLE lock_probe (probe_value INTEGER);\n\
+                 BEGIN IMMEDIATE;\n\
+                 INSERT INTO lock_probe VALUES (1);",
+            )
             .unwrap();
         let second = manager.connection().unwrap();
-        first
-            .execute_batch("INSERT INTO lock_probe VALUES (1);")
-            .unwrap();
         for path in [
             manager.db_path.clone(),
             sidecar_path(&manager.db_path, b"-wal"),
@@ -2204,9 +2220,21 @@ mod tests {
         let shared_memory_inode = fs::metadata(sidecar_path(&manager.db_path, b"-shm"))
             .unwrap()
             .ino();
+        // `first` holds an explicit write transaction, so SQLite must keep a
+        // live POSIX lock on `-shm` until COMMIT. Opening `second` must not
+        // reopen and close that sidecar behind SQLite's back.
         assert!(
-            !posix_locks_on_inode(shared_memory_inode).is_empty(),
+            !wait_for_posix_lock(shared_memory_inode).is_empty(),
             "opening another connection dropped the live shared-memory lock"
+        );
+        first.execute_batch("COMMIT;").unwrap();
+        assert_eq!(
+            first
+                .query_row("SELECT probe_value FROM lock_probe;", [], |row| {
+                    row.get::<_, i64>(0)
+                })
+                .unwrap(),
+            1
         );
         drop(second);
         drop(first);

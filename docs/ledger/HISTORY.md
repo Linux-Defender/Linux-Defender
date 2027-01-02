@@ -1,3 +1,30 @@
+## 2027-01-02 Quarantine sidecar-lock regression test stabilization after merged main Test failure
+
+The exact-tip main push `Test` run `53229312145` on `03d09290` failed only
+`Distro toolchain (Debian 12)` at
+`quarantine::tests::open_connections_keep_their_shared_memory_lock_and_private_database_modes`
+(`opening another connection dropped the live shared-memory lock`); the same
+tree had passed the PR #84 `Test` runs and repeated local runs, and the other
+completed push workflows on the merge commit were green. The local full
+`scripts/audit-consistency.sh` on `03d09290` passed `AUDIT OK`.
+
+Hardened the regression test in follow-up PR #85 without changing production
+`secure_database_files()` behavior: the first connection now holds an explicit
+`BEGIN IMMEDIATE` write transaction while the second connection opens, so
+SQLite must keep its live `-shm` POSIX lock until `COMMIT`; the test checks the
+database and sidecar private modes, polls `/proc/locks` briefly for that inode,
+commits, and reads the probe row to confirm the connection still works.
+Mutation proof temporarily removing the already-private sidecar skip still
+failed the test with `opening another connection dropped the live shared-memory
+lock`, and the restored fix passed repeated targeted and quarantine-module
+runs. The first PR #85 check run also hit the CodeQL analyze job's 30-minute
+cap after cold-runner native dependency setup took 17.5 minutes; raised
+`.github/workflows/codeql.yml` analyze timeout to 60 minutes and added a
+fail-closed lower-bound guard in `scripts/check-workflows.py` with a mutation
+test in `scripts/tests/test_workflow_triggers.py`. No app version bump, tag,
+release, draft, store upload or live privileged/desktop action; published
+`v0.8.5` remains immutable at 20 assets.
+
 ## 2027-01-02 ClamUI refresh through 17b492b0: merged action pin and website dependency group
 
 Upstream ClamUI moved again after the 46589b27 refresh: `master` is now

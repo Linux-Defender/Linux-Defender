@@ -272,6 +272,24 @@ def main() -> int:
             "consistency.yml: full consistency audit job must set timeout-minutes >= 60 "
             "(a 30-minute cap cancelled a green main run on 2027-01-02)"
         )
+    # CodeQL's Rust/JS/TS/Python analysis also installs native build dependencies
+    # on a cold hosted runner. A 30-minute cap expired during dependency setup
+    # on a pull request on 2027-01-02; keep the same 60-minute headroom.
+    codeql_path = ROOT / ".github/workflows/codeql.yml"
+    try:
+        codeql_job = (
+            ((yaml.safe_load(codeql_path.read_text(encoding="utf-8")) or {}).get("jobs") or {})
+            .get("analyze")
+            or {}
+        )
+    except yaml.YAMLError:
+        codeql_job = {}
+    codeql_timeout = codeql_job.get("timeout-minutes")
+    if not isinstance(codeql_timeout, int) or codeql_timeout < 60:
+        failures.append(
+            "codeql.yml: analyze job must set timeout-minutes >= 60 "
+            "(a 30-minute cap cancelled a slow cold-runner PR analysis on 2027-01-02)"
+        )
     # Draft releases must fail when an expected signed artifact is missing.
     release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
     if "fail_on_unmatched_files: true" not in release:

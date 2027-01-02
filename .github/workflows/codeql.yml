@@ -29,7 +29,7 @@ jobs:
   analyze:
     name: Analyze actions, JavaScript/TypeScript, Python, and Rust
     runs-on: ubuntu-22.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     permissions:
       security-events: write
       contents: read
